@@ -1,0 +1,42 @@
+[tools]
+bun = "1.5.0"
+
+[tasks.install]
+description = "Install dependencies and turn on the git hooks"
+run = ["bun install", "git config core.hooksPath .githooks"]
+
+[tasks.dev]
+description = "Run the preview: PORT=5199 mise run dev"
+run = "bun --bun vite --config preview/vite.config.ts"
+
+[tasks.build]
+description = "Build the preview for production"
+run = "bun --bun vite build --config preview/vite.config.ts"
+
+[tasks.registry]
+description = "Write registry.json from the files in registry/ui"
+run = "bun tooling/registry.ts"
+
+[tasks.check]
+description = "Lint, format check, type check, tests and registry check, side by side"
+depends = ["check:*"]
+
+[tasks."check:lint"]
+hide = true
+run = "bun lint --ignore-pattern 'registry/source/**'"
+
+[tasks."check:format"]
+hide = true
+run = "bun fmt --check"
+
+[tasks."check:types"]
+hide = true
+run = "bun check"
+
+[tasks."check:test"]
+hide = true
+run = "bun test"
+
+[tasks."check:registry"]
+hide = true
+run = "bun tooling/registry.ts --check"

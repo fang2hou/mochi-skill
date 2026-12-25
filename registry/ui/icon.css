@@ -1,0 +1,8 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-icon {
+    flex: none;
+    display: block;
+  }
+}

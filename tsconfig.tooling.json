@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ESNext", "DOM"],
+    "types": ["bun"]
+  },
+  "include": [
+    "tooling",
+    "preview/vite.config.ts",
+    "registry/ui/**/*.test.ts",
+    "registry/ui/**/*.test.tsx"
+  ]
+}

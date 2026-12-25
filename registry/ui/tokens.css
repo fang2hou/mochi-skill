@@ -1,0 +1,135 @@
+@layer theme, base, components, utilities;
+
+@layer theme {
+  :root {
+    --color-desk: #f7f5f0;
+    --color-surface: #ffffff;
+    --color-sunken: #ebe8e1;
+    --color-subtle: #f3f0ea;
+    --color-border: #e7e2d8;
+    --color-border-strong: #d4d1c9;
+    --color-border-hover: #cfc6b2;
+    --color-text-strong: #2b2821;
+    --color-text: #444139;
+    --color-text-2: #544e41;
+    --color-text-3: #6f685a;
+    --color-text-muted: #a39c8d;
+    --color-border-hold: #b3ac9d;
+    --color-accent: #685218;
+    --color-accent-tint: #f1e9d5;
+    --color-accent-line: #e3d6b4;
+    --color-danger: #982727;
+    --color-danger-tint: #ffefef;
+    --color-danger-line: #f2c9c9;
+    --color-danger-fill: #ffe1e1;
+    --color-danger-wash: #fff6f6;
+    --color-warning: #7a4b00;
+    --color-warning-tint: #fff5e3;
+    --color-warning-fill: #fbe3b5;
+    --color-warning-line: #e2c38a;
+    --color-success: #1b6a57;
+    --color-success-tint: #ebf6f3;
+    --color-success-fill: #e3f1ec;
+    --color-ai: #574095;
+    --color-ai-tint: #f5f1fe;
+    --color-ai-line: #ddd3f5;
+    --color-ai-border: #b9a8e6;
+    --color-ai-strong: #8b76c9;
+    --color-ai-selected: #e9e1fb;
+    --color-glass: #f7f5f0b8;
+    --color-frost: #f7f5f0c7;
+    --color-row-hover: #f3f0e9;
+    --color-tag: #efebe3;
+    --color-tag-hover: #e3ddd0;
+    --color-control-hover: #e6e0d3;
+    --color-check-border: #cfc8ba;
+    --color-check-locked: #d9d3c7;
+    --color-accent-pressed: #4f3e12;
+    --color-scrollbar: #8a857466;
+    --color-scrollbar-active: #8a8574a6;
+    --color-scrollbar-track: #ebe8e199;
+
+    --radius-tag: 6px;
+    --radius-tool: 10px;
+    --radius-control: 14px;
+    --radius-section: 26px;
+    --radius-card: 34px;
+    --radius-dialog: 38px;
+    --radius-sheet: 46px;
+    --radius-full: 9999px;
+
+    --squircle-extent: 1.85;
+    --radius-button: calc(var(--radius-tool) * var(--squircle-extent));
+    --radius-button-compact: calc(8px * var(--squircle-extent));
+    --radius-button-tiny: calc(var(--radius-tag) * var(--squircle-extent));
+    --radius-button-group: calc(var(--radius-control) * var(--squircle-extent));
+    --radius-bar: 2px;
+    --surface-radius-control: calc(
+      var(--radius-control) * var(--squircle-extent)
+    );
+    --surface-radius-section: calc(
+      var(--radius-section) * var(--squircle-extent)
+    );
+    --surface-radius-card: calc(var(--radius-card) * var(--squircle-extent));
+    --surface-radius-dialog: calc(
+      var(--radius-dialog) * var(--squircle-extent)
+    );
+    --surface-radius-sheet: calc(var(--radius-sheet) * var(--squircle-extent));
+
+    --shadow-popover: 0 12px 32px #2b282124;
+    --shadow-compact: 0 16px 40px #2b28212e;
+    --shadow-floating: 0 4px 12px #2b28211a;
+    --shadow-raised: 0 1px 2px #2b28211a;
+
+    --font-body: "M PLUS 1p", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+
+    /* Sizes used in one place only, such as the large figures, stay with their rule. */
+    --text-2xs: 11px;
+    --text-xs: 12px;
+    --text-sm: 13px;
+    --text-md: 14px;
+    --text-lg: 15px;
+    --text-xl: 16px;
+    --text-2xl: 18px;
+    --text-3xl: 20px;
+    --text-4xl: 24px;
+
+    /* Steps of 2 px: --space-6 is 12 px. */
+    --space-1: 2px;
+    --space-2: 4px;
+    --space-3: 6px;
+    --space-4: 8px;
+    --space-5: 10px;
+    --space-6: 12px;
+    --space-7: 14px;
+    --space-8: 16px;
+    --space-10: 20px;
+    --space-12: 24px;
+    --space-16: 32px;
+
+    /* What lies over what on the page; an order inside one control stays with its rule. */
+    --layer-raised: 5;
+    --layer-popover: 10;
+    --layer-panel: 20;
+    --layer-over-panel: 30;
+    --layer-tooltip: 40;
+
+    --spring-snappy: cubic-bezier(0.2, 0.9, 0.3, 1);
+
+    --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+    --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+    --ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --duration-fade-in: 150ms;
+    --duration-fade-out: 150ms;
+    --duration-press: 80ms;
+    --duration-pop-in: 140ms;
+    --duration-pop-out: 100ms;
+    --duration-screen: 240ms;
+    --fade-in: var(--duration-fade-in) var(--ease);
+    --fade-out: var(--duration-fade-out) var(--ease);
+
+    --menu-gap: 2px;
+    --glass-blur: 24px;
+  }
+}

@@ -1,0 +1,6 @@
+[install]
+minimumReleaseAge = "1d"
+
+[lint]
+typeAware = true
+maxWarnings = 0
