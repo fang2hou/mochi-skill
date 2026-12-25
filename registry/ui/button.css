@@ -233,6 +233,12 @@
     transition-delay: 0s;
   }
 
+  /* The panel it has opened may lie over the button itself. */
+  .ui-icon-button[data-tooltip]:is([aria-expanded="true"], [data-popup-open]) {
+    z-index: auto;
+    transition-delay: 0s;
+  }
+
   .ui-icon-button[data-tooltip]::after {
     content: attr(data-tooltip);
     position: absolute;

@@ -1,0 +1,183 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-sidebar {
+    --sidebar-start: var(--space-6);
+    --sidebar-end: var(--space-8);
+    --sidebar-row: 32px;
+    --sidebar-radius: var(--radius-button);
+    --sidebar-text: var(--text-sm);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    width: var(--sidebar-width, 256px);
+    min-width: 0;
+    min-height: 0;
+    padding-bottom: var(--space-4);
+  }
+
+  .ui-sidebar__header,
+  .ui-sidebar__search,
+  .ui-sidebar__footer {
+    flex: none;
+    padding-inline: var(--sidebar-start) var(--sidebar-end);
+  }
+
+  /* The list begins a little above its first row, so that a plate can pass its end. */
+  .ui-sidebar__scroll {
+    flex: 1;
+    min-height: 0;
+    margin-top: calc(var(--space-2) * -1);
+  }
+
+  .ui-sidebar__content {
+    padding: var(--space-2) 0 var(--space-8) var(--sidebar-start);
+  }
+
+  .ui-sidebar__list {
+    --plate-radius: var(--sidebar-radius);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .ui-sidebar__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--menu-gap);
+  }
+
+  /* Positioned, so that a plate on its way passes behind it. */
+  .ui-sidebar__heading {
+    position: relative;
+    margin: 0 0 var(--space-1);
+    padding: 0 var(--space-5);
+    color: var(--color-text-3);
+    font-size: var(--text-xs);
+    line-height: 18px;
+    font-weight: 700;
+  }
+
+  .ui-sidebar__item {
+    display: block;
+    flex: none;
+    width: 100%;
+    height: var(--sidebar-row);
+    padding: 0;
+    border: 0;
+    border-radius: var(--sidebar-radius);
+    corner-shape: squircle;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--sidebar-text);
+    line-height: 20px;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    /* The fades of the scroll area lie over the first and the last rows. */
+    scroll-margin-block: 56px;
+  }
+
+  .ui-sidebar__item:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
+  .ui-sidebar__item:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
+
+  .ui-sidebar__face {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    height: 100%;
+    padding-inline: var(--space-5);
+  }
+
+  .ui-sidebar__label,
+  .ui-sidebar__trailing {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-sidebar__label {
+    min-width: 0;
+  }
+
+  /* Gives way before the label does, down to the room of a count. */
+  .ui-sidebar__trailing {
+    flex: 1 1 0;
+    min-width: 3ch;
+    color: var(--color-text-muted);
+    font-size: var(--text-2xs);
+    font-weight: 400;
+    text-align: end;
+  }
+
+  .ui-plate-row__lit > .ui-sidebar__trailing {
+    color: inherit;
+  }
+
+  .ui-sidebar__none {
+    margin: 0;
+    padding: var(--space-3) var(--space-5);
+    color: var(--color-text-3);
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  @media (pointer: coarse) {
+    .ui-sidebar {
+      --sidebar-row: 44px;
+      --sidebar-radius: var(--surface-radius-control);
+      --sidebar-text: var(--text-lg);
+    }
+  }
+
+  @media (hover: none) {
+    .ui-sidebar__item:active:not([aria-current]) {
+      background: var(--color-control-hover);
+    }
+  }
+
+  .ui-sidebar-drawer {
+    --ui-drawer-width: var(--sidebar-drawer-width, 320px);
+    --surface-color: var(--color-surface);
+    padding: var(--space-8) 0 0;
+    overflow: clip;
+  }
+
+  .ui-sidebar-drawer .ui-drawer__content {
+    gap: var(--space-6);
+  }
+
+  .ui-sidebar-drawer .ui-drawer__header {
+    align-items: center;
+    padding-inline: calc(var(--space-8) + var(--space-5)) var(--space-8);
+  }
+
+  .ui-sidebar-drawer .ui-drawer__close {
+    grid-row: 1;
+  }
+
+  .ui-sidebar-drawer .ui-sidebar {
+    --sidebar-start: var(--space-8);
+    --sidebar-row: 44px;
+    --sidebar-radius: var(--surface-radius-control);
+    --sidebar-text: var(--text-lg);
+    --plate-hover: var(--color-row-hover);
+    flex: 1;
+    width: auto;
+    padding-bottom: 0;
+  }
+
+  .ui-sidebar-drawer .ui-sidebar__footer {
+    padding-bottom: var(--space-8);
+  }
+}

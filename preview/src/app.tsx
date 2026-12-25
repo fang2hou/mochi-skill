@@ -1,17 +1,5 @@
-import {
-  Blocks,
-  Gauge,
-  Palette,
-  SlidersHorizontal,
-  type LucideIcon,
-} from "lucide-react";
-import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { Blocks, Gauge, Palette, SlidersHorizontal } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { IconButton } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
 import {
@@ -19,9 +7,18 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "../../registry/ui/popover";
-import { ScrollArea } from "../../registry/ui/scroll-area";
-import { SearchField } from "../../registry/ui/search-field";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarItem,
+  SidebarNone,
+  SidebarProvider,
+  SidebarSearch,
+  SidebarTrigger,
+  useSidebar,
+} from "../../registry/ui/sidebar";
 import { demos, findDemos, groupNames, groups, type Demo } from "./demos";
 import {
   languageNames,
@@ -49,47 +46,6 @@ function useRoute() {
   return route;
 }
 
-interface NavLinkProps {
-  readonly href: string;
-  readonly current: boolean;
-  readonly icon?: LucideIcon;
-  readonly name?: string;
-  readonly children: ReactNode;
-}
-
-function NavLink({ href, current, icon, name, children }: NavLinkProps) {
-  return (
-    <a
-      className="pv-nav__item ui-hover-fade"
-      href={href}
-      aria-current={current ? "page" : undefined}
-    >
-      {icon === undefined ? null : <Icon icon={icon} size={16} />}
-      <span className="pv-nav__title">{children}</span>
-      {name === undefined ? null : <code>{name}</code>}
-    </a>
-  );
-}
-
-// The ground of the current page slides along the list; it lies under every group, so it can cross from one to another.
-function useNavThumb(route: string, shown: readonly Demo[]) {
-  const thumb = useRef<HTMLSpanElement>(null);
-  useLayoutEffect(() => {
-    const ground = thumb.current;
-    const list = ground?.parentElement;
-    if (ground === null || list === null || list === undefined) return;
-    const item = list.querySelector<HTMLElement>("[aria-current]");
-    const wasHidden = ground.hidden;
-    ground.hidden = item === null;
-    if (item === null) return;
-    ground.style.transitionDuration = wasHidden ? "0s" : "";
-    ground.style.height = `${item.offsetHeight}px`;
-    ground.style.translate = `0 ${item.offsetTop}px`;
-    item.scrollIntoView({ block: "nearest" });
-  }, [route, shown]);
-  return thumb;
-}
-
 interface NavigationProps {
   readonly route: string;
   readonly current: Demo | undefined;
@@ -102,7 +58,7 @@ function Navigation({ route, current }: NavigationProps) {
   const field = useRef<HTMLDivElement>(null);
   const shown = findDemos(word);
   const searching = word.trim() !== "";
-  const thumb = useNavThumb(route, shown);
+  const { setOpen } = useSidebar();
 
   useEffect(() => {
     const focusField = (event: KeyboardEvent) => {
@@ -119,76 +75,70 @@ function Navigation({ route, current }: NavigationProps) {
   }, []);
 
   const linkTo = (demo: Demo) => (
-    <NavLink
+    <SidebarItem
       key={demo.name}
       href={`#/${demo.name}`}
       current={demo === current}
-      name={demo.name}
+      trailing={<code>{demo.name}</code>}
     >
       {demo.title[language]}
-    </NavLink>
+    </SidebarItem>
   );
 
   return (
-    <nav className="pv-nav" aria-label={t.navigation}>
-      <div ref={field} className="pv-nav__search">
-        <SearchField
-          size="regular"
-          label={t.search}
-          value={word}
-          onValueChange={setWord}
-          onKeyDown={(event) => {
-            const [first] = shown;
-            if (
-              event.key === "Enter" &&
-              !event.nativeEvent.isComposing &&
-              first !== undefined
-            )
-              location.hash = `#/${first.name}`;
-          }}
-        />
-      </div>
-      <ScrollArea className="pv-nav__scroll">
-        <div className="pv-nav__list">
-          <span ref={thumb} className="pv-nav__thumb" aria-hidden hidden />
-          {searching ? (
-            <div className="pv-nav__group">
-              {shown.map(linkTo)}
-              {shown.length === 0 ? (
-                <p className="pv-nav__none">{t.nothingFound(word.trim())}</p>
-              ) : null}
-            </div>
-          ) : (
-            <>
-              <div className="pv-nav__group">
-                <NavLink
-                  href="#/"
-                  icon={Blocks}
-                  current={current === undefined && route !== "tokens"}
-                >
-                  {t.overview}
-                </NavLink>
-                <NavLink
-                  href="#/tokens"
-                  icon={Palette}
-                  current={route === "tokens"}
-                >
-                  {t.tokens}
-                </NavLink>
-              </div>
-              {groups.map((group) => (
-                <section key={group} className="pv-nav__group">
-                  <h2 className="pv-nav__heading">
-                    {groupNames[language][group]}
-                  </h2>
-                  {shown.filter((demo) => demo.group === group).map(linkTo)}
-                </section>
-              ))}
-            </>
-          )}
-        </div>
-      </ScrollArea>
-    </nav>
+    <Sidebar className="pv-nav" label={t.navigation}>
+      <SidebarSearch
+        ref={field}
+        label={t.search}
+        value={word}
+        onValueChange={setWord}
+        onKeyDown={(event) => {
+          const [first] = shown;
+          if (
+            event.key !== "Enter" ||
+            event.nativeEvent.isComposing ||
+            first === undefined
+          )
+            return;
+          location.hash = `#/${first.name}`;
+          setOpen(false);
+        }}
+      />
+      <SidebarContent>
+        {searching ? (
+          <SidebarGroup>
+            {shown.map(linkTo)}
+            {shown.length === 0 ? (
+              <SidebarNone>{t.nothingFound(word.trim())}</SidebarNone>
+            ) : null}
+          </SidebarGroup>
+        ) : (
+          <>
+            <SidebarGroup>
+              <SidebarItem
+                href="#/"
+                icon={Blocks}
+                current={current === undefined && route !== "tokens"}
+              >
+                {t.overview}
+              </SidebarItem>
+              <SidebarItem
+                href="#/tokens"
+                icon={Palette}
+                current={route === "tokens"}
+              >
+                {t.tokens}
+              </SidebarItem>
+            </SidebarGroup>
+            {groups.map((group) => (
+              <SidebarGroup key={group} heading={groupNames[language][group]}>
+                {shown.filter((demo) => demo.group === group).map(linkTo)}
+              </SidebarGroup>
+            ))}
+          </>
+        )}
+      </SidebarContent>
+    </Sidebar>
   );
 }
 
@@ -297,18 +247,20 @@ export function App() {
   const current = demos.find((demo) => demo.name === name);
   const partView: PartView = view === "props" ? "props" : "samples";
   return (
-    <div className="pv-frame">
-      <Head />
-      <Navigation route={name ?? ""} current={current} />
-      <main className="pv-sheet">
-        {current !== undefined ? (
-          <PartPage key={current.name} demo={current} view={partView} />
-        ) : name === "tokens" ? (
-          <TokensPage />
-        ) : (
-          <OpeningPage />
-        )}
-      </main>
-    </div>
+    <SidebarProvider>
+      <div className="pv-frame">
+        <Head navigation={<SidebarTrigger />} />
+        <Navigation route={name ?? ""} current={current} />
+        <main className="pv-sheet">
+          {current !== undefined ? (
+            <PartPage key={current.name} demo={current} view={partView} />
+          ) : name === "tokens" ? (
+            <TokensPage />
+          ) : (
+            <OpeningPage />
+          )}
+        </main>
+      </div>
+    </SidebarProvider>
   );
 }

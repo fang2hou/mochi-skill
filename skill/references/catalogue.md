@@ -71,6 +71,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `page-header`: The bar over a screen: where one is, its name, its actions.
 - `pane`: A border around a part of a screen: an error in it leaves the rest working.
 - `scroll-area`: Everything that scrolls, with its fades and its own bar. Not for: the body of a dialog, a menu or a select; they scroll by themselves.
+- `sidebar`: The pages of an app or a site beside the content, in groups, with search; a drawer by itself in a narrow window (`SidebarProvider` around the page, `SidebarTrigger` in its header). Not for: views of one page (`tabs`), records that open (`list`), commands (`menu`).
 - `stat-tile`: A figure with its name; one of a group may be the main one. Not for: a figure inside a sentence or a row.
 - `surface`: A painted area with the right corners, for a frame of your own. Not for: ordinary content (`card`).
 - `table`: Records compared column by column. Not for: rows that open something (`list`).
@@ -87,6 +88,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 ## Motion
 
 - `caret`: The drawn text cursor in an editor of your own.
+- `following-plate`: The ground that follows the pointer and the one that slides to the current row, in a column of rows of your own; `PlateFaces` changes weight and ink along its edge. Not for: `sidebar`; it has it. A row of segments or tabs (`selection-thumb`).
 - `lazy-code`: A heavy part loaded on hover or in idle time, without a flash.
 - `presence`: Fading and moving out of an element the parts do not cover. Not for: overlays; each brings its motion.
 - `selection-thumb`: The ground that slides to the selected item in a control of your own. Not for: `tabs` and `segmented-control`; they have it.
@@ -100,6 +102,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `glide`: The springs of something that moves along one axis.
 - `is-composing`: Whether a key press belongs to an input method; ask it before Enter or Escape does anything.
 - `minutes-since`: The whole minutes since a moment, kept up to date.
+- `plate-motion`: The springs of a plate that can be sent elsewhere at any moment, and the row under the pointer.
 - `time-format`: Clock times, durations and dates in the four languages.
 - `use-auto-height`: The height of a text box that follows its content.
 - `use-now`: The current time, for everything that counts.
