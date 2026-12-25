@@ -39,4 +39,4 @@ run = "bun test"
 
 [tasks."check:registry"]
 hide = true
-run = "bun tooling/registry.ts --check"
+run = "bun tooling/registry.ts --contracts"

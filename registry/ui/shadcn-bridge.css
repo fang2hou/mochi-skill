@@ -1,0 +1,37 @@
+@layer theme, base, components, utilities;
+
+:root,
+.dark {
+  --background: var(--color-desk);
+  --foreground: var(--color-text);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-text);
+  --popover: var(--color-surface);
+  --popover-foreground: var(--color-text);
+  --primary: var(--color-accent);
+  --primary-foreground: var(--color-surface);
+  --secondary: var(--color-accent-tint);
+  --secondary-foreground: var(--color-accent);
+  --muted: var(--color-subtle);
+  --muted-foreground: var(--color-text-3);
+  --accent: var(--color-row-hover);
+  --accent-foreground: var(--color-text-strong);
+  --destructive: var(--color-danger);
+  --border: var(--color-border);
+  --input: var(--color-border-strong);
+  --ring: var(--color-accent);
+  --radius: var(--radius-tool);
+  --chart-1: var(--color-accent);
+  --chart-2: var(--color-ai);
+  --chart-3: var(--color-success);
+  --chart-4: var(--color-warning);
+  --chart-5: var(--color-danger);
+  --sidebar: var(--color-desk);
+  --sidebar-foreground: var(--color-text);
+  --sidebar-primary: var(--color-accent);
+  --sidebar-primary-foreground: var(--color-surface);
+  --sidebar-accent: var(--color-row-hover);
+  --sidebar-accent-foreground: var(--color-text-strong);
+  --sidebar-border: var(--color-border);
+  --sidebar-ring: var(--color-accent);
+}
