@@ -19,7 +19,7 @@ async function sources(folder: string, pattern: string) {
 }
 
 const files = await sources("registry/ui", "*");
-const problems = [...contractProblems(files)];
+const problems = [...contractProblems(files, mode === "--check")];
 
 const demos = new Map<string, DemoMeta>();
 for (const [file, source] of await sources("preview/demos", "*.tsx")) {

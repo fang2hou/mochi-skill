@@ -1,3 +1,5 @@
+"use client";
+
 import { type Ref, type RefCallback, useCallback, useState } from "react";
 
 interface Corners {
