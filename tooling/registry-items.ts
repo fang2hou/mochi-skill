@@ -51,6 +51,21 @@ const sheetItems: Readonly<
 
 const themeSheets = ["tokens.css", "base.css"];
 
+const fontFolder = "preview/public/fonts";
+const isBinary = (file: string) => file.endsWith(".woff2");
+
+// The shadcn CLI reads registry files as text, so the font files themselves are fetched with gh.
+const fontDocs = (files: readonly string[]) =>
+  [
+    "The font files are binary and do not come with this item. Fetch them into public/fonts:",
+    ...files
+      .filter(isBinary)
+      .map(
+        (file) =>
+          `gh api repos/${repository}/contents/${fontFolder}/${file} -H "Accept: application/vnd.github.raw" > public/fonts/${file}`,
+      ),
+  ].join("\n");
+
 const isCode = (name: string) =>
   /\.tsx?$/.test(name) && !/\.test\.tsx?$/.test(name);
 const itemNameOf = (file: string) => file.replace(/\.(tsx?|css)$/, "");
@@ -144,16 +159,20 @@ export function buildItems(input: RegistryInput): readonly RegistryItem[] {
         title: known?.title ?? demo?.title ?? name,
         ...(known === undefined ? {} : { description: known.description }),
         ...(demo === undefined ? {} : { categories: [demo.group] }),
-        registryDependencies: sheet === "fonts.css" ? [] : [address("theme")],
+        ...(sheet === "fonts.css"
+          ? { docs: fontDocs(input.fontFiles) }
+          : { registryDependencies: [address("theme")] }),
         files:
           sheet === "fonts.css"
             ? [
                 uiFile(sheet),
-                ...input.fontFiles.map((file): RegistryFile => ({
-                  path: `preview/public/fonts/${file}`,
-                  type: "registry:file",
-                  target: `~/public/fonts/${file}`,
-                })),
+                ...input.fontFiles
+                  .filter((file) => !isBinary(file))
+                  .map((file): RegistryFile => ({
+                    path: `${fontFolder}/${file}`,
+                    type: "registry:file",
+                    target: `~/public/fonts/${file}`,
+                  })),
               ]
             : [uiFile(sheet)],
       };
