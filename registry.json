@@ -209,7 +209,7 @@
       "title": "按钮",
       "categories": ["基础"],
       "dependencies": ["@base-ui/react@^1.10.0"],
-      "registryDependencies": ["fang2hou/ui-kit/theme"],
+      "registryDependencies": ["fang2hou/ui-kit/part", "fang2hou/ui-kit/theme"],
       "files": [
         {
           "path": "registry/ui/button.tsx",
