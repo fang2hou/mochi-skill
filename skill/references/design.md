@@ -4,7 +4,7 @@ Each rule can be answered with yes or no. **P** marks what `scripts/review.ts` f
 
 ## Form
 
-**1. A button's radius follows its height only (P).** 32 to 36 px: `--radius-button`. 28 px: `--radius-button-compact`. Smaller: `--radius-button-tiny`. Never a pill.
+**1. A button's radius follows its height only (P).** 32 to 36 px: `--radius-button`. 28 px: `--radius-button-compact`. Smaller: `--radius-button-tiny`. Never a pill. Only a thin bar, such as a meter or the track of a slider, has round ends: `--radius-bar`.
 
 - Right: `border-radius: var(--radius-button); corner-shape: squircle;`
 - Wrong: `border-radius: 999px;`
