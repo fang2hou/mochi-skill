@@ -1,6 +1,6 @@
 # Agent guide
 
-React 19 components on Base UI (`@base-ui/react`) with plain CSS, distributed as a shadcn registry from this repository. What makes the library worth having is the feel, so every part must carry it, and a part Base UI offers that is new here must look as if it had always been there.
+mochi: React 19 components on Base UI (`@base-ui/react`) with plain CSS, distributed as a shadcn registry from this repository, `fang2hou/mochi-skill`. The class prefix `ui-` and the folder `registry/ui` stay as they are. What makes the library worth having is the feel, so every part must carry it, and a part Base UI offers that is new here must look as if it had always been there.
 
 ## Commands
 
