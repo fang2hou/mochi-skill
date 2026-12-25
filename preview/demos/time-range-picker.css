@@ -39,3 +39,18 @@
   width: 252px;
   padding: 0;
 }
+
+@media (max-width: 640px) {
+  .pv-time-range-panel {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .pv-time-range-panel > .ui-separator {
+    display: none;
+  }
+
+  .pv-time-range-panel > .ui-time-range {
+    height: 240px;
+  }
+}

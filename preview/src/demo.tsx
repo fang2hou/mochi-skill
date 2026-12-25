@@ -62,7 +62,12 @@ export function DemoSection({
           {code === undefined ? null : (
             <CollapsibleTrigger
               render={
-                <IconButton label={t.code} size="compact" tone="plain">
+                <IconButton
+                  label={t.code}
+                  size="compact"
+                  tone="plain"
+                  tooltipAlign="end"
+                >
                   <Icon icon={Code2} size={16} />
                 </IconButton>
               }

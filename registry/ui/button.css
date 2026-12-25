@@ -317,6 +317,13 @@
     }
   }
 
+  /* Even unseen it would make the page wider than the screen, and a finger never brings it up. */
+  @media (hover: none) {
+    .ui-icon-button[data-tooltip]:not(:focus-visible)::after {
+      content: none;
+    }
+  }
+
   .ui-icon-button[data-tooltip]:focus-visible::after {
     transition-delay: 0ms;
   }

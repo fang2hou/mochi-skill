@@ -123,7 +123,6 @@ export const wallTexts = defineTexts({
     ] as readonly (readonly [string, string])[],
     allow: "送信を許可",
     refuse: "許可しない",
-    instead: "例：送信は明日にしてください",
     allowed: "メールを送信しました",
     refused: "送信を取りやめました",
 
@@ -299,7 +298,6 @@ export const wallTexts = defineTexts({
     ],
     allow: "允许发送",
     refuse: "不发送",
-    instead: "例如：明天再发",
     allowed: "邮件已发送",
     refused: "已取消发送",
 
@@ -482,7 +480,6 @@ export const wallTexts = defineTexts({
     ],
     allow: "Allow",
     refuse: "Don’t send",
-    instead: "For example, send it tomorrow",
     allowed: "The email has been sent",
     refused: "The email was not sent",
 

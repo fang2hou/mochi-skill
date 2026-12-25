@@ -102,11 +102,10 @@ function Steps({ turn }: { readonly turn: AgentTurn }) {
 interface AskedProps {
   readonly turn: AgentTurn;
   readonly request: Request;
-  readonly insteadPlaceholder: string;
   readonly onDecide: (decision: "allowed" | "refused", words?: string) => void;
 }
 
-function Asked({ turn, request, insteadPlaceholder, onDecide }: AskedProps) {
+function Asked({ turn, request, onDecide }: AskedProps) {
   const locale = useUiLocale();
   return (
     <Approval
@@ -124,7 +123,6 @@ function Asked({ turn, request, insteadPlaceholder, onDecide }: AskedProps) {
       }
       allowLabel={request.allow}
       refuseLabel={request.refuse}
-      insteadPlaceholder={insteadPlaceholder}
       allowedText={request.allowed}
       refusedText={request.refused}
     />
@@ -240,7 +238,6 @@ export const ChatAnswer = memo(function ChatAnswer({
             <Asked
               turn={turn}
               request={approval}
-              insteadPlaceholder={t.instead}
               onDecide={(decision, words) =>
                 agent.decide(chat, decision, words)
               }

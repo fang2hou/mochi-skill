@@ -374,7 +374,6 @@ export function ApprovalPiece() {
         facts={t.mailFacts}
         allowLabel={t.allow}
         refuseLabel={t.refuse}
-        insteadPlaceholder={t.instead}
         allowedText={t.allowed}
         refusedText={t.refused}
         decidedBy={

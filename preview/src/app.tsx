@@ -217,6 +217,7 @@ function Settings() {
             className="pv-head__settings"
             label={t.settings}
             tone="plain"
+            tooltipAlign="end"
           >
             <Icon icon={SlidersHorizontal} size={20} />
           </IconButton>

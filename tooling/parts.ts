@@ -400,7 +400,7 @@ const id = toast.add({
     not: "the days of a list (`day-label`).",
   },
   approval: {
-    use: "The agent asks before it acts, in the flow of the conversation; the answer stays where the buttons were. A refusal takes a line on what should be done instead.",
+    use: "The agent asks before it acts, in the flow of the conversation; the answer stays where the buttons were. A field takes what should be done instead (`withoutWords` leaves it out).",
     not: "a question about the user's own press (`alert-dialog`).",
   },
   "code-block": {

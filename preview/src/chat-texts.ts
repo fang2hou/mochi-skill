@@ -43,7 +43,6 @@ export interface ChatTexts {
   readonly attach: string;
   readonly example: string;
   readonly exampleNote: string;
-  readonly instead: string;
   readonly models: readonly (readonly [
     value: string,
     label: string,
@@ -93,7 +92,6 @@ export const chatTexts = defineTexts<ChatTexts>({
     example: "デモ",
     exampleNote:
       "画面の見本です。返答はあらかじめ用意したもので、入力した内容は送信されません。",
-    instead: "例：送信は明日にしてください",
     models: [
       ["standard", "標準", "ふだんの仕事に向いています"],
       ["fast", "高速", "短い質問にすぐ答えます"],
@@ -508,7 +506,6 @@ export const chatTexts = defineTexts<ChatTexts>({
     example: "演示",
     exampleNote:
       "这是界面演示。回复都是事先准备好的，你输入的内容不会发送到任何地方。",
-    instead: "例如：明天再发",
     models: [
       ["standard", "标准", "适合日常工作"],
       ["fast", "快速", "简短的问题马上回答"],
@@ -898,7 +895,6 @@ export const chatTexts = defineTexts<ChatTexts>({
     example: "Demo",
     exampleNote:
       "This is a sample screen. The replies are written in advance, and nothing you type is sent anywhere.",
-    instead: "For example, send it tomorrow",
     models: [
       ["standard", "Standard", "For everyday work"],
       ["fast", "Fast", "Quick answers to short questions"],

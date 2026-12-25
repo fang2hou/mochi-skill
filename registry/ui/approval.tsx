@@ -4,20 +4,20 @@ import { Ban } from "lucide-react";
 import {
   type ComponentProps,
   type KeyboardEvent,
+  type MouseEvent,
   type ReactNode,
   useEffect,
   useId,
   useRef,
   useState,
 } from "react";
-import { flushSync } from "react-dom";
 import { useAnnouncement } from "./announcement";
 import { Button } from "./button";
 import { sendsMessage } from "./composer-keys";
+import { Exchange } from "./exchange";
 import { FactList, Facts } from "./facts";
 import { DrawnCheck } from "./feedback";
 import { Icon } from "./icon";
-import { isComposing } from "./is-composing";
 import { classes } from "./part";
 import { Textarea } from "./textarea";
 import { useUiText } from "./ui-text";
@@ -34,10 +34,12 @@ export interface ApprovalProps extends Omit<ComponentProps<"section">, "role"> {
   readonly children?: ReactNode;
   // Without it the part remembers the answer itself.
   readonly decision?: Decision;
-  // `words` is what the user wrote beside a refusal: what should be done instead. Give it to the agent as the answer.
+  // `words` is what the user wrote in the field, with a refusal or with a yes. Give it to the agent with the answer.
   readonly onDecide?: (decision: Decision, words?: string) => void;
-  // What was said with the refusal, where `decision` comes from outside.
+  // What was said with it, where `decision` comes from outside.
   readonly words?: string;
+  // Leaves out the field for the user's own words, where only a yes or a no makes sense, such as a consent.
+  readonly withoutWords?: boolean;
   // Offers to stop asking about this kind of thing.
   readonly offersAlways?: boolean;
   // Beside the decision: who took it, and when.
@@ -45,7 +47,7 @@ export interface ApprovalProps extends Omit<ComponentProps<"section">, "role"> {
   readonly allowLabel?: string;
   readonly alwaysLabel?: string;
   readonly refuseLabel?: string;
-  // The name of the line that a refusal opens, and an example in it.
+  // The name of the field, and another hint in it, such as an example.
   readonly insteadLabel?: string;
   readonly insteadPlaceholder?: string;
   readonly allowedText?: string;
@@ -60,6 +62,7 @@ export function Approval({
   decision,
   onDecide,
   words,
+  withoutWords = false,
   offersAlways = false,
   decidedBy = [],
   allowLabel,
@@ -138,20 +141,18 @@ export function Approval({
   );
   const [own, setOwn] = useState<Decision>();
   const [draft, setDraft] = useState("");
-  const [refusing, setRefusing] = useState(false);
+  const [keyed, setKeyed] = useState(false);
   const decided = decision ?? own;
   const written = draft.trim() === "" ? undefined : draft.trim();
   const said =
-    decided === "refused"
-      ? (words ?? (own === "refused" ? written : undefined))
-      : undefined;
+    decided === undefined
+      ? undefined
+      : (words ?? (own === undefined ? undefined : written));
   // An answer from before needs no room for buttons and is not drawn anew.
   const [first] = useState(decided);
   const requestId = useId();
   const result = useRef<HTMLParagraphElement>(null);
   const pressed = useRef(false);
-  const field = useRef<HTMLTextAreaElement>(null);
-  const refusal = useRef<HTMLButtonElement>(null);
 
   const { region, announce } = useAnnouncement();
   const waits = decided === undefined;
@@ -165,32 +166,20 @@ export function Approval({
     result.current?.focus();
   }, [decided]);
 
-  const decide = (next: Decision) => () => {
+  const decide = (next: Decision, byKey: boolean) => {
     pressed.current = true;
+    setKeyed(byKey);
     setOwn(next);
-    onDecide?.(next, next === "refused" ? written : undefined);
+    onDecide?.(next, written);
   };
-  // The first press opens the line, and the same button there refuses, with words or without. The focus follows within
-  // the press, or a phone would not bring up its keyboard.
-  const refuse = () => {
-    if (refusing) {
-      decide("refused")();
-      return;
-    }
-    flushSync(() => setRefusing(true));
-    field.current?.focus();
+  // A press by key counts no clicks.
+  const decideOnPress = (next: Decision) => (event: MouseEvent) =>
+    decide(next, event.detail === 0);
+  const refuseOnEnter = (event: KeyboardEvent) => {
+    if (!sendsMessage(event)) return;
+    event.preventDefault();
+    if (written !== undefined) decide("refused", true);
   };
-  const settle = (event: KeyboardEvent) => {
-    if (sendsMessage(event)) {
-      event.preventDefault();
-      refuse();
-    } else if (event.key === "Escape" && !isComposing(event)) {
-      event.stopPropagation();
-      setRefusing(false);
-      refusal.current?.focus();
-    }
-  };
-  const speaks = waits ? refusing : said !== undefined;
   const outcome =
     decided === undefined
       ? undefined
@@ -213,28 +202,28 @@ export function Approval({
         <FactList items={facts} className="ui-approval__facts" />
       )}
       {children}
-      {(first === undefined || said !== undefined) && (
+      {(said !== undefined || (first === undefined && !withoutWords)) && (
         <div
-          className="ui-approval__instead"
-          data-open={speaks || undefined}
-          inert={!speaks}
+          className="ui-approval__words"
+          data-shown={waits || said !== undefined || undefined}
         >
           <div className="ui-approval__room">
-            {said === undefined ? (
-              <Textarea
-                ref={field}
-                aria-label={text.instead}
-                placeholder={insteadPlaceholder ?? text.instead}
-                enterKeyHint="send"
-                minRows={1}
-                maxRows={5}
-                value={draft}
-                onValueChange={setDraft}
-                onKeyDown={settle}
-              />
-            ) : (
-              <p className="ui-approval__said">{said}</p>
-            )}
+            <Exchange value={said !== undefined}>
+              {said === undefined ? (
+                <Textarea
+                  aria-label={text.instead}
+                  placeholder={insteadPlaceholder ?? text.instead}
+                  enterKeyHint="send"
+                  minRows={1}
+                  maxRows={5}
+                  value={draft}
+                  onValueChange={setDraft}
+                  onKeyDown={refuseOnEnter}
+                />
+              ) : (
+                <p className="ui-approval__said ui-typed">{said}</p>
+              )}
+            </Exchange>
           </div>
         </div>
       )}
@@ -245,28 +234,26 @@ export function Approval({
             inert={!waits}
             data-shown={waits || undefined}
           >
-            <Button
-              ref={refusal}
-              tone={refusing ? "primary" : "quiet"}
-              onClick={refuse}
-            >
+            <Button tone="quiet" onClick={decideOnPress("refused")}>
               {text.refuse}
             </Button>
             {offersAlways && (
-              <Button tone="quiet" onClick={decide("always")}>
+              <Button tone="quiet" onClick={decideOnPress("always")}>
                 {text.always}
               </Button>
             )}
-            <Button
-              tone={refusing ? "quiet" : "primary"}
-              onClick={decide("allowed")}
-            >
+            <Button tone="primary" onClick={decideOnPress("allowed")}>
               {text.allow}
             </Button>
           </div>
         )}
         {decided !== undefined && (
-          <p ref={result} tabIndex={-1} className="ui-approval__result">
+          <p
+            ref={result}
+            tabIndex={-1}
+            className="ui-approval__result"
+            data-keyed={keyed || undefined}
+          >
             {decided === "refused" ? (
               <Icon icon={Ban} />
             ) : (

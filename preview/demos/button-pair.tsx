@@ -85,7 +85,7 @@ export default function ButtonPairDemo() {
       </DemoSection>
       <DemoSection title={t.scene}>
         <div className="pv-desk">
-          <Card style={{ width: narrow ? 280 : 420 }}>
+          <Card style={{ width: narrow ? 280 : 420, maxWidth: "100%" }}>
             <CardHeader>
               <CardTitle>{t.prepare}</CardTitle>
             </CardHeader>

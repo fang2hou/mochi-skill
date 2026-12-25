@@ -147,6 +147,11 @@ A finger is not a pointer that hovers: after a tap `:hover` stays on what was ta
 - Right: `<IconButton label="閉じる"><Icon icon={X} /></IconButton>`
 - Wrong: `<Input placeholder="メールアドレス" />` with nothing else.
 
+A tap never zooms the page, and two fingers always can. `base.css` gives every field letters of at least 16 px under a finger and the root `touch-action: manipulation`; nothing is wider than the screen.
+
+- Right: `<meta name="viewport" content="width=device-width, initial-scale=1" />`
+- Wrong: `user-scalable=no` or `maximum-scale=1`, which take the zoom from those who need it.
+
 ## People
 
 **23. A person is never one character of a longer name.** `Avatar` works it out from the full name, which stays its accessible name.
@@ -158,7 +163,7 @@ A finger is not a pointer that hovers: after a tap `:hover` stays on what was ta
 
 ## Agents
 
-**23. An agent that asks always leaves room for the user's own words.** Every choice ends with a field in which one can simply write, a refusal takes what should be done instead, and the `Composer` stays usable while a question is open: what is sent there is the answer, and the question closes (`closed`). `onlyOptions` is for a question that needs a definite answer, such as a yes to conditions, not for one whose options seem complete.
+**23. An agent that asks always leaves room for the user's own words.** Every choice ends with a field in which one can simply write, an approval has a field for what should be done instead, which goes along with either button, and the `Composer` stays usable while a question is open: what is sent there is the answer, and the question closes (`closed`). `onlyOptions` is for a question that needs a definite answer, such as a yes to conditions, not for one whose options seem complete.
 
 - Right: 自由に入力 as the last row of どの形で作りますか？; `onDecide={(decision, words) => …}` with the words given to the agent.
 - Wrong: three options and nothing else; その他 that opens a field in a second step; a `Composer` that is disabled until the question is answered.

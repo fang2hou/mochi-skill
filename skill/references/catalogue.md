@@ -100,7 +100,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 ## AI agents
 
-- `approval`: The agent asks before it acts, in the flow of the conversation; the answer stays where the buttons were. A refusal takes a line on what should be done instead. Not for: a question about the user's own press (`alert-dialog`).
+- `approval`: The agent asks before it acts, in the flow of the conversation; the answer stays where the buttons were. A field takes what should be done instead (`withoutWords` leaves it out). Not for: a question about the user's own press (`alert-dialog`).
 - `attachment`: A file that goes with a message: its name, size, upload and failure, with a small picture where there is one; several in an `AttachmentList`. Not for: the files of a folder (`list`).
 - `chat-thread`: The scrolling conversation with an agent: a question goes to the top and its answer grows below it, the view follows until the reader scrolls up, earlier messages load above without a jump. Not for: a few turns on a page that scrolls anyway (`Conversation` from `message`), a list of records (`list`).
 - `checkpoint`: A point between two turns of a conversation one can return to. Not for: the days of a list (`day-label`).

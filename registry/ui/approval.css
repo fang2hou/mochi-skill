@@ -37,41 +37,36 @@
     padding-inline: var(--space-2);
   }
 
-  /* Grows by the height of the line, which is not cut off but fades in once there is room for it. */
-  .ui-approval__instead {
+  /* An empty field goes with the decision, and the card closes over its room. */
+  .ui-approval__words {
     display: grid;
     grid-template-rows: 0fr;
     margin-top: calc(var(--space-6) * -1);
-    overflow: clip;
+    opacity: 0;
+    visibility: hidden;
     transition:
       grid-template-rows var(--duration-screen) var(--ease-in-out),
-      overflow 0s var(--duration-screen) allow-discrete;
+      opacity var(--fade-out),
+      visibility 0s var(--duration-fade-out);
   }
 
-  .ui-approval__instead[data-open] {
+  .ui-approval__words[data-shown] {
     grid-template-rows: 1fr;
-    overflow: visible;
-    transition: grid-template-rows var(--duration-screen) var(--ease-in-out);
+    opacity: 1;
+    visibility: visible;
   }
 
   .ui-approval__room {
     min-height: 0;
-    opacity: 0;
-    transition: opacity var(--fade-out);
-  }
-
-  .ui-approval__instead[data-open] > .ui-approval__room {
-    opacity: 1;
-    transition: opacity var(--fade-in) calc(var(--duration-screen) / 2);
   }
 
   .ui-approval__room > * {
     margin-top: var(--space-6);
   }
 
-  /* The box of the line without its frame, so the words stay where they were written. */
+  /* The box of the field without its frame, so the words stay where they were written. */
   .ui-approval__said {
-    margin-bottom: 0;
+    margin: 0;
     padding: 9px var(--space-6);
     border-radius: var(--surface-radius-control);
     corner-shape: squircle;
@@ -83,12 +78,9 @@
     white-space: pre-line;
   }
 
-  /* Safari zooms in on smaller letters. */
-  @media (pointer: coarse) {
-    .ui-approval .ui-textarea__input,
-    .ui-approval__said {
-      font-size: var(--text-xl);
-    }
+  /* The hint stays in one line on a phone; only the letters of the field itself decide about the zoom. */
+  .ui-approval .ui-textarea__input::placeholder {
+    font-size: var(--text-md);
   }
 
   /* The answer takes the place of the buttons, so nothing below moves. */
@@ -140,7 +132,7 @@
       calc(var(--duration-screen) / 3) backwards;
   }
 
-  .ui-approval__result:focus-visible {
+  .ui-approval__result[data-keyed]:focus-visible {
     border-radius: var(--radius-button-tiny);
     corner-shape: squircle;
     outline: 2px solid var(--color-accent);

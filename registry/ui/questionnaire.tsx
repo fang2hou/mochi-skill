@@ -121,7 +121,7 @@ function OwnWords({ question, draft, label, field, onDraft }: OwnWordsProps) {
   };
   return (
     <div
-      className="ui-choice ui-choice--card ui-touch ui-questionnaire__own"
+      className="ui-choice ui-choice--card ui-lined ui-touch ui-questionnaire__own"
       onMouseDown={keepFocus}
       onClick={write}
       onBlur={letGo}
