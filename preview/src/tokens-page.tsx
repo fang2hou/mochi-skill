@@ -3,7 +3,6 @@ import { useLayoutEffect, useState } from "react";
 import { Button } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
 import { contrast, grade, luminance, over, parseColour } from "./colour";
-import { useTheme } from "./theme";
 import "./tokens-page.css";
 
 type Tokens = ReadonlyMap<string, string>;
@@ -33,9 +32,8 @@ function readTokens(): Tokens {
 }
 
 function useTokens(): Tokens {
-  const theme = useTheme();
   const [tokens, setTokens] = useState<Tokens>(new Map());
-  useLayoutEffect(() => setTokens(readTokens()), [theme.name]);
+  useLayoutEffect(() => setTokens(readTokens()), []);
   return tokens;
 }
 
@@ -52,6 +50,9 @@ const colourFamilies: readonly (readonly [string, RegExp])[] = [
   ["边框与控件", /^--color-(border|check|scrollbar|control)/],
   ["表面", /^--color-/],
 ];
+
+const linePattern = /^--color-(border|check|scrollbar)|-line$|-border$/;
+const semanticPattern = /^--color-(accent|danger|warning|success|ai)/;
 
 function ContrastChip({
   label,
@@ -82,25 +83,35 @@ function Swatch({
   const text = parseColour(tokens.get("--color-text") ?? "#000");
   const colour = parseColour(value);
   const onSurface = over(colour, surface);
-  const isInk = luminance(onSurface) < 0.3;
-  const family = /^--color-[a-z]+/.exec(name)?.[0] ?? name;
-  const familyInk = family === name ? undefined : tokens.get(family);
+  const isLine = linePattern.test(name);
+  const isInk = name.startsWith("--color-text") || luminance(onSurface) < 0.3;
+  const family = semanticPattern.exec(name)?.[0];
+  const familyInk =
+    family === undefined || family === name ? undefined : tokens.get(family);
   return (
     <figure className="pv-swatch">
       <div className="pv-swatch__chip" style={{ background: `var(${name})` }}>
-        <span
-          style={{
-            color: isInk ? "var(--color-surface)" : "var(--color-text-strong)",
-          }}
-        >
-          文字 Aa
-        </span>
+        {isLine ? null : (
+          <span
+            style={{
+              color: isInk
+                ? "var(--color-surface)"
+                : "var(--color-text-strong)",
+            }}
+          >
+            文字 Aa
+          </span>
+        )}
       </div>
       <figcaption>
         <strong>{name.replace("--color-", "")}</strong>
         <code>{value}</code>
         <span className="pv-swatch__contrast">
-          {isInk ? (
+          {isLine ? (
+            <span className="pv-contrast" data-level="线">
+              与 surface <b>{contrast(onSurface, surface).toFixed(1)}</b>
+            </span>
+          ) : isInk ? (
             <>
               <ContrastChip
                 label="surface 上"
@@ -117,7 +128,7 @@ function Swatch({
                 label="text"
                 ratio={contrast(over(text, onSurface), onSurface)}
               />
-              {familyInk === undefined ? null : (
+              {familyInk === undefined || family === undefined ? null : (
                 <ContrastChip
                   label={family.replace("--color-", "")}
                   ratio={contrast(
@@ -140,8 +151,14 @@ function Colours({ tokens }: { readonly tokens: Tokens }) {
     <section className="pv-tokens__section">
       <h2>颜色</h2>
       <p>
+        墨与金：强调色是深褐色的墨，用于主要按钮、选中和链接；金色只作浅底（accent-tint、accent-line），从不当文字或实底。强调、危险、警告、成功与
+        AI 走同一把明度梯子：深色作文字与实底，tint 与 fill 作浅底，line
+        作描边，所以任何一档换一个角色，对比度都不变。
+      </p>
+      <p>
         深色给出它作为文字时在 surface 与 desk 上的对比度；浅色给出 text
-        与同族深色写在它上面时的对比度。4.5 以上为 AA，7 以上为 AAA。
+        与同族深色写在它上面时的对比度；线条只给出它与 surface 的对比度。4.5
+        以上为 AA，7 以上为 AAA。
       </p>
       {colourFamilies.map(([title, pattern]) => {
         const members = [...rest].filter(([name]) => pattern.test(name));

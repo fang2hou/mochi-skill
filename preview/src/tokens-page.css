@@ -115,7 +115,8 @@
   color: var(--color-warning);
 }
 
-.pv-contrast[data-level="不足"] {
+.pv-contrast[data-level="不足"],
+.pv-contrast[data-level="线"] {
   background: var(--color-tag);
   color: var(--color-text-3);
 }

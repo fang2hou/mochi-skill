@@ -21,6 +21,7 @@ import {
 } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
 import { DemoRow, DemoSection, type DemoMeta } from "../src/demo";
+import "./button.css";
 
 export const meta: DemoMeta = { title: "按钮", group: "基础", order: 1 };
 

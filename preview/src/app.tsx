@@ -6,7 +6,6 @@ import { CopyCommand } from "./copy-command";
 import { DemoBoundary } from "./demo-boundary";
 import { demos, groups, itemCount, type Demo } from "./demos";
 import { Overview } from "./overview";
-import { ThemeSwitch } from "./theme-switch";
 import { TokensPage } from "./tokens-page";
 
 const routeOf = () => decodeURIComponent(location.hash.replace(/^#\/?/, ""));
@@ -205,7 +204,6 @@ export function App() {
             ) : null}
           </div>
         </ScrollArea>
-        <ThemeSwitch />
       </nav>
       {current !== undefined ? (
         <ScrollArea

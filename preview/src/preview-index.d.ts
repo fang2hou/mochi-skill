@@ -12,13 +12,8 @@ declare module "virtual:preview-index" {
     readonly items: readonly string[];
     readonly files: readonly string[];
   }
-  export interface ThemeEntry {
-    readonly name: string;
-    readonly css: string;
-  }
   export const repository: string;
   export const groups: readonly string[];
   export const demos: readonly DemoEntry[];
   export const items: readonly ItemEntry[];
-  export const themes: readonly ThemeEntry[];
 }

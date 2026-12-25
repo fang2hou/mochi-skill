@@ -44,7 +44,6 @@ export function resolveSibling(
 
 export function contractProblems(
   files: ReadonlyMap<string, string>,
-  enforceClientDirective = true,
 ): readonly string[] {
   const names = new Set(files.keys());
   const problems: string[] = [];
@@ -64,7 +63,6 @@ export function contractProblems(
         problems.push(`${name}: "${specifier}" is not in registry/ui`);
     }
     if (
-      enforceClientDirective &&
       !isTest(name) &&
       needsClientDirective(source) &&
       !source.startsWith(clientDirective)

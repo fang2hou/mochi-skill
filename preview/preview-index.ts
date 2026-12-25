@@ -25,7 +25,7 @@ const read = (folder: string, pattern: RegExp) =>
       .map((name) => [name, readFileSync(join(folder, name), "utf8")]),
   );
 
-function index(themeFolders: readonly string[]) {
+function index() {
   const demos = new Map<string, DemoMeta>();
   for (const [file, source] of read(demoFolder, /\.tsx$/)) {
     const meta = demoMetaOf(source);
@@ -46,12 +46,6 @@ function index(themeFolders: readonly string[]) {
     items: (item.registryDependencies ?? []).map((each) => basename(each)),
     files: (item.files ?? []).map((file) => basename(file.path)),
   }));
-  const themes = themeFolders.flatMap((folder) =>
-    [...read(folder, /\.css$/)].map(([file, css]) => ({
-      name: file.replace(/\.css$/, ""),
-      css,
-    })),
-  );
   return {
     repository,
     groups,
@@ -64,22 +58,17 @@ function index(themeFolders: readonly string[]) {
           a.name.localeCompare(b.name),
       ),
     items,
-    themes,
   };
 }
 
-// The list of demos, the registry items and the themes, read from the files without loading a demo.
-export function previewIndex(extraThemeFolder: string | undefined): Plugin {
-  const themeFolders = [
-    join(root, "preview/themes"),
-    ...(extraThemeFolder === undefined ? [] : [extraThemeFolder]),
-  ];
+// The list of demos and the registry items, read from the files without loading a demo.
+export function previewIndex(): Plugin {
   return {
     name: "preview-index",
     resolveId: (source) => (source === id ? resolvedId : undefined),
     load: (loaded) =>
       loaded === resolvedId
-        ? Object.entries(index(themeFolders))
+        ? Object.entries(index())
             .map(
               ([name, value]) =>
                 `export const ${name} = ${JSON.stringify(value)};`,
@@ -87,21 +76,14 @@ export function previewIndex(extraThemeFolder: string | undefined): Plugin {
             .join("\n")
         : undefined,
     configureServer(server) {
-      server.watcher.add(themeFolders);
-      const refresh = (path: string, contentMatters: boolean) => {
-        const listed =
-          path.startsWith(uiFolder) ||
-          path.startsWith(demoFolder) ||
-          themeFolders.some((folder) => path.startsWith(folder));
-        const isTheme = themeFolders.some((folder) => path.startsWith(folder));
-        if (!listed || (contentMatters && !isTheme)) return;
+      const refresh = (path: string) => {
+        if (!path.startsWith(uiFolder) && !path.startsWith(demoFolder)) return;
         const module = server.moduleGraph.getModuleById(resolvedId);
         if (module !== undefined) server.moduleGraph.invalidateModule(module);
         server.ws.send({ type: "full-reload" });
       };
-      server.watcher.on("add", (path) => refresh(path, false));
-      server.watcher.on("unlink", (path) => refresh(path, false));
-      server.watcher.on("change", (path) => refresh(path, true));
+      server.watcher.on("add", refresh);
+      server.watcher.on("unlink", refresh);
     },
   };
 }
