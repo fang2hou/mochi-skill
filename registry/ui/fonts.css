@@ -1,3 +1,5 @@
+@layer theme, base, components, utilities;
+
 @font-face {
   font-family: "M PLUS 1p";
   font-weight: 400;

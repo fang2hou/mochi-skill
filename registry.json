@@ -1,0 +1,124 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "ui-kit",
+  "homepage": "https://github.com/fang2hou/ui-kit",
+  "items": [
+    {
+      "name": "all",
+      "type": "registry:item",
+      "title": "Everything",
+      "description": "Every component, hook and helper, with the theme.",
+      "registryDependencies": [
+        "fang2hou/ui-kit/button",
+        "fang2hou/ui-kit/icon",
+        "fang2hou/ui-kit/theme",
+        "fang2hou/ui-kit/ui-text"
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "按钮",
+      "categories": ["基础"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": ["fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/button.tsx"
+        },
+        {
+          "path": "registry/ui/button.css",
+          "type": "registry:ui",
+          "target": "@ui/button.css"
+        }
+      ]
+    },
+    {
+      "name": "fonts",
+      "type": "registry:ui",
+      "title": "Fonts",
+      "description": "M PLUS 1p in three weights with its licence, in public/fonts, and the sheet that declares it.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/fonts.css",
+          "type": "registry:ui",
+          "target": "@ui/fonts.css"
+        },
+        {
+          "path": "preview/public/fonts/MPLUS1p-Bold.woff2",
+          "type": "registry:file",
+          "target": "~/public/fonts/MPLUS1p-Bold.woff2"
+        },
+        {
+          "path": "preview/public/fonts/MPLUS1p-Medium.woff2",
+          "type": "registry:file",
+          "target": "~/public/fonts/MPLUS1p-Medium.woff2"
+        },
+        {
+          "path": "preview/public/fonts/MPLUS1p-Regular.woff2",
+          "type": "registry:file",
+          "target": "~/public/fonts/MPLUS1p-Regular.woff2"
+        },
+        {
+          "path": "preview/public/fonts/OFL.txt",
+          "type": "registry:file",
+          "target": "~/public/fonts/OFL.txt"
+        }
+      ]
+    },
+    {
+      "name": "icon",
+      "type": "registry:ui",
+      "title": "icon",
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": ["fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/icon.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icon.tsx"
+        },
+        {
+          "path": "registry/ui/icon.css",
+          "type": "registry:ui",
+          "target": "@ui/icon.css"
+        }
+      ]
+    },
+    {
+      "name": "theme",
+      "type": "registry:ui",
+      "title": "Theme",
+      "description": "The tokens and the base rules. Import both sheets once, before anything else.",
+      "files": [
+        {
+          "path": "registry/ui/tokens.css",
+          "type": "registry:ui",
+          "target": "@ui/tokens.css"
+        },
+        {
+          "path": "registry/ui/base.css",
+          "type": "registry:ui",
+          "target": "@ui/base.css"
+        }
+      ]
+    },
+    {
+      "name": "ui-text",
+      "type": "registry:ui",
+      "title": "ui-text",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/ui-text.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ui-text.tsx"
+        }
+      ]
+    }
+  ]
+}

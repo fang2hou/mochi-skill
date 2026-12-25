@@ -7,8 +7,14 @@ import {
 
 export type UiLanguage = "ja" | "zh" | "en";
 
-export type UiTexts<Text extends Record<string, string>> = Readonly<
-  Record<UiLanguage, Readonly<Text>>
+export type UiText<Key extends string> = Readonly<Record<Key, string>>;
+
+export type UiTexts<Key extends string> = Readonly<
+  Record<UiLanguage, UiText<Key>>
+>;
+
+export type UiTextReplaced<Key extends string> = Readonly<
+  Partial<Record<Key, string | undefined>>
 >;
 
 const fallbackLanguage: UiLanguage = "ja";
@@ -53,20 +59,20 @@ export function useUiLanguage(): UiLanguage {
   return provided ?? fromDocument;
 }
 
-export function mergeUiText<Text extends Record<string, string>>(
-  text: Readonly<Text>,
-  replaced: Readonly<Partial<Record<keyof Text, string | undefined>>>,
-): Readonly<Text> {
+export function mergeUiText<Key extends string>(
+  text: UiText<Key>,
+  replaced: UiTextReplaced<NoInfer<Key>>,
+): UiText<Key> {
   const merged: Record<string, string> = { ...text };
   for (const [key, value] of Object.entries(replaced))
     if (typeof value === "string") merged[key] = value;
-  return merged as Text;
+  return merged as UiText<Key>;
 }
 
-export function useUiText<Text extends Record<string, string>>(
-  texts: UiTexts<Text>,
-  replaced?: Readonly<Partial<Record<keyof Text, string | undefined>>>,
-): Readonly<Text> {
+export function useUiText<Key extends string>(
+  texts: UiTexts<Key>,
+  replaced?: UiTextReplaced<NoInfer<Key>>,
+): UiText<Key> {
   const text = texts[useUiLanguage()];
   return replaced === undefined ? text : mergeUiText(text, replaced);
 }
