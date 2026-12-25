@@ -16,6 +16,10 @@ const minThumb = 32;
 const trackInset = 6;
 const idleHideMs = 800;
 
+// A bounce at either end reports places outside the content; the bar stays in its track.
+const shareOf = (scrolled: number, overflow: number) =>
+  Math.min(1, Math.max(0, scrolled / overflow));
+
 const toDevicePixel = (length: number) =>
   Math.round(length * devicePixelRatio) / devicePixelRatio;
 
@@ -87,7 +91,9 @@ export function ScrollArea({
       const size = toDevicePixel(
         Math.max(minThumb, (track * clientHeight) / scrollHeight),
       );
-      const offset = toDevicePixel(((track - size) * scrollTop) / overflow);
+      const offset = toDevicePixel(
+        (track - size) * shareOf(scrollTop, overflow),
+      );
       bar.style.height = `${size}px`;
       bar.style.transform = `translateY(${offset}px)`;
     };
@@ -110,7 +116,9 @@ export function ScrollArea({
       const size = toDevicePixel(
         Math.max(minThumb, (track * clientWidth) / scrollWidth),
       );
-      const offset = toDevicePixel(((track - size) * scrollLeft) / overflow);
+      const offset = toDevicePixel(
+        (track - size) * shareOf(scrollLeft, overflow),
+      );
       barX.style.width = `${size}px`;
       barX.style.transform = `translateX(${offset}px)`;
     };
@@ -119,7 +127,8 @@ export function ScrollArea({
     };
     const onScroll = () => {
       schedule();
-      area.setAttribute("data-scrolling", "");
+      // Only the first event says so: writing it again would have the styles worked out anew in every frame.
+      area.toggleAttribute("data-scrolling", true);
       window.clearTimeout(idle);
       idle = window.setTimeout(
         () => area.removeAttribute("data-scrolling"),

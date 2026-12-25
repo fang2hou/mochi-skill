@@ -250,8 +250,8 @@ export interface ChatThreadItemProps extends Omit<PartProps<"div">, "id"> {
   readonly startsTurn?: boolean;
 }
 
-// Around each message and marker. What is far from the view is not laid out or painted, but found by the search of the
-// browser and read by a screen reader.
+// Around each message and marker. All of them are laid out: with `content-visibility` the heights would be guesses that
+// turn real while a finger scrolls past.
 export function ChatThreadItem({
   message,
   startsTurn = false,
@@ -261,7 +261,6 @@ export function ChatThreadItem({
     ...rest,
     "data-message": message,
     "data-starts-turn": startsTurn || undefined,
-    "data-far": "",
   };
   return usePart("div", "ui-chat-thread__item", props);
 }

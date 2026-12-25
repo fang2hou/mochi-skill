@@ -14,6 +14,40 @@ export const endOf = ({ view, content, turnTop = 0 }: ThreadSizes): number =>
 export const roomBelow = ({ view, content, turnTop }: ThreadSizes): number =>
   turnTop === undefined ? 0 : Math.max(0, turnTop + view - content);
 
+// Safari bounces at both ends and reports places that do not exist.
+export const withinReach = (top: number, lowest: number): number =>
+  Math.min(Math.max(0, top), Math.max(0, lowest));
+
+export interface Movement {
+  readonly fingers: number;
+  // Since the last finger came down: it has moved, the view has scrolled, and the browser has said that this is over.
+  readonly dragged: boolean;
+  readonly scrolled: boolean;
+  readonly ended: boolean;
+  // The browser says when a movement is over (`scrollend`).
+  readonly tellsEnd: boolean;
+  // Milliseconds since the last scroll or the last finger.
+  readonly quiet: number;
+  readonly top: number;
+  readonly lowest: number;
+}
+
+export const quietMs = 150;
+// In case the browser never says it.
+const silentMs = 1000;
+
+// Whether the view may be moved. Safari glides on after the finger in a process of its own: a move from here would stop
+// it or show a frame at the wrong place.
+export function mayMove(movement: Movement): boolean {
+  const { fingers, dragged, scrolled, ended, tellsEnd, quiet } = movement;
+  if (fingers > 0) return false;
+  if (!dragged && !scrolled) return true;
+  if (Math.abs(movement.top - withinReach(movement.top, movement.lowest)) >= 1)
+    return false;
+  if (ended) return true;
+  return quiet >= (scrolled && tellsEnd ? silentMs : quietMs);
+}
+
 const nearEnd = 2;
 
 // Whether the view goes on following after the reader has moved it: at the end always, and never after a move up.
