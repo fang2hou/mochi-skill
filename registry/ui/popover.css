@@ -1,0 +1,70 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-popover__positioner {
+    z-index: var(--layer-panel);
+  }
+
+  /* Also the look of a panel an app places itself: the class works without the positioner. */
+  .ui-popover {
+    display: flex;
+    flex-direction: column;
+    gap: var(--menu-gap);
+    box-sizing: border-box;
+    max-width: var(--available-width, none);
+    max-height: var(--available-height, none);
+    padding: var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-button-group);
+    corner-shape: squircle;
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-popover);
+    outline: none;
+    overflow-y: auto;
+    transform-origin: var(--transform-origin, top);
+  }
+
+  .ui-popover > * {
+    flex-shrink: 0;
+  }
+
+  .ui-popover--padded {
+    gap: var(--space-6);
+    width: 320px;
+    padding: var(--space-8);
+  }
+
+  .ui-popover__title {
+    margin: 0;
+    padding: var(--space-4) var(--space-5) var(--space-2);
+    color: var(--color-text-3);
+    font-size: var(--text-xs);
+    line-height: 18px;
+    font-weight: 700;
+  }
+
+  .ui-popover__description {
+    margin: 0;
+    padding: 0 var(--space-5) var(--space-4);
+    color: var(--color-text-2);
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  .ui-popover--padded > .ui-popover__title {
+    padding: 0;
+    color: var(--color-text);
+    font-size: var(--text-lg);
+    line-height: 22px;
+  }
+
+  .ui-popover--padded > .ui-popover__description {
+    margin-top: calc(var(--space-4) * -1);
+    padding: 0;
+  }
+
+  .ui-floating-panel {
+    display: block;
+  }
+}

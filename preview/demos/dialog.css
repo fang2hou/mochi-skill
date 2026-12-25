@@ -1,0 +1,73 @@
+.pv-overlay-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.pv-overlay-field__label {
+  color: var(--color-text-3);
+  font-size: var(--text-xs);
+  line-height: 18px;
+  font-weight: 700;
+}
+
+.pv-overlay-input {
+  width: 100%;
+  min-height: 36px;
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-button);
+  corner-shape: squircle;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  outline: none;
+  resize: none;
+  transition: border-color var(--fade-out);
+}
+
+.pv-overlay-input:focus-visible {
+  border-color: var(--color-accent);
+  transition: border-color var(--fade-in);
+}
+
+.pv-overlay-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pv-overlay-list__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-button);
+  corner-shape: squircle;
+  background: var(--color-subtle);
+}
+
+.pv-overlay-list__meta {
+  color: var(--color-text-3);
+  font-size: var(--text-sm);
+}
+
+.pv-overlay-long {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.pv-overlay-long p {
+  margin: 0;
+}
+
+.pv-overlay-note {
+  margin: 0;
+  color: var(--color-text-3);
+  font-size: var(--text-sm);
+}

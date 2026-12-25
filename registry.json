@@ -9,18 +9,198 @@
       "title": "Everything",
       "description": "Every component, hook and helper, with the theme.",
       "registryDependencies": [
+        "fang2hou/ui-kit/accordion",
+        "fang2hou/ui-kit/alert-dialog",
+        "fang2hou/ui-kit/avatar",
+        "fang2hou/ui-kit/avatar-initials",
+        "fang2hou/ui-kit/badge",
         "fang2hou/ui-kit/button",
+        "fang2hou/ui-kit/button-pair",
+        "fang2hou/ui-kit/button-pair-layout",
+        "fang2hou/ui-kit/calendar",
+        "fang2hou/ui-kit/calendar-days",
+        "fang2hou/ui-kit/card",
         "fang2hou/ui-kit/caret",
+        "fang2hou/ui-kit/check-box",
+        "fang2hou/ui-kit/chip",
+        "fang2hou/ui-kit/choice",
+        "fang2hou/ui-kit/collapsible",
+        "fang2hou/ui-kit/combobox",
+        "fang2hou/ui-kit/context-menu",
+        "fang2hou/ui-kit/date-picker",
+        "fang2hou/ui-kit/day-label",
+        "fang2hou/ui-kit/dialog",
+        "fang2hou/ui-kit/drawer",
+        "fang2hou/ui-kit/elapsed-time",
+        "fang2hou/ui-kit/empty-state",
+        "fang2hou/ui-kit/error-bar",
         "fang2hou/ui-kit/error-reports",
+        "fang2hou/ui-kit/feedback",
+        "fang2hou/ui-kit/field",
+        "fang2hou/ui-kit/field-box",
+        "fang2hou/ui-kit/floating-bar",
+        "fang2hou/ui-kit/floating-panel",
+        "fang2hou/ui-kit/floating-placement",
         "fang2hou/ui-kit/glide",
         "fang2hou/ui-kit/icon",
+        "fang2hou/ui-kit/inline-field",
+        "fang2hou/ui-kit/input",
+        "fang2hou/ui-kit/is-composing",
+        "fang2hou/ui-kit/kbd",
         "fang2hou/ui-kit/lazy-code",
+        "fang2hou/ui-kit/list",
+        "fang2hou/ui-kit/menu",
+        "fang2hou/ui-kit/meter",
+        "fang2hou/ui-kit/minutes-since",
+        "fang2hou/ui-kit/notice",
+        "fang2hou/ui-kit/number-field",
+        "fang2hou/ui-kit/option-list",
+        "fang2hou/ui-kit/page",
+        "fang2hou/ui-kit/page-header",
+        "fang2hou/ui-kit/pane",
         "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/popover",
+        "fang2hou/ui-kit/portal-host",
+        "fang2hou/ui-kit/presence",
+        "fang2hou/ui-kit/preview-card",
+        "fang2hou/ui-kit/progress-bar",
+        "fang2hou/ui-kit/radio-group",
         "fang2hou/ui-kit/run-in-background",
+        "fang2hou/ui-kit/scroll-area",
+        "fang2hou/ui-kit/search-field",
+        "fang2hou/ui-kit/segmented",
+        "fang2hou/ui-kit/segmented-control",
+        "fang2hou/ui-kit/select",
+        "fang2hou/ui-kit/select-menu",
+        "fang2hou/ui-kit/selection-thumb",
+        "fang2hou/ui-kit/separator",
+        "fang2hou/ui-kit/skeleton",
+        "fang2hou/ui-kit/slider",
+        "fang2hou/ui-kit/stable-text",
+        "fang2hou/ui-kit/stat-tile",
         "fang2hou/ui-kit/steady-corners",
+        "fang2hou/ui-kit/surface",
+        "fang2hou/ui-kit/switch",
+        "fang2hou/ui-kit/table",
+        "fang2hou/ui-kit/tabs",
+        "fang2hou/ui-kit/textarea",
         "fang2hou/ui-kit/theme",
+        "fang2hou/ui-kit/time-format",
+        "fang2hou/ui-kit/time-range-picker",
+        "fang2hou/ui-kit/time-slots",
+        "fang2hou/ui-kit/toast",
+        "fang2hou/ui-kit/toggle",
+        "fang2hou/ui-kit/toggle-group",
+        "fang2hou/ui-kit/toolbar",
+        "fang2hou/ui-kit/tooltip",
         "fang2hou/ui-kit/ui-text",
-        "fang2hou/ui-kit/use-auto-height"
+        "fang2hou/ui-kit/use-auto-height",
+        "fang2hou/ui-kit/use-now"
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "手风琴",
+      "categories": ["布局"],
+      "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/icon",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/accordion.tsx",
+          "type": "registry:ui",
+          "target": "@ui/accordion.tsx"
+        },
+        {
+          "path": "registry/ui/accordion.css",
+          "type": "registry:ui",
+          "target": "@ui/accordion.css"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "确认对话框",
+      "categories": ["浮层"],
+      "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/button",
+        "fang2hou/ui-kit/dialog",
+        "fang2hou/ui-kit/icon",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/portal-host",
+        "fang2hou/ui-kit/theme",
+        "fang2hou/ui-kit/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/alert-dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/alert-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "头像",
+      "categories": ["展示"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/avatar-initials",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/avatar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/avatar.tsx"
+        },
+        {
+          "path": "registry/ui/avatar.css",
+          "type": "registry:ui",
+          "target": "@ui/avatar.css"
+        }
+      ]
+    },
+    {
+      "name": "avatar-initials",
+      "type": "registry:ui",
+      "title": "avatar-initials",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/avatar-initials.ts",
+          "type": "registry:ui",
+          "target": "@ui/avatar-initials.ts"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "徽标",
+      "categories": ["展示"],
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/ui-kit/part", "fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/badge.tsx",
+          "type": "registry:ui",
+          "target": "@ui/badge.tsx"
+        },
+        {
+          "path": "registry/ui/badge.css",
+          "type": "registry:ui",
+          "target": "@ui/badge.css"
+        }
       ]
     },
     {
@@ -44,9 +224,119 @@
       ]
     },
     {
+      "name": "button-pair",
+      "type": "registry:ui",
+      "title": "按钮对",
+      "categories": ["布局"],
+      "dependencies": ["lucide-react@^1.91.0", "motion@^14.14.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/button",
+        "fang2hou/ui-kit/button-pair-layout",
+        "fang2hou/ui-kit/glide",
+        "fang2hou/ui-kit/icon",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/button-pair.tsx",
+          "type": "registry:ui",
+          "target": "@ui/button-pair.tsx"
+        },
+        {
+          "path": "registry/ui/button-pair.css",
+          "type": "registry:ui",
+          "target": "@ui/button-pair.css"
+        }
+      ]
+    },
+    {
+      "name": "button-pair-layout",
+      "type": "registry:ui",
+      "title": "button-pair-layout",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/button-pair-layout.ts",
+          "type": "registry:ui",
+          "target": "@ui/button-pair-layout.ts"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "月历",
+      "categories": ["时间"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/button",
+        "fang2hou/ui-kit/calendar-days",
+        "fang2hou/ui-kit/icon",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/theme",
+        "fang2hou/ui-kit/time-format",
+        "fang2hou/ui-kit/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/calendar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/calendar.tsx"
+        },
+        {
+          "path": "registry/ui/calendar.css",
+          "type": "registry:ui",
+          "target": "@ui/calendar.css"
+        }
+      ]
+    },
+    {
+      "name": "calendar-days",
+      "type": "registry:ui",
+      "title": "calendar-days",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/ui-kit/theme",
+        "fang2hou/ui-kit/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/calendar-days.ts",
+          "type": "registry:ui",
+          "target": "@ui/calendar-days.ts"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "卡片",
+      "categories": ["布局"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/surface",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/card.tsx"
+        },
+        {
+          "path": "registry/ui/card.css",
+          "type": "registry:ui",
+          "target": "@ui/card.css"
+        }
+      ]
+    },
+    {
       "name": "caret",
       "type": "registry:ui",
-      "title": "caret",
+      "title": "文字光标",
+      "categories": ["动效"],
       "dependencies": [],
       "registryDependencies": ["fang2hou/ui-kit/theme"],
       "files": [
@@ -63,6 +353,316 @@
       ]
     },
     {
+      "name": "check-box",
+      "type": "registry:ui",
+      "title": "复选框",
+      "categories": ["输入"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": ["fang2hou/ui-kit/part", "fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/check-box.tsx",
+          "type": "registry:ui",
+          "target": "@ui/check-box.tsx"
+        },
+        {
+          "path": "registry/ui/check-box.css",
+          "type": "registry:ui",
+          "target": "@ui/check-box.css"
+        }
+      ]
+    },
+    {
+      "name": "chip",
+      "type": "registry:ui",
+      "title": "标签",
+      "categories": ["展示"],
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/ui-kit/part", "fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/chip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/chip.tsx"
+        },
+        {
+          "path": "registry/ui/chip.css",
+          "type": "registry:ui",
+          "target": "@ui/chip.css"
+        }
+      ]
+    },
+    {
+      "name": "choice",
+      "type": "registry:ui",
+      "title": "choice",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/ui-kit/part", "fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/choice.tsx",
+          "type": "registry:ui",
+          "target": "@ui/choice.tsx"
+        },
+        {
+          "path": "registry/ui/choice.css",
+          "type": "registry:ui",
+          "target": "@ui/choice.css"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "折叠",
+      "categories": ["布局"],
+      "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/icon",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/collapsible.tsx",
+          "type": "registry:ui",
+          "target": "@ui/collapsible.tsx"
+        },
+        {
+          "path": "registry/ui/collapsible.css",
+          "type": "registry:ui",
+          "target": "@ui/collapsible.css"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "组合框",
+      "categories": ["输入"],
+      "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/field-box",
+        "fang2hou/ui-kit/icon",
+        "fang2hou/ui-kit/option-list",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/portal-host",
+        "fang2hou/ui-kit/theme",
+        "fang2hou/ui-kit/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/combobox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/combobox.tsx"
+        },
+        {
+          "path": "registry/ui/combobox.css",
+          "type": "registry:ui",
+          "target": "@ui/combobox.css"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "右键菜单",
+      "categories": ["浮层"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/floating-placement",
+        "fang2hou/ui-kit/menu",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/portal-host",
+        "fang2hou/ui-kit/presence",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/context-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "日期选择",
+      "categories": ["时间"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/calendar",
+        "fang2hou/ui-kit/calendar-days",
+        "fang2hou/ui-kit/icon",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/popover",
+        "fang2hou/ui-kit/theme",
+        "fang2hou/ui-kit/time-format",
+        "fang2hou/ui-kit/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/date-picker.tsx"
+        },
+        {
+          "path": "registry/ui/date-picker.css",
+          "type": "registry:ui",
+          "target": "@ui/date-picker.css"
+        }
+      ]
+    },
+    {
+      "name": "day-label",
+      "type": "registry:ui",
+      "title": "日期标签",
+      "categories": ["时间"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/ui-kit/calendar-days",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/theme",
+        "fang2hou/ui-kit/time-format",
+        "fang2hou/ui-kit/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/day-label.tsx",
+          "type": "registry:ui",
+          "target": "@ui/day-label.tsx"
+        },
+        {
+          "path": "registry/ui/day-label.css",
+          "type": "registry:ui",
+          "target": "@ui/day-label.css"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "对话框",
+      "categories": ["浮层"],
+      "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/button",
+        "fang2hou/ui-kit/icon",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/portal-host",
+        "fang2hou/ui-kit/theme",
+        "fang2hou/ui-kit/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/dialog.tsx"
+        },
+        {
+          "path": "registry/ui/dialog.css",
+          "type": "registry:ui",
+          "target": "@ui/dialog.css"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "抽屉",
+      "categories": ["浮层"],
+      "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/button",
+        "fang2hou/ui-kit/icon",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/portal-host",
+        "fang2hou/ui-kit/theme",
+        "fang2hou/ui-kit/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/drawer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/drawer.tsx"
+        },
+        {
+          "path": "registry/ui/drawer.css",
+          "type": "registry:ui",
+          "target": "@ui/drawer.css"
+        }
+      ]
+    },
+    {
+      "name": "elapsed-time",
+      "type": "registry:ui",
+      "title": "计时",
+      "categories": ["时间"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/theme",
+        "fang2hou/ui-kit/time-format"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/elapsed-time.tsx",
+          "type": "registry:ui",
+          "target": "@ui/elapsed-time.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "空状态",
+      "categories": ["布局"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/icon",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/empty-state.tsx",
+          "type": "registry:ui",
+          "target": "@ui/empty-state.tsx"
+        },
+        {
+          "path": "registry/ui/empty-state.css",
+          "type": "registry:ui",
+          "target": "@ui/empty-state.css"
+        }
+      ]
+    },
+    {
+      "name": "error-bar",
+      "type": "registry:ui",
+      "title": "错误条",
+      "categories": ["展示"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/ui-kit/badge",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/theme",
+        "fang2hou/ui-kit/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/error-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/error-bar.tsx"
+        },
+        {
+          "path": "registry/ui/error-bar.css",
+          "type": "registry:ui",
+          "target": "@ui/error-bar.css"
+        }
+      ]
+    },
+    {
       "name": "error-reports",
       "type": "registry:ui",
       "title": "error-reports",
@@ -73,6 +673,124 @@
           "path": "registry/ui/error-reports.ts",
           "type": "registry:ui",
           "target": "@ui/error-reports.ts"
+        }
+      ]
+    },
+    {
+      "name": "feedback",
+      "type": "registry:ui",
+      "title": "操作反馈",
+      "categories": ["展示"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/ui-kit/button",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/theme",
+        "fang2hou/ui-kit/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/feedback.tsx",
+          "type": "registry:ui",
+          "target": "@ui/feedback.tsx"
+        },
+        {
+          "path": "registry/ui/feedback.css",
+          "type": "registry:ui",
+          "target": "@ui/feedback.css"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "表单项",
+      "categories": ["输入"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": ["fang2hou/ui-kit/part", "fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/field.tsx"
+        },
+        {
+          "path": "registry/ui/field.css",
+          "type": "registry:ui",
+          "target": "@ui/field.css"
+        }
+      ]
+    },
+    {
+      "name": "field-box",
+      "type": "registry:ui",
+      "title": "field-box",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/ui-kit/part", "fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/field-box.tsx",
+          "type": "registry:ui",
+          "target": "@ui/field-box.tsx"
+        },
+        {
+          "path": "registry/ui/field-box.css",
+          "type": "registry:ui",
+          "target": "@ui/field-box.css"
+        }
+      ]
+    },
+    {
+      "name": "floating-bar",
+      "type": "registry:ui",
+      "title": "悬浮栏",
+      "categories": ["布局"],
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/ui-kit/part", "fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/floating-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/floating-bar.tsx"
+        },
+        {
+          "path": "registry/ui/floating-bar.css",
+          "type": "registry:ui",
+          "target": "@ui/floating-bar.css"
+        }
+      ]
+    },
+    {
+      "name": "floating-panel",
+      "type": "registry:ui",
+      "title": "浮动面板",
+      "categories": ["浮层"],
+      "dependencies": ["@floating-ui/dom@^1.8.1"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/popover",
+        "fang2hou/ui-kit/portal-host",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/floating-panel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/floating-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "floating-placement",
+      "type": "registry:ui",
+      "title": "floating-placement",
+      "dependencies": ["@floating-ui/dom@^1.8.1"],
+      "registryDependencies": ["fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/floating-placement.ts",
+          "type": "registry:ui",
+          "target": "@ui/floating-placement.ts"
         }
       ]
     },
@@ -129,9 +847,88 @@
       ]
     },
     {
+      "name": "inline-field",
+      "type": "registry:ui",
+      "title": "就地编辑",
+      "categories": ["输入"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/ui-kit/is-composing",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/inline-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/inline-field.tsx"
+        },
+        {
+          "path": "registry/ui/inline-field.css",
+          "type": "registry:ui",
+          "target": "@ui/inline-field.css"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "输入框",
+      "categories": ["输入"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/field-box",
+        "fang2hou/ui-kit/is-composing",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "is-composing",
+      "type": "registry:ui",
+      "title": "is-composing",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/is-composing.ts",
+          "type": "registry:ui",
+          "target": "@ui/is-composing.ts"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "按键",
+      "categories": ["展示"],
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/ui-kit/part", "fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/kbd.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kbd.tsx"
+        },
+        {
+          "path": "registry/ui/kbd.css",
+          "type": "registry:ui",
+          "target": "@ui/kbd.css"
+        }
+      ]
+    },
+    {
       "name": "lazy-code",
       "type": "registry:ui",
-      "title": "lazy-code",
+      "title": "按需加载",
+      "categories": ["动效"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/ui-kit/error-reports",
@@ -146,6 +943,245 @@
       ]
     },
     {
+      "name": "list",
+      "type": "registry:ui",
+      "title": "列表",
+      "categories": ["布局"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/icon",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/list.tsx"
+        },
+        {
+          "path": "registry/ui/list.css",
+          "type": "registry:ui",
+          "target": "@ui/list.css"
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "菜单",
+      "categories": ["浮层"],
+      "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/floating-placement",
+        "fang2hou/ui-kit/icon",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/portal-host",
+        "fang2hou/ui-kit/presence",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/menu.tsx"
+        },
+        {
+          "path": "registry/ui/menu.css",
+          "type": "registry:ui",
+          "target": "@ui/menu.css"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "用量条",
+      "categories": ["展示"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": ["fang2hou/ui-kit/part", "fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/meter.tsx",
+          "type": "registry:ui",
+          "target": "@ui/meter.tsx"
+        },
+        {
+          "path": "registry/ui/meter.css",
+          "type": "registry:ui",
+          "target": "@ui/meter.css"
+        }
+      ]
+    },
+    {
+      "name": "minutes-since",
+      "type": "registry:ui",
+      "title": "minutes-since",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/theme",
+        "fang2hou/ui-kit/time-format",
+        "fang2hou/ui-kit/ui-text",
+        "fang2hou/ui-kit/use-now"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/minutes-since.tsx",
+          "type": "registry:ui",
+          "target": "@ui/minutes-since.tsx"
+        }
+      ]
+    },
+    {
+      "name": "notice",
+      "type": "registry:ui",
+      "title": "提示栏",
+      "categories": ["布局"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/icon",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/surface",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/notice.tsx",
+          "type": "registry:ui",
+          "target": "@ui/notice.tsx"
+        },
+        {
+          "path": "registry/ui/notice.css",
+          "type": "registry:ui",
+          "target": "@ui/notice.css"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "数字输入",
+      "categories": ["输入"],
+      "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/field-box",
+        "fang2hou/ui-kit/icon",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/theme",
+        "fang2hou/ui-kit/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/number-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/number-field.tsx"
+        },
+        {
+          "path": "registry/ui/number-field.css",
+          "type": "registry:ui",
+          "target": "@ui/number-field.css"
+        }
+      ]
+    },
+    {
+      "name": "option-list",
+      "type": "registry:ui",
+      "title": "option-list",
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/icon",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/presence",
+        "fang2hou/ui-kit/scroll-area",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/option-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/option-list.tsx"
+        },
+        {
+          "path": "registry/ui/option-list.css",
+          "type": "registry:ui",
+          "target": "@ui/option-list.css"
+        }
+      ]
+    },
+    {
+      "name": "page",
+      "type": "registry:ui",
+      "title": "页面",
+      "categories": ["布局"],
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/ui-kit/part", "fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/page.tsx",
+          "type": "registry:ui",
+          "target": "@ui/page.tsx"
+        },
+        {
+          "path": "registry/ui/page.css",
+          "type": "registry:ui",
+          "target": "@ui/page.css"
+        }
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:ui",
+      "title": "页面标题栏",
+      "categories": ["布局"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/button",
+        "fang2hou/ui-kit/icon",
+        "fang2hou/ui-kit/inline-field",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/skeleton",
+        "fang2hou/ui-kit/theme",
+        "fang2hou/ui-kit/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/page-header.tsx",
+          "type": "registry:ui",
+          "target": "@ui/page-header.tsx"
+        },
+        {
+          "path": "registry/ui/page-header.css",
+          "type": "registry:ui",
+          "target": "@ui/page-header.css"
+        }
+      ]
+    },
+    {
+      "name": "pane",
+      "type": "registry:ui",
+      "title": "窗格",
+      "categories": ["布局"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/ui-kit/button",
+        "fang2hou/ui-kit/card",
+        "fang2hou/ui-kit/error-bar",
+        "fang2hou/ui-kit/error-reports",
+        "fang2hou/ui-kit/page",
+        "fang2hou/ui-kit/theme",
+        "fang2hou/ui-kit/toast",
+        "fang2hou/ui-kit/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/pane.tsx",
+          "type": "registry:ui",
+          "target": "@ui/pane.tsx"
+        }
+      ]
+    },
+    {
       "name": "part",
       "type": "registry:ui",
       "title": "part",
@@ -156,6 +1192,133 @@
           "path": "registry/ui/part.ts",
           "type": "registry:ui",
           "target": "@ui/part.ts"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "气泡",
+      "categories": ["浮层"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/floating-placement",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/portal-host",
+        "fang2hou/ui-kit/presence",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/popover.tsx",
+          "type": "registry:ui",
+          "target": "@ui/popover.tsx"
+        },
+        {
+          "path": "registry/ui/popover.css",
+          "type": "registry:ui",
+          "target": "@ui/popover.css"
+        }
+      ]
+    },
+    {
+      "name": "portal-host",
+      "type": "registry:ui",
+      "title": "另一个窗口",
+      "categories": ["浮层"],
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/portal-host.tsx",
+          "type": "registry:ui",
+          "target": "@ui/portal-host.tsx"
+        }
+      ]
+    },
+    {
+      "name": "presence",
+      "type": "registry:ui",
+      "title": "出场与退场",
+      "categories": ["动效"],
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/presence.ts",
+          "type": "registry:ui",
+          "target": "@ui/presence.ts"
+        },
+        {
+          "path": "registry/ui/presence.css",
+          "type": "registry:ui",
+          "target": "@ui/presence.css"
+        }
+      ]
+    },
+    {
+      "name": "preview-card",
+      "type": "registry:ui",
+      "title": "预览卡片",
+      "categories": ["浮层"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/floating-placement",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/portal-host",
+        "fang2hou/ui-kit/presence",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/preview-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/preview-card.tsx"
+        },
+        {
+          "path": "registry/ui/preview-card.css",
+          "type": "registry:ui",
+          "target": "@ui/preview-card.css"
+        }
+      ]
+    },
+    {
+      "name": "progress-bar",
+      "type": "registry:ui",
+      "title": "进度条",
+      "categories": ["展示"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": ["fang2hou/ui-kit/part", "fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/progress-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/progress-bar.tsx"
+        },
+        {
+          "path": "registry/ui/progress-bar.css",
+          "type": "registry:ui",
+          "target": "@ui/progress-bar.css"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "单选",
+      "categories": ["输入"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": ["fang2hou/ui-kit/part", "fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/radio-group.tsx"
+        },
+        {
+          "path": "registry/ui/radio-group.css",
+          "type": "registry:ui",
+          "target": "@ui/radio-group.css"
         }
       ]
     },
@@ -177,6 +1340,179 @@
       ]
     },
     {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "滚动区域",
+      "categories": ["布局"],
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/ui-kit/part", "fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/scroll-area.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scroll-area.tsx"
+        },
+        {
+          "path": "registry/ui/scroll-area.css",
+          "type": "registry:ui",
+          "target": "@ui/scroll-area.css"
+        }
+      ]
+    },
+    {
+      "name": "search-field",
+      "type": "registry:ui",
+      "title": "搜索框",
+      "categories": ["输入"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/icon",
+        "fang2hou/ui-kit/input",
+        "fang2hou/ui-kit/is-composing",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/theme",
+        "fang2hou/ui-kit/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/search-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/search-field.tsx"
+        },
+        {
+          "path": "registry/ui/search-field.css",
+          "type": "registry:ui",
+          "target": "@ui/search-field.css"
+        }
+      ]
+    },
+    {
+      "name": "segmented",
+      "type": "registry:ui",
+      "title": "segmented",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/ui-kit/part", "fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/segmented.ts",
+          "type": "registry:ui",
+          "target": "@ui/segmented.ts"
+        },
+        {
+          "path": "registry/ui/segmented.css",
+          "type": "registry:ui",
+          "target": "@ui/segmented.css"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "分段选择",
+      "categories": ["输入"],
+      "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/icon",
+        "fang2hou/ui-kit/segmented",
+        "fang2hou/ui-kit/selection-thumb",
+        "fang2hou/ui-kit/skeleton",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/segmented-control.tsx",
+          "type": "registry:ui",
+          "target": "@ui/segmented-control.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "选择框",
+      "categories": ["输入"],
+      "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/field-box",
+        "fang2hou/ui-kit/icon",
+        "fang2hou/ui-kit/option-list",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/portal-host",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/select.tsx",
+          "type": "registry:ui",
+          "target": "@ui/select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select-menu",
+      "type": "registry:ui",
+      "title": "数据选择框",
+      "categories": ["输入"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/badge",
+        "fang2hou/ui-kit/field-box",
+        "fang2hou/ui-kit/option-list",
+        "fang2hou/ui-kit/select",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/select-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/select-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "selection-thumb",
+      "type": "registry:ui",
+      "title": "滑动底色",
+      "categories": ["动效"],
+      "dependencies": ["motion@^14.14.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/glide",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/selection-thumb.tsx",
+          "type": "registry:ui",
+          "target": "@ui/selection-thumb.tsx"
+        },
+        {
+          "path": "registry/ui/selection-thumb.css",
+          "type": "registry:ui",
+          "target": "@ui/selection-thumb.css"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "分隔线",
+      "categories": ["展示"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": ["fang2hou/ui-kit/part", "fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/separator.tsx",
+          "type": "registry:ui",
+          "target": "@ui/separator.tsx"
+        },
+        {
+          "path": "registry/ui/separator.css",
+          "type": "registry:ui",
+          "target": "@ui/separator.css"
+        }
+      ]
+    },
+    {
       "name": "shadcn-bridge",
       "type": "registry:ui",
       "title": "Bridge for stock shadcn components",
@@ -191,9 +1527,95 @@
       ]
     },
     {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "骨架",
+      "categories": ["展示"],
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/ui-kit/part", "fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "@ui/skeleton.tsx"
+        },
+        {
+          "path": "registry/ui/skeleton.css",
+          "type": "registry:ui",
+          "target": "@ui/skeleton.css"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "滑块",
+      "categories": ["输入"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": ["fang2hou/ui-kit/part", "fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/slider.tsx",
+          "type": "registry:ui",
+          "target": "@ui/slider.tsx"
+        },
+        {
+          "path": "registry/ui/slider.css",
+          "type": "registry:ui",
+          "target": "@ui/slider.css"
+        }
+      ]
+    },
+    {
+      "name": "stable-text",
+      "type": "registry:ui",
+      "title": "定宽文字",
+      "categories": ["展示"],
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/ui-kit/part", "fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/stable-text.tsx",
+          "type": "registry:ui",
+          "target": "@ui/stable-text.tsx"
+        },
+        {
+          "path": "registry/ui/stable-text.css",
+          "type": "registry:ui",
+          "target": "@ui/stable-text.css"
+        }
+      ]
+    },
+    {
+      "name": "stat-tile",
+      "type": "registry:ui",
+      "title": "数据块",
+      "categories": ["布局"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/skeleton",
+        "fang2hou/ui-kit/surface",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/stat-tile.tsx",
+          "type": "registry:ui",
+          "target": "@ui/stat-tile.tsx"
+        },
+        {
+          "path": "registry/ui/stat-tile.css",
+          "type": "registry:ui",
+          "target": "@ui/stat-tile.css"
+        }
+      ]
+    },
+    {
       "name": "steady-corners",
       "type": "registry:ui",
-      "title": "steady-corners",
+      "title": "稳定的圆角",
+      "categories": ["动效"],
       "dependencies": [],
       "registryDependencies": ["fang2hou/ui-kit/theme"],
       "files": [
@@ -201,6 +1623,118 @@
           "path": "registry/ui/steady-corners.ts",
           "type": "registry:ui",
           "target": "@ui/steady-corners.ts"
+        }
+      ]
+    },
+    {
+      "name": "surface",
+      "type": "registry:ui",
+      "title": "表面",
+      "categories": ["布局"],
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/ui-kit/part", "fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/surface.tsx",
+          "type": "registry:ui",
+          "target": "@ui/surface.tsx"
+        },
+        {
+          "path": "registry/ui/surface.css",
+          "type": "registry:ui",
+          "target": "@ui/surface.css"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "开关",
+      "categories": ["输入"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": ["fang2hou/ui-kit/part", "fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/switch.tsx",
+          "type": "registry:ui",
+          "target": "@ui/switch.tsx"
+        },
+        {
+          "path": "registry/ui/switch.css",
+          "type": "registry:ui",
+          "target": "@ui/switch.css"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "表格",
+      "categories": ["布局"],
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/ui-kit/part", "fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/table.tsx"
+        },
+        {
+          "path": "registry/ui/table.css",
+          "type": "registry:ui",
+          "target": "@ui/table.css"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "标签页",
+      "categories": ["输入"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/option-list",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/segmented",
+        "fang2hou/ui-kit/selection-thumb",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/tabs.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tabs.tsx"
+        },
+        {
+          "path": "registry/ui/tabs.css",
+          "type": "registry:ui",
+          "target": "@ui/tabs.css"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "多行输入",
+      "categories": ["输入"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/field-box",
+        "fang2hou/ui-kit/is-composing",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/scroll-area",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/textarea.tsx",
+          "type": "registry:ui",
+          "target": "@ui/textarea.tsx"
+        },
+        {
+          "path": "registry/ui/textarea.css",
+          "type": "registry:ui",
+          "target": "@ui/textarea.css"
         }
       ]
     },
@@ -219,6 +1753,181 @@
           "path": "registry/ui/base.css",
           "type": "registry:ui",
           "target": "@ui/base.css"
+        }
+      ]
+    },
+    {
+      "name": "time-format",
+      "type": "registry:ui",
+      "title": "time-format",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/ui-kit/theme",
+        "fang2hou/ui-kit/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/time-format.ts",
+          "type": "registry:ui",
+          "target": "@ui/time-format.ts"
+        }
+      ]
+    },
+    {
+      "name": "time-range-picker",
+      "type": "registry:ui",
+      "title": "时间段选择",
+      "categories": ["时间"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/scroll-area",
+        "fang2hou/ui-kit/theme",
+        "fang2hou/ui-kit/time-format",
+        "fang2hou/ui-kit/time-slots",
+        "fang2hou/ui-kit/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/time-range-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/time-range-picker.tsx"
+        },
+        {
+          "path": "registry/ui/time-range-picker.css",
+          "type": "registry:ui",
+          "target": "@ui/time-range-picker.css"
+        }
+      ]
+    },
+    {
+      "name": "time-slots",
+      "type": "registry:ui",
+      "title": "time-slots",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/time-slots.ts",
+          "type": "registry:ui",
+          "target": "@ui/time-slots.ts"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "轻提示",
+      "categories": ["浮层"],
+      "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/button",
+        "fang2hou/ui-kit/icon",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/portal-host",
+        "fang2hou/ui-kit/theme",
+        "fang2hou/ui-kit/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/toast.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toast.tsx"
+        },
+        {
+          "path": "registry/ui/toast.css",
+          "type": "registry:ui",
+          "target": "@ui/toast.css"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "切换按钮",
+      "categories": ["输入"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": ["fang2hou/ui-kit/part", "fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/toggle.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toggle.tsx"
+        },
+        {
+          "path": "registry/ui/toggle.css",
+          "type": "registry:ui",
+          "target": "@ui/toggle.css"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "切换组",
+      "categories": ["输入"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": ["fang2hou/ui-kit/part", "fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/toggle-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toggle-group.tsx"
+        },
+        {
+          "path": "registry/ui/toggle-group.css",
+          "type": "registry:ui",
+          "target": "@ui/toggle-group.css"
+        }
+      ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "工具栏",
+      "categories": ["布局"],
+      "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/button",
+        "fang2hou/ui-kit/icon",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/toolbar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toolbar.tsx"
+        },
+        {
+          "path": "registry/ui/toolbar.css",
+          "type": "registry:ui",
+          "target": "@ui/toolbar.css"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "文字提示",
+      "categories": ["浮层"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": [
+        "fang2hou/ui-kit/floating-placement",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/portal-host",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tooltip.tsx"
+        },
+        {
+          "path": "registry/ui/tooltip.css",
+          "type": "registry:ui",
+          "target": "@ui/tooltip.css"
         }
       ]
     },
@@ -247,6 +1956,20 @@
           "path": "registry/ui/use-auto-height.ts",
           "type": "registry:ui",
           "target": "@ui/use-auto-height.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-now",
+      "type": "registry:ui",
+      "title": "use-now",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/use-now.ts",
+          "type": "registry:ui",
+          "target": "@ui/use-now.ts"
         }
       ]
     }
