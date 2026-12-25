@@ -102,7 +102,122 @@ Finish with the files you created or changed, what you left alone and what is le
 
 Or set it up yourself. Without Bun, use `npx` in place of `bunx`.
 
-### Working on the library
+### The skill
+
+[The skill](skill/SKILL.md) teaches your agent which part to pick, how to change it and which design rules to keep. Use it to build, change or review a page. It has a page with the props and a sample of every part, and a program that finds breaches of the design in source.
+
+| Agent       | Command                                                          | Goes into        |
+| ----------- | ---------------------------------------------------------------- | ---------------- |
+| Claude Code | `bunx skills add fang2hou/mochi-skill --agent claude-code --yes` | `.claude/skills` |
+| Codex       | `bunx skills add fang2hou/mochi-skill --agent codex --yes`       | `.agents/skills` |
+| Cursor      | `bunx skills add fang2hou/mochi-skill --agent cursor --yes`      | `.agents/skills` |
+
+For any other agent, `bunx skills add fang2hou/mochi-skill` asks where the skill should go.
+
+### MCP
+
+Your agent searches the parts of mochi through the [shadcn MCP server](https://ui.shadcn.com/docs/mcp) and adds what it finds. Use it to see what there is. The server reads the registry straight from GitHub, so `components.json` needs no entry for it; name the registry when you ask: "Find a date picker in fang2hou/mochi-skill".
+
+| Agent       | Command                                                          | Written to                                    | Then                                                                    |
+| ----------- | ---------------------------------------------------------------- | --------------------------------------------- | ----------------------------------------------------------------------- |
+| Claude Code | `claude mcp add --scope project shadcn -- npx shadcn@latest mcp` | `.mcp.json`                                   | Approve shadcn the next time Claude Code starts                         |
+| Codex       | `codex mcp add shadcn -- npx shadcn@latest mcp`                  | `~/.codex/config.toml`, for all your projects | Restart Codex                                                           |
+| Cursor      | `bunx shadcn@latest mcp init --client cursor`                    | `.cursor/mcp.json`                            | Check under Customize that shadcn is on; Cursor is now named Grok Build |
+
+## Install by hand
+
+The shadcn CLI reads the parts straight from this repository. It needs [git](https://git-scm.com) on the machine, and no account. The commands below use [Bun](https://bun.sh); `npx` works in place of `bunx`.
+
+**1. Tell the CLI where the files go.** `shadcn init` insists on Tailwind, so write `components.json` by hand instead. Plain paths work as aliases, so nothing has to be added to `tsconfig.json` or `package.json`, and Tailwind is not needed:
+
+```json
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "",
+    "baseColor": "neutral",
+    "cssVariables": true
+  },
+  "aliases": {
+    "components": "src/ui",
+    "ui": "src/ui",
+    "lib": "src/ui",
+    "hooks": "src/ui",
+    "utils": "src/ui/utils"
+  }
+}
+```
+
+`aliases.ui` is the folder. Every file of mochi lands there, components, hooks and helpers alike, and they import each other relatively, so the folder can be anywhere.
+
+A project that already uses stock shadcn keeps its own `components.json` and passes the folder instead: `--path src/kit`.
+
+**2. Add parts.**
+
+```sh
+bunx shadcn@latest add fang2hou/mochi-skill/all        # everything
+bunx shadcn@latest add fang2hou/mochi-skill/dialog     # one part, with what it imports and its npm packages
+bunx shadcn@latest list fang2hou/mochi-skill           # what there is
+```
+
+**3. Load the theme once**, before anything else, in the entry file (`src/main.tsx`, or `app/layout.tsx` in Next.js):
+
+```ts
+import "./ui/tokens.css";
+import "./ui/base.css";
+```
+
+Each component imports its own sheet, so there is nothing else to wire.
+
+- **Page height.** `base.css` gives `html` and `body` the full height and no browser scrollbar; panes scroll in a `ScrollArea`. Give the root element its height too: `#root { height: 100%; }`.
+- **Fonts.** `bunx shadcn@latest add fang2hou/mochi-skill/fonts` brings `fonts.css` (import it beside the theme) and the licence. The CLI carries text files only, so it prints the three `curl` commands that fetch the M PLUS 1p files into `public/fonts`.
+- **Fonts for Chinese and Korean** are items of their own, so a project takes only what it shows: `fonts-zh` (IBM Plex Sans SC, 18 MB in 648 parts) and `fonts-ko` (IBM Plex Sans KR, 3 MB in 282 parts). A page loads only the parts whose characters it shows. Import `fonts-zh.css` or `fonts-ko.css` beside the theme and run the commands the CLI prints; they unpack the official files into `public/fonts`. A page in one of these languages needs no M PLUS 1p. Without the item the system font of the language is used.
+- **Marking the language.** Set `lang` on `<html>`, and on any piece of text in another language: `<span lang="zh">李晓明</span>`. The face, the line breaking and the spacing follow from it.
+- **Language.** Text a component brings itself exists in Japanese, Simplified Chinese, Korean and English. It follows `<html lang>`; `UiTextProvider` from `ui-text` sets it explicitly (do that under server rendering), and every text can be replaced by a prop.
+- **Next.js.** Files that use hooks, context or Base UI start with `"use client";`. `Icon` does not, so a server component can pass it a Lucide icon.
+
+### With Tailwind v4
+
+The sheets use Tailwind's layer names (`theme, base, components, utilities`), so utilities override components: `<Button className="w-48" />` works. Import the theme **after** Tailwind's sheet. Some token names are also Tailwind theme names (`--color-accent`, `--color-border`, `--text-sm`, `--ease-out`, …); the later sheet wins, and ours has to: `text-sm` is then 13px, as everywhere in mochi.
+
+### Beside stock shadcn components
+
+```sh
+bunx shadcn@latest add fang2hou/mochi-skill/shadcn-bridge --path src/kit
+```
+
+`shadcn-bridge.css` maps their variables (`--background`, `--primary`, `--border`, `--radius`, …) to the tokens. Import it after the project's own global sheet.
+
+## Take updates
+
+```sh
+bunx shadcn@latest add fang2hou/mochi-skill/button --diff        # what differs, file by file
+bunx shadcn@latest add fang2hou/mochi-skill/button --overwrite   # take it
+```
+
+`--diff` compares the registry with the files in the project and writes nothing; `all` instead of a name covers everything. `--overwrite` replaces whole files, so commit first: `git diff` then shows exactly what came in, and `git checkout -p` puts back the project's own edits. Files that did not change are skipped. `…/button#<commit>` installs a fixed state.
+
+If the CLI answers "Something went wrong" while it reads many files, run the command again; every file is a read of its own from GitHub.
+
+## Change
+
+The files belong to the project; edit them. Things that are better done without editing:
+
+- **Colours, radii, sizes, durations**: override the tokens in a plain `:root { … }` rule loaded after `tokens.css`. Rules outside the layers win over everything in them.
+- **One component in one place**: `className`, with plain CSS or Tailwind utilities.
+- **Another element**: `render`, as in Base UI (`<Button render={<a href="…" />} />`).
+
+Changes worth having everywhere belong in this repository, as an issue or a pull request; the next `--diff` shows them to every project.
+
+## The colours
+
+Ink and gold. Emphasis is sepia ink: the main button, a selection and a link are dark, never a hue. Gold is light only, the tint and the line behind what is selected or pressed, never text or a solid fill. Accent, danger, warning, success and AI stand on one ladder of lightness (ink for text and solid fills, tint and fill for grounds, line for outlines), so a role can change without the contrast changing. The tokens page of the preview shows each colour with its contrast.
+
+## Working on the library
 
 [mise](https://mise.jdx.dev) brings the right version of Bun and runs the commands. The rules are in [AGENTS.md](AGENTS.md).
 

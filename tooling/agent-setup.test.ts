@@ -10,13 +10,10 @@ const commands = Object.values(agents).flatMap(({ skill, mcp }) => [
 ]);
 
 test("the README says the same as the home page", () => {
-  for (const text of [
-    agentPrompt.en,
-    componentsJson,
-    themeImports,
-    ...commands,
-  ])
-    expect(readme).toContain(text);
+  expect(readme).toContain(agentPrompt.en);
+  const byHand = readme.replace(agentPrompt.en, "");
+  for (const text of [componentsJson, themeImports, ...commands])
+    expect(byHand).toContain(text);
 });
 
 test("the prompt has every command in every language", () => {
