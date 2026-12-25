@@ -70,7 +70,7 @@
 }
 
 .pv-banner__title .pv-wordmark {
-  height: 64px;
+  height: 56px;
 }
 
 .pv-banner :is(h1, p) {
@@ -78,7 +78,7 @@
 }
 
 .pv-banner__title p {
-  padding-top: 18px;
+  padding-top: 26px;
   color: var(--color-text-strong);
   font-size: var(--text-4xl);
   font-weight: 700;
@@ -135,11 +135,11 @@
   }
 
   .pv-banner__title .pv-wordmark {
-    height: 52px;
+    height: 46px;
   }
 
   .pv-banner__title p {
-    padding-top: 14px;
+    padding-top: 20px;
     font-size: var(--text-3xl);
     line-height: 28px;
   }
