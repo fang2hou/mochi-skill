@@ -127,8 +127,10 @@ mise run publish    # build the preview of main and put it on the site; --dry-ru
 
 ## Licence
 
-mochi is under the [MIT licence](LICENSE). What comes from others keeps its own, as below.
+mochi is under the [MIT licence](LICENSE). It does not cover the letters of the name, nor what comes from others and keeps its own licence; both are below.
 
 ## Licences of others
 
 The preview comes with M PLUS 1p and IBM Plex Sans, both under the SIL Open Font License; each folder of [preview/public/fonts](preview/public/fonts) has its `OFL.txt`. The licences of the npm packages in the published preview are in its [licenses.md](https://fang2hou.github.io/mochi-skill/licenses.md), and those of the few lines of code taken from others in [THIRD_PARTY_NOTICES.md](preview/public/THIRD_PARTY_NOTICES.md).
+
+The letters of the name mochi, in [brand](brand), in [tooling/brand.ts](tooling/brand.ts) and wherever the preview shows them, are drawn from the font Tokyo Matcha by Khurasan and are not covered by the MIT licence. The font itself is not part of this repository.
