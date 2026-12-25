@@ -125,6 +125,10 @@ mise run review preview   # look for breaches of the design in a folder
 mise run publish    # build the preview of main and put it on the site; --dry-run does all but the push
 ```
 
+## Licence
+
+mochi is under the [MIT licence](LICENSE). What comes from others keeps its own, as below.
+
 ## Licences of others
 
-The preview comes with M PLUS 1p and IBM Plex Sans, both under the SIL Open Font License; each folder of [preview/public/fonts](preview/public/fonts) has its `OFL.txt`. The licences of the npm packages in the published preview are in its [licenses.md](https://fang2hou.github.io/mochi-skill/licenses.md).
+The preview comes with M PLUS 1p and IBM Plex Sans, both under the SIL Open Font License; each folder of [preview/public/fonts](preview/public/fonts) has its `OFL.txt`. The licences of the npm packages in the published preview are in its [licenses.md](https://fang2hou.github.io/mochi-skill/licenses.md), and those of the few lines of code taken from others in [THIRD_PARTY_NOTICES.md](preview/public/THIRD_PARTY_NOTICES.md).
