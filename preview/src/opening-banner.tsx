@@ -24,7 +24,7 @@ export function OpeningBanner() {
       <div className="pv-banner__content">
         <div className="pv-banner__title">
           <h1>
-            <Wordmark alone />
+            <Wordmark />
           </h1>
           <p>{t.line}</p>
         </div>

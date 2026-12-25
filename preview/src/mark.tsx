@@ -3,7 +3,6 @@ import {
   mark,
   markSize,
   wordmark,
-  wordmarkAlone,
   type Piece,
 } from "../../tooling/brand";
 
@@ -31,21 +30,15 @@ export function Mark({ size }: MarkProps) {
   );
 }
 
-interface WordmarkProps {
-  // Without the mark beside it.
-  readonly alone?: boolean;
-}
-
-export function Wordmark({ alone = false }: WordmarkProps) {
-  const { width, height, pieces } = alone ? wordmarkAlone : wordmark;
+export function Wordmark() {
   return (
     <svg
       className="pv-wordmark"
-      viewBox={`0 0 ${width} ${height}`}
+      viewBox={`0 0 ${wordmark.width} ${wordmark.height}`}
       role="img"
       aria-label={brand.name}
     >
-      <Pieces pieces={pieces} />
+      <path d={wordmark.path} />
     </svg>
   );
 }
