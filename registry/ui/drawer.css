@@ -78,6 +78,7 @@
     --surface-color: var(--color-popover);
     background: var(--surface-color);
     color: var(--color-text);
+    --line-color: var(--color-border-panel);
     box-shadow: var(--shadow-compact);
     outline: none;
     /* Base UI writes this property itself while a finger drags the panel. */

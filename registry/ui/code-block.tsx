@@ -51,7 +51,7 @@ export function CodeBlock({
     <figure
       aria-label={name}
       {...rest}
-      className={classes("ui-code-block", className)}
+      className={classes("ui-code-block ui-lined", className)}
       style={{ "--code-max-rows": maxRows, ...style } as CSSProperties}
     >
       <figcaption className="ui-code-block__head">
@@ -94,7 +94,7 @@ export function CodeCommand({
       role="group"
       aria-label={text.label}
       {...rest}
-      className={classes("ui-code-command", className)}
+      className={classes("ui-code-command ui-lined", className)}
     >
       <ScrollArea horizontal className="ui-code-command__scroll">
         <code className="ui-code-command__text" translate="no">

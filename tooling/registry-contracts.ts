@@ -86,6 +86,32 @@ function lacksTouch(rule: Rule, code: readonly string[]): readonly string[] {
   );
 }
 
+const insetLine = /box-shadow:[^;]*\binset 0 0 0 /;
+
+// Small controls with nothing in them that could reach their line.
+const bareControls =
+  /\.ui-(?:check-box|radio|slider__thumb|toggle|toolbar__(?:button|input))(?![\w-])/;
+
+// An inset shadow lies under the content, and a line laid over a box that scrolls itself goes away with it.
+function lineProblem(rule: Rule, code: readonly string[]): string | undefined {
+  if (rule.selector.startsWith("@")) return undefined;
+  const drawsLine = rule.selector.endsWith(".ui-lined::after");
+  if (
+    insetLine.test(rule.body) &&
+    !drawsLine &&
+    !bareControls.test(rule.selector)
+  )
+    return "draws its line under its content; use the class ui-lined";
+  if (!/overflow(?:-[xy])?:[^;]*\b(?:auto|scroll)\b/.test(rule.body)) return;
+  const name = /\.(ui-[\w-]+)[^.\s>+~]*$/.exec(rule.selector)?.[1];
+  return name !== undefined &&
+    code.some((source) =>
+      new RegExp(`["\`\\s]${name} (?:[\\w-]+ )*ui-lined\\b`).test(source),
+    )
+    ? "scrolls itself; its line must be a border, not ui-lined"
+    : undefined;
+}
+
 const isCode = (name: string) => /\.tsx?$/.test(name);
 const isTest = (name: string) => /\.test\.tsx?$/.test(name);
 
@@ -116,6 +142,9 @@ export function contractProblems(
           problems.push(
             `${name}: "${rule.selector}" must stand in @media (hover: hover)`,
           );
+        const line = lineProblem(rule, code);
+        if (line !== undefined)
+          problems.push(`${name}: "${rule.selector}" ${line}`);
         for (const each of lacksTouch(rule, code))
           problems.push(
             `${name}: .${each} can be pressed and needs pressClass or "ui-touch" beside it`,

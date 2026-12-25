@@ -153,7 +153,7 @@ export function Approval({
     <section
       aria-labelledby={requestId}
       {...rest}
-      className={classes("ui-approval", className)}
+      className={classes("ui-approval ui-lined", className)}
       data-decision={decided}
     >
       <p id={requestId} className="ui-approval__request">

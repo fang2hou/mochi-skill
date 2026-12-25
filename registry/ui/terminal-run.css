@@ -21,18 +21,6 @@
     line-height: 20px;
   }
 
-  /* The line lies over the fades, which would cover its corners. */
-  .ui-terminal::after {
-    content: "";
-    position: absolute;
-    z-index: 4;
-    inset: 0;
-    border: 1px solid var(--color-border);
-    border-radius: inherit;
-    corner-shape: inherit;
-    pointer-events: none;
-  }
-
   .ui-terminal > .ui-terminal__command {
     border-radius: 0;
     padding-inline-start: var(--space-7);

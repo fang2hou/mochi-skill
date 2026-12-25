@@ -53,6 +53,23 @@ test("a hover that a finger would leave behind and a control without its touch c
   expect(sheet(".ui-b { cursor: pointer; }")).toHaveLength(1);
 });
 
+test("a line that the content could cover or carry away is named", () => {
+  const sheet = (rules: string) =>
+    contractProblems(
+      new Map([
+        ["a.tsx", 'import "./a.css";\nconst a = "ui-a ui-lined";'],
+        ["a.css", `${layerOrder}\n${rules}`],
+      ]),
+    );
+  const line = "box-shadow: inset 0 0 0 1px var(--color-border);";
+  expect(sheet(`.ui-lined::after { ${line} } .ui-radio { ${line} }`)).toEqual(
+    [],
+  );
+  expect(sheet(`.ui-a { ${line} }`)).toHaveLength(1);
+  expect(sheet(".ui-a { overflow-y: auto; }")).toHaveLength(1);
+  expect(sheet(".ui-a { overflow: clip; }")).toEqual([]);
+});
+
 test("only values from React, Motion and Base UI ask for the client directive", () => {
   expect(needsClientDirective('import { useState } from "react";')).toBe(true);
   expect(

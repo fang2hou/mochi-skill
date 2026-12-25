@@ -320,7 +320,7 @@ export function Questionnaire({
     <section
       aria-labelledby={titleId}
       {...rest}
-      className={classes("ui-questionnaire", className)}
+      className={classes("ui-questionnaire ui-lined", className)}
     >
       <div className="ui-questionnaire__stage">
         <div ref={content} className="ui-questionnaire__content">

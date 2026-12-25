@@ -24,6 +24,7 @@
     --color-sunken: light-dark(#e8e5dd, #352e28);
     --color-subtle: light-dark(#f2efe7, #241e1a);
     --color-border: light-dark(#e3dfd6, #f8e7d121);
+    --color-border-panel: light-dark(#ffffff00, #f5e9d01c);
     --color-border-strong: light-dark(#d2cdc3, #f8e7d138);
     --color-border-hover: light-dark(#c2bdb1, #f8e7d152);
     --color-text-strong: light-dark(#2a241d, #f4f0e6);
@@ -101,9 +102,7 @@
     --color-skeleton-shine: light-dark(var(--color-subtle), #f8e7d126);
 
     --shadow-popover: 0 12px 32px light-dark(#2a241d24, #0000007a);
-    --shadow-compact:
-      0 16px 40px light-dark(#2a241d2e, #0000008f),
-      inset 0 0 0 1px light-dark(#ffffff00, #f5e9d01c);
+    --shadow-compact: 0 16px 40px light-dark(#2a241d2e, #0000008f);
     --shadow-floating: 0 4px 12px light-dark(#2a241d1a, #00000059);
     --shadow-raised: 0 1px 2px light-dark(#2a241d1a, #0000004d);
 
