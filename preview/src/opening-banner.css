@@ -43,19 +43,25 @@
   padding: 80px var(--edge) 84px;
 }
 
-/* The painting stands exactly here. Without it this is the still picture; with it, the place that is pressed. */
+/* The painting stands exactly here. Without it this is the still picture; with it, the place that is pressed.
+   The edge of the banner cuts the mochi where its top has just begun to bend down, and the powder covers the front of
+   its foot. */
 .pv-banner__mochi {
+  --width: min(738px, 140cqi - 758px);
+  --height: calc(var(--width) * 374 / 590);
+  --seen: calc(var(--width) * 0.712);
   position: absolute;
-  bottom: 38px;
-  left: calc(var(--edge) + var(--command-width) + 34px);
-  width: 590px;
-  aspect-ratio: 590 / 374;
+  right: calc(var(--seen) - var(--width));
+  bottom: calc(46px - var(--width) * 0.1186);
+  width: var(--width);
+  height: var(--height);
   border-radius: 50% 50% 46% 46% / 72% 72% 28% 28%;
   background: linear-gradient(
     var(--color-surface) 40%,
     var(--color-subtle) 78%,
     var(--color-accent-line)
   );
+  mask-image: linear-gradient(#000 78%, transparent 82%);
   transition: opacity var(--duration-screen) var(--ease);
 }
 
@@ -90,7 +96,7 @@
   text-wrap: balance;
 }
 
-/* Too narrow for the mochi beside the words: it lies between them. */
+/* Too narrow for the mochi beside the words: it lies between them, with its whole foot on the powder. */
 @container (width < 900px) {
   .pv-banner__content {
     --edge: 32px;
@@ -100,10 +106,12 @@
   }
 
   .pv-banner__mochi {
+    --width: max(340px, 97cqi - 312px);
     position: static;
     flex: none;
-    width: 400px;
-    margin: 12px 0 0 max(308px, calc(100cqi - 400px - var(--edge) - 20px));
+    margin: calc(266px - var(--height)) 0 0
+      calc(100cqi - var(--edge) - var(--seen));
+    mask-image: none;
   }
 
   .pv-banner__start {
@@ -137,8 +145,7 @@
   }
 
   .pv-banner__mochi {
-    width: 330px;
-    margin: 16px 0 18px calc(100cqi - 330px - var(--edge) - 20px);
+    margin-block: calc(225px - var(--height)) 18px;
   }
 
   .pv-banner__start {

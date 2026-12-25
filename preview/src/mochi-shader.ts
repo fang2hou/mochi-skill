@@ -99,10 +99,13 @@ float lightOn(vec3 p, vec3 light) {
   return open * open * (3.0 - 2.0 * open);
 }
 
-vec3 bed(vec3 p, vec2 at, vec3 light) {
+float litBed(vec3 p, vec3 light) {
   float d = max(body(p), 0.0);
   float contact = 1.0 - 0.42 * exp(-3.2 * d) - 0.16 * exp(-0.9 * d);
-  float lit = (d > 3.0 ? 1.0 : 1.0 - 0.4 * (1.0 - lightOn(p + vec3(0.0, 0.01, 0.0), light))) * contact;
+  return (d > 3.0 ? 1.0 : 1.0 - 0.4 * (1.0 - lightOn(p + vec3(0.0, 0.01, 0.0), light))) * contact;
+}
+
+vec3 bed(vec3 p, vec2 at, float lit) {
   vec3 colour = toLinear(powder) * mix(bounce * 0.62, vec3(1.0), lit);
 
   vec2 ground = vec2(p.x, p.z * sin(tilt));
@@ -117,18 +120,17 @@ vec3 bed(vec3 p, vec2 at, vec3 light) {
     + 0.20 * (clouds(vec3(at * 0.05, 1.0)) - 0.5);
   float dense = pow(smoothstep(-0.40, 0.16, left), 3.0);
   float covered = max(step(other, dense), step(clump, dense * dense));
-  vec3 bare = toLinear(page) * mix(vec3(0.90, 0.86, 0.78), vec3(1.0), smoothstep(0.0, 0.14, (size.y - at.y) / 100.0) * (lit - 1.0) + 1.0);
-  return mix(bare, colour, covered);
+  return mix(toLinear(page), colour, covered);
 }
 
-vec3 skin(vec3 p, vec2 at, vec3 light, vec3 view) {
+vec3 skin(vec3 p, vec2 at, float above, vec3 light, vec3 view) {
   vec3 normal = normalAt(p);
   float starch = smoothstep(0.34, 0.62,
     0.62 * clouds(p * 2.1 + 3.0) + 0.38 * clouds(p * 13.0) + 0.10 * normal.y);
   starch = min(starch + 0.55 * smoothstep(0.60, 0.72, clouds(p * 26.0)), 1.0);
 
-  float height = p.y + 1.1 * (clouds(p * 1.7 + 8.0) - 0.5);
-  float coat = smoothstep(1.05, 0.0, height) + 0.45 * smoothstep(0.5, 0.0, p.y);
+  float height = above + 1.1 * (clouds(p * 1.7 + 8.0) - 0.5);
+  float coat = smoothstep(1.05, 0.0, height) + 0.45 * smoothstep(0.5, 0.0, above);
   coat = smoothstep(0.0, 0.16,
     0.95 * coat + 0.55 * (clouds(p * 15.0) - 0.5) - 0.92 * hash(floor(at * 1.6) + 5.0));
   starch = max(starch, coat);
@@ -150,14 +152,21 @@ vec3 skin(vec3 p, vec2 at, vec3 light, vec3 view) {
   colour *= mix(vec3(1.05, 0.965, 0.84), vec3(1.0), smoothstep(0.30, 0.85, bright));
   colour += 0.10 * (1.0 - starch) * (pow(1.0 - facing, 3.0) * bounce
     + pow(max(dot(normal, normalize(light + view)), 0.0), 26.0));
-  colour *= 1.0 - 0.10 * smoothstep(0.16, 0.0, p.y);
+  colour *= 1.0 - 0.10 * smoothstep(0.16, 0.0, above);
 
   float grain = hash(floor(at * 2.0)) - 0.5;
   float shade = smoothstep(0.1, 0.7, bright);
-  float low = smoothstep(0.42, 0.02, p.y + 0.5 * (clouds(p * 2.0) - 0.5));
+  float low = smoothstep(0.42, 0.02, above + 0.5 * (clouds(p * 2.0) - 0.5));
   colour = mix(colour, toLinear(powder) * mix(0.80, 1.0, shade), 0.72 * low);
   colour = mix(colour, toLinear(powder) * mix(0.74, 1.0, shade) * (1.0 + 0.22 * grain), 0.92 * coat);
   return colour * (1.0 + 0.05 * grain);
+}
+
+// How far a point is below the crest of the low drift of powder that hides the front of the foot, in units of 100 px.
+float driftOver(vec2 at) {
+  return (at.y - size.y) / 100.0 + 0.46
+    + 0.16 * (noise(vec3(at.x * 0.011, 7.0, 2.0)) - 0.5)
+    + 0.10 * (clouds(vec3(at * 0.06, 4.0)) - 0.5);
 }
 
 vec3 look(vec2 pixel) {
@@ -176,9 +185,16 @@ vec3 look(vec2 pixel) {
       t += d;
     }
     // A ray along the rim of a dent runs out of steps just above the skin.
-    if (d < 0.03 && t < ground) return skin(eye - view * t, at, light, view);
+    if (d < 0.03 && t < ground) {
+      vec3 p = eye - view * t;
+      float above = min(p.y, -2.2 * driftOver(at));
+      float grain = hash(floor(at * 1.6) + 11.0);
+      if (above < 0.12 * (grain - 0.5)) return bed(eye - view * ground, at, 0.96);
+      return skin(p, at, above, light, view);
+    }
   }
-  return bed(eye - view * ground, at, light);
+  vec3 p = eye - view * ground;
+  return bed(p, at, litBed(p, light));
 }
 
 void main() {

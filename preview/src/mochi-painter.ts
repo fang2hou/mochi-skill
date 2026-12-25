@@ -9,7 +9,7 @@ const footHeight = 30;
 
 const highestRatio = 2;
 const mostPixels = 2_200_000;
-// How far around the body its shadow moves with it.
+// How far around the body its shadow moves with it, at the designed width.
 const shadowReach = 64;
 const settleMs = 140;
 
@@ -121,12 +121,13 @@ function painterOf(
       gl.uniform3f(at.press, press.x, press.z, press.amount);
       gl.uniform1i(at.smoothEdges, moving ? 0 : 1);
       if (moving && !resized) {
+        const reach = shadowReach * scale;
         gl.enable(gl.SCISSOR_TEST);
         gl.scissor(
-          Math.floor((left - shadowReach) * ratio),
-          Math.floor(height - (bottom + shadowReach) * ratio),
-          Math.ceil((box.width + shadowReach * 2) * ratio),
-          Math.ceil((box.height + shadowReach * 2) * ratio),
+          Math.floor((left - reach) * ratio),
+          Math.floor(height - (bottom + reach) * ratio),
+          Math.ceil((box.width + reach * 2) * ratio),
+          Math.ceil((box.height + reach * 2) * ratio),
         );
       }
       gl.drawArrays(gl.TRIANGLES, 0, 3);
