@@ -1,16 +1,18 @@
 # mochi
 
+**See every part at work: <https://fang2hou.github.io/mochi-skill/>**
+
 A component library and design system of its own: React 19 components on [Base UI](https://base-ui.com), plain CSS, distributed the shadcn way. A project runs one command, gets the source files into one folder, and may change them.
 
 What it is for is the feel: squircle corners that stay parallel, optical icon sizes, motion that never snaps, no layout shift, calm warm surfaces.
 
-- Preview of every part: `mise run dev` (or `PORT=5199 mise run serve` for the static build), in Chinese, with 总览 and the tokens.
-- For agents: the skill in [skill/](skill/SKILL.md) picks, installs, changes and reviews. `bunx skills add fang2hou/mochi-skill` puts it into a project.
+- The preview shows every part with samples, code and props, and the tokens, in Japanese, Chinese and English.
+- For agents there is [a skill](#the-skill) that picks, installs, changes and reviews.
 - Rules for working on the library: [AGENTS.md](AGENTS.md).
 
 ## Install
 
-The repository is private; the shadcn CLI reads it through the GitHub CLI, so `gh auth login` once is all the access it needs.
+The shadcn CLI reads the parts straight from this repository. It needs [git](https://git-scm.com) on the machine, and no account. The commands below use [Bun](https://bun.sh); `npx` works in place of `bunx`.
 
 **1. Tell the CLI where the files go.** `shadcn init` insists on Tailwind, so write `components.json` by hand instead. Plain paths work as aliases, so nothing has to be added to `tsconfig.json` or `package.json`, and Tailwind is not needed:
 
@@ -58,7 +60,7 @@ import "./ui/base.css";
 Each component imports its own sheet, so there is nothing else to wire.
 
 - **Page height.** `base.css` gives `html` and `body` the full height and no browser scrollbar; panes scroll in a `ScrollArea`. Give the root element its height too: `#root { height: 100%; }`.
-- **Fonts.** `bunx shadcn@latest add fang2hou/mochi-skill/fonts` brings `fonts.css` (import it beside the theme) and the licence. The CLI carries text files only, so it prints the three `gh api` commands that fetch the M PLUS 1p files into `public/fonts`.
+- **Fonts.** `bunx shadcn@latest add fang2hou/mochi-skill/fonts` brings `fonts.css` (import it beside the theme) and the licence. The CLI carries text files only, so it prints the three `curl` commands that fetch the M PLUS 1p files into `public/fonts`.
 - **Fonts for Chinese and Korean** are items of their own, so a project takes only what it shows: `fonts-zh` (IBM Plex Sans SC, 18 MB in 648 parts) and `fonts-ko` (IBM Plex Sans KR, 3 MB in 282 parts). A page loads only the parts whose characters it shows. Import `fonts-zh.css` or `fonts-ko.css` beside the theme and run the commands the CLI prints; they unpack the official files into `public/fonts`. A page in one of these languages needs no M PLUS 1p. Without the item the system font of the language is used.
 - **Marking the language.** Set `lang` on `<html>`, and on any piece of text in another language: `<span lang="zh">李晓明</span>`. The face, the line breaking and the spacing follow from it.
 - **Language.** Text a component brings itself exists in Japanese, Simplified Chinese, Korean and English. It follows `<html lang>`; `UiTextProvider` from `ui-text` sets it explicitly (do that under server rendering), and every text can be replaced by a prop.
@@ -85,7 +87,7 @@ bunx shadcn@latest add fang2hou/mochi-skill/button --overwrite   # take it
 
 `--diff` compares the registry with the files in the project and writes nothing; `all` instead of a name covers everything. `--overwrite` replaces whole files, so commit first: `git diff` then shows exactly what came in, and `git checkout -p` puts back the project's own edits. Files that did not change are skipped. `…/button#<commit>` installs a fixed state.
 
-If the CLI answers "Something went wrong" while it reads many files, run the command again; the reads go through the GitHub API one by one.
+If the CLI answers "Something went wrong" while it reads many files, run the command again; every file is a read of its own from GitHub.
 
 ## Change
 
@@ -95,18 +97,34 @@ The files belong to the project; edit them. Things that are better done without 
 - **One component in one place**: `className`, with plain CSS or Tailwind utilities.
 - **Another element**: `render`, as in Base UI (`<Button render={<a href="…" />} />`).
 
-Changes worth having everywhere belong in this repository; the next `--diff` shows them to every project.
+Changes worth having everywhere belong in this repository, as an issue or a pull request; the next `--diff` shows them to every project.
 
 ## The colours
 
 Ink and gold. Emphasis is sepia ink: the main button, a selection and a link are dark, never a hue. Gold is light only, the tint and the line behind what is selected or pressed, never text or a solid fill. Accent, danger, warning, success and AI stand on one ladder of lightness (ink for text and solid fills, tint and fill for grounds, line for outlines), so a role can change without the contrast changing. The tokens page of the preview shows each colour with its contrast.
 
+## The skill
+
+```sh
+bunx skills add fang2hou/mochi-skill
+```
+
+This puts [the skill](skill/SKILL.md) into a project, so that an agent working there knows the parts: which one to pick, how to install and change it, and how to review a page against the design. It has a page with the props and a sample of every part, and a program that finds breaches of the design in source.
+
 ## Working on the library
+
+[mise](https://mise.jdx.dev) brings the right version of Bun and runs the commands. The rules are in [AGENTS.md](AGENTS.md).
 
 ```sh
 mise run install    # dependencies and the git hook
 mise run dev        # the preview, PORT=… to choose the port
+mise run serve      # the preview as it is published, built and served
 mise run check      # lint, format, types, tests, registry; the pre-push hook runs it
 mise run registry   # write registry.json and the catalogue of the skill again after a change in registry/ui or preview/demos
 mise run review preview   # look for breaches of the design in a folder
+mise run publish    # build the preview of main and put it on the site; --dry-run does all but the push
 ```
+
+## Licences of others
+
+The preview comes with M PLUS 1p and IBM Plex Sans, both under the SIL Open Font License; each folder of [preview/public/fonts](preview/public/fonts) has its `OFL.txt`. The licences of the npm packages in the published preview are in its [licenses.md](https://fang2hou.github.io/mochi-skill/licenses.md).

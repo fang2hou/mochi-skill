@@ -1,7 +1,7 @@
 ---
 name: mochi-skill
 description: Builds, changes and reviews React interfaces with mochi, a design system of React 19 components on Base UI with plain CSS, installed as source files through the shadcn CLI. Use when a project has a folder with mochi's tokens.css and ui- classes, when somebody asks for mochi, for a page or a control in its look, for a change to an installed part, for a later version of one, or for a review of interface code against the design.
-compatibility: Needs bun, and gh signed in with access to fang2hou/mochi-skill.
+compatibility: Needs bun and git, and a way to github.com and raw.githubusercontent.com.
 ---
 
 # mochi

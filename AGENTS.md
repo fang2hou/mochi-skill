@@ -13,6 +13,7 @@ mochi: React 19 components on Base UI (`@base-ui/react`) with plain CSS, distrib
 | `mise run fonts`           | Write the Chinese and Korean font sheets and copy their files into the preview                                |
 | `mise run registry`        | Write `registry.json` and the catalogue of the skill from the files                                           |
 | `mise run review <folder>` | Look for breaches of the design in source                                                                     |
+| `mise run publish`         | Build the preview of `main` and put it on the site; `--dry-run` does all but the push                         |
 
 Bun only, with mise for commands. No pnpm, npm, eslint, prettier, oxlint or biome. No GitHub workflow, no tags, no releases. A tool's defaults stand; an override needs a one-sentence reason in the pull request.
 
@@ -24,6 +25,7 @@ Bun only, with mise for commands. No pnpm, npm, eslint, prettier, oxlint or biom
 - `brand/`: the letters of the name. They are outlines from the font Tokyo Matcha by Khurasan Studio, free for personal and commercial use; the font itself is neither here nor on the site. `mochi.vectorcraft` is the source, one artboard per ground, and the SVGs are its export: `vectorcraft-cli run --in brand/mochi.vectorcraft --cmd document.export --params '{"path":"brand/mochi.svg","range":"all","includeArtboardFill":false,"svg":{"decimals":2}}'`. `tooling/brand.ts` holds the paths of `mochi-letters.svg`; bring a change there by hand.
 - `fonts-zh.css` and `fonts-ko.css` are written by `mise run fonts` from the official packages, with their files copied into the preview. Never edit them by hand; the metrics are in `tooling/plex-fonts.ts`.
 - `skill/`: the library as an Agent Skill. `references/catalogue.md` and `references/parts/` are generated; the other pages and `scripts/review.ts` are written by hand.
+- The branch `gh-pages`: the built preview, served at https://fang2hou.github.io/mochi-skill/. It is the output of `mise run publish` and nobody edits it. The build stands below any path, so what it loads has a relative address.
 - `registry.json`: generated and checked in, like the catalogue. Never edit or merge them by hand; run `mise run registry`.
 
 ## Contracts
@@ -105,7 +107,7 @@ The registry check enforces the ones it can; the others hold all the same.
 
 - `preview/demos/<name>.tsx` exports `meta = { title, group, order }` and a default component that shows every size, tone and state, and the part in a realistic little scene. The title is given in `ja`, `zh` and `en`; the group is one of `basics`, `inputs`, `overlays`, `display`, `layout`, `time`, `motion`, `agents`. Sample text goes through `defineTexts` and `useTexts`. Use `DemoSection` and `DemoRow` from `../src/demo`; styles only a demo needs go into `preview/demos/<name>.css` with classes `pv-<name>-…`.
 - The preview speaks Japanese, Simplified Chinese and English, frame and samples alike. Each language is written natively, with its own names and dates, without markers that the content is made up.
-- The name, the mark and the install address live in `tooling/brand.ts`.
+- The name, the mark, the install address and the address of the site live in `tooling/brand.ts`, the title and description of the page in `preview/src/head-texts.ts`.
 - `registry.json` is worked out from the files: one item per file in `registry/ui`, its npm packages and its other items from the imports, title and group from the demo's `meta`. A component exports nothing extra for it.
 
 ## Adding a component
@@ -121,4 +123,4 @@ The registry check enforces the ones it can; the others hold all the same.
 
 - Clean code, few comments (only a why that is not obvious), configuration files without comments. English in code, commits (Conventional Commits) and pull requests.
 - Few small tests, of pure logic only.
-- No company, bank or provider names, no secrets. Never commit renders or screenshots.
+- No company, bank or provider names, no secrets. Never commit renders or screenshots; `preview/public/share.jpg`, the picture of a shared link, is the one exception.

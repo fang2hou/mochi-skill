@@ -24,6 +24,10 @@ description = "Build the preview and serve the static result: PORT=5199 mise run
 depends = ["build"]
 run = "bun --bun vite preview --config preview/vite.config.ts"
 
+[tasks.publish]
+description = "Build the preview of main and put it on the site: mise run publish --dry-run does all but the push"
+run = "bun tooling/publish.ts"
+
 [tasks.registry]
 description = "Write registry.json and the catalogue of the skill from the files"
 run = "bun tooling/registry.ts"

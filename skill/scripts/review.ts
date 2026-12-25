@@ -2,7 +2,15 @@
 //   bun review.ts <folder or file>… [--copies [folder of the parts]]
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
 import { basename, dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -433,21 +441,31 @@ const blobId = (text: string) =>
     .update(`blob ${Buffer.byteLength(text)}\0${text}`)
     .digest("hex");
 
-const gh = (...args: readonly string[]) =>
-  JSON.parse(
-    execFileSync("gh", ["api", ...args], {
-      encoding: "utf8",
-      maxBuffer: 1 << 28,
-      stdio: ["ignore", "pipe", "pipe"],
-    }),
-  ) as unknown;
+const git = (...args: readonly string[]) =>
+  execFileSync("git", args, {
+    encoding: "utf8",
+    env: { ...process.env, GIT_TERMINAL_PROMPT: "0" },
+    maxBuffer: 1 << 28,
+    stdio: ["ignore", "pipe", "pipe"],
+  });
 
-interface Version {
-  readonly oid: string;
-  readonly file: {
-    readonly object: { readonly oid: string; readonly text: string } | null;
-  } | null;
+type AskRepository = (...args: readonly string[]) => string;
+
+function withRepository<Result>(use: (ask: AskRepository) => Result): Result {
+  const copy = mkdtempSync(join(tmpdir(), "mochi-"));
+  try {
+    git(
+      ...["clone", "--quiet", "--bare", "--single-branch", "--branch", "main"],
+      `https://github.com/${repository}.git`,
+      copy,
+    );
+    return use((...args) => git(`--git-dir=${copy}`, ...args));
+  } finally {
+    rmSync(copy, { recursive: true, force: true });
+  }
 }
+
+const linesOf = (text: string) => text.split("\n").filter(Boolean);
 
 function linesApart(a: string, b: string): number {
   const count = new Map<string, number>();
@@ -473,41 +491,25 @@ export function standing(
   return { behind, changed: least > 0 };
 }
 
-function reviewCopies(folder: string): readonly string[] {
-  const tree = gh(`repos/${repository}/git/trees/main:${partsFolder}`) as {
-    readonly tree: readonly { readonly path: string; readonly sha: string }[];
-  };
-  const differing = tree.tree.flatMap(({ path, sha }) => {
-    const local = join(folder, path);
-    if (!existsSync(local)) return [];
-    const text = readFileSync(local, "utf8");
-    return blobId(text) === sha ? [] : [{ path, text }];
-  });
+function reviewCopies(folder: string, ask: AskRepository): readonly string[] {
+  const differing = linesOf(ask("ls-tree", `main:${partsFolder}`)).flatMap(
+    (entry) => {
+      const [about = "", path = ""] = entry.split("\t");
+      const local = join(folder, path);
+      if (!existsSync(local)) return [];
+      const text = readFileSync(local, "utf8");
+      return about.endsWith(` ${blobId(text)}`) ? [] : [{ path, text }];
+    },
+  );
   if (differing.length === 0) return ["Every copy is the present version."];
-  const [owner, name] = repository.split("/");
-  const query = `{ repository(owner: "${owner}", name: "${name}") { object(expression: "main") { ... on Commit { ${differing
-    .map(
-      ({ path }, index) =>
-        `f${index}: history(first: 20, path: "${partsFolder}/${path}") { nodes { oid file(path: "${partsFolder}/${path}") { object { oid ... on Blob { text } } } } }`,
-    )
-    .join(" ")} } } } }`;
-  const answer = gh("graphql", "-f", `query=${query}`) as {
-    readonly data: {
-      readonly repository: {
-        readonly object: Readonly<
-          Record<string, { readonly nodes: readonly Version[] }>
-        >;
-      };
-    };
-  };
-  return differing.map(({ path, text }, index) => {
-    const versions = (
-      answer.data.repository.object[`f${index}`]?.nodes ?? []
-    ).flatMap((node) =>
-      node.file?.object == null
-        ? []
-        : [{ commit: node.oid, text: node.file.object.text }],
-    );
+  return differing.map(({ path, text }) => {
+    const source = `${partsFolder}/${path}`;
+    const versions = linesOf(
+      ask(
+        ...["log", "-20", "--diff-filter=AM", "--format=%H", "main"],
+        ...["--", source],
+      ),
+    ).map((commit) => ({ commit, text: ask("show", `${commit}:${source}`) }));
     const { behind, changed } = standing(
       text,
       versions.map((version) => version.text),
@@ -555,11 +557,14 @@ function main(args: readonly string[]): number {
     if (parts.length === 0)
       console.log("No folder with the parts found; name it after --copies.");
     try {
-      for (const folder of parts)
-        for (const line of reviewCopies(folder)) console.log(line);
+      if (parts.length > 0)
+        withRepository((ask) => {
+          for (const folder of parts)
+            for (const line of reviewCopies(folder, ask)) console.log(line);
+        });
     } catch (error) {
       console.error(
-        `The copies could not be compared; this needs gh, signed in, with access to ${repository}.\n${error instanceof Error ? error.message.split("\n")[0] : ""}`,
+        `The copies could not be compared; this needs git and a way to github.com/${repository}.\n${error instanceof Error ? error.message.split("\n")[0] : ""}`,
       );
       return 2;
     }

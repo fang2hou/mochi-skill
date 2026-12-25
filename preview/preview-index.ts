@@ -9,6 +9,7 @@ import {
 } from "../tooling/registry-items";
 import { partsReader } from "./part-props";
 import { groups } from "./src/groups";
+import { headTexts } from "./src/head-texts";
 
 const indexId = "virtual:preview-index";
 const partsId = "virtual:preview-parts";
@@ -95,6 +96,20 @@ function favicon(): string {
   return `data:image/svg+xml,${encodeURIComponent(drawing)}`;
 }
 
+const pictureText = `The name ${brand.name} beside a white rice cake on golden powder`;
+
+const shared: Readonly<Record<string, string>> = {
+  "og:type": "website",
+  "og:site_name": brand.name,
+  "og:url": brand.site,
+  "og:title": headTexts.en.title,
+  "og:description": headTexts.en.description,
+  "og:image": `${brand.site}share.jpg`,
+  "og:image:width": "1200",
+  "og:image:height": "630",
+  "og:image:alt": pictureText,
+};
+
 const moduleOf = (values: Readonly<Record<string, unknown>>) =>
   Object.entries(values)
     .map(([name, value]) => `export const ${name} = ${JSON.stringify(value)};`)
@@ -113,7 +128,19 @@ export function previewIndex(): Plugin {
           ? moduleOf({ parts: parts() })
           : undefined,
     transformIndexHtml: () => [
-      { tag: "title", children: brand.name },
+      { tag: "title", children: headTexts.en.title },
+      {
+        tag: "meta",
+        attrs: { name: "description", content: headTexts.en.description },
+      },
+      ...Object.entries(shared).map(([property, content]) => ({
+        tag: "meta",
+        attrs: { property, content },
+      })),
+      {
+        tag: "meta",
+        attrs: { name: "twitter:card", content: "summary_large_image" },
+      },
       ...(["light", "dark"] as const).map((side) => ({
         tag: "meta",
         attrs: {
