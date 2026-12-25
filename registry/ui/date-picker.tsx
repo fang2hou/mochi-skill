@@ -1,3 +1,5 @@
+"use client";
+
 import { Calendar as CalendarGlyph } from "lucide-react";
 import { type ComponentProps, useRef, useState } from "react";
 import { Calendar } from "./calendar";

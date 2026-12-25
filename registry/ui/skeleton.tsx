@@ -1,3 +1,5 @@
+"use client";
+
 import { type ComponentProps, type CSSProperties, useEffect } from "react";
 import { classes } from "./part";
 import "./skeleton.css";

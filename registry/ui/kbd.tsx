@@ -1,3 +1,5 @@
+"use client";
+
 import { useSyncExternalStore } from "react";
 import { classes, type PartProps, usePart } from "./part";
 import "./kbd.css";

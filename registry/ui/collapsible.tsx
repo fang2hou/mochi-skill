@@ -1,3 +1,5 @@
+"use client";
+
 import { Collapsible as Primitive } from "@base-ui/react/collapsible";
 import { ChevronDown } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";

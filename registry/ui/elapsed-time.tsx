@@ -1,3 +1,5 @@
+"use client";
+
 import { type ComponentProps, useEffect, useState } from "react";
 import { classes } from "./part";
 import { formatElapsed } from "./time-format";

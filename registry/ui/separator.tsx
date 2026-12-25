@@ -1,3 +1,5 @@
+"use client";
+
 import { Separator as BaseSeparator } from "@base-ui/react/separator";
 import { classes } from "./part";
 import "./separator.css";

@@ -1,3 +1,5 @@
+"use client";
+
 import { Accordion as Primitive } from "@base-ui/react/accordion";
 import { ChevronDown } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
