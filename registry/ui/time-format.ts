@@ -3,13 +3,59 @@ import type { UiLanguage } from "./ui-text";
 const locales: Readonly<Record<UiLanguage, string>> = {
   ja: "ja-JP",
   zh: "zh-CN",
+  ko: "ko-KR",
   en: "en-US",
 };
 
 const weekdayNames: Readonly<Record<UiLanguage, readonly string[]>> = {
   ja: ["日", "月", "火", "水", "木", "金", "土"],
   zh: ["日", "一", "二", "三", "四", "五", "六"],
+  ko: ["일", "월", "화", "수", "목", "금", "토"],
   en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+};
+
+interface TimeUnits {
+  readonly hourOfDay: string;
+  readonly minuteOfHour: string;
+  readonly hours: string;
+  readonly minutes: string;
+  readonly minutesAfterHours: string;
+  readonly gap: string;
+}
+
+const units: Readonly<Record<UiLanguage, TimeUnits>> = {
+  ja: {
+    hourOfDay: "時",
+    minuteOfHour: "分",
+    hours: "時間",
+    minutes: "分",
+    minutesAfterHours: "分",
+    gap: "",
+  },
+  zh: {
+    hourOfDay: "点",
+    minuteOfHour: "分",
+    hours: "小时",
+    minutes: "分钟",
+    minutesAfterHours: "分",
+    gap: "",
+  },
+  ko: {
+    hourOfDay: "시",
+    minuteOfHour: "분",
+    hours: "시간",
+    minutes: "분",
+    minutesAfterHours: "분",
+    gap: " ",
+  },
+  en: {
+    hourOfDay: "",
+    minuteOfHour: "",
+    hours: " h",
+    minutes: " min",
+    minutesAfterHours: " min",
+    gap: " ",
+  },
 };
 
 const minuteMs = 60_000;
@@ -31,11 +77,10 @@ export function formatSpokenClock(
 ): string {
   if (language === "en") return formatClock(epochMs);
   const date = new Date(epochMs);
-  const hourUnit = language === "ja" ? "時" : "点";
+  const { hourOfDay, minuteOfHour, gap } = units[language];
+  const hour = `${date.getHours()}${hourOfDay}`;
   const minutes = date.getMinutes();
-  return minutes === 0
-    ? `${date.getHours()}${hourUnit}`
-    : `${date.getHours()}${hourUnit}${minutes}分`;
+  return minutes === 0 ? hour : `${hour}${gap}${minutes}${minuteOfHour}`;
 }
 
 export function formatElapsed(ms: number): string {
@@ -45,8 +90,7 @@ export function formatElapsed(ms: number): string {
 
 export function formatMinutes(ms: number, language: UiLanguage = "ja"): string {
   const minutes = Math.max(0, Math.floor(ms / minuteMs));
-  if (language === "ja") return `${minutes}分`;
-  return language === "zh" ? `${minutes}分钟` : `${minutes} min`;
+  return `${minutes}${units[language].minutes}`;
 }
 
 export function formatDuration(
@@ -57,10 +101,11 @@ export function formatDuration(
   const hours = Math.floor(total / 60);
   const minutes = total % 60;
   if (hours === 0) return formatMinutes(total * minuteMs, language);
-  if (language === "en")
-    return minutes === 0 ? `${hours} h` : `${hours} h ${minutes} min`;
-  const wholeHours = `${hours}${language === "ja" ? "時間" : "小时"}`;
-  return minutes === 0 ? wholeHours : `${wholeHours}${minutes}分`;
+  const unit = units[language];
+  const wholeHours = `${hours}${unit.hours}`;
+  return minutes === 0
+    ? wholeHours
+    : `${wholeHours}${unit.gap}${minutes}${unit.minutesAfterHours}`;
 }
 
 export interface DateFormatOptions {

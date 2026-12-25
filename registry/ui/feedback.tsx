@@ -132,6 +132,7 @@ export function FeedbackButton({
   const text = useUiText({
     ja: { working: "処理中", done: "完了しました" },
     zh: { working: "处理中", done: "已完成" },
+    ko: { working: "처리 중", done: "완료되었습니다" },
     en: { working: "Working", done: "Done" },
   });
   const busy = feedback !== "idle";

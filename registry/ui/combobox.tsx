@@ -40,6 +40,12 @@ const texts = {
     empty: "没有匹配项",
     remove: "移除",
   },
+  ko: {
+    clear: "선택 해제",
+    open: "목록 열기",
+    empty: "일치하는 항목 없음",
+    remove: "제거",
+  },
   en: {
     clear: "Clear selection",
     open: "Show options",

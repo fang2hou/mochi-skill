@@ -21,6 +21,7 @@ import { classes } from "./part";
 const texts: UiTexts<"close"> = {
   ja: { close: "通知を閉じる" },
   zh: { close: "关闭通知" },
+  ko: { close: "알림 닫기" },
   en: { close: "Dismiss notification" },
 };
 

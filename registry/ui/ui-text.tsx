@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from "react";
 
-export type UiLanguage = "ja" | "zh" | "en";
+export type UiLanguage = "ja" | "zh" | "ko" | "en";
 
 export type UiText<Key extends string> = Readonly<Record<Key, string>>;
 
@@ -19,15 +19,15 @@ export type UiTextReplaced<Key extends string> = Readonly<
   Partial<Record<Key, string | undefined>>
 >;
 
+const languages: readonly UiLanguage[] = ["ja", "zh", "ko", "en"];
+
 const fallbackLanguage: UiLanguage = "ja";
 
 const UiLanguageContext = createContext<UiLanguage | undefined>(undefined);
 
 export function languageOf(tag: string): UiLanguage {
   const primary = tag.trim().toLowerCase().split(/[-_]/)[0];
-  return primary === "ja" || primary === "zh" || primary === "en"
-    ? primary
-    : fallbackLanguage;
+  return languages.find((language) => language === primary) ?? fallbackLanguage;
 }
 
 function subscribeToDocumentLanguage(onChange: () => void) {

@@ -10,15 +10,17 @@ mochi: React 19 components on Base UI (`@base-ui/react`) with plain CSS, distrib
 | `mise run dev`      | The preview with hot reload; `PORT=…` chooses the port                                      |
 | `mise run serve`    | Build the preview and serve the static result                                               |
 | `mise run check`    | `bun lint`, `bun fmt --check`, `bun check`, `bun test` and the registry check, side by side |
+| `mise run fonts`    | Write the Chinese and Korean font sheets and copy their files into the preview              |
 | `mise run registry` | Write `registry.json` from the files                                                        |
 
 Bun only, with mise for commands. No pnpm, npm, eslint, prettier, oxlint or biome. No GitHub workflow, no tags, no releases. A tool's defaults stand; an override needs a one-sentence reason in the pull request.
 
 ## Layout
 
-- `registry/ui/`: one flat folder with every component, hook and helper, and `tokens.css`, `base.css`, `fonts.css`, `shadcn-bridge.css`.
+- `registry/ui/`: one flat folder with every component, hook and helper, and `tokens.css`, `base.css`, `fonts.css`, `fonts-zh.css`, `fonts-ko.css`, `shadcn-bridge.css`.
 - `preview/`: the Vite app. `preview/demos/<name>.tsx` is one demo per component; `preview/src` is the frame.
 - `tooling/`: the registry generator and its contract check.
+- `fonts-zh.css` and `fonts-ko.css` are written by `mise run fonts` from the official packages, with their files copied into the preview. Never edit them by hand; the metrics are in `tooling/plex-fonts.ts`.
 - `registry.json`: generated and checked in. Never edit it by hand.
 
 ## Contracts
@@ -42,7 +44,7 @@ The registry check enforces the ones it can; the others hold all the same.
 **API**
 
 - Where Base UI has parts, offer composable parts in the shadcn manner (`Dialog`, `DialogContent`, `DialogTitle`, …) that pass on `className`, `ref`, `render` and the other props. Strict types, `readonly` props.
-- Text a component brings itself comes in Japanese, Simplified Chinese and English through `useUiText({ ja: {…}, zh: {…}, en: {…} }, { key: prop })` from `./ui-text`, each written natively, and each replaceable by a prop.
+- Text a component brings itself comes in Japanese, Simplified Chinese, Korean and English through `useUiText({ ja: {…}, zh: {…}, ko: {…}, en: {…} }, { key: prop })` from `./ui-text`, each written natively, and each replaceable by a prop.
 - Keyboard, focus return, roles and names as Base UI gives them. IME composition never submits or closes anything (`isComposing`).
 
 **Look**

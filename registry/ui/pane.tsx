@@ -12,7 +12,8 @@ import { type UiTexts, useUiText } from "./ui-text";
 const texts: UiTexts<"broken" | "retry"> = {
   ja: { broken: "{name}を表示できませんでした", retry: "再試行" },
   zh: { broken: "无法显示{name}", retry: "重试" },
-  en: { broken: "{name} could not be shown", retry: "Try again" },
+  ko: { broken: "{name} 표시 중 문제가 발생했습니다", retry: "다시 시도" },
+  en: { broken: "Couldn’t display {name}", retry: "Try again" },
 };
 
 export type PaneFrame =

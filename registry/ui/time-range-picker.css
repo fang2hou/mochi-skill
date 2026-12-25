@@ -44,7 +44,9 @@
     display: none;
   }
 
+  /* The list opens at the chosen time; a font that arrives later must not scroll it. */
   .ui-time-column__list {
+    overflow-anchor: none;
     position: relative;
     display: flex;
     flex-direction: column;

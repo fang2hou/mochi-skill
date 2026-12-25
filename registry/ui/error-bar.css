@@ -20,6 +20,5 @@
     font-size: var(--text-sm);
     line-height: 20px;
     font-weight: 700;
-    word-break: auto-phrase;
   }
 }

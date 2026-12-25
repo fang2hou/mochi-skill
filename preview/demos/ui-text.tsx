@@ -13,12 +13,14 @@ export const meta: DemoMeta = { title: "组件文字", group: "基础", order: 3
 const languages: readonly (readonly [UiLanguage, string])[] = [
   ["ja", "日本語"],
   ["zh", "简体中文"],
+  ["ko", "한국어"],
   ["en", "English"],
 ];
 
 const texts = {
   ja: { close: "閉じる", previousMonth: "前の月", retry: "もう一度試す" },
   zh: { close: "关闭", previousMonth: "上个月", retry: "重试" },
+  ko: { close: "닫기", previousMonth: "이전 달", retry: "다시 시도" },
   en: { close: "Close", previousMonth: "Previous month", retry: "Try again" },
 };
 

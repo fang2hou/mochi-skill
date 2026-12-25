@@ -822,7 +822,7 @@
       "name": "fonts",
       "type": "registry:ui",
       "title": "Fonts",
-      "description": "M PLUS 1p in three weights with its licence, in public/fonts, and the sheet that declares it.",
+      "description": "M PLUS 1p in three weights with its licence, in public/fonts, and the sheet that declares it. For Japanese and English.",
       "docs": "The font files are binary and do not come with this item. Fetch them into public/fonts:\ngh api repos/fang2hou/mochi-skill/contents/preview/public/fonts/MPLUS1p-Bold.woff2 -H \"Accept: application/vnd.github.raw\" > public/fonts/MPLUS1p-Bold.woff2\ngh api repos/fang2hou/mochi-skill/contents/preview/public/fonts/MPLUS1p-Medium.woff2 -H \"Accept: application/vnd.github.raw\" > public/fonts/MPLUS1p-Medium.woff2\ngh api repos/fang2hou/mochi-skill/contents/preview/public/fonts/MPLUS1p-Regular.woff2 -H \"Accept: application/vnd.github.raw\" > public/fonts/MPLUS1p-Regular.woff2",
       "files": [
         {
@@ -834,6 +834,44 @@
           "path": "preview/public/fonts/OFL.txt",
           "type": "registry:file",
           "target": "~/public/fonts/OFL.txt"
+        }
+      ]
+    },
+    {
+      "name": "fonts-ko",
+      "type": "registry:ui",
+      "title": "Fonts for Korean",
+      "description": "IBM Plex Sans KR in three weights with its licence, cut into parts so that a page loads what it shows, and the sheet that declares them.",
+      "docs": "The font files are binary and do not come with this item. Unpack them from the official package into public/fonts/ibm-plex-sans-kr:\nmkdir -p public/fonts/ibm-plex-sans-kr\ncurl -fsSL https://registry.npmjs.org/@ibm/plex-sans-kr/-/plex-sans-kr-1.1.0.tgz | tar -xz -C public/fonts/ibm-plex-sans-kr --strip-components=5 package/fonts/split/woff2/hinted\nfind public/fonts/ibm-plex-sans-kr -type f ! -name \"*-Regular-*\" ! -name \"*-Medium-*\" ! -name \"*-Bold-*\" ! -name OFL.txt -delete",
+      "files": [
+        {
+          "path": "registry/ui/fonts-ko.css",
+          "type": "registry:ui",
+          "target": "@ui/fonts-ko.css"
+        },
+        {
+          "path": "preview/public/fonts/ibm-plex-sans-kr/OFL.txt",
+          "type": "registry:file",
+          "target": "~/public/fonts/ibm-plex-sans-kr/OFL.txt"
+        }
+      ]
+    },
+    {
+      "name": "fonts-zh",
+      "type": "registry:ui",
+      "title": "Fonts for Chinese",
+      "description": "IBM Plex Sans SC in three weights with its licence, cut into parts so that a page loads what it shows, and the sheet that declares them.",
+      "docs": "The font files are binary and do not come with this item. Unpack them from the official package into public/fonts/ibm-plex-sans-sc:\nmkdir -p public/fonts/ibm-plex-sans-sc\ncurl -fsSL https://registry.npmjs.org/@ibm/plex-sans-sc/-/plex-sans-sc-1.1.0.tgz | tar -xz -C public/fonts/ibm-plex-sans-sc --strip-components=5 package/fonts/split/woff2/hinted\nfind public/fonts/ibm-plex-sans-sc -type f ! -name \"*-Regular-*\" ! -name \"*-Medium-*\" ! -name \"*-Bold-*\" ! -name OFL.txt -delete",
+      "files": [
+        {
+          "path": "registry/ui/fonts-zh.css",
+          "type": "registry:ui",
+          "target": "@ui/fonts-zh.css"
+        },
+        {
+          "path": "preview/public/fonts/ibm-plex-sans-sc/OFL.txt",
+          "type": "registry:file",
+          "target": "~/public/fonts/ibm-plex-sans-sc/OFL.txt"
         }
       ]
     },
