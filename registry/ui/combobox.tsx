@@ -45,6 +45,12 @@ const texts = {
     empty: "没有匹配项",
     remove: "移除",
   },
+  "zh-Hant": {
+    clear: "清除選擇",
+    open: "展開選項",
+    empty: "沒有符合的項目",
+    remove: "移除",
+  },
   ko: {
     clear: "선택 해제",
     open: "목록 열기",

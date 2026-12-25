@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 import { classes } from "./part";
 import { formatMinutes } from "./time-format";
-import { useUiLanguage } from "./ui-text";
+import { useUiLocale } from "./ui-text";
 import { useNow } from "./use-now";
 
 const refreshMs = 15_000;
@@ -11,14 +11,25 @@ export interface MinutesSinceProps extends Omit<
   "children"
 > {
   readonly since: number;
+  // For a part in another language than the page; without it the language of the page holds.
+  readonly locale?: string;
 }
 
-export function MinutesSince({ since, className, ...rest }: MinutesSinceProps) {
-  const language = useUiLanguage();
+export function MinutesSince({
+  since,
+  locale: givenLocale,
+  className,
+  ...rest
+}: MinutesSinceProps) {
+  const locale = useUiLocale(givenLocale);
   const now = useNow(refreshMs);
   return (
-    <span {...rest} className={classes("ui-tabular", className)}>
-      {formatMinutes(now - since, language)}
+    <span
+      lang={givenLocale}
+      {...rest}
+      className={classes("ui-tabular", className)}
+    >
+      {formatMinutes(now - since, locale)}
     </span>
   );
 }

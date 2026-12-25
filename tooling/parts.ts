@@ -10,7 +10,7 @@ export const partNotes: Readonly<Record<string, PartNote>> = {
     not: "an icon on a tinted tile; there is none in this design.",
   },
   "ui-text": {
-    use: "The language of the texts the parts bring (Japanese, Chinese, Korean, English): `UiTextProvider`, or `<html lang>` alone.",
+    use: "The language of the texts the parts bring (Japanese, Chinese, Korean, English; any other reads English) and the locale of the dates: `UiTextProvider`, or `<html lang>` alone.",
     not: "the texts of the app itself.",
   },
   input: {
@@ -265,7 +265,7 @@ const id = toast.add({
   "day-label": { use: "A date in words with its weekday." },
   "elapsed-time": { use: "A running clock since a moment." },
   calendar: {
-    use: "A month open on the page.",
+    use: "A month open on the page, in any locale: names, first day of the week and days off follow `<html lang>`, `UiTextProvider` or `locale`.",
     not: "a date in a form (`date-picker`).",
   },
   "date-picker": { use: "A date in a form." },
@@ -304,7 +304,7 @@ const id = toast.add({
     use: "The whole minutes since a moment, kept up to date.",
   },
   "time-format": {
-    use: "Clock times, durations and dates in the four languages.",
+    use: "Clock times, durations and dates in any locale.",
   },
   "use-auto-height": {
     use: "The height of a text box that follows its content.",

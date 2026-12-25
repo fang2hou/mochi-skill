@@ -10,4 +10,5 @@ Files: `minutes-since.tsx`. Comes with: `part`, `time-format`, `ui-text`, `use-n
 
 ## Components
 
-- `MinutesSince`: `since: number`; plus the props of `<span>`
+- `MinutesSince`: `since: number`, `locale?: string`; plus the props of `<span>`
+  - `locale`: For a part in another language than the page; without it the language of the page holds.

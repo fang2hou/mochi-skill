@@ -28,8 +28,13 @@ import {
 } from "./calendar-days";
 import { Icon } from "./icon";
 import { classes } from "./part";
-import { formatDate, formatMonth, weekdayName } from "./time-format";
-import { useUiLanguage, useUiText } from "./ui-text";
+import {
+  formatDate,
+  formatDigits,
+  formatMonth,
+  weekdayName,
+} from "./time-format";
+import { useUiLocale, useUiText } from "./ui-text";
 import "./calendar.css";
 
 export interface CalendarProps extends Omit<
@@ -43,6 +48,8 @@ export interface CalendarProps extends Omit<
   readonly max?: string;
   readonly clearable?: boolean;
   readonly weekStart?: Weekday;
+  // For a part in another language than the page; without it the language of the page holds.
+  readonly locale?: string;
   // The one day the Tab key reaches, for whoever opens the calendar and moves the focus into it.
   readonly dayRef?: Ref<HTMLButtonElement>;
   readonly previousLabel?: string;
@@ -63,6 +70,7 @@ export function Calendar({
   max,
   clearable = true,
   weekStart: givenWeekStart,
+  locale: givenLocale,
   dayRef,
   previousLabel,
   nextLabel,
@@ -71,7 +79,7 @@ export function Calendar({
   className,
   ...rest
 }: CalendarProps) {
-  const language = useUiLanguage();
+  const locale = useUiLocale(givenLocale);
   const text = useUiText(
     {
       ja: {
@@ -81,6 +89,12 @@ export function Calendar({
         clear: "クリア",
       },
       zh: { previous: "上个月", next: "下个月", today: "今天", clear: "清除" },
+      "zh-Hant": {
+        previous: "上個月",
+        next: "下個月",
+        today: "今天",
+        clear: "清除",
+      },
       ko: {
         previous: "이전 달",
         next: "다음 달",
@@ -100,8 +114,9 @@ export function Calendar({
       today: todayLabel,
       clear: clearLabel,
     },
+    locale,
   );
-  const weekStart = givenWeekStart ?? weekStartOf(language);
+  const weekStart = givenWeekStart ?? weekStartOf(locale);
   const selected = parseIso(value);
   const now = today();
 
@@ -148,7 +163,12 @@ export function Calendar({
   }, [active]);
 
   const moveFocus = (event: KeyboardEvent<HTMLDivElement>) => {
-    const moved = movedDay(event.key, { ...month, day: focusDay }, weekStart);
+    const moved = movedDay(
+      event.key,
+      { ...month, day: focusDay },
+      weekStart,
+      getComputedStyle(event.currentTarget).direction === "rtl",
+    );
     if (moved === undefined) return;
     event.preventDefault();
     takesFocus.current = true;
@@ -168,7 +188,11 @@ export function Calendar({
   const afterMonth = isoOf({ ...month, day: daysIn(month) });
 
   return (
-    <div {...rest} className={classes("ui-calendar", className)}>
+    <div
+      lang={givenLocale}
+      {...rest}
+      className={classes("ui-calendar", className)}
+    >
       <div className="ui-calendar__head">
         <IconButton
           label={text.previous}
@@ -180,7 +204,7 @@ export function Calendar({
           <Icon icon={ChevronLeft} />
         </IconButton>
         <strong className="ui-calendar__title ui-tabular" aria-live="polite">
-          {formatMonth(month.year, month.month, language)}
+          {formatMonth(month.year, month.month, locale)}
         </strong>
         <IconButton
           label={text.next}
@@ -200,9 +224,9 @@ export function Calendar({
             <span
               key={weekday}
               className="ui-calendar__weekday"
-              data-red={isRedWeekday(weekday, language) || undefined}
+              data-red={isRedWeekday(weekday, locale) || undefined}
             >
-              {weekdayName(weekday, language)}
+              {weekdayName(weekday, locale)}
             </span>
           );
         })}
@@ -227,7 +251,7 @@ export function Calendar({
               ref={day.day === focusDay ? dayRef : undefined}
               type="button"
               className="ui-calendar__day ui-hover-fade ui-press ui-tabular"
-              aria-label={formatDate(date.getTime(), language, {
+              aria-label={formatDate(date.getTime(), locale, {
                 year: true,
                 month: "long",
                 weekday: true,
@@ -237,11 +261,11 @@ export function Calendar({
               disabled={!allowed(iso)}
               tabIndex={day.day === focusDay ? 0 : -1}
               data-day={day.day}
-              data-red={isRedWeekday(date.getDay(), language) || undefined}
+              data-red={isRedWeekday(date.getDay(), locale) || undefined}
               onClick={() => pick(day)}
               onFocus={() => setActive(day)}
             >
-              {day.day}
+              {formatDigits(day.day, locale)}
             </button>
           );
         })}

@@ -12,6 +12,7 @@ import "./number-field.css";
 const texts = {
   ja: { decrease: "減らす", increase: "増やす" },
   zh: { decrease: "减少", increase: "增加" },
+  "zh-Hant": { decrease: "減少", increase: "增加" },
   ko: { decrease: "줄이기", increase: "늘리기" },
   en: { decrease: "Decrease", increase: "Increase" },
 };

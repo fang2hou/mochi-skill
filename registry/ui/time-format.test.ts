@@ -7,6 +7,7 @@ import {
   formatMinutes,
   formatMonth,
   formatSpokenClock,
+  weekdayName,
 } from "./time-format";
 
 const at = new Date(2026, 11, 7, 9, 5).getTime();
@@ -23,6 +24,27 @@ test("writes dates in the form of each language", () => {
   );
   expect(formatMonth(2026, 11, "ja")).toBe("2026年12月");
   expect(formatMonth(2026, 11, "en")).toBe("December 2026");
+});
+
+test("titles a month in any locale, in the Gregorian calendar", () => {
+  expect(formatMonth(2026, 11, "fr")).toBe("Décembre 2026");
+  expect(formatMonth(2026, 11, "de")).toBe("Dezember 2026");
+  expect(formatMonth(2026, 11, "zh-TW")).toBe("2026年12月");
+  expect(formatMonth(2026, 11, "th")).toContain("2026");
+});
+
+test("names the weekdays in at most three letters", () => {
+  const monday = ["ja", "zh", "ko", "en", "fr", "de", "vi", "pl"];
+  expect(monday.map((locale) => weekdayName(1, locale))).toEqual([
+    "月",
+    "一",
+    "월",
+    "Mon",
+    "lun",
+    "Mo",
+    "T2",
+    "P",
+  ]);
 });
 
 test("keeps the clock at five characters", () => {

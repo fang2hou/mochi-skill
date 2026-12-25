@@ -38,6 +38,7 @@ import { classes } from "./part";
 const texts: UiTexts<"cancel"> = {
   ja: { cancel: "キャンセル" },
   zh: { cancel: "取消" },
+  "zh-Hant": { cancel: "取消" },
   ko: { cancel: "취소" },
   en: { cancel: "Cancel" },
 };

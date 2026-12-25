@@ -6,7 +6,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 - `button`: Anything a press sets off; `IconButton` where the icon alone is understood, with its name as `label`. Not for: work the user waits for (`feedback`), an on and off state (`toggle`).
 - `icon`: Every Lucide icon, at one of five sizes with a stroke that fits. Not for: an icon on a tinted tile; there is none in this design.
-- `ui-text`: The language of the texts the parts bring (Japanese, Chinese, Korean, English): `UiTextProvider`, or `<html lang>` alone. Not for: the texts of the app itself.
+- `ui-text`: The language of the texts the parts bring (Japanese, Chinese, Korean, English; any other reads English) and the locale of the dates: `UiTextProvider`, or `<html lang>` alone. Not for: the texts of the app itself.
 
 ## Inputs
 
@@ -79,7 +79,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 ## Time
 
-- `calendar`: A month open on the page. Not for: a date in a form (`date-picker`).
+- `calendar`: A month open on the page, in any locale: names, first day of the week and days off follow `<html lang>`, `UiTextProvider` or `locale`. Not for: a date in a form (`date-picker`).
 - `date-picker`: A date in a form.
 - `day-label`: A date in words with its weekday.
 - `elapsed-time`: A running clock since a moment.
@@ -103,6 +103,6 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `is-composing`: Whether a key press belongs to an input method; ask it before Enter or Escape does anything.
 - `minutes-since`: The whole minutes since a moment, kept up to date.
 - `plate-motion`: The springs of a plate that can be sent elsewhere at any moment, and the row under the pointer.
-- `time-format`: Clock times, durations and dates in the four languages.
+- `time-format`: Clock times, durations and dates in any locale.
 - `use-auto-height`: The height of a text box that follows its content.
 - `use-now`: The current time, for everything that counts.

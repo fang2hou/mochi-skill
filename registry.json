@@ -52,6 +52,7 @@
         "fang2hou/mochi-skill/kbd",
         "fang2hou/mochi-skill/lazy-code",
         "fang2hou/mochi-skill/list",
+        "fang2hou/mochi-skill/locale",
         "fang2hou/mochi-skill/menu",
         "fang2hou/mochi-skill/meter",
         "fang2hou/mochi-skill/minutes-since",
@@ -308,8 +309,8 @@
       "title": "calendar-days",
       "dependencies": [],
       "registryDependencies": [
-        "fang2hou/mochi-skill/theme",
-        "fang2hou/mochi-skill/ui-text"
+        "fang2hou/mochi-skill/locale",
+        "fang2hou/mochi-skill/theme"
       ],
       "files": [
         {
@@ -535,6 +536,7 @@
         "fang2hou/mochi-skill/calendar",
         "fang2hou/mochi-skill/calendar-days",
         "fang2hou/mochi-skill/icon",
+        "fang2hou/mochi-skill/locale",
         "fang2hou/mochi-skill/part",
         "fang2hou/mochi-skill/popover",
         "fang2hou/mochi-skill/theme",
@@ -643,7 +645,8 @@
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
         "fang2hou/mochi-skill/theme",
-        "fang2hou/mochi-skill/time-format"
+        "fang2hou/mochi-skill/time-format",
+        "fang2hou/mochi-skill/ui-text"
       ],
       "files": [
         {
@@ -1104,6 +1107,20 @@
           "path": "registry/ui/list.css",
           "type": "registry:ui",
           "target": "@ui/list.css"
+        }
+      ]
+    },
+    {
+      "name": "locale",
+      "type": "registry:ui",
+      "title": "locale",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi-skill/theme"],
+      "files": [
+        {
+          "path": "registry/ui/locale.ts",
+          "type": "registry:ui",
+          "target": "@ui/locale.ts"
         }
       ]
     },
@@ -1988,8 +2005,8 @@
       "title": "time-format",
       "dependencies": [],
       "registryDependencies": [
-        "fang2hou/mochi-skill/theme",
-        "fang2hou/mochi-skill/ui-text"
+        "fang2hou/mochi-skill/locale",
+        "fang2hou/mochi-skill/theme"
       ],
       "files": [
         {
@@ -2006,6 +2023,7 @@
       "categories": ["time"],
       "dependencies": [],
       "registryDependencies": [
+        "fang2hou/mochi-skill/locale",
         "fang2hou/mochi-skill/part",
         "fang2hou/mochi-skill/scroll-area",
         "fang2hou/mochi-skill/theme",
@@ -2170,7 +2188,10 @@
       "title": "Component text",
       "categories": ["basics"],
       "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi-skill/theme"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/locale",
+        "fang2hou/mochi-skill/theme"
+      ],
       "files": [
         {
           "path": "registry/ui/ui-text.tsx",

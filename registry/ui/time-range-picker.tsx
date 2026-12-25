@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { hasOwnWords } from "./locale";
 import { classes } from "./part";
 import { ScrollArea } from "./scroll-area";
 import { formatClock, formatDuration, formatSpokenClock } from "./time-format";
@@ -18,7 +19,7 @@ import {
   withEnd,
   withStart,
 } from "./time-slots";
-import { useUiLanguage, useUiText } from "./ui-text";
+import { useUiLocale, useUiText } from "./ui-text";
 import "./time-range-picker.css";
 
 export interface TimeRangePickerProps extends Omit<
@@ -31,6 +32,8 @@ export interface TimeRangePickerProps extends Omit<
   readonly onChange: (range: TimeRange) => void;
   readonly startLabel?: string;
   readonly endLabel?: string;
+  // For a part in another language than the page; without it the language of the page holds.
+  readonly locale?: string;
 }
 
 export function TimeRangePicker({
@@ -39,10 +42,11 @@ export function TimeRangePicker({
   onChange,
   startLabel,
   endLabel,
+  locale: givenLocale,
   className,
   ...rest
 }: TimeRangePickerProps) {
-  const language = useUiLanguage();
+  const locale = useUiLocale(givenLocale);
   const text = useUiText(
     {
       ja: {
@@ -57,6 +61,13 @@ export function TimeRangePicker({
         end: "结束",
         startTime: "开始时间",
         endTime: "结束时间",
+        comma: "，",
+      },
+      "zh-Hant": {
+        start: "開始",
+        end: "結束",
+        startTime: "開始時間",
+        endTime: "結束時間",
         comma: "，",
       },
       ko: {
@@ -80,23 +91,29 @@ export function TimeRangePicker({
       startTime: startLabel,
       endTime: endLabel,
     },
+    locale,
   );
   const starts = startSlots(range.start).map((value) => ({
     value,
-    label: formatClock(value),
-    spoken: formatSpokenClock(value, language),
+    label: formatClock(value, locale),
+    spoken: formatSpokenClock(value, locale),
   }));
   const ends = endSlots(range).map((value) => {
-    const duration = formatDuration(value - range.start, language);
+    const duration = formatDuration(value - range.start, locale);
     return {
       value,
-      label: formatClock(value),
+      label: formatClock(value, locale),
       detail: duration,
-      spoken: `${formatSpokenClock(value, language)}${text.comma}${duration}`,
+      spoken: `${formatSpokenClock(value, locale)}${text.comma}${duration}`,
     };
   });
   return (
-    <div {...rest} className={classes("ui-time-range", className)}>
+    <div
+      lang={givenLocale}
+      {...rest}
+      className={classes("ui-time-range", className)}
+      data-long-units={!hasOwnWords(locale) || undefined}
+    >
       <TimeColumn
         name={text.start}
         label={text.startTime}

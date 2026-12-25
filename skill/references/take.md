@@ -44,7 +44,7 @@ The repository is private and the shadcn CLI reads it through the GitHub CLI. `g
    Each part imports its own sheet.
 
 5. Give the page its height, or `Page` has none: `#root { height: 100%; }`. The body does not scroll; a `ScrollArea` does.
-6. Set the language: `<html lang="ja">`. The parts bring their own texts in Japanese, Chinese, Korean and English and follow it. Under server rendering put `UiTextProvider` around the app too.
+6. Set the language: `<html lang="ja">`. The parts bring their own texts in Japanese, Chinese, Korean and English and follow it. Dates and calendars follow any tag, region included (`en-GB`, `fr`, `zh-TW`); the words of the parts are English in every other language. Under server rendering put `UiTextProvider` around the app too.
 
 ## Add parts
 

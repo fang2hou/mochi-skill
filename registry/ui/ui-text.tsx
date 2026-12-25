@@ -6,29 +6,26 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import {
+  type ByLanguage,
+  languageOf,
+  localeOf,
+  textIn,
+  type UiLanguage,
+} from "./locale";
 
-export type UiLanguage = "ja" | "zh" | "ko" | "en";
+export { languageOf } from "./locale";
+export type { UiLanguage } from "./locale";
 
 export type UiText<Key extends string> = Readonly<Record<Key, string>>;
 
-export type UiTexts<Key extends string> = Readonly<
-  Record<UiLanguage, UiText<Key>>
->;
+export type UiTexts<Key extends string> = ByLanguage<UiText<Key>>;
 
 export type UiTextReplaced<Key extends string> = Readonly<
   Partial<Record<Key, string | undefined>>
 >;
 
-const languages: readonly UiLanguage[] = ["ja", "zh", "ko", "en"];
-
-const fallbackLanguage: UiLanguage = "ja";
-
-const UiLanguageContext = createContext<UiLanguage | undefined>(undefined);
-
-export function languageOf(tag: string): UiLanguage {
-  const primary = tag.trim().toLowerCase().split(/[-_]/)[0];
-  return languages.find((language) => language === primary) ?? fallbackLanguage;
-}
+const UiLocaleContext = createContext<string | undefined>(undefined);
 
 function subscribeToDocumentLanguage(onChange: () => void) {
   const observer = new MutationObserver(onChange);
@@ -39,26 +36,33 @@ function subscribeToDocumentLanguage(onChange: () => void) {
   return () => observer.disconnect();
 }
 
-const documentLanguage = () => languageOf(document.documentElement.lang);
-const serverLanguage = () => fallbackLanguage;
+const documentTag = () => document.documentElement.lang;
+const serverTag = () => "";
 
 interface UiTextProviderProps {
-  readonly language: UiLanguage;
+  // Any language tag, such as "ja", "en-GB" or "zh-TW".
+  readonly language: string;
   readonly children: ReactNode;
 }
 
 export function UiTextProvider({ language, children }: UiTextProviderProps) {
-  return <UiLanguageContext value={language}>{children}</UiLanguageContext>;
+  return <UiLocaleContext value={language}>{children}</UiLocaleContext>;
 }
 
-export function useUiLanguage(): UiLanguage {
-  const provided = use(UiLanguageContext);
+// The locale of the dates: the one given, that of the provider, or that of the page.
+export function useUiLocale(given?: string): string {
+  const provided = use(UiLocaleContext);
   const fromDocument = useSyncExternalStore(
     subscribeToDocumentLanguage,
-    documentLanguage,
-    serverLanguage,
+    documentTag,
+    serverTag,
   );
-  return provided ?? fromDocument;
+  return localeOf(given ?? provided ?? fromDocument);
+}
+
+// The language of the words, one of the four a part brings; any other locale reads English.
+export function useUiLanguage(): UiLanguage {
+  return languageOf(useUiLocale());
 }
 
 export function mergeUiText<Key extends string>(
@@ -74,7 +78,8 @@ export function mergeUiText<Key extends string>(
 export function useUiText<Key extends string>(
   texts: UiTexts<Key>,
   replaced?: UiTextReplaced<NoInfer<Key>>,
+  locale?: string,
 ): UiText<Key> {
-  const text = texts[useUiLanguage()];
+  const text = textIn(texts, useUiLocale(locale));
   return replaced === undefined ? text : mergeUiText(text, replaced);
 }
