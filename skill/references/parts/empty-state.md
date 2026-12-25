@@ -24,13 +24,13 @@ import { Icon } from "./icon";
 
 <EmptyState
   icon={FileText}
-  title="文書はまだありません"
-  description="書いた文書はここに並びます。ファイルから取り込むこともできます。"
+  title="No documents yet"
+  description="What you write appears here. You can also import a file."
   actions={
     <>
-      <Button tone="ghost">取り込む</Button>
+      <Button tone="ghost">Import</Button>
       <Button tone="primary" leading={<Icon icon={Plus} />}>
-        新規作成
+        New document
       </Button>
     </>
   }

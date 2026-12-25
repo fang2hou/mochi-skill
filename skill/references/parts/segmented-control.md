@@ -26,7 +26,7 @@ Files: `segmented-control.tsx`. Comes with: `icon`, `segmented`, `selection-thum
 import { SegmentedControl } from "./segmented-control";
 
 <SegmentedControl
-  label="期間"
+  label="Period"
   size={size}
   options={periods}
   value={period}

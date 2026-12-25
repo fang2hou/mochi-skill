@@ -20,8 +20,8 @@ Files: `stable-text.tsx`, `stable-text.css`. Comes with: `part`.
 import { StableText } from "./stable-text";
 
 <StableText
-  current={running ? "一時停止" : "録音を再開する"}
-  variants={["一時停止", "録音を再開する"]}
+  current={running ? "Pause" : "Resume recording"}
+  variants={["Pause", "Resume recording"]}
   align="center"
 />;
 ```

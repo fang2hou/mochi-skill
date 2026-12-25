@@ -1,7 +1,11 @@
 declare module "virtual:preview-index" {
   export interface DemoEntry {
     readonly name: string;
-    readonly title: string;
+    readonly title: {
+      readonly ja: string;
+      readonly zh: string;
+      readonly en: string;
+    };
     readonly group: string;
     readonly order: number;
   }
@@ -12,8 +16,12 @@ declare module "virtual:preview-index" {
     readonly items: readonly string[];
     readonly files: readonly string[];
   }
-  export const repository: string;
-  export const groups: readonly string[];
   export const demos: readonly DemoEntry[];
   export const items: readonly ItemEntry[];
+}
+
+declare module "virtual:preview-parts" {
+  export const parts: Readonly<
+    Record<string, readonly import("./part-entry").PartEntry[]>
+  >;
 }

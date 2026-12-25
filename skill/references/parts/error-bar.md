@@ -19,7 +19,5 @@ Files: `error-bar.tsx`, `error-bar.css`. Comes with: `badge`, `part`, `ui-text`.
 ```tsx
 import { ErrorBar } from "./error-bar";
 
-<ErrorBar badge="オフライン">
-  接続が戻るまで、変更はこの端末に保存されます
-</ErrorBar>;
+<ErrorBar>The usage could not be loaded</ErrorBar>;
 ```

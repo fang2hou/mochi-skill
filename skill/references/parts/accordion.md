@@ -21,26 +21,44 @@ Files: `accordion.tsx`, `accordion.css`. Comes with: `icon`, `part`. npm: `@base
 ## Sample
 
 ```tsx
+import { CreditCard, Shield, Users } from "lucide-react";
 import {
   Accordion,
   AccordionItem,
   AccordionPanel,
   AccordionTrigger,
 } from "./accordion";
+import { Badge } from "./badge";
+import { Icon } from "./icon";
 
-<Accordion
-  defaultValue={[questions[0][0]]}
-  style={{ width: "min(100%, 560px)" }}
->
-  {questions.map(([question, answer]) => (
-    <AccordionItem key={question} value={question}>
-      <AccordionTrigger>{question}</AccordionTrigger>
-      <AccordionPanel>{answer}</AccordionPanel>
-    </AccordionItem>
-  ))}
-  <AccordionItem value="closed" disabled>
-    <AccordionTrigger>請求書の再発行（準備中）</AccordionTrigger>
-    <AccordionPanel>準備中です。</AccordionPanel>
+<Accordion variant="lines" multiple>
+  <AccordionItem value="members">
+    <AccordionTrigger
+      leading={<Icon icon={Users} />}
+      trailing={<Badge>12 people</Badge>}
+    >
+      Members
+    </AccordionTrigger>
+    <AccordionPanel>Two admins, six editors and four viewers.</AccordionPanel>
+  </AccordionItem>
+  <AccordionItem value="payment">
+    <AccordionTrigger leading={<Icon icon={CreditCard} />}>
+      Payment
+    </AccordionTrigger>
+    <AccordionPanel>
+      The next bill is on 1 January. The receipt arrives a day later.
+    </AccordionPanel>
+  </AccordionItem>
+  <AccordionItem value="security">
+    <AccordionTrigger
+      leading={<Icon icon={Shield} />}
+      trailing={<Badge tone="warning">To check</Badge>}
+    >
+      Security
+    </AccordionTrigger>
+    <AccordionPanel>
+      Three members have not set up two-step sign-in.
+    </AccordionPanel>
   </AccordionItem>
 </Accordion>;
 ```

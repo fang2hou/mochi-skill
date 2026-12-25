@@ -21,7 +21,7 @@ Files: `toggle-group.tsx`, `toggle-group.css`. Comes with: `part`. npm: `@base-u
 import { Toggle } from "./toggle";
 import { ToggleGroup } from "./toggle-group";
 
-<ToggleGroup label="種類" multiple value={chosen} onValueChange={setChosen}>
+<ToggleGroup label="Kind" multiple value={chosen} onValueChange={setChosen}>
   {kinds.map(({ value, label, count }) => (
     <Toggle key={value} value={value} size="small" count={count}>
       {label}

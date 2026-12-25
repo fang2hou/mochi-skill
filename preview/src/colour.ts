@@ -44,4 +44,4 @@ export function contrast(first: Rgba, second: Rgba): number {
 }
 
 export const grade = (ratio: number) =>
-  ratio >= 7 ? "AAA" : ratio >= 4.5 ? "AA" : ratio >= 3 ? "大字" : "不足";
+  ratio >= 7 ? "AAA" : ratio >= 4.5 ? "AA" : ratio >= 3 ? "large" : "low";

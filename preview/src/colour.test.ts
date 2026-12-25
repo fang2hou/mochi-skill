@@ -15,6 +15,6 @@ test("a translucent colour is mixed with its ground first", () => {
 test("the grade follows the usual thresholds", () => {
   expect(grade(7.2)).toBe("AAA");
   expect(grade(4.5)).toBe("AA");
-  expect(grade(3.4)).toBe("大字");
-  expect(grade(2.1)).toBe("不足");
+  expect(grade(3.4)).toBe("large");
+  expect(grade(2.1)).toBe("low");
 });

@@ -1,6 +1,7 @@
 import { Glob } from "bun";
 import { rmSync } from "node:fs";
 import { join } from "node:path";
+import { withTextsWritten } from "../preview/sample-code";
 import { contractProblems } from "./registry-contracts";
 import {
   buildItems,
@@ -26,10 +27,15 @@ const problems = [...contractProblems(files)];
 const demos = new Map<string, DemoMeta>();
 const demoSources = new Map<string, string>();
 for (const [file, source] of await sources("preview/demos", "*.tsx")) {
-  demoSources.set(file.replace(/\.tsx$/, ""), source);
+  demoSources.set(
+    file.replace(/\.tsx$/, ""),
+    await withTextsWritten(file, source, "en"),
+  );
   const meta = demoMetaOf(source);
   if (meta === undefined)
-    problems.push(`preview/demos/${file}: meta needs a title and a group`);
+    problems.push(
+      `preview/demos/${file}: meta needs a title in ja, zh and en, and a group`,
+    );
   else demos.set(file.replace(/\.tsx$/, ""), meta);
 }
 

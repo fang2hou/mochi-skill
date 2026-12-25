@@ -19,61 +19,152 @@ import {
 } from "../../registry/ui/page-header";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { StatGroup, StatTile } from "../../registry/ui/stat-tile";
-import { type DemoMeta, DemoSection } from "../src/demo";
+import { type DemoMeta, DemoSection, defineTexts, useTexts } from "../src/demo";
 import "./page.css";
 
-export const meta: DemoMeta = { title: "页面", group: "布局", order: 10 };
+export const meta: DemoMeta = {
+  title: { ja: "ページ", zh: "页面", en: "Page" },
+  group: "layout",
+  order: 10,
+};
 
-const tasks = [
-  "見積もりの確認",
-  "契約書のひな形を送る",
-  "説明会の会場を予約",
-  "移行対象の一覧を作る",
-  "問い合わせ窓口を決める",
-  "公開日を社内に共有",
-  "録画の公開範囲を決める",
-  "アンケートを準備",
-] as const;
+const texts = defineTexts({
+  ja: {
+    whole: "画面全体",
+    wholeNote:
+      "ページは窓いっぱいに広がり、枠ごとにスクロールします。見出しの並びは、どの画面でも同じ位置です。",
+    entry: "カード一枚の画面",
+    entryNote: "ログイン、見つからないページ、エラーに使います。",
+    title: "春の公開準備",
+    untitled: "名称未設定",
+    active: "進行中",
+    switch: "画面の切り替え",
+    tasks: "タスク",
+    settings: "設定",
+    add: "タスクを追加",
+    sort: "並べ替え",
+    progress: "進み具合",
+    done: "完了",
+    left: "残り",
+    items: "件",
+    memo: "メモ",
+    memoText: "公開日は3月10日を予定しています。",
+    missing: "ページが見つかりません",
+    missingText: "削除されたか、アドレスが変わった可能性があります。",
+    home: "ホームへ戻る",
+    t1: "見積もりの確認",
+    t2: "契約書のひな形を送る",
+    t3: "説明会の会場を予約",
+    t4: "移行対象の一覧を作る",
+    t5: "問い合わせ窓口を決める",
+    t6: "公開日を社内に共有",
+    t7: "録画の公開範囲を決める",
+    t8: "アンケートを準備",
+  },
+  zh: {
+    whole: "整屏",
+    wholeNote:
+      "页面填满窗口，每个窗格各自滚动。标题栏里的东西在每个页面都在同一位置。",
+    entry: "单卡页面",
+    entryNote: "用于登录、找不到页面和出错时。",
+    title: "春季发布准备",
+    untitled: "未命名",
+    active: "进行中",
+    switch: "切换页面",
+    tasks: "任务",
+    settings: "设置",
+    add: "添加任务",
+    sort: "排序",
+    progress: "进度",
+    done: "已完成",
+    left: "剩余",
+    items: "项",
+    memo: "备忘",
+    memoText: "计划于 3 月 10 日发布。",
+    missing: "找不到页面",
+    missingText: "页面可能已被删除，或者地址有变。",
+    home: "返回首页",
+    t1: "确认报价",
+    t2: "发送合同模板",
+    t3: "预订说明会场地",
+    t4: "整理迁移对象清单",
+    t5: "确定咨询窗口",
+    t6: "在公司内公布发布日期",
+    t7: "确定录像的公开范围",
+    t8: "准备问卷",
+  },
+  en: {
+    whole: "A whole screen",
+    wholeNote:
+      "The page fills the window and each pane scrolls on its own. What is in the header stays in the same place on every screen.",
+    entry: "A single card",
+    entryNote: "For signing in, a missing page or an error.",
+    title: "Spring launch",
+    untitled: "Untitled",
+    active: "Active",
+    switch: "Switch the page",
+    tasks: "Tasks",
+    settings: "Settings",
+    add: "Add a task",
+    sort: "Sort",
+    progress: "Progress",
+    done: "Done",
+    left: "Left",
+    items: "tasks",
+    memo: "Notes",
+    memoText: "The launch is planned for 10 March.",
+    missing: "Page not found",
+    missingText: "It may have been deleted, or its address has changed.",
+    home: "Back to the start",
+    t1: "Review the quote",
+    t2: "Send the contract template",
+    t3: "Book a place for the briefing",
+    t4: "List what has to move",
+    t5: "Decide who takes questions",
+    t6: "Announce the launch date",
+    t7: "Decide who can see the recording",
+    t8: "Prepare the survey",
+  },
+});
 
 export default function PageDemo() {
-  const [title, setTitle] = useState("春の公開準備");
+  const t = useTexts(texts);
+  const tasks = [t.t1, t.t2, t.t3, t.t4, t.t5, t.t6, t.t7, t.t8] as const;
+  const [title, setTitle] = useState(t.title);
   return (
     <>
-      <DemoSection
-        title="整屏"
-        note="页面填满窗口，每个窗格各自滚动；标题栏里的东西在每个页面都在同一位置"
-      >
+      <DemoSection title={t.whole} note={t.wholeNote}>
         <div className="pv-page-window">
           <Page>
             <PageHeader>
               <PageTitle
                 icon={FolderOpen}
                 title={title}
-                placeholder="名称未設定"
-                status={<Badge tone="success">進行中</Badge>}
+                placeholder={t.untitled}
+                status={<Badge tone="success">{t.active}</Badge>}
                 onRename={setTitle}
               />
-              <PageHeaderNav aria-label="画面の切り替え">
+              <PageHeaderNav aria-label={t.switch}>
                 <Button tone="quiet" size="small">
-                  タスク
+                  {t.tasks}
                 </Button>
               </PageHeaderNav>
               <PageHeaderActions>
-                <IconButton label="設定" tone="ghost" tooltipAlign="end">
+                <IconButton label={t.settings} tone="ghost" tooltipAlign="end">
                   <Icon icon={Settings} size={20} />
                 </IconButton>
                 <Button tone="primary" leading={<Icon icon={Plus} />}>
-                  タスクを追加
+                  {t.add}
                 </Button>
               </PageHeaderActions>
             </PageHeader>
             <PageBody columns="minmax(0, 1fr) 300px">
               <Card>
                 <CardHeader>
-                  <CardTitle>タスク</CardTitle>
+                  <CardTitle>{t.tasks}</CardTitle>
                   <CardActions>
                     <Button tone="ghost" size="small">
-                      並べ替え
+                      {t.sort}
                     </Button>
                   </CardActions>
                 </CardHeader>
@@ -92,34 +183,34 @@ export default function PageDemo() {
               <PageColumn>
                 <Card>
                   <CardHeader>
-                    <CardTitle>進み具合</CardTitle>
+                    <CardTitle>{t.progress}</CardTitle>
                   </CardHeader>
                   <StatGroup>
-                    <StatTile label="完了" value="12" unit="件" main />
-                    <StatTile label="残り" value="8" unit="件" />
+                    <StatTile label={t.done} value="12" unit={t.items} main />
+                    <StatTile label={t.left} value="8" unit={t.items} />
                   </StatGroup>
                 </Card>
                 <Card data-fill="">
                   <CardHeader>
-                    <CardTitle>メモ</CardTitle>
+                    <CardTitle>{t.memo}</CardTitle>
                   </CardHeader>
-                  公開日は3月10日を予定しています。
+                  {t.memoText}
                 </Card>
               </PageColumn>
             </PageBody>
           </Page>
         </div>
       </DemoSection>
-      <DemoSection title="单卡页面" note="EntryPage：登录、找不到页面、出错">
+      <DemoSection title={t.entry} props={["EntryPage"]} note={t.entryNote}>
         <div className="pv-page-window pv-page-window--low">
           <EntryPage>
             <Card size="large">
               <CardHeader>
-                <CardTitle>ページが見つかりません</CardTitle>
+                <CardTitle>{t.missing}</CardTitle>
               </CardHeader>
-              削除されたか、アドレスが変わった可能性があります。
+              {t.missingText}
               <Button tone="primary" style={{ alignSelf: "flex-start" }}>
-                ホームへ戻る
+                {t.home}
               </Button>
             </Card>
           </EntryPage>

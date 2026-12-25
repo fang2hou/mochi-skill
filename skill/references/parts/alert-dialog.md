@@ -52,24 +52,24 @@ import { Icon } from "./icon";
 
 <AlertDialog>
   <AlertDialogTrigger render={<Button tone="secondary" />}>
-    下書きを破棄
+    Discard draft
   </AlertDialogTrigger>
   <AlertDialogContent>
     <AlertDialogHeader>
       <AlertDialogIcon tone="danger">
         <Icon icon={Trash2} size={20} />
       </AlertDialogIcon>
-      <AlertDialogTitle>下書きを破棄しますか？</AlertDialogTitle>
+      <AlertDialogTitle>Discard the draft?</AlertDialogTitle>
       <AlertDialogDescription>
-        書きかけのメモは保存されていません。
+        The note you began has not been saved.
       </AlertDialogDescription>
     </AlertDialogHeader>
     <AlertDialogFooter>
       <AlertDialogClose render={<Button tone="ghost" />}>
-        編集に戻る
+        Keep editing
       </AlertDialogClose>
       <AlertDialogClose render={<Button tone="danger" />}>
-        破棄する
+        Discard
       </AlertDialogClose>
     </AlertDialogFooter>
   </AlertDialogContent>

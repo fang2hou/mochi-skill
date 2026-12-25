@@ -1,8 +1,32 @@
 import { Play } from "lucide-react";
-import { useLayoutEffect, useState } from "react";
+import { useLayoutEffect, useState, type ReactNode } from "react";
+import { Badge } from "../../registry/ui/badge";
 import { Button } from "../../registry/ui/button";
+import { Tallies } from "../../registry/ui/facts";
 import { Icon } from "../../registry/ui/icon";
+import { ScrollArea } from "../../registry/ui/scroll-area";
+import { SegmentedControl } from "../../registry/ui/segmented-control";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "../../registry/ui/table";
+import type { UiLanguage } from "../../registry/ui/ui-text";
 import { contrast, grade, luminance, over, parseColour } from "./colour";
+import {
+  Code,
+  DemoCompare,
+  DemoDo,
+  DemoDont,
+  DemoSection,
+  uiLanguages,
+} from "./demo";
+import { useTexts } from "./language";
+import { frameTexts } from "./texts";
+import { tokenTexts } from "./token-texts";
 import "./tokens-page.css";
 
 type Tokens = ReadonlyMap<string, string>;
@@ -40,54 +64,63 @@ function useTokens(): Tokens {
 const withPrefix = (tokens: Tokens, prefix: string) =>
   [...tokens].filter(([name]) => name.startsWith(prefix));
 
-const colourFamilies: readonly (readonly [string, RegExp])[] = [
-  ["文字", /^--color-text/],
-  ["强调", /^--color-accent/],
-  ["危险", /^--color-danger/],
-  ["警告", /^--color-warning/],
-  ["成功", /^--color-success/],
-  ["AI", /^--color-ai/],
-  ["边框与控件", /^--color-(border|check|scrollbar|control)/],
-  ["表面", /^--color-/],
-];
+interface TokensProps {
+  readonly tokens: Tokens;
+}
+
+const families = [
+  ["ink", /^--color-text/],
+  ["accent", /^--color-(accent|hit)/],
+  ["danger", /^--color-danger/],
+  ["warning", /^--color-warning/],
+  ["success", /^--color-success/],
+  ["ai", /^--color-ai/],
+  ["code", /^--color-code/],
+  ["lines", /^--color-(border|check|scrollbar)/],
+  ["surfaces", /^--color-/],
+] as const;
 
 const linePattern = /^--color-(border|check|scrollbar)|-line$|-border$/;
 const semanticPattern = /^--color-(accent|danger|warning|success|ai)/;
 
-function ContrastChip({
-  label,
-  ratio,
-}: {
+interface Measure {
   readonly label: string;
   readonly ratio: number;
-}) {
-  const level = grade(ratio);
-  return (
-    <span className="pv-contrast" data-level={level}>
-      {label} <b>{ratio.toFixed(1)}</b> {level}
-    </span>
-  );
 }
 
-function Swatch({
-  name,
-  value,
-  tokens,
-}: {
+interface SwatchProps extends TokensProps {
   readonly name: string;
   readonly value: string;
-  readonly tokens: Tokens;
-}) {
-  const surface = parseColour(tokens.get("--color-surface") ?? "#fff");
-  const desk = over(parseColour(tokens.get("--color-desk") ?? "#fff"), surface);
-  const text = parseColour(tokens.get("--color-text") ?? "#000");
+}
+
+function Swatch({ name, value, tokens }: SwatchProps) {
+  const t = useTexts(tokenTexts);
+  const colourOf = (token: string) => parseColour(tokens.get(token) ?? "#fff");
+  const surface = colourOf("--color-surface");
+  const desk = over(colourOf("--color-desk"), surface);
   const colour = parseColour(value);
   const onSurface = over(colour, surface);
   const isLine = linePattern.test(name);
-  const isInk = name.startsWith("--color-text") || luminance(onSurface) < 0.3;
-  const family = semanticPattern.exec(name)?.[0];
-  const familyInk =
-    family === undefined || family === name ? undefined : tokens.get(family);
+  const isInk = /^--color-(text|code)/.test(name) || luminance(onSurface) < 0.3;
+  const family = name.startsWith("--color-hit")
+    ? "--color-accent"
+    : semanticPattern.exec(name)?.[0];
+  const against = (ink: string) =>
+    contrast(over(colourOf(ink), onSurface), onSurface);
+  const measures: readonly Measure[] = isLine
+    ? [{ label: t.onSurface, ratio: contrast(onSurface, surface) }]
+    : isInk
+      ? [
+          { label: t.onSurface, ratio: contrast(onSurface, surface) },
+          { label: t.onDesk, ratio: contrast(over(colour, desk), desk) },
+        ]
+      : [
+          { label: t.withText, ratio: against("--color-text") },
+          ...(family === undefined
+            ? []
+            : [{ label: t.withInk, ratio: against(family) }]),
+        ];
+  const level = grade(Math.min(...measures.map((each) => each.ratio)));
   return (
     <figure className="pv-swatch">
       <div className="pv-swatch__chip" style={{ background: `var(${name})` }}>
@@ -96,77 +129,53 @@ function Swatch({
             style={{
               color: isInk
                 ? "var(--color-surface)"
-                : "var(--color-text-strong)",
+                : `var(${family ?? "--color-text-strong"})`,
             }}
           >
-            文字 Aa
+            Aa
           </span>
         )}
       </div>
       <figcaption>
         <strong>{name.replace("--color-", "")}</strong>
-        <code>{value}</code>
-        <span className="pv-swatch__contrast">
-          {isLine ? (
-            <span className="pv-contrast" data-level="线">
-              与 surface <b>{contrast(onSurface, surface).toFixed(1)}</b>
-            </span>
-          ) : isInk ? (
-            <>
-              <ContrastChip
-                label="surface 上"
-                ratio={contrast(onSurface, surface)}
-              />
-              <ContrastChip
-                label="desk 上"
-                ratio={contrast(over(colour, desk), desk)}
-              />
-            </>
-          ) : (
-            <>
-              <ContrastChip
-                label="text"
-                ratio={contrast(over(text, onSurface), onSurface)}
-              />
-              {familyInk === undefined || family === undefined ? null : (
-                <ContrastChip
-                  label={family.replace("--color-", "")}
-                  ratio={contrast(
-                    over(parseColour(familyInk), onSurface),
-                    onSurface,
-                  )}
-                />
-              )}
-            </>
+        <span className="pv-swatch__value">
+          <code>{value}</code>
+          {isLine ? null : (
+            <Badge
+              size="row"
+              tone={
+                level === "AAA" || level === "AA"
+                  ? "success"
+                  : level === "large"
+                    ? "warning"
+                    : "neutral"
+              }
+            >
+              {level === "large" ? t.large : level === "low" ? t.low : level}
+            </Badge>
           )}
         </span>
+        <Tallies
+          aria-label={t.contrast}
+          className="pv-swatch__contrast"
+          items={measures.map(({ label, ratio }) => [label, ratio.toFixed(1)])}
+        />
       </figcaption>
     </figure>
   );
 }
 
-function Colours({ tokens }: { readonly tokens: Tokens }) {
+function Colours({ tokens }: TokensProps) {
+  const t = useTexts(tokenTexts);
   const rest = new Map(withPrefix(tokens, "--color-"));
   return (
-    <section className="pv-tokens__section">
-      <h2>颜色</h2>
-      <p>
-        墨与金：强调色是深褐色的墨，用于主要按钮、选中和链接；金色只作浅底（accent-tint、accent-line），从不当文字或实底。强调、危险、警告、成功与
-        AI 走同一把明度梯子：深色作文字与实底，tint 与 fill 作浅底，line
-        作描边，所以任何一档换一个角色，对比度都不变。
-      </p>
-      <p>
-        深色给出它作为文字时在 surface 与 desk 上的对比度；浅色给出 text
-        与同族深色写在它上面时的对比度；线条只给出它与 surface 的对比度。4.5
-        以上为 AA，7 以上为 AAA。
-      </p>
-      {colourFamilies.map(([title, pattern]) => {
+    <DemoSection title={t.colours} note={t.coloursNote}>
+      {families.map(([family, pattern]) => {
         const members = [...rest].filter(([name]) => pattern.test(name));
         for (const [name] of members) rest.delete(name);
-        if (members.length === 0) return null;
         return (
-          <div key={title} className="pv-tokens__family">
-            <h3>{title}</h3>
+          <div key={family} className="pv-tokens__family">
+            <h4>{t[family]}</h4>
             <div className="pv-swatches">
               {members.map(([name, value]) => (
                 <Swatch key={name} name={name} value={value} tokens={tokens} />
@@ -175,135 +184,274 @@ function Colours({ tokens }: { readonly tokens: Tokens }) {
           </div>
         );
       })}
-    </section>
+    </DemoSection>
   );
 }
 
-function Type({ tokens }: { readonly tokens: Tokens }) {
+const typeSamples: Readonly<
+  Record<
+    UiLanguage,
+    { readonly font: string; readonly words: ReactNode; readonly text: string }
+  >
+> = {
+  ja: {
+    font: "--font-body",
+    words: (
+      <>
+        会議の<b>要点</b>
+      </>
+    ),
+    text: "打ち合わせで決まったことを、その場で短くまとめます。あとから読み返しても、誰が何をいつまでに進めるのかがすぐにわかります。",
+  },
+  zh: {
+    font: "--font-body-zh",
+    words: (
+      <>
+        会议<b>要点</b>
+      </>
+    ),
+    text: "会上定下的事，当场就写成简短的记录。日后再看，谁在什么时候之前完成什么，一眼就能明白。",
+  },
+  ko: {
+    font: "--font-body-ko",
+    words: (
+      <>
+        회의 <b>요점</b>
+      </>
+    ),
+    text: "회의에서 정한 내용을 그 자리에서 짧게 정리합니다. 나중에 다시 읽어도 누가 무엇을 언제까지 하는지 바로 알 수 있습니다.",
+  },
+  en: {
+    font: "--font-body",
+    words: (
+      <>
+        Meeting <b>notes</b>
+      </>
+    ),
+    text: "Whatever the meeting settles is written down on the spot, in a few words. Read it again later and you still see who does what, and by when.",
+  },
+};
+
+const firstFont = (list = "") => list.split(",")[0]?.replaceAll('"', "") ?? "";
+
+function Type({ tokens }: TokensProps) {
+  const t = useTexts(tokenTexts);
   return (
-    <section className="pv-tokens__section">
-      <h2>字号</h2>
-      <p>
-        <code>{tokens.get("--font-body")}</code>，字重 400、500、700。
-      </p>
-      <div className="pv-type">
-        {withPrefix(tokens, "--text-").map(([name, value]) => (
-          <div key={name} className="pv-type__row">
-            <code>{name}</code>
-            <span className="pv-type__size">{value}</span>
-            <span style={{ fontSize: `var(${name})` }}>
-              会議の要点をまとめました
-              <b> 決定事項 3 件</b>
-            </span>
-          </div>
+    <DemoSection title={t.type} note={t.typeNote}>
+      <Table fixed className="pv-type">
+        <colgroup>
+          <col style={{ width: 136 }} />
+        </colgroup>
+        <TableHeader>
+          <TableRow>
+            <TableHead>{t.size}</TableHead>
+            {uiLanguages.map(([language, name]) => (
+              <TableHead key={language}>
+                <span lang={language}>{name}</span>
+                <span className="pv-type__font">
+                  {firstFont(tokens.get(typeSamples[language].font))}
+                </span>
+              </TableHead>
+            ))}
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {withPrefix(tokens, "--text-").map(([name, value]) => (
+            <TableRow key={name}>
+              <TableHead scope="row">
+                <span className="pv-token">
+                  <Code>{name.replace("--", "")}</Code>
+                  <span className="pv-token__value">{value}</span>
+                </span>
+              </TableHead>
+              {uiLanguages.map(([language]) => (
+                <TableCell
+                  key={language}
+                  lang={language}
+                  style={{ fontSize: `var(${name})` }}
+                >
+                  {typeSamples[language].words}
+                </TableCell>
+              ))}
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+      <div className="pv-type__texts">
+        {uiLanguages.map(([language]) => (
+          <p key={language} lang={language}>
+            {typeSamples[language].text}
+          </p>
         ))}
       </div>
-    </section>
+    </DemoSection>
   );
 }
 
-function Spacing({ tokens }: { readonly tokens: Tokens }) {
+function Space({ tokens }: TokensProps) {
+  const t = useTexts(tokenTexts);
   return (
-    <section className="pv-tokens__section">
-      <h2>间距</h2>
-      <p>每一级相差 2px，--space-6 即 12px。</p>
-      <div className="pv-spacing">
+    <DemoSection title={t.space} note={t.spaceNote}>
+      <div className="pv-spaces">
         {withPrefix(tokens, "--space-").map(([name, value]) => (
-          <div key={name} className="pv-spacing__row">
-            <code>{name}</code>
-            <span className="pv-type__size">{value}</span>
+          <div key={name} className="pv-token">
+            <Code>{name.replace("--", "")}</Code>
+            <span className="pv-token__value">{value}</span>
             <i style={{ width: `var(${name})` }} />
           </div>
         ))}
       </div>
-    </section>
+    </DemoSection>
   );
 }
 
-const radiusNotes: Readonly<Record<string, string>> = {
-  "--radius-tag": "24px 以下的按钮、标签",
-  "--radius-tool": "32–36px 的按钮",
-  "--radius-control": "包住按钮的容器、输入框",
-  "--radius-section": "分区",
-  "--radius-card": "卡片",
-  "--radius-dialog": "对话框",
-  "--radius-sheet": "抽屉",
-};
+const radii = [
+  "tag",
+  "tool",
+  "control",
+  "section",
+  "card",
+  "dialog",
+  "sheet",
+] as const;
 
-function Corners({ tokens }: { readonly tokens: Tokens }) {
-  const extent = tokens.get("--squircle-extent") ?? "1";
+function Nested() {
   return (
-    <section className="pv-tokens__section">
-      <h2>圆角</h2>
-      <p>
-        所有圆角都是超椭圆：<code>corner-shape: squircle</code>，半径乘以{" "}
-        <code>--squircle-extent</code>（{extent}）。绝不使用胶囊形。
-      </p>
-      <div className="pv-corners">
-        {Object.entries(radiusNotes).map(([name, note]) => (
-          <figure key={name} className="pv-corner">
-            <div
-              style={{
-                borderRadius: `calc(var(${name}) * var(--squircle-extent))`,
-              }}
-            />
-            <figcaption>
-              <code>{name}</code>
-              <span>
-                {tokens.get(name)} · {note}
-              </span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-      <h3>平行规则</h3>
-      <p>
-        容器与按钮相距 4px 时，外圆角 = 内圆角 + 间距（10 + 4 =
-        14），两条边才会一路平行。下图放大 4 倍。
-      </p>
-      <div className="pv-parallel">
-        <figure>
-          <div className="pv-parallel__outer">
-            <div className="pv-parallel__inner" />
-            <span className="pv-parallel__gap" aria-hidden />
-          </div>
-          <figcaption>
-            <b>平行</b>外 14 · 内 10 · 间距 4
-          </figcaption>
-        </figure>
-        <figure data-wrong>
-          <div className="pv-parallel__outer">
-            <div className="pv-parallel__inner" />
-            <span className="pv-parallel__gap" aria-hidden />
-          </div>
-          <figcaption>
-            <b>不平行</b>内外同为 10，转角处间距变宽
-          </figcaption>
-        </figure>
-      </div>
-    </section>
+    <div className="pv-parallel">
+      <div className="pv-parallel__inner" />
+    </div>
   );
 }
 
-function Shadows({ tokens }: { readonly tokens: Tokens }) {
+function Corners({ tokens }: TokensProps) {
+  const t = useTexts(tokenTexts);
   return (
-    <section className="pv-tokens__section">
-      <h2>阴影</h2>
+    <>
+      <DemoSection title={t.corners} note={t.cornersNote}>
+        <div className="pv-corners">
+          {radii.map((radius) => (
+            <figure key={radius} className="pv-corner">
+              <div
+                style={{
+                  borderRadius: `calc(var(--radius-${radius}) * var(--squircle-extent))`,
+                }}
+              />
+              <figcaption>
+                <span className="pv-token">
+                  <Code>{`radius-${radius}`}</Code>
+                  <span className="pv-token__value">
+                    {tokens.get(`--radius-${radius}`)}
+                  </span>
+                </span>
+                <span>{t[radius]}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </DemoSection>
+      <DemoSection title={t.parallel} note={t.parallelNote}>
+        <DemoCompare>
+          <DemoDo note={t.parallelDo}>
+            <Nested />
+          </DemoDo>
+          <DemoDont note={t.parallelDont}>
+            <Nested />
+          </DemoDont>
+        </DemoCompare>
+      </DemoSection>
+    </>
+  );
+}
+
+type Around =
+  "field" | "chips" | "chip" | "segments" | "toolbar" | "row" | "switchThumb";
+
+const nestedSizes: readonly (readonly [
+  around: Around,
+  size: string | undefined,
+  height: number,
+  inset: number,
+  inner: number,
+  icon?: number,
+])[] = [
+  ["field", "large", 40, 6, 28, 16],
+  ["field", "regular", 36, 5, 26, 16],
+  ["field", "small", 32, 4, 24, 14],
+  ["field", "compact", 28, 4, 20, 12],
+  ["chips", undefined, 40, 6, 28],
+  ["chip", undefined, 28, 4, 20, 12],
+  ["segments", "large", 40, 4, 32, 16],
+  ["segments", "regular", 36, 4, 28, 16],
+  ["segments", "compact", 32, 4, 24, 14],
+  ["toolbar", undefined, 40, 4, 32, 16],
+  ["row", "regular", 56, 14, 28, 16],
+  ["row", "compact", 40, 6, 28, 16],
+  ["switchThumb", "regular", 24, 2, 20],
+  ["switchThumb", "small", 20, 2, 16],
+];
+
+function NestedSizes() {
+  const t = useTexts(tokenTexts);
+  return (
+    <DemoSection
+      title={t.nested}
+      props={["control-inset", "control-gap"]}
+      note={t.nestedNote}
+    >
+      <Table fixed>
+        <colgroup>
+          <col style={{ width: "40%" }} />
+        </colgroup>
+        <TableHeader>
+          <TableRow>
+            <TableHead>{t.around}</TableHead>
+            <TableHead numeric>{t.height}</TableHead>
+            <TableHead numeric>{t.inset}</TableHead>
+            <TableHead numeric>{t.inner}</TableHead>
+            <TableHead numeric>{t.icon}</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {nestedSizes.map(([around, size, ...measures]) => (
+            <TableRow key={`${around} ${size}`}>
+              <TableHead scope="row">
+                <span className="pv-token">
+                  {t[around]}
+                  {size === undefined ? null : <Code>{size}</Code>}
+                </span>
+              </TableHead>
+              {[0, 1, 2, 3].map((column) => (
+                <TableCell key={column} numeric>
+                  {measures[column]}
+                </TableCell>
+              ))}
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </DemoSection>
+  );
+}
+
+function Shadows({ tokens }: TokensProps) {
+  const t = useTexts(tokenTexts);
+  return (
+    <DemoSection title={t.shadows}>
       <div className="pv-shadows">
         {withPrefix(tokens, "--shadow-").map(([name]) => (
-          <figure key={name}>
+          <figure key={name} className="pv-corner">
             <div style={{ boxShadow: `var(${name})` }} />
             <figcaption>
-              <code>{name}</code>
+              <Code>{name.replace("--", "")}</Code>
             </figcaption>
           </figure>
         ))}
       </div>
-    </section>
+    </DemoSection>
   );
 }
 
-const curveNames = [
+const curves = [
   "--ease",
   "--ease-out",
   "--ease-in",
@@ -321,89 +469,77 @@ function curvePath(value: string): string | undefined {
   return `M0,100 C${x1 * 100},${100 - y1 * 100} ${x2 * 100},${100 - y2 * 100} 100,0`;
 }
 
-function Motion({ tokens }: { readonly tokens: Tokens }) {
-  const durations = [
-    ...withPrefix(tokens, "--duration-"),
-    ["慢放", "1200ms"] as const,
-  ];
+function Motion({ tokens }: TokensProps) {
+  const t = useTexts(tokenTexts);
   const [duration, setDuration] = useState("--duration-screen");
   const [moved, setMoved] = useState(false);
-  const time = durations.find(([name]) => name === duration)?.[1] ?? "240ms";
   return (
-    <section className="pv-tokens__section">
-      <h2>动效</h2>
-      <p>
-        一切变化都有过渡，出现与消失各用自己的曲线。选一个时长，再按播放比较几条曲线。
-      </p>
+    <DemoSection title={t.motion} note={t.motionNote}>
       <div className="pv-motion__controls">
-        <div
-          className="pv-motion__durations"
-          role="radiogroup"
-          aria-label="时长"
-        >
-          {durations.map(([name, value]) => (
-            <button
-              key={name}
-              type="button"
-              role="radio"
-              aria-checked={duration === name}
-              className="pv-motion__duration"
-              onClick={() => setDuration(name)}
-            >
-              <span>{name.replace("--duration-", "")}</span>
-              <b>{value}</b>
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          label={t.duration}
+          options={withPrefix(tokens, "--duration-").map(([name, value]) => ({
+            value: name,
+            label: name.replace("--duration-", ""),
+            count: Number.parseInt(value, 10),
+          }))}
+          value={duration}
+          onValueChange={setDuration}
+        />
         <Button
           tone="primary"
           leading={<Icon icon={Play} size={16} />}
           onClick={() => setMoved((value) => !value)}
         >
-          播放
+          {t.play}
         </Button>
       </div>
       <div className="pv-motion" data-moved={moved || undefined}>
-        {curveNames.map((name) => {
-          const value = tokens.get(name) ?? "";
-          const path = curvePath(value);
-          return (
-            <div key={name} className="pv-motion__row">
-              <svg viewBox="-8 -28 116 156" aria-hidden>
-                <path d="M0,100 L100,0" className="pv-motion__guide" />
-                {path === undefined ? null : <path d={path} />}
-              </svg>
-              <div className="pv-motion__text">
-                <code>{name}</code>
-                <span>{value}</span>
-              </div>
-              <div className="pv-motion__track">
-                <i
-                  style={{
-                    transitionDuration: time,
-                    transitionTimingFunction: `var(${name})`,
-                  }}
-                />
-              </div>
+        {curves.map((name) => (
+          <div key={name} className="pv-motion__row">
+            <svg viewBox="-8 -8 116 116" aria-hidden>
+              <path d="M0,100 L100,0" className="pv-motion__guide" />
+              <path d={curvePath(tokens.get(name) ?? "")} />
+            </svg>
+            <Code>{name.replace("--", "")}</Code>
+            <div className="pv-motion__track">
+              <i
+                style={{
+                  transitionDuration: `var(${duration})`,
+                  transitionTimingFunction: `var(${name})`,
+                }}
+              />
             </div>
-          );
-        })}
+          </div>
+        ))}
       </div>
-    </section>
+    </DemoSection>
   );
 }
 
 export function TokensPage() {
+  const t = useTexts(frameTexts);
   const tokens = useTokens();
-  if (tokens.size === 0) return null;
   return (
-    <div className="pv-tokens">
-      <Colours tokens={tokens} />
-      <Type tokens={tokens} />
-      <Spacing tokens={tokens} />
-      <Corners tokens={tokens} />
-      <Shadows tokens={tokens} />
-      <Motion tokens={tokens} />
-    </div>
+    <ScrollArea
+      className="pv-main"
+      header={
+        <header className="pv-top">
+          <h1 className="pv-top__title">{t.tokens}</h1>
+        </header>
+      }
+    >
+      {tokens.size === 0 ? null : (
+        <article className="pv-page">
+          <Colours tokens={tokens} />
+          <Type tokens={tokens} />
+          <Space tokens={tokens} />
+          <Corners tokens={tokens} />
+          <NestedSizes />
+          <Shadows tokens={tokens} />
+          <Motion tokens={tokens} />
+        </article>
+      )}
+    </ScrollArea>
   );
 }

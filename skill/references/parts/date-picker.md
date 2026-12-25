@@ -22,5 +22,5 @@ Files: `date-picker.tsx`, `date-picker.css`. Comes with: `calendar`, `calendar-d
 ```tsx
 import { DatePicker } from "./date-picker";
 
-<DatePicker label={label} value={value} onChange={setValue} />;
+<DatePicker label={labels[language]} value={value} onChange={setValue} />;
 ```

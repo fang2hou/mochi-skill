@@ -25,7 +25,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ButtonPair } from "./button-pair";
 
 <ButtonPair
-  first={{ label: "一覧へ戻る", icon: ArrowLeft, tone: "ghost" }}
-  second={{ label: "会議を開始", icon: ArrowRight, tone: "primary" }}
+  first={{ label: "Back to the list", icon: ArrowLeft, tone: "ghost" }}
+  second={{ label: "Start meeting", icon: ArrowRight, tone: "primary" }}
 />;
 ```

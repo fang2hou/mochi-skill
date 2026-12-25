@@ -28,14 +28,14 @@ Files: `tabs.tsx`, `tabs.css`. Comes with: `option-list`, `part`, `segmented`, `
 import { Tabs, TabsList, TabsPanel, TabsTab } from "./tabs";
 
 <Tabs defaultValue="list">
-  <TabsList label="表示の切り替え" size="compact">
-    <TabsTab value="list">確認リスト</TabsTab>
-    <TabsTab value="digest">要点</TabsTab>
+  <TabsList label="Switch the view" size="compact">
+    <TabsTab value="list">Checklist</TabsTab>
+    <TabsTab value="digest">Key points</TabsTab>
     <TabsTab value="talk" disabled>
-      文字起こし
+      Transcript
     </TabsTab>
   </TabsList>
-  <TabsPanel value="list">3件の確認事項があります。</TabsPanel>
-  <TabsPanel value="digest">要点は会議のあとに届きます。</TabsPanel>
+  <TabsPanel value="list">There are three things to confirm.</TabsPanel>
+  <TabsPanel value="digest">The key points arrive after the meeting.</TabsPanel>
 </Tabs>;
 ```

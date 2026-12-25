@@ -34,10 +34,84 @@ import {
 } from "../../registry/ui/popover";
 import { PortalHost } from "../../registry/ui/portal-host";
 import { Tooltip } from "../../registry/ui/tooltip";
-import { DemoRow, DemoSection, type DemoMeta } from "../src/demo";
+import {
+  DemoRow,
+  DemoSection,
+  type DemoMeta,
+  defineTexts,
+  useTexts,
+} from "../src/demo";
 import "./portal-host.css";
 
-export const meta: DemoMeta = { title: "另一个窗口", group: "浮层", order: 11 };
+export const meta: DemoMeta = {
+  title: { ja: "別ウィンドウ", zh: "另一个窗口", en: "Portal host" },
+  group: "overlays",
+  order: 11,
+};
+
+const texts = defineTexts({
+  ja: {
+    follows: "ボタンのある文書に開く",
+    followsNote:
+      "下は iframe です。中の重なる部品はすべて、設定なしでその文書の中に描かれます。",
+    pipNote: "ボタンを持たない部品も、小窓の中に開きます。",
+    elapsed: "経過時間",
+    elapsedText: "開始から24分が過ぎました。",
+    end: "会議を終了",
+    endTitle: "会議を終了しますか？",
+    endText: "録音を止めます。",
+    back: "戻る",
+    endIt: "終了する",
+    actions: "操作",
+    write: "メモを書く",
+    later: "あとで確認",
+    inWindow: "この窓の中に出ます",
+    hint: "ヒント",
+    other: "別のドキュメント",
+    openPip: "小窓で開く",
+  },
+  zh: {
+    follows: "跟随触发器所在的文档",
+    followsNote:
+      "下面是一个 iframe，里面的浮层都渲染在它自己的文档里，无需任何设置。",
+    pipNote: "没有触发器的浮层也会出现在小窗里。",
+    elapsed: "已用时间",
+    elapsedText: "开始至今 24 分钟。",
+    end: "结束会议",
+    endTitle: "要结束会议吗？",
+    endText: "将停止录音。",
+    back: "返回",
+    endIt: "结束",
+    actions: "操作",
+    write: "写备忘",
+    later: "稍后确认",
+    inWindow: "显示在这个窗口里",
+    hint: "提示",
+    other: "另一个文档",
+    openPip: "在小窗中打开",
+  },
+  en: {
+    follows: "In the document of its button",
+    followsNote:
+      "Below is an iframe. Everything that opens in it is drawn in its own document, with nothing to set up.",
+    pipNote:
+      "Parts without a button of their own open in the small window too.",
+    elapsed: "Time elapsed",
+    elapsedText: "24 minutes since the start.",
+    end: "End meeting",
+    endTitle: "End the meeting?",
+    endText: "The recording stops.",
+    back: "Back",
+    endIt: "End",
+    actions: "Actions",
+    write: "Write a note",
+    later: "Check later",
+    inWindow: "Shown in this window",
+    hint: "Hint",
+    other: "Another document",
+    openPip: "Open in a small window",
+  },
+});
 
 const pictureInPicture = () =>
   "documentPictureInPicture" in window
@@ -53,31 +127,33 @@ function dress(target: Document) {
 }
 
 function Scene() {
+  const t = useTexts(texts);
+
   return (
     <div className="pv-portal-scene">
       <Popover>
         <PopoverTrigger render={<Button tone="secondary" />}>
-          経過時間
+          {t.elapsed}
         </PopoverTrigger>
         <PopoverContent align="start">
-          <PopoverTitle>経過時間</PopoverTitle>
-          <PopoverDescription>開始から 24 分が過ぎました。</PopoverDescription>
+          <PopoverTitle>{t.elapsed}</PopoverTitle>
+          <PopoverDescription>{t.elapsedText}</PopoverDescription>
         </PopoverContent>
       </Popover>
       <Dialog>
         <DialogTrigger render={<Button tone="danger-soft" />}>
-          会議を終了
+          {t.end}
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>会議を終了しますか？</DialogTitle>
-            <DialogDescription>録音を止めます。</DialogDescription>
+            <DialogTitle>{t.endTitle}</DialogTitle>
+            <DialogDescription>{t.endText}</DialogDescription>
             <DialogCloseButton />
           </DialogHeader>
           <DialogFooter>
-            <DialogClose render={<Button tone="ghost" />}>戻る</DialogClose>
+            <DialogClose render={<Button tone="ghost" />}>{t.back}</DialogClose>
             <DialogClose render={<Button tone="danger" />}>
-              終了する
+              {t.endIt}
             </DialogClose>
           </DialogFooter>
         </DialogContent>
@@ -85,7 +161,7 @@ function Scene() {
       <Menu>
         <MenuTrigger
           render={
-            <IconButton label="操作" tooltip={false}>
+            <IconButton label={t.actions} tooltip={false}>
               <Icon icon={MoreHorizontal} size={20} />
             </IconButton>
           }
@@ -93,22 +169,24 @@ function Scene() {
         <MenuContent>
           <MenuItem>
             <Icon icon={Pencil} />
-            メモを書く
+            {t.write}
           </MenuItem>
           <MenuItem>
             <Icon icon={Archive} />
-            あとで確認
+            {t.later}
           </MenuItem>
         </MenuContent>
       </Menu>
-      <Tooltip label="この窓の中に出ます">
-        <Button tone="ghost">ヒント</Button>
+      <Tooltip label={t.inWindow}>
+        <Button tone="ghost">{t.hint}</Button>
       </Tooltip>
     </div>
   );
 }
 
 function Frame({ children }: { readonly children: ReactNode }) {
+  const t = useTexts(texts);
+
   const [frame, setFrame] = useState<HTMLIFrameElement | null>(null);
   const [body, setBody] = useState<HTMLElement>();
   useEffect(() => {
@@ -118,13 +196,15 @@ function Frame({ children }: { readonly children: ReactNode }) {
     setBody(inner.body);
   }, [frame]);
   return (
-    <iframe ref={setFrame} className="pv-portal-frame" title="別のドキュメント">
+    <iframe ref={setFrame} className="pv-portal-frame" title={t.other}>
       {body && createPortal(children, body)}
     </iframe>
   );
 }
 
 function Pip() {
+  const t = useTexts(texts);
+
   const [body, setBody] = useState<HTMLElement>();
   const api = pictureInPicture();
   const open = async () => {
@@ -142,7 +222,7 @@ function Pip() {
         disabled={api === undefined || body !== undefined}
         onClick={() => void open()}
       >
-        小窓で開く
+        {t.openPip}
       </Button>
       {body &&
         createPortal(
@@ -156,12 +236,11 @@ function Pip() {
 }
 
 export default function PortalHostDemo() {
+  const t = useTexts(texts);
+
   return (
     <>
-      <DemoSection
-        title="跟随触发器所在的文档"
-        note="下面是一个 iframe：里面的气泡、对话框、菜单、提示都渲染在它自己的文档里，无需任何设置"
-      >
+      <DemoSection title={t.follows} note={t.followsNote}>
         <DemoRow>
           <Frame>
             <Scene />
@@ -170,7 +249,8 @@ export default function PortalHostDemo() {
       </DemoSection>
       <DemoSection
         title="Document Picture-in-Picture"
-        note="PortalHost：把整棵树指向小窗的 body，没有触发器的浮层（受控对话框、轻提示）也会出现在那里"
+        props={["PortalHost"]}
+        note={t.pipNote}
       >
         <DemoRow>
           <Pip />

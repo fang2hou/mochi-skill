@@ -4,10 +4,55 @@ import {
   type MeterTone,
   MeterValue,
 } from "../../registry/ui/meter";
-import { type DemoMeta, DemoRow, DemoSection } from "../src/demo";
+import {
+  type DemoMeta,
+  DemoRow,
+  DemoSection,
+  defineTexts,
+  useTexts,
+} from "../src/demo";
 import "./meter.css";
 
-export const meta: DemoMeta = { title: "用量条", group: "展示", order: 6 };
+export const meta: DemoMeta = {
+  title: { ja: "メーター", zh: "用量条", en: "Meter" },
+  group: "display",
+  order: 6,
+};
+
+const texts = defineTexts({
+  ja: {
+    tones: "色調",
+    tonesNote:
+      "量がどれだけを占めるかを示します。進み具合には進捗バーを使います。",
+    usage: "使用量",
+    scene: "保存容量",
+    sceneNote: "それぞれ 50 GB まで使えます。",
+    audio: "録音データ",
+    attached: "添付ファイル",
+    exported: "書き出し",
+  },
+  zh: {
+    tones: "色调",
+    tonesNote: "表示一个量占了多少。表示进展请用进度条。",
+    usage: "用量",
+    scene: "存储空间",
+    sceneNote: "每一类最多可用 50 GB。",
+    audio: "录音",
+    attached: "附件",
+    exported: "导出文件",
+  },
+  en: {
+    tones: "Tones",
+    tonesNote:
+      "Shows how much of something is taken. For progress, use the progress bar.",
+    usage: "Usage",
+    scene: "Storage",
+    sceneNote: "Each kind can take up to 50 GB.",
+    audio: "Recordings",
+    attached: "Attachments",
+    exported: "Exports",
+  },
+});
 
 const tones: readonly MeterTone[] = [
   "accent",
@@ -17,30 +62,30 @@ const tones: readonly MeterTone[] = [
   "danger",
 ];
 
-const storage: readonly (readonly [string, number, MeterTone])[] = [
-  ["録音データ", 18.4, "accent"],
-  ["添付ファイル", 41.2, "warning"],
-  ["書き出し", 2.6, "success"],
-];
-
 export default function MeterDemo() {
+  const t = useTexts(texts);
+  const storage: readonly (readonly [string, number, MeterTone])[] = [
+    [t.audio, 18.4, "accent"],
+    [t.attached, 41.2, "warning"],
+    [t.exported, 2.6, "success"],
+  ];
   return (
     <>
-      <DemoSection title="色调" note="表示一个量占多少，不表示进展">
+      <DemoSection title={t.tones} props={["tone"]} note={t.tonesNote}>
         {tones.map((tone, index) => (
-          <DemoRow key={tone} label={tone}>
+          <DemoRow key={tone} name={tone}>
             <div className="pv-meter-width">
-              <Meter value={20 + index * 16} tone={tone} label="使用量" />
+              <Meter value={20 + index * 16} tone={tone} label={t.usage} />
             </div>
           </DemoRow>
         ))}
       </DemoSection>
-      <DemoSection title="场景" note="存储空间">
+      <DemoSection title={t.scene} note={t.sceneNote}>
         <div className="pv-meter-scene">
           {storage.map(([name, used, tone]) => (
             <Meter key={name} value={used} max={50} tone={tone}>
               <MeterLabel>{name}</MeterLabel>
-              <MeterValue>{() => `${used.toFixed(1)} / 50.0 GB`}</MeterValue>
+              <MeterValue>{() => `${used.toFixed(1)} GB`}</MeterValue>
             </Meter>
           ))}
         </div>

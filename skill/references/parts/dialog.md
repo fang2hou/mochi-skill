@@ -52,25 +52,25 @@ import { Icon } from "./icon";
 
 <Dialog>
   <DialogTrigger render={<Button tone="secondary" />}>
-    議事録を共有
+    Share the minutes
   </DialogTrigger>
   <DialogContent>
     <DialogHeader>
       <DialogIcon>
         <Icon icon={Share2} size={20} />
       </DialogIcon>
-      <DialogTitle>議事録を共有しますか？</DialogTitle>
+      <DialogTitle>Share the minutes?</DialogTitle>
       <DialogDescription>
-        参加者の全員に、決定事項と宿題をまとめたメールを送ります。
+        Everyone who attended gets an email with the decisions and follow-ups.
       </DialogDescription>
       <DialogCloseButton />
     </DialogHeader>
     <DialogFooter>
-      <DialogClose render={<Button tone="ghost" />}>キャンセル</DialogClose>
+      <DialogClose render={<Button tone="ghost" />}>Cancel</DialogClose>
       <DialogClose
         render={<Button tone="primary" leading={<Icon icon={Share2} />} />}
       >
-        共有する
+        Share
       </DialogClose>
     </DialogFooter>
   </DialogContent>

@@ -4,10 +4,75 @@ import {
   type AvatarSize,
   type AvatarTone,
 } from "../../registry/ui/avatar";
-import { type DemoMeta, DemoRow, DemoSection } from "../src/demo";
+import {
+  type DemoMeta,
+  DemoRow,
+  DemoSection,
+  defineTexts,
+  useTexts,
+} from "../src/demo";
 import "./avatar.css";
 
-export const meta: DemoMeta = { title: "头像", group: "展示", order: 4 };
+export const meta: DemoMeta = {
+  title: { ja: "アバター", zh: "头像", en: "Avatar" },
+  group: "display",
+  order: 4,
+};
+
+const texts = defineTexts({
+  ja: {
+    sizes: "サイズ",
+    sizesNote: "角の丸みは高さに合わせて変わり、同じ高さのボタンとそろいます。",
+    tonesImage: "色調と画像",
+    tonesNote: "画像を読み込めないときは、名前の頭文字が残ります。",
+    failed: "読み込めない画像",
+    scene: "会議の参加者",
+    sceneNote: "並べるときは少し間を空け、重ねません。",
+    review: "月次レビュー",
+    six: "参加者 6名",
+    guests: "参加者",
+    others: "ほか3名",
+    sato: "佐藤 美咲",
+    takahashi: "高橋 健",
+    nakamura: "中村 葵",
+    watanabe: "渡辺 翔",
+  },
+  zh: {
+    sizes: "尺寸",
+    sizesNote: "圆角随高度变化，与同高的按钮一致。",
+    tonesImage: "色调与图片",
+    tonesNote: "图片加载失败时，留下姓名的首字。",
+    failed: "加载失败",
+    scene: "会议参会人",
+    sceneNote: "并排时留一点间隙，互不重叠。",
+    review: "月度回顾",
+    six: "6 人参加",
+    guests: "参会人",
+    others: "另外 3 人",
+    sato: "林 晓雯",
+    takahashi: "陈 宇",
+    nakamura: "王 思远",
+    watanabe: "吴 磊",
+  },
+  en: {
+    sizes: "Sizes",
+    sizesNote:
+      "The corner follows the height, as on a button of the same size.",
+    tonesImage: "Tone and image",
+    tonesNote: "If the image does not load, the initial remains.",
+    failed: "Image that fails",
+    scene: "Guests of a meeting",
+    sceneNote: "Side by side they keep a small gap and never overlap.",
+    review: "Monthly review",
+    six: "6 guests",
+    guests: "Guests",
+    others: "3 more",
+    sato: "Maya Reed",
+    takahashi: "Owen Clarke",
+    nakamura: "Ines Duarte",
+    watanabe: "Sam Weber",
+  },
+});
 
 const sizes: readonly (readonly [AvatarSize, string])[] = [
   ["large", "48"],
@@ -29,38 +94,39 @@ const portrait = `data:image/svg+xml,${encodeURIComponent(
 )}`;
 
 export default function AvatarDemo() {
+  const t = useTexts(texts);
   return (
     <>
-      <DemoSection title="尺寸" note="圆角随高度变化，与同高的按钮一致">
+      <DemoSection title={t.sizes} note={t.sizesNote}>
         {sizes.map(([size, height]) => (
-          <DemoRow key={size} label={`${size} · ${height}`}>
-            <Avatar size={size} name="佐藤 美咲" />
+          <DemoRow key={size} name={size} measure={`${height}px`}>
+            <Avatar size={size} name={t.sato} />
             <Avatar size={size} name="Emma Clark" tone="accent" />
-            <Avatar size={size} name="高橋 健" src={portrait} />
+            <Avatar size={size} name={t.takahashi} src={portrait} />
           </DemoRow>
         ))}
       </DemoSection>
-      <DemoSection title="色调与图片" note="图片加载失败时留下姓名首字">
-        <DemoRow label="tone">
+      <DemoSection title={t.tonesImage} note={t.tonesNote}>
+        <DemoRow name="tone">
           {tones.map((tone) => (
-            <Avatar key={tone} tone={tone} name="中村 葵" />
+            <Avatar key={tone} tone={tone} name={t.nakamura} />
           ))}
         </DemoRow>
-        <DemoRow label="加载失败">
-          <Avatar name="渡辺 翔" src="data:image/png;base64,AAAA" />
+        <DemoRow label={t.failed}>
+          <Avatar name={t.watanabe} src="data:image/png;base64,AAAA" />
         </DemoRow>
       </DemoSection>
-      <DemoSection title="场景" note="并排时留一点间隙，彼此不相接">
+      <DemoSection title={t.scene} note={t.sceneNote}>
         <div className="pv-avatar-scene">
           <span>
-            <strong>月次レビュー</strong>
-            <span className="pv-avatar-note">参加者 6名</span>
+            <strong>{t.review}</strong>
+            <span className="pv-avatar-note">{t.six}</span>
           </span>
-          <AvatarGroup aria-label="参加者">
-            <Avatar size="compact" name="佐藤 美咲" tone="accent" />
-            <Avatar size="compact" name="高橋 健" src={portrait} />
-            <Avatar size="compact" name="中村 葵" tone="success" />
-            <Avatar size="compact" aria-label="ほか3名" role="img">
+          <AvatarGroup aria-label={t.guests}>
+            <Avatar size="compact" name={t.sato} tone="accent" />
+            <Avatar size="compact" name={t.takahashi} src={portrait} />
+            <Avatar size="compact" name={t.nakamura} tone="success" />
+            <Avatar size="compact" aria-label={t.others} role="img">
               +3
             </Avatar>
           </AvatarGroup>

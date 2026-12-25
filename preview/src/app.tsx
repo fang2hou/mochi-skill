@@ -1,11 +1,29 @@
-import { LayoutGrid, Palette, Search, type LucideIcon } from "lucide-react";
-import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { Blocks, Gauge, Palette, type LucideIcon } from "lucide-react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { brand } from "../../tooling/brand";
 import { Icon } from "../../registry/ui/icon";
 import { ScrollArea } from "../../registry/ui/scroll-area";
-import { CopyCommand } from "./copy-command";
-import { DemoBoundary } from "./demo-boundary";
-import { demos, groups, itemCount, type Demo } from "./demos";
-import { Overview } from "./overview";
+import { SearchField } from "../../registry/ui/search-field";
+import { SegmentedControl } from "../../registry/ui/segmented-control";
+import { demos, findDemos, groupNames, groups, type Demo } from "./demos";
+import {
+  languageNames,
+  languages,
+  setLanguage,
+  useLanguage,
+  useTexts,
+} from "./language";
+import { Mark } from "./mark";
+import { OpeningPage } from "./opening-page";
+import { PartPage, type PartView } from "./part-page";
+import { setSpeed, useSpeed } from "./speed";
+import { frameTexts } from "./texts";
 import { TokensPage } from "./tokens-page";
 
 const routeOf = () => decodeURIComponent(location.hash.replace(/^#\/?/, ""));
@@ -20,11 +38,6 @@ function useRoute() {
   return route;
 }
 
-const matches = (demo: Demo, needle: string) =>
-  demo.name.includes(needle) ||
-  demo.title.toLowerCase().includes(needle) ||
-  demo.group.includes(needle);
-
 interface NavLinkProps {
   readonly href: string;
   readonly current: boolean;
@@ -36,7 +49,7 @@ interface NavLinkProps {
 function NavLink({ href, current, icon, name, children }: NavLinkProps) {
   return (
     <a
-      className="pv-nav__item"
+      className="pv-nav__item ui-hover-fade"
       href={href}
       aria-current={current ? "page" : undefined}
     >
@@ -47,215 +60,184 @@ function NavLink({ href, current, icon, name, children }: NavLinkProps) {
   );
 }
 
-interface TopBarProps {
-  readonly title: string;
-  readonly note: string;
-  readonly name?: string;
-  readonly item: string;
+// The ground of the current page slides along the list; it lies under every group, so it can cross from one to another.
+function useNavThumb(route: string, shown: readonly Demo[]) {
+  const thumb = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const ground = thumb.current;
+    const list = ground?.parentElement;
+    if (ground === null || list === null || list === undefined) return;
+    const item = list.querySelector<HTMLElement>("[aria-current]");
+    const wasHidden = ground.hidden;
+    ground.hidden = item === null;
+    if (item === null) return;
+    ground.style.transitionDuration = wasHidden ? "0s" : "";
+    ground.style.height = `${item.offsetHeight}px`;
+    ground.style.translate = `0 ${item.offsetTop}px`;
+    item.scrollIntoView({ block: "nearest" });
+  }, [route, shown]);
+  return thumb;
 }
 
-function TopBar({ title, note, name, item }: TopBarProps) {
-  return (
-    <header className="pv-top">
-      <div className="pv-top__text">
-        <h1 className="pv-top__title">{title}</h1>
-        {name === undefined ? null : (
-          <code className="pv-top__name">{name}</code>
-        )}
-        <span className="pv-top__note">{note}</span>
-      </div>
-      <CopyCommand item={item} />
-    </header>
-  );
+interface NavigationProps {
+  readonly route: string;
+  readonly current: Demo | undefined;
 }
 
-function DemoFacts({ demo }: { readonly demo: Demo }) {
-  const item = demo.item;
-  if (item === undefined) return null;
-  const others = item.items.filter((each) => each !== "theme");
-  return (
-    <dl className="pv-facts">
-      <div>
-        <dt>文件</dt>
-        <dd>
-          {item.files.map((file) => (
-            <code key={file}>{file}</code>
-          ))}
-        </dd>
-      </div>
-      {item.packages.length === 0 ? null : (
-        <div>
-          <dt>npm 依赖</dt>
-          <dd>
-            {item.packages.map((each) => (
-              <code key={each}>{each}</code>
-            ))}
-          </dd>
-        </div>
-      )}
-      {others.length === 0 ? null : (
-        <div>
-          <dt>一并安装</dt>
-          <dd>
-            {others.map((each) =>
-              demos.some((other) => other.name === each) ? (
-                <a key={each} href={`#/${each}`}>
-                  <code>{each}</code>
-                </a>
-              ) : (
-                <code key={each}>{each}</code>
-              ),
-            )}
-          </dd>
-        </div>
-      )}
-    </dl>
-  );
-}
-
-export function App() {
-  const route = useRoute();
-  const [filter, setFilter] = useState("");
-  const filterField = useRef<HTMLInputElement>(null);
-  const needle = filter.trim().toLowerCase();
-  const shown = demos.filter((demo) => matches(demo, needle));
-  const current = demos.find((demo) => demo.name === route);
-  const onTokens = route === "tokens";
+function Navigation({ route, current }: NavigationProps) {
+  const t = useTexts(frameTexts);
+  const language = useLanguage();
+  const [word, setWord] = useState("");
+  const field = useRef<HTMLDivElement>(null);
+  const shown = findDemos(word);
+  const searching = word.trim() !== "";
+  const thumb = useNavThumb(route, shown);
 
   useEffect(() => {
-    const focusFilter = (event: KeyboardEvent) => {
+    const focusField = (event: KeyboardEvent) => {
       const typing =
         event.target instanceof HTMLElement &&
         event.target.closest("input, textarea, select, [contenteditable]") !==
           null;
       if (event.key !== "/" || typing || event.isComposing) return;
       event.preventDefault();
-      filterField.current?.focus();
+      field.current?.querySelector("input")?.focus();
     };
-    addEventListener("keydown", focusFilter);
-    return () => removeEventListener("keydown", focusFilter);
+    addEventListener("keydown", focusField);
+    return () => removeEventListener("keydown", focusField);
   }, []);
 
+  const linkTo = (demo: Demo) => (
+    <NavLink
+      key={demo.name}
+      href={`#/${demo.name}`}
+      current={demo === current}
+      name={demo.name}
+    >
+      {demo.title[language]}
+    </NavLink>
+  );
+
   return (
-    <div className="pv-frame">
-      <nav className="pv-nav" aria-label="组件导航">
-        <a className="pv-brand" href="#/">
-          <span className="pv-brand__mark" aria-hidden />
-          <span className="pv-brand__name">ui-kit</span>
-          <span className="pv-brand__count">{demos.length} 个组件</span>
-        </a>
-        <label className="pv-filter">
-          <Icon icon={Search} size={16} />
-          <input
-            ref={filterField}
-            type="text"
-            placeholder="筛选组件"
-            aria-label="筛选组件"
-            value={filter}
-            onChange={(event) => setFilter(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.nativeEvent.isComposing) return;
-              if (event.key === "Escape") setFilter("");
-              const first = shown[0];
-              if (event.key === "Enter" && first !== undefined)
-                location.hash = `#/${first.name}`;
-            }}
-          />
-          <kbd aria-hidden>/</kbd>
-        </label>
-        <ScrollArea className="pv-nav__scroll">
-          <div className="pv-nav__list">
+    <nav className="pv-nav" aria-label={t.navigation}>
+      <div ref={field} className="pv-nav__search">
+        <SearchField
+          size="regular"
+          label={t.search}
+          value={word}
+          onValueChange={setWord}
+          onKeyDown={(event) => {
+            const [first] = shown;
+            if (
+              event.key === "Enter" &&
+              !event.nativeEvent.isComposing &&
+              first !== undefined
+            )
+              location.hash = `#/${first.name}`;
+          }}
+        />
+      </div>
+      <ScrollArea className="pv-nav__scroll">
+        <div className="pv-nav__list">
+          <span ref={thumb} className="pv-nav__thumb" aria-hidden hidden />
+          {searching ? (
             <div className="pv-nav__group">
-              <NavLink
-                href="#/"
-                icon={LayoutGrid}
-                current={current === undefined && !onTokens}
-              >
-                总览
-              </NavLink>
-              <NavLink href="#/tokens" icon={Palette} current={onTokens}>
-                设计令牌
-              </NavLink>
+              {shown.map(linkTo)}
+              {shown.length === 0 ? (
+                <p className="pv-nav__none">{t.nothingFound(word.trim())}</p>
+              ) : null}
             </div>
-            {groups.map((group) => {
-              const members = shown.filter((demo) => demo.group === group);
-              if (members.length === 0) return null;
-              return (
+          ) : (
+            <>
+              <div className="pv-nav__group">
+                <NavLink
+                  href="#/"
+                  icon={Blocks}
+                  current={current === undefined && route !== "tokens"}
+                >
+                  {t.overview}
+                </NavLink>
+                <NavLink
+                  href="#/tokens"
+                  icon={Palette}
+                  current={route === "tokens"}
+                >
+                  {t.tokens}
+                </NavLink>
+              </div>
+              {groups.map((group) => (
                 <section key={group} className="pv-nav__group">
                   <h2 className="pv-nav__heading">
-                    {group}
-                    <span>{members.length}</span>
+                    {groupNames[language][group]}
                   </h2>
-                  {members.map((demo) => (
-                    <NavLink
-                      key={demo.name}
-                      href={`#/${demo.name}`}
-                      current={demo === current}
-                      name={demo.name}
-                    >
-                      {demo.title}
-                    </NavLink>
-                  ))}
+                  {shown.filter((demo) => demo.group === group).map(linkTo)}
                 </section>
-              );
-            })}
-            {shown.length === 0 ? (
-              <p className="pv-nav__none">没有匹配“{filter.trim()}”的组件</p>
-            ) : null}
-          </div>
-        </ScrollArea>
-      </nav>
-      {current !== undefined ? (
-        <ScrollArea
-          key={current.name}
-          className="pv-main"
-          header={
-            <TopBar
-              title={current.title}
-              name={current.name}
-              note={current.group}
-              item={current.name}
-            />
-          }
-        >
-          <article className="pv-page">
-            <DemoFacts demo={current} />
-            <DemoBoundary name={current.name}>
-              <Suspense fallback={null}>
-                <current.Component />
-              </Suspense>
-            </DemoBoundary>
-          </article>
-        </ScrollArea>
-      ) : onTokens ? (
-        <ScrollArea
-          key="tokens"
-          className="pv-main"
-          header={
-            <TopBar
-              title="设计令牌"
-              note="颜色、字号、间距、圆角与动效，全部来自 tokens.css"
-              item="theme"
-            />
-          }
-        >
+              ))}
+            </>
+          )}
+        </div>
+      </ScrollArea>
+    </nav>
+  );
+}
+
+function Head() {
+  const t = useTexts(frameTexts);
+  const language = useLanguage();
+  const speed = useSpeed();
+  return (
+    <header className="pv-head">
+      <a className="pv-brand" href="#/">
+        <Mark size={28} />
+        <span>{brand.name}</span>
+      </a>
+      <div className="pv-head__tools">
+        <div className="pv-head__speed" title={t.speed}>
+          <Icon icon={Gauge} size={16} />
+          <SegmentedControl
+            label={t.speed}
+            size="compact"
+            options={[
+              { value: "1", label: "1x" },
+              { value: "0.25", label: "0.25x" },
+            ]}
+            value={speed}
+            onValueChange={setSpeed}
+          />
+        </div>
+        <SegmentedControl
+          label={t.language}
+          size="compact"
+          options={languages.map((each) => ({
+            value: each,
+            label: languageNames[each],
+          }))}
+          value={language}
+          onValueChange={setLanguage}
+        />
+      </div>
+    </header>
+  );
+}
+
+export function App() {
+  const route = useRoute();
+  const [name, view] = route.split("/");
+  const current = demos.find((demo) => demo.name === name);
+  const partView: PartView = view === "props" ? "props" : "samples";
+  return (
+    <div className="pv-frame">
+      <Head />
+      <Navigation route={name ?? ""} current={current} />
+      <main className="pv-sheet">
+        {current !== undefined ? (
+          <PartPage key={current.name} demo={current} view={partView} />
+        ) : name === "tokens" ? (
           <TokensPage />
-        </ScrollArea>
-      ) : (
-        <ScrollArea
-          key="overview"
-          className="pv-main"
-          header={
-            <TopBar
-              title="总览"
-              note={`${demos.length} 个组件，${itemCount} 个可安装条目`}
-              item="all"
-            />
-          }
-        >
-          <Overview demos={shown} />
-        </ScrollArea>
-      )}
+        ) : (
+          <OpeningPage />
+        )}
+      </main>
     </div>
   );
 }

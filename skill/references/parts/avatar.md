@@ -25,5 +25,5 @@ Files: `avatar.tsx`, `avatar.css`. Comes with: `avatar-initials`, `part`. npm: `
 ```tsx
 import { Avatar } from "./avatar";
 
-<Avatar name="渡辺 翔" src="data:image/png;base64,AAAA" />;
+<Avatar name="Sam Weber" src="data:image/png;base64,AAAA" />;
 ```

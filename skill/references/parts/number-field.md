@@ -27,7 +27,7 @@ Files: `number-field.tsx`, `number-field.css`. Comes with: `field-box`, `icon`, 
 import { NumberField } from "./number-field";
 
 <NumberField
-  label="割合"
+  label="Percent"
   defaultValue={0.35}
   min={0}
   max={1}

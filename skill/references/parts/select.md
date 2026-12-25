@@ -45,7 +45,7 @@ import {
 } from "./select";
 
 <Select items={views} defaultValue="month">
-  <SelectTrigger size={size} aria-label="表示する期間">
+  <SelectTrigger size={size} aria-label="Period shown">
     <SelectValue />
   </SelectTrigger>
   <SelectContent>

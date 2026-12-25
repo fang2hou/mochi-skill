@@ -25,5 +25,5 @@ Files: `input.tsx`. Comes with: `field-box`, `is-composing`, `part`. npm: `@base
 ```tsx
 import { Input } from "./input";
 
-<Input aria-label="メールアドレス" aria-invalid defaultValue="tanaka@" />;
+<Input aria-label="Email address" aria-invalid defaultValue="tanaka@" />;
 ```

@@ -1,7 +1,8 @@
+import { brand } from "./brand";
 import { type PlexFont, plexFonts } from "./plex-fonts";
 import { importsOf, resolveSibling } from "./registry-contracts";
 
-export const repository = "fang2hou/mochi-skill";
+const { repository } = brand;
 
 export interface RegistryFile {
   readonly path: string;
@@ -21,8 +22,14 @@ export interface RegistryItem {
   readonly docs?: string;
 }
 
+export interface DemoTitles {
+  readonly ja: string;
+  readonly zh: string;
+  readonly en: string;
+}
+
 export interface DemoMeta {
-  readonly title: string;
+  readonly title: DemoTitles;
   readonly group: string;
   readonly order: number;
 }
@@ -106,15 +113,19 @@ export function packageOf(specifier: string): string {
 }
 
 export function demoMetaOf(source: string): DemoMeta | undefined {
-  const literal = /export const meta[^=]*=\s*\{([^}]*)\}/.exec(source)?.[1];
+  const literal =
+    /export const meta[^=]*=\s*(\{(?:[^{}]|\{[^{}]*\})*\})/.exec(source)?.[1] ??
+    "";
   const field = (name: string) =>
-    new RegExp(`${name}:\\s*["'\`]([^"'\`]+)["'\`]`).exec(literal ?? "")?.[1];
-  const title = field("title");
-  const group = field("group");
-  const order = Number(/order:\s*(-?[\d.]+)/.exec(literal ?? "")?.[1] ?? 0);
-  return title === undefined || group === undefined
+    new RegExp(`\\b${name}:\\s*"([^"]+)"`).exec(literal)?.[1];
+  const [ja, zh, en, group] = ["ja", "zh", "en", "group"].map(field);
+  const order = Number(/\border:\s*(-?[\d.]+)/.exec(literal)?.[1] ?? 0);
+  return ja === undefined ||
+    zh === undefined ||
+    en === undefined ||
+    group === undefined
     ? undefined
-    : { title, group, order };
+    : { title: { ja, zh, en }, group, order };
 }
 
 export function buildItems(input: RegistryInput): readonly RegistryItem[] {
@@ -155,7 +166,7 @@ export function buildItems(input: RegistryInput): readonly RegistryItem[] {
     return {
       name,
       type: "registry:ui",
-      title: demo?.title ?? name,
+      title: demo?.title.en ?? name,
       ...(demo === undefined ? {} : { categories: [demo.group] }),
       dependencies: [...packages]
         .filter((each) => !providedByTheProject.has(each))
@@ -182,7 +193,7 @@ export function buildItems(input: RegistryInput): readonly RegistryItem[] {
       return {
         name,
         type: "registry:ui",
-        title: known?.title ?? demo?.title ?? name,
+        title: known?.title ?? demo?.title.en ?? name,
         ...(known === undefined ? {} : { description: known.description }),
         ...(demo === undefined ? {} : { categories: [demo.group] }),
         ...(sheet === "fonts.css"
@@ -244,7 +255,7 @@ export function registryJson(items: readonly RegistryItem[]): string {
   return `${JSON.stringify(
     {
       $schema: "https://ui.shadcn.com/schema/registry.json",
-      name: "mochi",
+      name: brand.name,
       homepage: `https://github.com/${repository}`,
       items,
     },

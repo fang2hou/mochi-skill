@@ -23,15 +23,15 @@ import { FloatingBar, FloatingBarText } from "./floating-bar";
 import { Icon } from "./icon";
 
 <FloatingBar framed open={shown === "selection"}>
-  <FloatingBarText>3件を選択中</FloatingBarText>
+  <FloatingBarText>3 selected</FloatingBarText>
   <Button tone="quiet" size="small" leading={<Icon icon={FolderInput} />}>
-    移動
+    Move
   </Button>
   <Button tone="danger-tint" size="small" leading={<Icon icon={Trash2} />}>
-    削除
+    Delete
   </Button>
   <IconButton
-    label="選択を解除"
+    label="Clear the selection"
     tone="plain"
     size="small"
     tooltipSide="top"

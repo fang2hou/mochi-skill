@@ -26,18 +26,18 @@ import { StatGroup, StatTile } from "./stat-tile";
 <PageColumn>
   <Card>
     <CardHeader>
-      <CardTitle>進み具合</CardTitle>
+      <CardTitle>Progress</CardTitle>
     </CardHeader>
     <StatGroup>
-      <StatTile label="完了" value="12" unit="件" main />
-      <StatTile label="残り" value="8" unit="件" />
+      <StatTile label="Done" value="12" unit="tasks" main />
+      <StatTile label="Left" value="8" unit="tasks" />
     </StatGroup>
   </Card>
   <Card data-fill="">
     <CardHeader>
-      <CardTitle>メモ</CardTitle>
+      <CardTitle>Notes</CardTitle>
     </CardHeader>
-    公開日は3月10日を予定しています。
+    The launch is planned for 10 March.
   </Card>
 </PageColumn>;
 ```

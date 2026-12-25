@@ -37,16 +37,16 @@ import { Icon } from "./icon";
 
 <Card>
   <CardHeader>
-    <CardTitle trailing={<Badge tone="success">共有中</Badge>}>
-      議事録
+    <CardTitle trailing={<Badge tone="success">Shared</Badge>}>
+      Minutes
     </CardTitle>
-    <CardDescription>12月17日に更新</CardDescription>
+    <CardDescription>Updated 17 December</CardDescription>
     <CardActions>
-      <IconButton label="名前を編集" tone="plain" size="small">
+      <IconButton label="Rename" tone="plain" size="small">
         <Icon icon={Pencil} />
       </IconButton>
     </CardActions>
   </CardHeader>
-  決定事項3件と宿題5件をまとめました。参加者は編集できます。
+  Three decisions and five follow-ups. Everyone who attended can edit.
 </Card>;
 ```

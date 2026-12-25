@@ -33,10 +33,10 @@ import {
   ToolbarSeparator,
 } from "./toolbar";
 
-<Toolbar aria-label="文書">
+<Toolbar aria-label="Documents">
   <Icon icon={Search} />
-  <ToolbarInput aria-label="文書を検索" placeholder="文書を検索" />
+  <ToolbarInput aria-label="Search documents" placeholder="Search documents" />
   <ToolbarSeparator />
-  <ToolbarLink href="#toolbar">使い方</ToolbarLink>
+  <ToolbarLink href="#toolbar">Guide</ToolbarLink>
 </Toolbar>;
 ```

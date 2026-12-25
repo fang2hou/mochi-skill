@@ -50,7 +50,7 @@ import {
 } from "./combobox";
 
 <Combobox items={cities}>
-  <ComboboxInput aria-label="市" placeholder="市を入力" />
+  <ComboboxInput aria-label="City" placeholder="Enter a city" />
   <ComboboxContent>
     {(city: string) => (
       <ComboboxItem key={city} value={city}>

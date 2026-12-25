@@ -1,19 +1,21 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import type { Plugin } from "vite";
+import { brand, mark, markSize } from "../tooling/brand";
 import {
   buildItems,
   demoMetaOf,
-  repository,
   type DemoMeta,
 } from "../tooling/registry-items";
+import { partsReader } from "./part-props";
 import { groups } from "./src/groups";
 
-const id = "virtual:preview-index";
-const resolvedId = `\0${id}`;
+const indexId = "virtual:preview-index";
+const partsId = "virtual:preview-parts";
+const resolved = (id: string) => `\0${id}`;
 const root = join(import.meta.dirname, "..");
 const uiFolder = join(root, "registry/ui");
-const demoFolder = join(root, "preview/demos");
+export const demoFolder = join(root, "preview/demos");
 const fontFolder = join(root, "preview/public/fonts");
 const groupOrder: readonly string[] = groups;
 
@@ -47,8 +49,6 @@ function index() {
     files: (item.files ?? []).map((file) => basename(file.path)),
   }));
   return {
-    repository,
-    groups,
     demos: [...demos]
       .map(([name, meta]) => ({ name, ...meta }))
       .sort(
@@ -61,25 +61,54 @@ function index() {
   };
 }
 
-// The list of demos and the registry items, read from the files without loading a demo.
+function parts() {
+  const files = read(uiFolder, /\.tsx?$/);
+  const partsOf = partsReader(files);
+  return Object.fromEntries(
+    [...files.keys()]
+      .filter((file) => file.endsWith(".tsx") && !file.includes(".test."))
+      .map((file) => [file.replace(/\.tsx$/, ""), partsOf(file)]),
+  );
+}
+
+function favicon(): string {
+  const tokens = readFileSync(join(uiFolder, "tokens.css"), "utf8");
+  const pieces = mark.map(({ token, path }) => {
+    const colour = new RegExp(`${token}: ([^;]+);`).exec(tokens)?.[1];
+    return `<path d="${path}" fill="${colour}"/>`;
+  });
+  const drawing = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${markSize} ${markSize}">${pieces.join("")}</svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(drawing)}`;
+}
+
+const moduleOf = (values: Readonly<Record<string, unknown>>) =>
+  Object.entries(values)
+    .map(([name, value]) => `export const ${name} = ${JSON.stringify(value)};`)
+    .join("\n");
+
+// The list of demos, the registry items and the props of the parts, read from the files without loading a demo.
 export function previewIndex(): Plugin {
   return {
     name: "preview-index",
-    resolveId: (source) => (source === id ? resolvedId : undefined),
+    resolveId: (source) =>
+      source === indexId || source === partsId ? resolved(source) : undefined,
     load: (loaded) =>
-      loaded === resolvedId
-        ? Object.entries(index())
-            .map(
-              ([name, value]) =>
-                `export const ${name} = ${JSON.stringify(value)};`,
-            )
-            .join("\n")
-        : undefined,
+      loaded === resolved(indexId)
+        ? moduleOf(index())
+        : loaded === resolved(partsId)
+          ? moduleOf({ parts: parts() })
+          : undefined,
+    transformIndexHtml: () => [
+      { tag: "title", children: brand.name },
+      { tag: "link", attrs: { rel: "icon", href: favicon() } },
+    ],
     configureServer(server) {
       const refresh = (path: string) => {
         if (!path.startsWith(uiFolder) && !path.startsWith(demoFolder)) return;
-        const module = server.moduleGraph.getModuleById(resolvedId);
-        if (module !== undefined) server.moduleGraph.invalidateModule(module);
+        for (const id of [indexId, partsId]) {
+          const module = server.moduleGraph.getModuleById(resolved(id));
+          if (module !== undefined) server.moduleGraph.invalidateModule(module);
+        }
         server.ws.send({ type: "full-reload" });
       };
       server.watcher.on("add", refresh);
