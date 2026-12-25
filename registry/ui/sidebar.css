@@ -62,7 +62,7 @@
 
   .ui-sidebar__item {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     gap: var(--space-4);
     flex: none;
     width: 100%;
@@ -75,7 +75,7 @@
     color: var(--color-text);
     font: inherit;
     font-size: var(--sidebar-text);
-    line-height: 20px;
+    line-height: var(--sidebar-row);
     text-align: start;
     text-decoration: none;
     cursor: pointer;
@@ -99,6 +99,10 @@
       ) {
       background: var(--plate-hover, var(--color-control-hover));
     }
+  }
+
+  .ui-sidebar__item > svg {
+    align-self: center;
   }
 
   .ui-sidebar__item:focus-visible {

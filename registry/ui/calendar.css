@@ -131,9 +131,14 @@
   }
 
   .ui-calendar__day[aria-pressed="true"] {
+    --press-ink: var(--color-accent-pressed);
     background: var(--color-accent);
     color: var(--color-on-solid);
     font-weight: 700;
+  }
+
+  .ui-calendar__day[aria-pressed="true"]:active:not(:disabled) {
+    --press-shade: 100%;
   }
 
   .ui-calendar__day:disabled {

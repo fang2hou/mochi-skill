@@ -43,11 +43,33 @@
 
   .ui-stat-tile__figure {
     display: flex;
-    align-items: center;
+    align-items: baseline;
+    align-items: last baseline;
     gap: var(--space-2);
     height: 36px;
+    line-height: 36px;
     margin: 0;
     font-variant-numeric: tabular-nums;
+  }
+
+  /* As large as the largest figure, so that every tile of a group has its baseline at the same height. */
+  .ui-stat-tile__figure::before {
+    content: "\200b";
+    width: 0;
+    margin-inline-end: calc(var(--space-2) * -1);
+    font-size: 28px;
+  }
+
+  /* The foot of these characters lies a little below the baseline that figures stand on. */
+  .ui-stat-tile__unit:is(:lang(ja), :lang(zh), :lang(ko)) {
+    position: relative;
+    bottom: 0.05em;
+  }
+
+  /* Lower than the line of the largest figure, which alone places the baseline. */
+  .ui-stat-tile__value,
+  .ui-stat-tile__unit {
+    line-height: 1;
   }
 
   .ui-stat-tile__value {
@@ -71,6 +93,7 @@
   }
 
   .ui-stat-tile__figure > .ui-skeleton {
+    align-self: center;
     --skeleton-base: color-mix(in srgb, currentColor 16%, transparent);
     --skeleton-shine: color-mix(in srgb, currentColor 8%, transparent);
   }

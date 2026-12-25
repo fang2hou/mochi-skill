@@ -108,7 +108,8 @@
   }
 
   @media (hover: hover) {
-    .ui-toolbar .ui-toolbar__tool:hover:not([data-disabled]) {
+    .ui-toolbar
+      .ui-toolbar__tool:hover:not([data-disabled], [aria-pressed="true"]) {
       color: var(--color-text);
     }
   }

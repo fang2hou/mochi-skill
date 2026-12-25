@@ -88,6 +88,14 @@
   margin-inline-start: var(--space-4);
 }
 
+.pv-type :is(th, td) {
+  vertical-align: baseline;
+}
+
+.pv-type .pv-token {
+  align-items: baseline;
+}
+
 .pv-type td {
   color: var(--color-text-strong);
   line-height: 28px;

@@ -52,7 +52,7 @@
 
     position: relative;
     display: inline-flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: center;
     gap: var(--space-3);
     height: 100%;
@@ -64,10 +64,15 @@
     background: none;
     color: var(--color-text-2);
     font: inherit;
+    line-height: calc(var(--segment-track) - 2 * var(--control-inset));
     font-weight: 500;
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
+  }
+
+  .ui-segmented__item > :is(svg, .ui-skeleton) {
+    align-self: center;
   }
 
   .ui-selection-thumb + .ui-segmented__item {

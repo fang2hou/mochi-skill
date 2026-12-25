@@ -16,10 +16,11 @@
 
   .ui-file-changes__head {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
     gap: var(--space-6);
     height: 36px;
+    line-height: 36px;
     padding-inline: var(--space-5);
   }
 
@@ -40,7 +41,7 @@
     --touch-inline: 0px;
 
     display: flex;
-    align-items: center;
+    align-items: baseline;
     gap: var(--space-3);
     width: 100%;
     min-height: 32px;
@@ -52,6 +53,7 @@
     background: none;
     color: inherit;
     font: inherit;
+    line-height: 32px;
     text-align: start;
   }
 
@@ -77,6 +79,7 @@
   .ui-file-changes__chevron,
   .ui-file-changes__icon {
     display: grid;
+    align-self: center;
     flex: none;
     place-items: center;
     width: 16px;
@@ -128,6 +131,7 @@
     flex: none;
     gap: var(--space-4);
     font-size: var(--text-xs);
+    line-height: 18px;
     font-weight: 700;
   }
 

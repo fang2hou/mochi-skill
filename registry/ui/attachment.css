@@ -103,7 +103,7 @@
 
   .ui-attachment--compact > .ui-attachment__text {
     flex-direction: row;
-    align-items: center;
+    align-items: baseline;
     gap: var(--space-4);
   }
 

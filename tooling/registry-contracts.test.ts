@@ -53,6 +53,22 @@ test("a hover that a finger would leave behind and a control without its touch c
   expect(sheet(".ui-b { cursor: pointer; }")).toHaveLength(1);
 });
 
+test("an ink that changes with the state of its control is named", () => {
+  const sheet = (rules: string) =>
+    contractProblems(
+      new Map([
+        ["a.tsx", 'import "./a.css";'],
+        ["a.css", `${layerOrder}\n${rules}`],
+      ]),
+    );
+  expect(
+    sheet(
+      ".ui-a { --press-ink: currentColor; } .ui-a:active { --press-shade: 8%; }",
+    ),
+  ).toEqual([]);
+  expect(sheet(".ui-a:active { --press-ink: currentColor; }")).toHaveLength(1);
+});
+
 test("a line that the content could cover or carry away is named", () => {
   const sheet = (rules: string) =>
     contractProblems(
