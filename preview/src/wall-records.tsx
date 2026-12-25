@@ -84,7 +84,7 @@ export function ClaimsPiece() {
     0,
   );
   return (
-    <Piece name="claims" label={t.claims} tone="cream">
+    <Piece name="claims" label={t.claims}>
       <h2>{t.claims}</h2>
       <Table fixed className="pv-claims">
         <TableHeader>
@@ -338,7 +338,7 @@ export function SettingsPiece() {
   const [sound, setSound] = useState(true);
   const [volume, setVolume] = useState(60);
   return (
-    <Piece name="settings" label={t.settings}>
+    <Piece name="settings" label={t.settings} tone="cream">
       <Choice controlAtEnd control={<Switch defaultChecked />}>
         {t.finished}
       </Choice>

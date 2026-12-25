@@ -17,18 +17,15 @@
 }
 
 .pv-piece:is(
+  [data-piece="chat"],
   [data-piece="create"],
-  [data-piece="event"],
-  [data-piece="editor"]
+  [data-piece="figures"]
 ) {
   grid-column: 2;
 }
 
-.pv-piece:is(
-  [data-piece="members"],
-  [data-piece="figures"],
-  [data-piece="skill"]
-) {
+.pv-piece:is([data-piece="run"], [data-piece="event"]),
+.pv-piece:is([data-piece="members"], [data-piece="skill"]) {
   grid-column: 3;
 }
 
@@ -37,16 +34,17 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .pv-piece:is([data-piece="event"], [data-piece="editor"]) {
-    grid-column: 1;
+  .pv-piece[data-piece] {
+    grid-column: 2;
   }
 
   .pv-piece:is(
-    [data-piece="members"],
-    [data-piece="figures"],
-    [data-piece="skill"]
-  ) {
-    grid-column: 2;
+    [data-piece="basics"],
+    [data-piece="run"],
+    [data-piece="create"]
+  ),
+  .pv-piece:is([data-piece="figures"], [data-piece="members"]) {
+    grid-column: 1;
   }
 }
 
@@ -60,11 +58,9 @@
     grid-column: 1;
   }
 
-  .pv-piece:is(
-    [data-piece="settings"],
-    [data-piece="figures"],
-    [data-piece="editor"]
-  ) {
+  .pv-piece:is([data-piece="create"], [data-piece="claims"]),
+  .pv-piece:is([data-piece="figures"], [data-piece="members"]),
+  .pv-piece[data-piece="settings"] {
     display: none;
   }
 }
@@ -153,6 +149,46 @@
 
 .pv-basics__choices .ui-radio-group {
   flex-direction: row;
+}
+
+/* What is written, attached or said takes its room from the turns, so the card keeps its height. */
+.pv-chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  height: 446px;
+}
+
+@container (width < 640px) {
+  .pv-chat {
+    height: 484px;
+  }
+}
+
+.pv-chat__turns {
+  --scroll-track-inset: -14px;
+  --scroll-fade-top: 32px;
+  --scroll-fade-bottom: 32px;
+  flex: 1;
+}
+
+.pv-chat .ui-composer {
+  flex: none;
+}
+
+.pv-run__steps {
+  --scroll-track-inset: -14px;
+  height: 220px;
+  margin-inline: calc(var(--space-4) * -1);
+}
+
+.pv-run__result {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.pv-run__result .ui-attachment {
+  width: 100%;
 }
 
 .pv-create__tools {
@@ -358,30 +394,6 @@
 /* Its room stays, so nothing moves with the answer. */
 .pv-event__you[aria-hidden="true"] {
   opacity: 0;
-}
-
-[data-piece="editor"] .ui-toolbar {
-  align-self: flex-start;
-}
-
-.pv-wall-editor {
-  min-height: 132px;
-  outline: none;
-  color: var(--color-text);
-  font-size: var(--text-md);
-  line-height: 24px;
-}
-
-.pv-wall-editor :is(p, ul) {
-  margin: 0;
-}
-
-.pv-wall-editor ul {
-  padding: var(--space-3) 0 0 20px;
-}
-
-.pv-wall-editor b {
-  color: var(--color-text-strong);
 }
 
 .pv-skill__request {

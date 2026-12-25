@@ -1,7 +1,12 @@
 import { Wall } from "./wall";
-import { CreateAgentPiece } from "./wall-agents";
+import {
+  ApprovalPiece,
+  ChatPiece,
+  CreateAgentPiece,
+  RunPiece,
+} from "./wall-agents";
 import { BasicsPiece } from "./wall-basics";
-import { EditorPiece, EventPiece, SkillPiece } from "./wall-pieces";
+import { EventPiece, SkillPiece } from "./wall-pieces";
 import {
   ClaimsPiece,
   FiguresPiece,
@@ -14,12 +19,14 @@ export function OpeningWall() {
   return (
     <Wall>
       <BasicsPiece />
-      <CreateAgentPiece />
-      <MembersPiece />
-      <ClaimsPiece />
+      <ChatPiece />
+      <RunPiece />
+      <ApprovalPiece />
       <EventPiece />
+      <CreateAgentPiece />
+      <ClaimsPiece />
+      <MembersPiece />
       <FiguresPiece />
-      <EditorPiece />
       <SettingsPiece />
       <SkillPiece />
     </Wall>
