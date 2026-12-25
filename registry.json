@@ -215,10 +215,13 @@
       "registryDependencies": [
         "fang2hou/mochi-skill/announcement",
         "fang2hou/mochi-skill/button",
+        "fang2hou/mochi-skill/composer-keys",
+        "fang2hou/mochi-skill/exchange",
         "fang2hou/mochi-skill/facts",
         "fang2hou/mochi-skill/feedback",
         "fang2hou/mochi-skill/icon",
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/textarea",
         "fang2hou/mochi-skill/theme",
         "fang2hou/mochi-skill/ui-text"
       ],
@@ -2115,7 +2118,7 @@
         "fang2hou/mochi-skill/exchange",
         "fang2hou/mochi-skill/feedback",
         "fang2hou/mochi-skill/icon",
-        "fang2hou/mochi-skill/input",
+        "fang2hou/mochi-skill/is-composing",
         "fang2hou/mochi-skill/part",
         "fang2hou/mochi-skill/questionnaire-state",
         "fang2hou/mochi-skill/radio-group",

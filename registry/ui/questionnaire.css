@@ -67,8 +67,52 @@
     color: var(--color-text-2);
   }
 
-  .ui-questionnaire__other {
-    animation: ui-questionnaire-fade var(--fade-in);
+  .ui-questionnaire__own {
+    cursor: text;
+    transition: background-color var(--fade-out);
+  }
+
+  .ui-questionnaire__own:has(.ui-textarea__input:focus) {
+    --line-color: var(--color-accent);
+    --line-width: 1.5px;
+  }
+
+  /* The row is the frame of the field. */
+  .ui-questionnaire__words.ui-textarea {
+    border-radius: 0;
+    background: none;
+    font-weight: 500;
+    --scroll-fade-color: var(--color-surface);
+  }
+
+  .ui-questionnaire__words.ui-textarea::after {
+    content: none;
+  }
+
+  .ui-questionnaire__own:has([data-checked]) > .ui-questionnaire__words {
+    --scroll-fade-color: var(--color-accent-tint);
+  }
+
+  .ui-questionnaire__words > .ui-textarea__scroll {
+    max-height: calc(var(--textarea-max-rows) * var(--textarea-line));
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .ui-questionnaire__words .ui-textarea__input {
+    min-height: var(--textarea-line);
+    padding: 0;
+  }
+
+  .ui-questionnaire__own:has([data-checked]) .ui-textarea__input::placeholder {
+    color: var(--color-text-2);
+  }
+
+  /* The keyboard leaves some room below the row. */
+  @media (pointer: coarse) {
+    .ui-questionnaire__words .ui-textarea__input {
+      scroll-margin-block: var(--space-12);
+    }
   }
 
   .ui-questionnaire__summary {
@@ -91,6 +135,16 @@
     border-top: 1px solid var(--color-border);
   }
 
+  .ui-questionnaire__closed {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0 var(--space-2);
+    color: var(--color-text-2);
+    list-style: none;
+  }
+
   .ui-questionnaire__asked {
     color: var(--color-text-3);
     font-size: var(--text-xs);
@@ -104,6 +158,7 @@
     color: var(--color-text-strong);
     font-weight: 700;
     overflow-wrap: anywhere;
+    white-space: pre-line;
   }
 
   .ui-questionnaire__given[data-skipped] {
@@ -165,12 +220,6 @@
   @keyframes ui-questionnaire-in {
     from {
       translate: var(--page-from) 0;
-    }
-  }
-
-  @keyframes ui-questionnaire-fade {
-    from {
-      opacity: 0;
     }
   }
 }

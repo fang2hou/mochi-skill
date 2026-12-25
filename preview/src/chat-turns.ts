@@ -25,6 +25,9 @@ export interface AgentTurn {
   readonly workedMs?: number;
   readonly decision?: "allowed" | "refused";
   readonly decidedAt?: number;
+  // What the user wrote with the decision.
+  readonly words?: string;
+  // Without any answer the user has written a message instead.
   readonly answers?: Answers;
 }
 

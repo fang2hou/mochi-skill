@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { Composer } from "../../registry/ui/composer";
 import {
   type Answers,
   type Question,
@@ -5,6 +7,7 @@ import {
 } from "../../registry/ui/questionnaire";
 import { type DemoMeta, DemoSection, defineTexts, useTexts } from "../src/demo";
 import { Replay } from "../src/replay";
+import "./questionnaire.css";
 
 export const meta: DemoMeta = {
   title: { ja: "確認の質問", zh: "提问确认", en: "Questionnaire" },
@@ -19,8 +22,14 @@ interface QuestionTexts {
   readonly singleNote: string;
   readonly filled: string;
   readonly filledNote: string;
+  readonly conditions: string;
+  readonly conditionsNote: string;
+  readonly closed: string;
+  readonly closedNote: string;
+  readonly message: string;
   readonly trip: readonly Question[];
   readonly format: readonly Question[];
+  readonly terms: readonly Question[];
   readonly given: Answers;
 }
 
@@ -28,12 +37,19 @@ const texts = defineTexts<QuestionTexts>({
   ja: {
     scene: "出張を手配する前に",
     sceneNote:
-      "1問ずつ答え、最後に全部を見直してから送ります。キーボードだけでも答えられます。",
+      "1問ずつ答え、最後に全部を見直してから送ります。当てはまる選択肢がなければ、最後の行に自分の言葉で書けます。",
     single: "質問が1つだけのとき",
     singleNote: "見直しの画面を挟まず、そのまま送ります。",
     filled: "答えが分かっているとき",
     filledNote:
       "エージェントが分かっている答えを先に入れておけば、確かめるだけで済みます。",
+    conditions: "選択肢だけで答えるとき",
+    conditionsNote:
+      "条件への同意のように、決まった答えでなければ先へ進めない質問では、自由に書く行を外します。",
+    closed: "質問に当てはまらない希望があるとき",
+    closedNote:
+      "質問が開いている間も、下の入力欄は使えます。そこから送った内容を答えとして受け取り、質問を閉じます。",
+    message: "オンラインで参加するので、出張の手配は取りやめてください",
     trip: [
       {
         id: "transport",
@@ -58,8 +74,7 @@ const texts = defineTexts<QuestionTexts>({
         id: "hotel",
         question: "ホテルに求めることを教えてください",
         kind: "multiple",
-        allowsOther: true,
-        placeholder: "例：大浴場がある",
+        placeholder: "ほかの希望（例：大浴場がある）",
         options: [
           { value: "near", label: "会議の場所から歩いて行ける" },
           { value: "breakfast", label: "朝食が付いている" },
@@ -86,18 +101,39 @@ const texts = defineTexts<QuestionTexts>({
         ],
       },
     ],
+    terms: [
+      {
+        id: "terms",
+        question: "このホテルを予約してもよろしいですか？",
+        note: "予約したあとに取り消すと、宿泊費の全額がかかります。",
+        kind: "single",
+        onlyOptions: true,
+        options: [
+          { value: "yes", label: "条件に同意して予約する" },
+          { value: "no", label: "予約しない" },
+        ],
+      },
+    ],
     given: {
       transport: { chosen: ["evening"], text: "" },
-      hotel: { chosen: ["near", "quiet"], text: "" },
+      hotel: { chosen: ["near", "quiet"], text: "大浴場がある" },
     },
   },
   zh: {
     scene: "安排出差之前",
-    sceneNote: "一次回答一个问题，最后全部看一遍再提交。只用键盘也可以完成。",
+    sceneNote:
+      "一次回答一个问题，最后全部看一遍再提交。没有合适的选项时，可以在最后一行自己填写。",
     single: "只有一个问题时",
     singleNote: "不用再核对一遍，直接提交。",
     filled: "已经知道答案时",
     filledNote: "智能体把已经知道的答案先填好，用户只要确认就行。",
+    conditions: "只能从选项中选择时",
+    conditionsNote:
+      "像同意条款这样，必须给出明确答复才能继续的问题，可以去掉自己填写的那一行。",
+    closed: "想说的不在问题里时",
+    closedNote:
+      "问题还没回答时，下面的输入框照常可用。从那里发出的内容就是回答，问题随之关闭。",
+    message: "我改为线上参会，出差不用安排了",
     trip: [
       {
         id: "transport",
@@ -122,8 +158,7 @@ const texts = defineTexts<QuestionTexts>({
         id: "hotel",
         question: "对酒店有什么要求？",
         kind: "multiple",
-        allowsOther: true,
-        placeholder: "例如：有健身房",
+        placeholder: "其他要求，例如有健身房",
         options: [
           { value: "near", label: "走路就能到开会的地方" },
           { value: "breakfast", label: "含早餐" },
@@ -150,21 +185,41 @@ const texts = defineTexts<QuestionTexts>({
         ],
       },
     ],
+    terms: [
+      {
+        id: "terms",
+        question: "要预订这家酒店吗？",
+        note: "预订后取消，将收取全部房费。",
+        kind: "single",
+        onlyOptions: true,
+        options: [
+          { value: "yes", label: "同意条款并预订" },
+          { value: "no", label: "不预订" },
+        ],
+      },
+    ],
     given: {
       transport: { chosen: ["evening"], text: "" },
-      hotel: { chosen: ["near", "quiet"], text: "" },
+      hotel: { chosen: ["near", "quiet"], text: "有健身房" },
     },
   },
   en: {
     scene: "Before it books the trip",
     sceneNote:
-      "One question at a time, and everything once more before it is sent. The keyboard alone is enough.",
+      "One question at a time, and everything once more before it is sent. If no option fits, the last row takes your own words.",
     single: "Only one question",
     singleNote:
       "There is nothing to look over, so the answer is sent straight away.",
     filled: "When it already knows",
     filledNote:
       "The agent can fill in what it knows, so there is nothing left to do but check.",
+    conditions: "Only the options",
+    conditionsNote:
+      "Some questions need a definite answer, such as agreeing to conditions. They leave out the row for your own words.",
+    closed: "When none of the questions fit",
+    closedNote:
+      "The box below stays usable while questions are open. What you send there is taken as the answer, and the questions close.",
+    message: "I’ll join the meeting online, so there’s no trip to book",
     trip: [
       {
         id: "transport",
@@ -189,8 +244,7 @@ const texts = defineTexts<QuestionTexts>({
         id: "hotel",
         question: "What should the hotel have?",
         kind: "multiple",
-        allowsOther: true,
-        placeholder: "For example, a gym",
+        placeholder: "Something else, such as a gym",
         options: [
           { value: "near", label: "Close enough to walk to the meeting" },
           { value: "breakfast", label: "Breakfast included" },
@@ -217,12 +271,48 @@ const texts = defineTexts<QuestionTexts>({
         ],
       },
     ],
+    terms: [
+      {
+        id: "terms",
+        question: "Shall I book this hotel?",
+        note: "If you cancel after booking, you pay the full price.",
+        kind: "single",
+        onlyOptions: true,
+        options: [
+          { value: "yes", label: "Agree to the conditions and book" },
+          { value: "no", label: "Don’t book" },
+        ],
+      },
+    ],
     given: {
       transport: { chosen: ["evening"], text: "" },
-      hotel: { chosen: ["near", "quiet"], text: "" },
+      hotel: { chosen: ["near", "quiet"], text: "A gym that opens early" },
     },
   },
 });
+
+function AnsweredBelow() {
+  const t = useTexts(texts);
+  const [closed, setClosed] = useState(false);
+  const [message, setMessage] = useState(t.message);
+  return (
+    <div className="pv-questionnaire-chat">
+      <Questionnaire
+        questions={t.trip}
+        closed={closed}
+        onSubmit={() => undefined}
+      />
+      <Composer
+        value={message}
+        onValueChange={setMessage}
+        onSend={() => {
+          setClosed(true);
+          setMessage("");
+        }}
+      />
+    </div>
+  );
+}
 
 export default function QuestionnaireDemo() {
   const t = useTexts(texts);
@@ -250,6 +340,18 @@ export default function QuestionnaireDemo() {
       </DemoSection>
       <DemoSection title={t.single} note={t.singleNote}>
         <Questionnaire questions={t.format} onSubmit={() => undefined} />
+      </DemoSection>
+      <DemoSection title={t.closed} props={["closed"]} note={t.closedNote}>
+        <Replay>
+          <AnsweredBelow />
+        </Replay>
+      </DemoSection>
+      <DemoSection
+        title={t.conditions}
+        props={["questions"]}
+        note={t.conditionsNote}
+      >
+        <Questionnaire questions={t.terms} onSubmit={() => undefined} />
       </DemoSection>
     </>
   );

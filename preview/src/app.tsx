@@ -9,6 +9,7 @@ import {
   Sun,
 } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { Badge } from "../../registry/ui/badge";
 import { IconButton } from "../../registry/ui/button";
 import { Exchange } from "../../registry/ui/exchange";
 import { Icon } from "../../registry/ui/icon";
@@ -150,6 +151,7 @@ function Navigation({ route, current }: NavigationProps) {
               <SidebarItem
                 href="#/chat"
                 icon={MessagesSquare}
+                trailing={<Badge size="row">{t.example}</Badge>}
                 {...loadsAhead(chatCode)}
               >
                 {t.chat}
@@ -215,6 +217,7 @@ function Settings() {
             className="pv-head__settings"
             label={t.settings}
             tone="plain"
+            tooltipAlign="end"
           >
             <Icon icon={SlidersHorizontal} size={20} />
           </IconButton>

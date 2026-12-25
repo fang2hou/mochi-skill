@@ -254,7 +254,11 @@ export function InlineField({
       )}
     >
       <span ref={marks} className="ui-inline-field__marks" aria-hidden />
-      <span ref={mirror} className="ui-inline-field__mirror" aria-hidden>
+      <span
+        ref={mirror}
+        className="ui-inline-field__mirror ui-typed"
+        aria-hidden
+      >
         {`${value || (placeholder ?? "")}\u200b`}
       </span>
       <textarea

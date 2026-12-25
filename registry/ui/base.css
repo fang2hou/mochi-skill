@@ -90,6 +90,23 @@
     }
   }
 
+  /* No tap zooms: a double tap does nothing of the kind anywhere, and Safari on a phone leaves the page alone when a
+     field with letters of 16 px or more takes the focus. `!important` in this first layer is above every part. Two
+     fingers zoom as ever. `ui-typed` is for text that stands in the place of a field or measures it. */
+  html {
+    touch-action: manipulation;
+  }
+
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select,
+    [contenteditable]:not([contenteditable="false"]),
+    .ui-typed {
+      font-size: max(var(--text-xl), 1em) !important;
+    }
+  }
+
   /* Ink on gold wherever text is selected, so that light text on a dark ground stays readable too. */
   ::selection {
     background-color: var(--color-selection);

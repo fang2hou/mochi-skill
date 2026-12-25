@@ -125,6 +125,10 @@ export function ChatPiece() {
   const last = turns.at(-1)?.id;
   return (
     <Piece name="chat" label={t.chat} tone="cream">
+      <div className="pv-piece__head">
+        <h2>{t.chat}</h2>
+        <Badge size="row">{t.example}</Badge>
+      </div>
       <div className="pv-chat">
         <ScrollArea viewportRef={view} className="pv-chat__turns">
           <Conversation>

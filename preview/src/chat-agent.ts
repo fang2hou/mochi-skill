@@ -129,7 +129,11 @@ export interface ChatAgent {
   readonly stop: (id: string) => void;
   // The last answer once more.
   readonly retry: (id: string) => void;
-  readonly decide: (id: string, decision: "allowed" | "refused") => void;
+  readonly decide: (
+    id: string,
+    decision: "allowed" | "refused",
+    words?: string,
+  ) => void;
   readonly answer: (id: string, answers: Answers) => void;
   readonly loadEarlier: (id: string) => void;
   // Leaves out what came after the turn; the function brings it back.
@@ -198,8 +202,9 @@ function createChatAgent(t: ChatTexts, letters: number): ChatAgent {
           },
           ...chats,
         ];
-      // Whoever writes something else has not agreed to what was asked.
-      if (isWaiting(lastOf(id)))
+      // Whoever writes something else has not agreed to what was asked, and a question is answered by it.
+      const answers = isWaiting(lastOf(id));
+      if (answers)
         changeLast(id, (turn) =>
           turn.script.approval === undefined
             ? { ...turn, answers: {} }
@@ -208,7 +213,8 @@ function createChatAgent(t: ChatTexts, letters: number): ChatAgent {
       change(id, (chat) => ({ ...chat, turns: [...chat.turns, question] }));
       answerWith(
         id,
-        t.scripts[text] ?? (files.length > 0 ? t.withFiles : t.unknown),
+        t.scripts[text] ??
+          (files.length > 0 ? t.withFiles : answers ? t.heeded : t.unknown),
       );
     },
     stop: (id) => {
@@ -220,12 +226,24 @@ function createChatAgent(t: ChatTexts, letters: number): ChatAgent {
       changeLast(id, (turn) => newAnswer(turn.id, turn.script, Date.now()));
       run(id);
     },
-    decide: (id, decision) => {
+    decide: (id, decision, words) => {
       const last = lastOf(id);
       if (last?.from !== "agent" || last.script.approval === undefined) return;
       const { then, instead } = last.script.approval;
-      changeLast(id, (turn) => ({ ...turn, decision, decidedAt: Date.now() }));
-      answerWith(id, decision === "allowed" ? then : instead);
+      changeLast(id, (turn) => ({
+        ...turn,
+        decision,
+        words,
+        decidedAt: Date.now(),
+      }));
+      answerWith(
+        id,
+        decision === "allowed"
+          ? then
+          : words === undefined
+            ? instead
+            : t.heeded,
+      );
     },
     answer: (id, answers) => {
       const last = lastOf(id);
