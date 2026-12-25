@@ -49,7 +49,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `chip`: A property, a topic or a small fact beside others. Not for: a state (`badge`), a filter to press (`toggle`).
 - `error-bar`: What failed in this place, and the way on. Not for: advice or a state (`notice`), an error of one field (`field`).
 - `facts`: Facts or figures side by side in one line, told apart by space and weight (`Facts`, `Tallies`). Not for: a state (`badge`), columns that line up from row to row (`list`, `table`), the figures a page is about (`stat-tile`).
-- `feedback`: A button whose work takes time: the spinner and the drawn check appear inside it (`FeedbackButton`, `useFeedback`). Not for: work the page does by itself (`skeleton`, `progress-bar`).
+- `feedback`: A button whose work takes time: the spinner and the drawn check appear inside it, and its edge glows once (`FeedbackButton`, `useFeedback`). Not for: work the page does by itself (`skeleton`, `progress-bar`).
 - `kbd`: A key or a shortcut in a text or at the end of a row.
 - `meter`: A measured share of a limit: storage, a quota. Not for: progress (`progress-bar`).
 - `progress-bar`: How far a piece of work is. Not for: a share of a limit (`meter`), work without a known end (`feedback`: `Spinner`).
@@ -90,11 +90,12 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `lazy-code`: A heavy part loaded on hover or in idle time, without a flash.
 - `presence`: Fading and moving out of an element the parts do not cover. Not for: overlays; each brings its motion.
 - `selection-thumb`: The ground that slides to the selected item in a control of your own. Not for: `tabs` and `segmented-control`; they have it.
-- `steady-corners`: Corners that keep their radius while a box is animated by Motion.
+- `steady-corners`: Corners that keep their radius while a box is animated by Motion. The box is never lower than twice its radius.
 
 ## Helpers
 
 - `choice`: The label, the description and the card around a check box, radio or switch.
+- `confirm-glow`: One soft light from the edge of a control of your own, once its check is drawn: call `confirmGlow(control, { after })` in the handler of the press. `--glow-color`, `--glow-spread` and `--glow-duration` set it. Not for: `feedback`, `check-box` and `toast`, which do it already; a value that changed by itself, a first render, an error, decoration.
 - `error-reports`: Where the errors a `pane` caught are sent.
 - `glide`: The springs of something that moves along one axis.
 - `is-composing`: Whether a key press belongs to an input method; ask it before Enter or Escape does anything.

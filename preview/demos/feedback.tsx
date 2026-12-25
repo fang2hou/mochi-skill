@@ -37,7 +37,8 @@ const texts = defineTexts({
     working: "処理中",
     again: "もう一度描く",
     scene: "ボタンの中で完了まで",
-    sceneNote: "押すと1秒あまり処理し、緑のチェックで終わります。",
+    sceneNote:
+      "押すと1秒あまり処理し、緑のチェックを描き終えると、縁から光が一度だけ広がります。",
     saving: "保存中",
     saved: "保存しました",
     copyMinutes: "議事録をコピー",
@@ -58,7 +59,8 @@ const texts = defineTexts({
     working: "处理中",
     again: "再画一次",
     scene: "在按钮里完成",
-    sceneNote: "点击后处理一秒多，再显示绿色的对勾。",
+    sceneNote:
+      "点击后处理一秒多，再画出绿色的对勾，画完后边缘的光向外扩散一次。",
     saving: "正在保存",
     saved: "已保存",
     copyMinutes: "复制会议纪要",
@@ -80,7 +82,7 @@ const texts = defineTexts({
     again: "Draw again",
     scene: "From start to finish in the button",
     sceneNote:
-      "Press one: it works for a second or so and ends in a green check.",
+      "Press one: it works for a second or so, draws a green check, and then light spreads once from its edge.",
     saving: "Saving",
     saved: "Saved",
     copyMinutes: "Copy the minutes",
@@ -163,7 +165,11 @@ export default function FeedbackDemo() {
           </Button>
         </DemoRow>
       </DemoSection>
-      <DemoSection title={t.scene} note={t.sceneNote}>
+      <DemoSection
+        title={t.scene}
+        props={["FeedbackButton", "useFeedback"]}
+        note={t.sceneNote}
+      >
         <DemoRow>
           <FeedbackButton
             tone="primary"

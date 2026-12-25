@@ -2,7 +2,8 @@
 
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 import { CheckboxGroup as BaseCheckboxGroup } from "@base-ui/react/checkbox-group";
-import type { ComponentProps } from "react";
+import { type ComponentProps, useRef } from "react";
+import { confirmGlow } from "./confirm-glow";
 import { classes } from "./part";
 import "./check-box.css";
 
@@ -15,14 +16,33 @@ export interface CheckBoxProps extends Omit<
   readonly className?: string;
 }
 
-export function CheckBox({ label, className, ...rest }: CheckBoxProps) {
+const checkDrawnMs = 160;
+
+export function CheckBox({
+  label,
+  className,
+  onCheckedChange,
+  ...rest
+}: CheckBoxProps) {
+  const mark = useRef<SVGSVGElement>(null);
   return (
     <BaseCheckbox.Root
       aria-label={label}
       className={classes("ui-check-box", className)}
+      onCheckedChange={(checked, details) => {
+        onCheckedChange?.(checked, details);
+        const box = mark.current?.parentElement;
+        if (checked && box)
+          confirmGlow(box, { after: checkDrawnMs, holds: "[data-checked]" });
+      }}
       {...rest}
     >
-      <svg className="ui-check-box__mark" viewBox="0 0 16 16" aria-hidden>
+      <svg
+        ref={mark}
+        className="ui-check-box__mark"
+        viewBox="0 0 16 16"
+        aria-hidden
+      >
         <path
           className="ui-check-box__check"
           pathLength={1}

@@ -19,7 +19,7 @@ Each rule can be answered with yes or no. **P** marks what `scripts/review.ts` f
 - Right: a bar with `padding: 4px; border-radius: var(--radius-button-group)` around regular buttons.
 - Wrong: the same radius outside and inside.
 
-A control inside another one, such as a button in a field, keeps the same room above, below and at the end: at least `--control-inset` (4 px), and `--control-gap` to its neighbour. The parts do it; put such a button into `leading` or `trailing` instead of placing it by hand.
+A control inside another one, such as a button in a field, keeps the same room above, below and at the end: at least `--control-inset` (4 px), and `--control-gap` to its neighbour. Buttons in a row of tools stand `--group-gap` (6 px) apart, and two groups at least twice as far. The parts do it; put such a button into `leading` or `trailing` instead of placing it by hand.
 
 **4. Only tokens paint (P).** No colour, shadow or font size is written by hand.
 
@@ -85,31 +85,36 @@ A control inside another one, such as a button in a field, keeps the same room a
 **15. Corners keep their radius while a box grows**, and `prefers-reduced-motion` is respected. `base.css` does the second for CSS; motion in script has to ask.
 
 - Right: `useSteadyCorners` on a box that Motion lays out; a box that grows by `height`.
-- Wrong: `transform: scale()` on a box to make it larger, which stretches its corners.
+- Wrong: `transform: scale()` on a box to make it larger, which stretches its corners; a box lower than twice its radius, which flattens them; a rounded box inside a plain panel that opens, which cuts them off square (`CollapsiblePanel framed` is a box that grows itself).
 
 **16. Nothing around a change moves.** A label that changes keeps the width of its longest form (`StableText`), figures that count have `ui-tabular`, work and success show inside the button (`FeedbackButton`), and content on its way has a `Skeleton` of its final size.
 
 - Right: `<StableText current={label} variants={["録音", "録音を停止"]} />`
 - Wrong: `{saving ? "保存しています…" : "保存"}` in a plain `Button`.
 
+**17. A light answers a confirming press, once.** When the user's own press has ended in a drawn check, the edge of the control glows once. `FeedbackButton`, `CheckBox` and a toast of success do it; a control of your own calls `confirmGlow` in the handler of the press. It never plays on first render, for a value set from outside, for an error, or to draw the eye.
+
+- Right: `<FeedbackButton feedback={saving.state} onClick={() => void saving.run(save)}>保存</FeedbackButton>`
+- Wrong: `useEffect(() => confirmGlow(ref.current), [saved])`; a `box-shadow` that pulses.
+
 ## Behaviour
 
-**17. What scrolls is a `ScrollArea` (P)**, so that its fades are there from the first frame and the bar never takes room.
+**18. What scrolls is a `ScrollArea` (P)**, so that its fades are there from the first frame and the bar never takes room.
 
 - Right: `<ScrollArea>…</ScrollArea>`
 - Wrong: `overflow-y: auto`
 
-**18. Everything works by keyboard, and the focus shows (P in part).** Own controls have `:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }`.
+**19. Everything works by keyboard, and the focus shows (P in part).** Own controls have `:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }`.
 
 - Right: `<Button onClick={…}>`, or `render` when it has to be a link.
 - Wrong: `<div onClick={…}>`; `outline: none` alone.
 
-**19. A key pressed while an input method composes does nothing (P in part).** Own handlers of Enter or Escape ask `isComposing(event)` first; `onEnter` of `Input` and `onSubmit` of `Textarea` do it already.
+**20. A key pressed while an input method composes does nothing (P in part).** Own handlers of Enter or Escape ask `isComposing(event)` first; `onEnter` of `Input` and `onSubmit` of `Textarea` do it already.
 
 - Right: `<Input onEnter={send} />`
 - Wrong: `if (event.key === "Enter") send();`
 
-**20. Every control has a name** in the language of the product: a `FieldLabel`, or `label` or `aria-label` where no text is seen. A placeholder is an example, not a name.
+**21. Every control has a name** in the language of the product: a `FieldLabel`, or `label` or `aria-label` where no text is seen. A placeholder is an example, not a name.
 
 - Right: `<IconButton label="閉じる"><Icon icon={X} /></IconButton>`
 - Wrong: `<Input placeholder="メールアドレス" />` with nothing else.

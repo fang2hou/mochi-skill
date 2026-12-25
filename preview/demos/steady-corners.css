@@ -3,7 +3,7 @@
   min-height: 72px;
   padding: var(--space-8) var(--space-10);
   overflow: hidden;
-  border-radius: var(--surface-radius-section);
+  border-radius: var(--surface-radius-control);
   corner-shape: squircle;
   background: var(--color-accent-tint);
 }

@@ -51,7 +51,16 @@
     border-top: 1px solid var(--color-border);
   }
 
+  /* The row is gone before its room closes; a row still seen would lose its lower corners. */
   .ui-list > .ui-list__item[data-leaving] {
+    transition:
+      height calc(var(--duration-screen) - var(--duration-pop-out))
+        var(--ease-in-out) var(--duration-pop-out),
+      padding-block calc(var(--duration-screen) - var(--duration-pop-out))
+        var(--ease-in-out) var(--duration-pop-out),
+      margin-block calc(var(--duration-screen) - var(--duration-pop-out))
+        var(--ease-in-out) var(--duration-pop-out),
+      opacity var(--duration-pop-out) var(--ease);
     height: 0;
     padding-block: 0;
     overflow: hidden;
@@ -140,7 +149,8 @@
     min-width: 0;
     /* A compact button and the gap before it, for each action. */
     margin-inline-end: calc(
-      var(--list-actions) * 32px + min(var(--list-actions), 1) * 4px
+      var(--list-actions) * (28px + var(--group-gap)) +
+        min(var(--list-actions), 1) * 2px
     );
   }
 
@@ -171,7 +181,7 @@
     inset-inline-end: var(--list-action-inset);
     display: flex;
     align-items: center;
-    gap: var(--control-gap);
+    gap: var(--group-gap);
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--fade-out);
@@ -251,7 +261,8 @@
 
   .ui-list-head[data-arrow] > .ui-list__cells {
     margin-inline-end: calc(
-      var(--list-actions) * 32px + min(var(--list-actions), 1) * 4px + 24px
+      var(--list-actions) * (28px + var(--group-gap)) +
+        min(var(--list-actions), 1) * 2px + 24px
     );
   }
 

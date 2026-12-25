@@ -1,6 +1,6 @@
 # feedback
 
-A button whose work takes time: the spinner and the drawn check appear inside it (`FeedbackButton`, `useFeedback`).
+A button whose work takes time: the spinner and the drawn check appear inside it, and its edge glows once (`FeedbackButton`, `useFeedback`).
 
 Not for: work the page does by itself (`skeleton`, `progress-bar`).
 
@@ -8,7 +8,7 @@ Not for: work the page does by itself (`skeleton`, `progress-bar`).
 bunx shadcn@latest add fang2hou/mochi-skill/feedback
 ```
 
-Files: `feedback.tsx`, `feedback.css`. Comes with: `button`, `part`, `ui-text`.
+Files: `feedback.tsx`, `feedback.css`. Comes with: `button`, `confirm-glow`, `part`, `ui-text`.
 
 ## Components
 

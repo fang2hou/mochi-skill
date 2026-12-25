@@ -26,6 +26,7 @@
         "fang2hou/mochi-skill/choice",
         "fang2hou/mochi-skill/collapsible",
         "fang2hou/mochi-skill/combobox",
+        "fang2hou/mochi-skill/confirm-glow",
         "fang2hou/mochi-skill/context-menu",
         "fang2hou/mochi-skill/date-picker",
         "fang2hou/mochi-skill/day-label",
@@ -366,6 +367,7 @@
       "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
+        "fang2hou/mochi-skill/confirm-glow",
         "fang2hou/mochi-skill/part",
         "fang2hou/mochi-skill/theme"
       ],
@@ -476,6 +478,25 @@
           "path": "registry/ui/combobox.css",
           "type": "registry:ui",
           "target": "@ui/combobox.css"
+        }
+      ]
+    },
+    {
+      "name": "confirm-glow",
+      "type": "registry:ui",
+      "title": "confirm-glow",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi-skill/theme"],
+      "files": [
+        {
+          "path": "registry/ui/confirm-glow.ts",
+          "type": "registry:ui",
+          "target": "@ui/confirm-glow.ts"
+        },
+        {
+          "path": "registry/ui/confirm-glow.css",
+          "type": "registry:ui",
+          "target": "@ui/confirm-glow.css"
         }
       ]
     },
@@ -723,6 +744,7 @@
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/button",
+        "fang2hou/mochi-skill/confirm-glow",
         "fang2hou/mochi-skill/part",
         "fang2hou/mochi-skill/theme",
         "fang2hou/mochi-skill/ui-text"
@@ -1953,6 +1975,7 @@
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/button",
+        "fang2hou/mochi-skill/confirm-glow",
         "fang2hou/mochi-skill/icon",
         "fang2hou/mochi-skill/part",
         "fang2hou/mochi-skill/portal-host",

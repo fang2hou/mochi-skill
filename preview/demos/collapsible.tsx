@@ -22,7 +22,8 @@ const texts = defineTexts({
     groups: "見出しで開く",
     groupsNote: "矢印が回り、中身が広がりながら現れます。",
     own: "自分のボタンで開く",
-    ownNote: "どのボタンでも開くきっかけにできます。",
+    ownNote:
+      "どのボタンでも開くきっかけにできます。framed を付けた箱は、開閉中も角の形が変わりません。",
     list: "確認リスト",
     contract: "契約について",
     c1: "開始日の確認",
@@ -42,7 +43,7 @@ const texts = defineTexts({
     groups: "分组标题",
     groupsNote: "箭头转动，内容展开并淡入。",
     own: "自己的按钮",
-    ownNote: "可以换成任意按钮。",
+    ownNote: "可以换成任意按钮。加上 framed 的方框在展开和收起时圆角始终不变。",
     list: "确认清单",
     contract: "关于合同",
     c1: "确认开始日期",
@@ -62,7 +63,8 @@ const texts = defineTexts({
     groups: "Opened by a heading",
     groupsNote: "The arrow turns, and the content opens and fades in.",
     own: "Opened by your own button",
-    ownNote: "Any button can open it.",
+    ownNote:
+      "Any button can open it. A framed box keeps its corners while it opens and closes.",
     list: "Checklist",
     contract: "The contract",
     c1: "Confirm the start date",
@@ -121,7 +123,7 @@ export default function CollapsibleDemo() {
           </Card>
         </div>
       </DemoSection>
-      <DemoSection title={t.own} props={["render"]} note={t.ownNote}>
+      <DemoSection title={t.own} props={["render", "framed"]} note={t.ownNote}>
         <Collapsible style={{ width: "min(100%, 420px)" }}>
           <CollapsibleTrigger
             render={
@@ -134,7 +136,7 @@ export default function CollapsibleDemo() {
           >
             {t.history}
           </CollapsibleTrigger>
-          <CollapsiblePanel>{t.historyText}</CollapsiblePanel>
+          <CollapsiblePanel framed>{t.historyText}</CollapsiblePanel>
         </Collapsible>
       </DemoSection>
     </>

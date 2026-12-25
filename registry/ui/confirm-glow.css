@@ -1,0 +1,14 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* In the top layer, so that no card, dialog or scroll area around the control cuts the light off. */
+  .ui-confirm-glow {
+    position: fixed;
+    inset: 0 auto auto 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    pointer-events: none;
+  }
+}

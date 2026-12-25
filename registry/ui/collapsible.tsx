@@ -59,13 +59,20 @@ export function CollapsibleTrigger({
   );
 }
 
+interface CollapsiblePanelProps extends Part<typeof Primitive.Panel> {
+  // A box of its own, which grows with its corners unchanged. A box put into a plain panel is cut off square instead.
+  readonly framed?: boolean;
+}
+
 export function CollapsiblePanel({
+  framed = false,
   className,
   children,
   ...rest
-}: Part<typeof Primitive.Panel>) {
+}: CollapsiblePanelProps) {
   return (
     <Primitive.Panel
+      data-framed={framed || undefined}
       className={classes("ui-collapsible__panel", className)}
       {...rest}
     >

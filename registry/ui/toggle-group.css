@@ -4,14 +4,14 @@
   .ui-toggle-group {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-3);
+    gap: var(--space-4);
   }
 
   .ui-toggle-group--joined {
     display: inline-flex;
-    flex-wrap: nowrap;
+    max-width: 100%;
     width: fit-content;
-    gap: var(--control-gap);
+    gap: var(--group-gap);
     border: var(--control-inset) solid transparent;
     border-radius: var(--radius-button-group);
     corner-shape: squircle;

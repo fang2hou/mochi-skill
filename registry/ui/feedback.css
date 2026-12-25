@@ -80,22 +80,8 @@
     --press-shade: 0%;
     background: var(--color-success);
     color: var(--color-surface);
-    animation: ui-success-glow 360ms var(--ease) 340ms both;
     transition-duration: var(--duration-press);
     transition-timing-function: var(--ease);
-  }
-
-  @keyframes ui-success-glow {
-    0%,
-    100% {
-      box-shadow: 0 0 0 0
-        color-mix(in srgb, var(--color-success) 0%, transparent);
-    }
-
-    50% {
-      box-shadow: 0 0 10px 3px
-        color-mix(in srgb, var(--color-success) 35%, transparent);
-    }
   }
 
   .ui-spinner {
