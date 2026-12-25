@@ -71,7 +71,7 @@
     --radius-button-compact: calc(8px * var(--squircle-extent));
     --radius-button-tiny: calc(var(--radius-tag) * var(--squircle-extent));
     --radius-button-group: calc(var(--radius-control) * var(--squircle-extent));
-    --radius-bar: 2px;
+    --radius-bar: var(--radius-full);
     --surface-radius-control: calc(
       var(--radius-control) * var(--squircle-extent)
     );

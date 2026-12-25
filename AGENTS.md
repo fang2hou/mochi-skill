@@ -51,7 +51,7 @@ The registry check enforces the ones it can; the others hold all the same.
 
 **Look**
 
-- Corners: `corner-shape: squircle` with the radius times `--squircle-extent`. A button's radius follows its height only: 32–36 px → 10, 28 → 8, smaller → 6. Never pills. A container 4 px around buttons uses the group radius (inner + gap), so the edges stay parallel. An expanding part keeps its radius through the animation.
+- Corners: `corner-shape: squircle` with the radius times `--squircle-extent`. A button's radius follows its height only: 32–36 px → 10, 28 → 8, smaller → 6. Never pills. Only thin bars (meter, progress, slider track, scrollbar, drawer handle) have round ends: `--radius-bar`. A container 4 px around buttons uses the group radius (inner + gap), so the edges stay parallel. An expanding part keeps its radius through the animation.
 - Icons are Lucide, matched by visual size through `Icon`. No icon on a tinted tile.
 - Everything fades or moves: hover, press, menus and popovers from the trigger side, opening and closing; a selection slides. `prefers-reduced-motion` is respected.
 - A popup moves along one axis, away from its trigger, and is never scaled (`ui-pop`), so its width and its text stand still. A press moves the plate by one whole pixel on each side and never the icon or label (`ui-press`): no `scale` on `:active`.
