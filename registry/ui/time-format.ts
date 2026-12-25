@@ -19,6 +19,7 @@ interface TimeUnits {
   readonly minuteOfHour: string;
   readonly hours: string;
   readonly minutes: string;
+  readonly minutesAfterHours: string;
   readonly gap: string;
 }
 
@@ -28,6 +29,7 @@ const units: Readonly<Record<UiLanguage, TimeUnits>> = {
     minuteOfHour: "分",
     hours: "時間",
     minutes: "分",
+    minutesAfterHours: "分",
     gap: "",
   },
   zh: {
@@ -35,6 +37,7 @@ const units: Readonly<Record<UiLanguage, TimeUnits>> = {
     minuteOfHour: "分",
     hours: "小时",
     minutes: "分钟",
+    minutesAfterHours: "分",
     gap: "",
   },
   ko: {
@@ -42,6 +45,7 @@ const units: Readonly<Record<UiLanguage, TimeUnits>> = {
     minuteOfHour: "분",
     hours: "시간",
     minutes: "분",
+    minutesAfterHours: "분",
     gap: " ",
   },
   en: {
@@ -49,6 +53,7 @@ const units: Readonly<Record<UiLanguage, TimeUnits>> = {
     minuteOfHour: "",
     hours: " h",
     minutes: " min",
+    minutesAfterHours: " min",
     gap: " ",
   },
 };
@@ -100,7 +105,7 @@ export function formatDuration(
   const wholeHours = `${hours}${unit.hours}`;
   return minutes === 0
     ? wholeHours
-    : `${wholeHours}${unit.gap}${minutes}${unit.minutes}`;
+    : `${wholeHours}${unit.gap}${minutes}${unit.minutesAfterHours}`;
 }
 
 export interface DateFormatOptions {

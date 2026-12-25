@@ -37,7 +37,7 @@ test("counts lengths without negative values", () => {
   expect(formatElapsed(75 * minute + 4_000)).toBe("75:04");
   expect(formatMinutes(-minute, "ja")).toBe("0分");
   expect(formatDuration(90 * minute, "ja")).toBe("1時間30分");
-  expect(formatDuration(90 * minute, "zh")).toBe("1小时30分钟");
+  expect(formatDuration(90 * minute, "zh")).toBe("1小时30分");
   expect(formatDuration(90 * minute, "ko")).toBe("1시간 30분");
   expect(formatDuration(90 * minute, "en")).toBe("1 h 30 min");
   expect(formatDuration(120 * minute, "en")).toBe("2 h");
