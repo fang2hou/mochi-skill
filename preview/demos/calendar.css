@@ -1,0 +1,19 @@
+.pv-calendar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.pv-calendar-figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.pv-calendar-figure > figcaption {
+  padding: 0 var(--space-4);
+  color: var(--color-text-3);
+  font-size: var(--text-xs);
+  line-height: 18px;
+}

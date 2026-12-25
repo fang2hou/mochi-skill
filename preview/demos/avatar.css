@@ -1,0 +1,17 @@
+.pv-avatar-scene {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 360px;
+}
+
+.pv-avatar-scene > span:first-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.pv-avatar-note {
+  color: var(--color-text-3);
+  font-size: var(--text-xs);
+  line-height: 18px;
+}

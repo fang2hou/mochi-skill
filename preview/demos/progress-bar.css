@@ -1,0 +1,20 @@
+.pv-progress-bar-width {
+  display: flex;
+  width: 320px;
+}
+
+.pv-progress-bar-scene {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 360px;
+}
+
+.pv-progress-bar-actions {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.pv-progress-bar-actions > * {
+  flex: 1;
+}
