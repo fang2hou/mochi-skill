@@ -41,9 +41,10 @@ import {
   useLanguageChoice,
   useTexts,
 } from "./language";
-import { loadsAhead, loadWhenIdle, nothingToLoad, pageCode } from "./loading";
+import { loadsAhead, loadWhenIdle, nothingToLoad } from "./loading";
 import { Mark, Wordmark } from "./mark";
 import { OpeningPage } from "./opening-page";
+import { pageCode } from "./page-code";
 import { ChatSkeleton } from "./page-skeletons";
 import { PartPage, PartSkeleton, propsCode, viewOf } from "./part-page";
 import { useRoute, useShownRoute } from "./route";

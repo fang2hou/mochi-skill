@@ -30,7 +30,6 @@ export interface ScrollAreaProps extends HTMLAttributes<HTMLDivElement> {
   // Lies above the content and outside what scrolls vertically, so a bounce at either end leaves it in place.
   readonly header?: ReactNode;
   readonly horizontal?: boolean;
-  readonly steady?: boolean;
   readonly children: ReactNode;
 }
 
@@ -42,7 +41,6 @@ export function ScrollArea({
   viewportProps,
   header,
   horizontal = false,
-  steady = false,
   className,
   children,
   ...rest
@@ -222,7 +220,6 @@ export function ScrollArea({
       className={classes(
         "ui-scroll-area",
         (hasHeader || horizontal) && "ui-scroll-area--grid",
-        steady && "ui-scroll-area--steady",
         className,
       )}
       {...rest}

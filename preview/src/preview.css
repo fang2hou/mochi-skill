@@ -22,6 +22,12 @@
   height: 100%;
 }
 
+.pv-below > .pv-unloaded {
+  grid-column: 1 / -1;
+  align-self: start;
+  margin: var(--space-12);
+}
+
 /* The layers of what is exchanged here are as high as the room they stand in. */
 .pv-fill {
   height: 100%;

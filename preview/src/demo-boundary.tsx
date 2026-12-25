@@ -21,7 +21,11 @@ function Broken({
 }) {
   const t = useTexts(frameTexts);
   return (
-    <Notice tone="danger" title={t.broken(`preview/demos/${name}.tsx`)}>
+    <Notice
+      tone="danger"
+      title={t.broken(`preview/demos/${name}.tsx`)}
+      data-broken=""
+    >
       {message}
     </Notice>
   );

@@ -8,10 +8,6 @@
   height: 240px;
 }
 
-.pv-scroll-single {
-  width: min(100%, 460px);
-}
-
 .pv-scroll-table {
   width: min(100%, 720px);
   height: 380px;
@@ -21,13 +17,4 @@
   margin: 0;
   padding-block: var(--space-4);
   line-height: 24px;
-}
-
-.pv-scroll-sticky {
-  position: sticky;
-  z-index: 3;
-  top: 0;
-  margin: 0;
-  padding-block: var(--space-2) var(--space-4);
-  background: var(--color-surface);
 }

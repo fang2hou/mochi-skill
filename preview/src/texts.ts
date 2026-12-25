@@ -35,6 +35,9 @@ export const frameTexts = defineTexts({
     doThis: "こうする",
     notThis: "こうしない",
     broken: (file: string) => `${file} を表示できません`,
+    unloaded: "ページを読み込めませんでした",
+    unloadedNote: "通信が途切れたか、サイトが更新された可能性があります。",
+    loadAnew: "再読み込み",
   },
   zh: {
     navigation: "组件",
@@ -70,6 +73,9 @@ export const frameTexts = defineTexts({
     doThis: "这样做",
     notThis: "不要这样",
     broken: (file: string) => `${file} 无法显示`,
+    unloaded: "页面加载失败",
+    unloadedNote: "可能是网络中断，或者网站刚刚更新。",
+    loadAnew: "重新加载",
   },
   en: {
     navigation: "Components",
@@ -105,6 +111,10 @@ export const frameTexts = defineTexts({
     doThis: "Do",
     notThis: "Don’t",
     broken: (file: string) => `${file} cannot be shown`,
+    unloaded: "This page could not be loaded",
+    unloadedNote:
+      "The connection may have dropped, or the site has just been updated.",
+    loadAnew: "Reload",
   },
 });
 

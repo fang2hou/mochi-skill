@@ -21,6 +21,7 @@
     box-shadow: var(--shadow-popover);
     color: var(--color-text);
     overflow-y: auto;
+    overscroll-behavior: contain;
     outline: none;
   }
 
