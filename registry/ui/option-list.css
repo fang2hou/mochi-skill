@@ -9,7 +9,7 @@
   .ui-option-popup {
     --option-popup-min: 160px;
     --option-popup-max: 420px;
-    --surface-color: var(--color-surface);
+    --surface-color: var(--color-popover);
 
     display: flex;
     flex-direction: column;
@@ -27,7 +27,7 @@
     border: 1px solid var(--color-border);
     border-radius: var(--surface-radius-control);
     corner-shape: squircle;
-    background: var(--color-surface);
+    background: var(--surface-color);
     box-shadow: var(--shadow-popover);
     color: var(--color-text);
     outline: none;
@@ -76,14 +76,14 @@
 
   .ui-option[data-selected]:not([data-disabled]) {
     background: var(--color-accent-tint);
-    color: var(--color-accent);
+    color: var(--color-on-accent-tint);
     font-weight: 700;
   }
 
   .ui-option[data-selected][data-highlighted] {
     background: color-mix(
       in srgb,
-      var(--color-accent) 6%,
+      var(--color-on-accent-tint) 6%,
       var(--color-accent-tint)
     );
   }

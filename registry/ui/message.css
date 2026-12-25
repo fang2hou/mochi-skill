@@ -42,7 +42,7 @@
     padding: var(--space-4) var(--space-7);
     border-radius: var(--surface-radius-control);
     corner-shape: squircle;
-    background: var(--color-sunken);
+    background: var(--color-fill);
     color: var(--color-text-strong);
     white-space: pre-wrap;
   }

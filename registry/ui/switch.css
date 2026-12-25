@@ -15,7 +15,7 @@
     border: var(--holder-inset) solid transparent;
     border-radius: var(--holder-radius);
     corner-shape: squircle;
-    background: var(--color-check-border);
+    background: light-dark(var(--color-check-border), var(--color-border-hold));
     cursor: pointer;
     outline: none;
     transition:
@@ -30,15 +30,15 @@
   }
 
   .ui-switch:hover:not([data-disabled], [data-checked]) {
-    background: var(--color-text-muted);
+    background: light-dark(var(--color-text-muted), var(--color-check-border));
   }
 
   .ui-switch[data-checked] {
-    background: var(--color-accent);
+    background: var(--color-switch);
   }
 
   .ui-switch[data-checked]:hover:not([data-disabled]) {
-    background: var(--color-accent-pressed);
+    background: var(--color-switch-hover);
   }
 
   .ui-switch[data-invalid]:not([data-checked]) {
@@ -65,7 +65,7 @@
     padding-inline-end: var(--switch-stretch);
     border-radius: var(--inner-radius);
     corner-shape: squircle;
-    background: var(--color-surface);
+    background: var(--color-knob);
     transition:
       translate 280ms var(--spring-snappy),
       padding 160ms var(--spring-snappy);

@@ -10,7 +10,7 @@
     border: var(--control-inset) solid transparent;
     border-radius: var(--radius-button-group);
     corner-shape: squircle;
-    background: var(--color-subtle);
+    background: var(--color-fill-quiet);
   }
 
   .ui-toolbar,
@@ -100,7 +100,7 @@
   }
 
   .ui-toolbar__button:hover:not([data-disabled]) {
-    background: var(--color-sunken);
+    background: var(--color-fill);
     transition-duration: var(--duration-fade-in);
   }
 
@@ -114,13 +114,13 @@
       [data-popup-open]
     ) {
     --press-line: var(--color-border-strong);
-    background: var(--color-surface);
+    background: var(--color-control);
     color: var(--color-text);
   }
 
   .ui-toolbar :is(.ui-toolbar__tool, .ui-toolbar__button)[aria-pressed="true"] {
     background: var(--color-accent-fill);
-    color: var(--color-accent);
+    color: var(--color-on-accent-fill);
   }
 
   .ui-toolbar :is(.ui-toolbar__tool, .ui-toolbar__button):focus-visible {
@@ -144,7 +144,7 @@
     border: 0;
     border-radius: var(--radius-button);
     corner-shape: squircle;
-    background: var(--color-surface);
+    background: var(--color-field);
     box-shadow: inset 0 0 0 1px var(--color-border);
     color: var(--color-text);
     font: inherit;

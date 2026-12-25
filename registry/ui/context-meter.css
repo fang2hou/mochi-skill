@@ -23,7 +23,7 @@
   }
 
   .ui-context-meter:is(:hover, [data-popup-open]) {
-    background: var(--color-subtle);
+    background: var(--color-fill-quiet);
     transition-duration: var(--duration-fade-in);
   }
 

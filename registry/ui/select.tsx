@@ -21,6 +21,7 @@ import { classes } from "./part";
 import {
   type PortalContainer,
   TriggerHost,
+  usePopupSide,
   usePortalContainer,
   useTriggerRef,
 } from "./portal-host";
@@ -106,10 +107,12 @@ export function SelectContent({
   "aria-label": label,
   ...rest
 }: SelectContentProps) {
+  const [drawnOn, hold] = usePopupSide();
   return (
     <BaseSelect.Portal container={usePortalContainer(container)}>
       <BaseSelect.Positioner
-        className="ui-option-positioner"
+        ref={hold}
+        className={classes("ui-option-positioner", drawnOn)}
         positionMethod="fixed"
         alignItemWithTrigger={false}
         side={side}

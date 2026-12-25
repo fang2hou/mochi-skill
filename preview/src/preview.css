@@ -1,5 +1,6 @@
 :root {
   --pv-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light dark;
 }
 
 #root {

@@ -20,7 +20,7 @@
   .ui-accordion[data-variant="surfaces"] > .ui-accordion__item {
     border-radius: var(--surface-radius-control);
     corner-shape: squircle;
-    background: var(--color-subtle);
+    background: var(--color-fill-quiet);
   }
 
   .ui-accordion[data-variant="lines"] > .ui-accordion__item {
@@ -76,7 +76,7 @@
 
   .ui-accordion[data-variant]
     .ui-accordion__trigger:active:not([data-disabled]) {
-    background: var(--color-sunken);
+    background: var(--color-fill);
     transition-duration: var(--duration-press);
   }
 

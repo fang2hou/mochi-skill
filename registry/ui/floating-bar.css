@@ -48,7 +48,7 @@
     border: 1px solid var(--color-border);
     border-radius: var(--radius-button-group);
     corner-shape: squircle;
-    background: var(--color-surface);
+    background: var(--color-popover);
     box-shadow: var(--shadow-popover);
     font-size: var(--text-sm);
     line-height: 20px;

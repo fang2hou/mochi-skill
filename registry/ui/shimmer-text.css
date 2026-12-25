@@ -11,7 +11,7 @@
   /* Set `--shimmer-color`, `--shimmer-duration` and `--shimmer-spread` on it or on anything around it. */
   .ui-shimmer-text {
     --shimmer-half: var(--shimmer-spread, calc(1.6em + 16px));
-    --shimmer-light: var(--shimmer-color, var(--color-accent-fill));
+    --shimmer-light: var(--shimmer-color, var(--color-shimmer));
     --shimmer-faint: color-mix(
       in oklab,
       currentColor,
@@ -79,7 +79,7 @@
   /* The fill is transparent, so selected letters need one of their own. */
   .ui-shimmer-text::selection,
   .ui-shimmer-text ::selection {
-    -webkit-text-fill-color: var(--color-text-strong);
+    -webkit-text-fill-color: var(--color-on-selection);
   }
 
   @media (prefers-reduced-motion: reduce), print, (forced-colors: active) {

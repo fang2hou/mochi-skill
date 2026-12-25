@@ -1,4 +1,12 @@
-import { Blocks, Gauge, Palette, SlidersHorizontal } from "lucide-react";
+import {
+  Blocks,
+  Gauge,
+  Monitor,
+  Moon,
+  Palette,
+  SlidersHorizontal,
+  Sun,
+} from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { IconButton } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
@@ -30,6 +38,7 @@ import {
 import { Mark, Wordmark } from "./mark";
 import { OpeningPage } from "./opening-page";
 import { PartPage, type PartView } from "./part-page";
+import { setSide, sides, useSide } from "./side";
 import { setSpeed, useSpeed } from "./speed";
 import { frameTexts } from "./texts";
 import { TokensPage } from "./tokens-page";
@@ -147,6 +156,32 @@ const speeds = [
   { value: "0.25", label: "0.25x" },
 ] as const;
 
+const sideIcons = { system: Monitor, light: Sun, dark: Moon } as const;
+
+interface SideControlProps {
+  readonly touch?: boolean;
+}
+
+function SideControl({ touch = false }: SideControlProps) {
+  const t = useTexts(frameTexts);
+  const names = { system: t.followSystem, light: t.light, dark: t.dark };
+  return (
+    <SegmentedControl
+      label={t.side}
+      size={touch ? "large" : "compact"}
+      fill={touch}
+      iconOnly={!touch}
+      options={sides.map((side) => ({
+        value: side,
+        label: names[side],
+        icon: sideIcons[side],
+      }))}
+      value={useSide()}
+      onValueChange={setSide}
+    />
+  );
+}
+
 const languageOptions = languages.map((each) => ({
   value: each,
   label: languageNames[each],
@@ -180,6 +215,10 @@ function Settings() {
             value={language}
             onValueChange={setLanguage}
           />
+        </div>
+        <div className="pv-settings__row">
+          <span className="ui-label">{t.side}</span>
+          <SideControl touch />
         </div>
         <div className="pv-settings__row">
           <span className="ui-label">{t.speed}</span>
@@ -228,6 +267,7 @@ function Head({ navigation }: HeadProps) {
             onValueChange={setSpeed}
           />
         </div>
+        <SideControl />
         <SegmentedControl
           label={t.language}
           size="compact"

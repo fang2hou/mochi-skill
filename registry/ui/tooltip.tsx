@@ -6,6 +6,7 @@ import { viewportMargin } from "./floating-placement";
 import {
   type PortalContainer,
   TriggerHost,
+  usePopupSide,
   usePortalContainer,
   useTriggerRef,
 } from "./portal-host";
@@ -79,10 +80,12 @@ export function TooltipContent({
   container,
   ...rest
 }: TooltipContentProps) {
+  const [drawnOn, hold] = usePopupSide(anchor);
   return (
     <BaseTooltip.Portal container={usePortalContainer(container)}>
       <BaseTooltip.Positioner
-        className="ui-tooltip__positioner"
+        ref={hold}
+        className={classes("ui-tooltip__positioner", drawnOn)}
         positionMethod="fixed"
         side={side}
         align={align}

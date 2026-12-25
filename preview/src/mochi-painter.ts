@@ -1,6 +1,6 @@
 import { animate, type AnimationPlaybackControls } from "motion/react";
 import { still } from "../../registry/ui/glide";
-import { parseColour } from "./colour";
+import { colourOf } from "./colour";
 import { fragmentShader, vertexShader } from "./mochi-shader";
 
 // The shape is designed at this width, and its foot stands this far above the lower edge of its box.
@@ -51,6 +51,7 @@ interface DrawOptions {
 function painterOf(
   canvas: HTMLCanvasElement,
   body: HTMLElement,
+  atNight: boolean,
 ): Painter | undefined {
   const gl = canvas.getContext("webgl2", {
     alpha: false,
@@ -71,15 +72,16 @@ function painterOf(
   gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
 
   const uniform = (name: string) => gl.getUniformLocation(program, name);
-  const tokens = getComputedStyle(canvas);
   for (const [name, token] of [
-    ["powder", "--color-accent-fill"],
-    ["dough", "--color-surface"],
+    ["powder", "--pv-kinako"],
+    ["dough", "--pv-mochi"],
     ["page", "--color-surface"],
+    ["night", "--pv-night"],
   ] as const) {
-    const [red, green, blue] = parseColour(tokens.getPropertyValue(token));
+    const [red, green, blue] = colourOf(token, canvas);
     gl.uniform3f(uniform(name), red / 255, green / 255, blue / 255);
   }
+  gl.uniform1i(uniform("atNight"), atNight ? 1 : 0);
   const at = {
     size: uniform("size"),
     ratio: uniform("ratio"),
@@ -138,13 +140,17 @@ function painterOf(
 
 // Paints the mochi over `host` where `body` stands, and lets it answer a press. It draws when something has changed and
 // can be seen, never on its own. `host` has `data-drawn` as long as the painting is there.
-export function paintMochi(host: HTMLElement, body: HTMLElement): () => void {
+export function paintMochi(
+  host: HTMLElement,
+  body: HTMLElement,
+  atNight: boolean,
+): () => void {
   const canvas = document.createElement("canvas");
   host.append(canvas);
   const ending = new AbortController();
   const { signal } = ending;
   const press: Press = { x: 0, z: 0, amount: 0 };
-  let painter = painterOf(canvas, body);
+  let painter = painterOf(canvas, body, atNight);
   let motion: AnimationPlaybackControls | undefined;
   let settling = 0;
   let onScreen = false;
@@ -200,7 +206,7 @@ export function paintMochi(host: HTMLElement, body: HTMLElement): () => void {
   canvas.addEventListener(
     "webglcontextrestored",
     () => {
-      painter = painterOf(canvas, body);
+      painter = painterOf(canvas, body, atNight);
       press.amount = 0;
       draw(false);
     },

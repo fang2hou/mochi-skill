@@ -6,6 +6,7 @@ import { viewportMargin } from "./floating-placement";
 import {
   type PortalContainer,
   TriggerHost,
+  usePopupSide,
   usePortalContainer,
   useTriggerRef,
 } from "./portal-host";
@@ -87,10 +88,12 @@ export function ContextMenuContent({
   collisionAvoidance,
   ...rest
 }: ContextMenuContentProps) {
+  const [drawnOn, hold] = usePopupSide(anchor);
   return (
     <BaseContextMenu.Portal container={usePortalContainer(container)}>
       <BaseContextMenu.Positioner
-        className={classes("ui-menu__positioner", positionerClassName)}
+        ref={hold}
+        className={classes("ui-menu__positioner", positionerClassName, drawnOn)}
         side={side}
         align={align}
         sideOffset={sideOffset}

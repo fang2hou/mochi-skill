@@ -5,7 +5,7 @@
   padding: var(--space-2);
   border-radius: var(--radius-button-group);
   corner-shape: squircle;
-  background: var(--color-sunken);
+  background: var(--color-track);
 }
 
 .pv-thumb-nav__item {
@@ -22,9 +22,12 @@
   cursor: pointer;
 }
 
-.pv-thumb-nav__item:hover,
-.pv-thumb-nav__item[data-selected] {
+.pv-thumb-nav__item:hover {
   color: var(--color-text);
+}
+
+.pv-thumb-nav__item[data-selected] {
+  color: var(--color-on-thumb);
 }
 
 .pv-thumb-clear {

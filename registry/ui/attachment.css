@@ -4,7 +4,7 @@
   .ui-attachment {
     --attachment-height: 56px;
     --attachment-inset: 14px;
-    --attachment-ground: var(--color-surface);
+    --attachment-ground: var(--color-control);
     --attachment-line: var(--color-border);
 
     position: relative;
@@ -49,7 +49,7 @@
   }
 
   .ui-attachment--opens:has(> .ui-attachment__text > button:active) {
-    --attachment-ground: var(--color-sunken);
+    --attachment-ground: var(--color-fill);
     transition-duration: var(--duration-press);
   }
 

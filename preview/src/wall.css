@@ -77,23 +77,34 @@
   gap: var(--space-7);
 }
 
-.pv-piece__card[data-paint="cream"] {
-  --color-tag: var(--color-surface);
+.pv-piece__card {
+  --pv-tag: var(--color-tag);
+  --pv-track: var(--color-track);
+  --pv-accent-chip: var(--color-accent-chip);
+}
+
+.pv-piece__card[data-paint="cream"] > .pv-piece__content {
+  --color-tag: light-dark(var(--color-surface), var(--pv-tag));
 }
 
 .pv-piece__card[data-paint="gold"] {
-  --surface-color: var(--color-hit);
-  --color-tag: var(--color-surface);
-  --color-sunken: color-mix(
-    in srgb,
-    var(--color-hit-current) 45%,
-    var(--color-hit)
+  --surface-color: light-dark(var(--color-hit), var(--color-surface));
+}
+
+.pv-piece__card[data-paint="gold"] > .pv-piece__content {
+  --color-tag: light-dark(var(--color-surface), var(--pv-tag));
+  --color-track: light-dark(
+    color-mix(in srgb, var(--color-hit-current) 45%, var(--color-hit)),
+    var(--pv-track)
   );
-  --color-accent-tint: var(--color-hit-current);
+  --color-accent-chip: light-dark(
+    var(--color-hit-current),
+    var(--pv-accent-chip)
+  );
 }
 
 .pv-piece__card[data-paint="ink"] {
-  --surface-color: var(--color-accent);
+  --surface-color: var(--color-ink);
 }
 
 .pv-piece h2 {
@@ -402,8 +413,8 @@
   padding: var(--space-4) var(--space-7);
   border-radius: var(--surface-radius-control);
   corner-shape: squircle;
-  background: var(--color-hit);
-  color: var(--color-accent);
+  background: light-dark(var(--color-hit), var(--color-accent-fill));
+  color: var(--color-on-accent-fill);
 }
 
 .pv-skill__steps {
@@ -417,12 +428,12 @@
 .pv-skill__steps li {
   display: flex;
   gap: var(--space-4);
-  color: var(--color-surface);
+  color: var(--color-on-ink);
   line-height: 20px;
 }
 
 .pv-skill__steps .ui-icon {
   flex: none;
   margin-top: 2px;
-  color: var(--color-hit);
+  color: light-dark(var(--color-hit), var(--color-accent-fill));
 }

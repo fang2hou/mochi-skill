@@ -50,6 +50,7 @@ export function confirmGlow(
   light.ariaHidden = "true";
   for (const token of tokens)
     light.style.setProperty(token, style.getPropertyValue(token));
+  light.style.colorScheme = style.colorScheme;
   light.style.borderRadius = style.borderRadius;
   light.style.setProperty(
     "corner-shape",

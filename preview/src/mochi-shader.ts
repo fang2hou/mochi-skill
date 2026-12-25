@@ -15,6 +15,8 @@ uniform float scale;
 uniform vec3 powder;
 uniform vec3 dough;
 uniform vec3 page;
+uniform vec3 night;
+uniform bool atNight;
 uniform vec3 press;
 uniform bool smoothEdges;
 out vec4 paint;
@@ -119,6 +121,16 @@ vec3 bed(vec3 p, vec2 at, float lit) {
     + 0.24 * (noise(vec3(ground.x * 0.36 + 0.4, 1.0, 3.0)) - 0.5)
     + 0.20 * (clouds(vec3(at * 0.05, 1.0)) - 0.5);
   float dense = pow(smoothstep(-0.40, 0.16, left), 3.0);
+
+  // At night the powder lies only around the mochi, lit by it, and is lost in the dark grain by grain.
+  if (atNight) {
+    float away = max(body(p), 0.0) + 0.3 * (clouds(vec3(ground * 1.3, 2.0)) - 0.5);
+    away *= 1.0 + 0.9 * smoothstep(0.0, 2.0, p.z);
+    colour *= mix(0.34, 1.0, exp(-1.1 * max(away, 0.0)));
+    float strewn = pow(smoothstep(1.15, 0.1, away), 1.8);
+    colour = mix(toLinear(night), colour,
+      max(step(other, strewn), step(clump, strewn * strewn)) * step(0.002, strewn));
+  }
   float covered = max(step(other, dense), step(clump, dense * dense));
   return mix(toLinear(page), colour, covered);
 }
@@ -148,7 +160,7 @@ vec3 skin(vec3 p, vec2 at, float above, vec3 light, vec3 view) {
     + 0.05 * bounce;
   float bright = clamp(dot(lit, vec3(0.333)), 0.0, 1.0);
 
-  vec3 colour = mix(toLinear(dough) * vec3(0.955, 0.93, 0.885), vec3(1.0), starch) * lit;
+  vec3 colour = toLinear(dough) * mix(vec3(0.955, 0.93, 0.885), vec3(1.0), starch) * lit;
   colour *= mix(vec3(1.05, 0.965, 0.84), vec3(1.0), smoothstep(0.30, 0.85, bright));
   colour += 0.10 * (1.0 - starch) * (pow(1.0 - facing, 3.0) * bounce
     + pow(max(dot(normal, normalize(light + view)), 0.0), 26.0));

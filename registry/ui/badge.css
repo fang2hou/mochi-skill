@@ -28,13 +28,13 @@
   }
 
   .ui-badge--neutral {
-    background: var(--color-sunken);
+    background: var(--color-fill);
     color: var(--color-text-2);
   }
 
   .ui-badge--accent {
-    background: var(--color-accent-tint);
-    color: var(--color-accent);
+    background: var(--color-accent-chip);
+    color: var(--color-on-accent-fill);
   }
 
   .ui-badge--warning {
@@ -49,7 +49,7 @@
 
   .ui-badge--danger-strong {
     background: var(--color-danger);
-    color: var(--color-surface);
+    color: var(--color-on-solid);
   }
 
   .ui-badge--success {

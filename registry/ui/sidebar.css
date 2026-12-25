@@ -148,7 +148,7 @@
 
   .ui-sidebar-drawer {
     --ui-drawer-width: var(--sidebar-drawer-width, 320px);
-    --surface-color: var(--color-surface);
+    --surface-color: var(--color-popover);
     padding: var(--space-8) 0 0;
     overflow: clip;
   }

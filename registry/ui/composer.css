@@ -78,7 +78,7 @@
     border-radius: calc((var(--radius-tool) + 8px) * var(--squircle-extent));
     corner-shape: squircle;
     background: var(--color-accent-tint);
-    color: var(--color-accent);
+    color: var(--color-on-accent-tint);
     font-size: var(--text-sm);
     font-weight: 700;
     opacity: 0;

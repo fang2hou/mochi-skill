@@ -33,7 +33,7 @@
   }
 
   .ui-collapsible__trigger:active:not([data-disabled]) {
-    background: var(--color-sunken);
+    background: var(--color-fill);
     transition-duration: var(--duration-press);
   }
 
@@ -96,7 +96,7 @@
     overflow: clip;
     border-radius: var(--surface-radius-control);
     corner-shape: squircle;
-    background: var(--color-subtle);
+    background: var(--color-fill-quiet);
     transition:
       height var(--duration-screen) var(--ease-in-out),
       margin-block var(--panel-half) var(--ease),

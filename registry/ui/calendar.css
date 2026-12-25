@@ -114,12 +114,12 @@
   }
 
   .ui-calendar__day[aria-current="date"] {
-    background: var(--color-sunken);
+    background: var(--color-fill);
   }
 
   .ui-calendar__day[aria-pressed="true"] {
     background: var(--color-accent);
-    color: var(--color-surface);
+    color: var(--color-on-solid);
     font-weight: 700;
   }
 

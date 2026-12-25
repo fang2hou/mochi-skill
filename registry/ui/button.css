@@ -92,22 +92,22 @@
 
   .ui-button--primary {
     background: var(--color-accent);
-    color: var(--color-surface);
+    color: var(--color-on-solid);
   }
 
   .ui-button--secondary {
-    background: var(--color-sunken);
+    background: var(--color-fill);
     color: var(--color-text-strong);
   }
 
   .ui-button--ghost {
-    background: var(--color-surface);
+    background: var(--color-control);
     --press-line: var(--color-border-strong);
     color: var(--color-text);
   }
 
   .ui-button--quiet {
-    background: var(--color-subtle);
+    background: var(--color-fill-quiet);
     color: var(--color-text);
   }
 
@@ -118,11 +118,11 @@
 
   .ui-button--danger {
     background: var(--color-danger);
-    color: var(--color-surface);
+    color: var(--color-on-solid);
   }
 
   .ui-button--danger-soft {
-    background: var(--color-surface);
+    background: var(--color-control);
     --press-line: var(--color-danger-line);
     color: var(--color-danger);
   }
@@ -134,23 +134,23 @@
 
   .ui-button--warning {
     background: var(--color-warning);
-    color: var(--color-surface);
+    color: var(--color-on-solid);
   }
 
   .ui-button--warning-soft {
-    background: var(--color-surface);
+    background: var(--color-control);
     --press-line: var(--color-warning-line);
     color: var(--color-warning);
   }
 
   .ui-button--surface {
-    background: var(--color-surface);
+    background: light-dark(var(--color-surface), var(--color-fill));
     color: var(--color-text);
   }
 
   .ui-button--ai {
     background: var(--color-ai);
-    color: var(--color-surface);
+    color: var(--color-on-solid);
   }
 
   .ui-icon-button {
@@ -181,11 +181,11 @@
 
   .ui-icon-button--primary {
     background: var(--color-accent);
-    color: var(--color-surface);
+    color: var(--color-on-solid);
   }
 
   .ui-icon-button--quiet {
-    background: var(--color-subtle);
+    background: var(--color-fill-quiet);
     color: var(--color-text);
   }
 
@@ -195,29 +195,29 @@
   }
 
   .ui-icon-button--ghost {
-    background: var(--color-surface);
+    background: var(--color-control);
     --press-line: var(--color-border-strong);
     color: var(--color-text);
   }
 
   .ui-icon-button--secondary {
-    background: var(--color-sunken);
+    background: var(--color-fill);
     color: var(--color-text-strong);
   }
 
   .ui-icon-button--danger {
     background: var(--color-danger);
-    color: var(--color-surface);
+    color: var(--color-on-solid);
   }
 
   .ui-icon-button--success {
     background: var(--color-success);
-    color: var(--color-surface);
+    color: var(--color-on-solid);
   }
 
   .ui-icon-button:is([aria-pressed="true"], [data-pressed]) {
     background: var(--color-accent-fill);
-    color: var(--color-accent);
+    color: var(--color-on-accent-fill);
     transition-duration: var(--duration-fade-in);
     transition-timing-function: var(--ease);
   }
@@ -257,9 +257,9 @@
     padding: 5px var(--space-5);
     border-radius: var(--radius-button);
     corner-shape: squircle;
-    background: var(--color-text);
+    background: var(--color-tooltip);
     box-shadow: var(--shadow-popover);
-    color: var(--color-surface);
+    color: var(--color-on-tooltip);
     font-size: var(--text-xs);
     line-height: 18px;
     font-weight: 700;

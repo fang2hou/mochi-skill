@@ -60,11 +60,11 @@
 
   .ui-toggle--outline {
     --toggle-line: var(--color-border);
-    background: var(--color-surface);
+    background: var(--color-control);
   }
 
   .ui-toggle--quiet {
-    background: var(--color-subtle);
+    background: var(--color-fill-quiet);
   }
 
   .ui-toggle:hover:not([data-disabled]) {
@@ -82,18 +82,18 @@
 
   .ui-toggle[data-pressed] {
     --toggle-line: transparent;
-    background: var(--color-accent-tint);
-    color: var(--color-accent);
+    background: var(--color-accent-chip);
+    color: var(--color-on-accent-fill);
     font-weight: 700;
   }
 
   .ui-toggle[data-pressed]:hover:not([data-disabled]) {
     background: color-mix(
       in srgb,
-      var(--color-accent) 8%,
-      var(--color-accent-tint)
+      var(--color-on-accent-fill) 8%,
+      var(--color-accent-chip)
     );
-    color: var(--color-accent);
+    color: var(--color-on-accent-fill);
   }
 
   .ui-toggle[data-disabled] {

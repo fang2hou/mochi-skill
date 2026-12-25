@@ -4,19 +4,21 @@ import { CopyCommand } from "./copy-command";
 import { useTexts } from "./language";
 import { Wordmark } from "./mark";
 import { paintMochi } from "./mochi-painter";
+import { useIsDark } from "./side";
 import { openingTexts } from "./texts";
 import "./opening-banner.css";
 
 export function OpeningBanner() {
   const t = useTexts(openingTexts);
+  const atNight = useIsDark();
   const ground = useRef<HTMLDivElement>(null);
   const mochi = useRef<HTMLDivElement>(null);
   useEffect(
     () =>
       ground.current === null || mochi.current === null
         ? undefined
-        : paintMochi(ground.current, mochi.current),
-    [],
+        : paintMochi(ground.current, mochi.current, atNight),
+    [atNight],
   );
   return (
     <header className="pv-banner">

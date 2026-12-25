@@ -71,11 +71,20 @@ function parts() {
   );
 }
 
-function colourOf(token: string): string {
-  const tokens = readFileSync(join(uiFolder, "tokens.css"), "utf8");
-  const colour = new RegExp(`${token}: ([^;]+);`).exec(tokens)?.[1];
-  if (colour === undefined) throw new Error(`There is no token ${token}`);
-  return colour;
+const colourSheets = [
+  join(uiFolder, "tokens.css"),
+  join(import.meta.dirname, "src/mark.css"),
+];
+
+function colourOf(token: string, side: "light" | "dark" = "light"): string {
+  const pattern = new RegExp(
+    `${token}: light-dark\\((?<light>#\\w+), (?<dark>#\\w+)\\);`,
+  );
+  for (const sheet of colourSheets) {
+    const colour = pattern.exec(readFileSync(sheet, "utf8"))?.groups?.[side];
+    if (colour !== undefined) return colour;
+  }
+  throw new Error(`There is no token ${token}`);
 }
 
 function favicon(): string {
@@ -105,10 +114,14 @@ export function previewIndex(): Plugin {
           : undefined,
     transformIndexHtml: () => [
       { tag: "title", children: brand.name },
-      {
+      ...(["light", "dark"] as const).map((side) => ({
         tag: "meta",
-        attrs: { name: "theme-color", content: colourOf("--color-desk") },
-      },
+        attrs: {
+          name: "theme-color",
+          media: `(prefers-color-scheme: ${side})`,
+          content: colourOf("--color-desk", side),
+        },
+      })),
       { tag: "link", attrs: { rel: "icon", href: favicon() } },
     ],
     configureServer(server) {

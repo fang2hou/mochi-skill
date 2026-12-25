@@ -1,0 +1,9 @@
+/* The colours of a thing, not of the interface: a mochi stays white and its kinako golden, at night a little dimmer. */
+:root {
+  --pv-mochi: light-dark(#ffffff, #f3ece0);
+  --pv-mochi-shade: light-dark(#f2efe7, #dfd5c5);
+  --pv-kinako: light-dark(#f3d07d, #dcb263);
+  --pv-kinako-light: light-dark(#ffe5aa, #f1dcae);
+  --pv-kinako-deep: light-dark(#edc154, #dfb35a);
+  --pv-night: light-dark(#f3d07d, #1a1613);
+}

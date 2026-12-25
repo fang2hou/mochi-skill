@@ -84,7 +84,7 @@
     border-inline-start: 0;
     border-radius: var(--holder-radius);
     corner-shape: squircle;
-    background: var(--color-sunken);
+    background: var(--color-fill);
     color: var(--color-text);
     font-size: var(--text-sm);
     line-height: 20px;
@@ -99,8 +99,8 @@
   }
 
   .ui-combobox-chip:focus {
-    background: var(--color-accent-tint);
-    color: var(--color-accent);
+    background: var(--color-accent-chip);
+    color: var(--color-on-accent-fill);
   }
 
   .ui-combobox-chip__text {

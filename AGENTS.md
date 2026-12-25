@@ -41,7 +41,9 @@ The registry check enforces the ones it can; the others hold all the same.
 
 - Every sheet starts with `@layer theme, base, components, utilities;`, so the order holds whichever sheet loads first. Component rules are in `@layer components`. The names are Tailwind v4's, so its utilities override us; a project without Tailwind overrides with plain rules.
 - Classes are prefixed: `ui-button`, `ui-button--primary`, `ui-button__label`. States come from data attributes, Base UI's where it has them.
-- Colours, radii, sizes, durations and layers only through the tokens in `tokens.css`. Never write a colour value. Token names do not change. A value one component needs alone is a local variable in its own sheet.
+- Colours, radii, sizes, durations and layers only through the tokens in `tokens.css`. Never write a colour value. Token names do not change. A colour token holds both sides, `light-dark(…, …)`, and stands on `:root, .dark, .light`; a role that is one colour in the light but parts from it in the dark is a token of its own. A value one component needs alone is a local variable in its own sheet.
+- Letters on a ground take its `--color-on-…`, never the colour of another ground. Small gold (`accent-fill`, `accent-chip`) shines with dark letters, wide gold (`accent-tint`) is deep in the dark with light ones, and controls on it stay in its family (`ui-gold-ground`). `tooling/token-contrast.test.ts` holds the pairs: 4.5 for letters, 3 for edges; a new pair goes in there.
+- What opens in a portal from a part takes its side through `usePopupSide`; dialogs, drawers and toasts take that of the page.
 - Shared helpers are in `base.css`: `ui-hover-fade`, `ui-press`, `ui-label`, `ui-tabular`, `ui-surface`, `ui-spoken`. Use the class; do not copy the rule.
 
 **API**
@@ -99,7 +101,7 @@ The registry check enforces the ones it can; the others hold all the same.
 
 1. Write `registry/ui/<name>.tsx` and `<name>.css` under the contracts above. Import what you need from the neighbours by name.
 2. Write `preview/demos/<name>.tsx`; it appears in the preview by itself.
-3. Look at it in the preview: at rest, hover, pressed, focus, open, disabled, and the motion in both directions.
+3. Look at it in the preview, light and dark: at rest, hover, pressed, focus, open, disabled, and the motion in both directions.
 4. Write its purpose, and what it is not for, in `tooling/parts.ts`; a part with a demo needs it.
 5. `mise run registry`, then `mise run check`.
 6. A new npm package goes into `package.json`; the generator takes its version from there.

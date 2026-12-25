@@ -53,8 +53,8 @@
   }
 
   .ui-avatar--accent {
-    background: var(--color-accent-tint);
-    color: var(--color-accent);
+    background: var(--color-accent-chip);
+    color: var(--color-on-accent-fill);
   }
 
   .ui-avatar--success {

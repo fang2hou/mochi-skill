@@ -54,7 +54,7 @@
   }
 
   button.ui-run-line__row:active {
-    background: var(--color-sunken);
+    background: var(--color-fill);
     transition-duration: var(--duration-press);
   }
 
