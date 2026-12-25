@@ -380,7 +380,7 @@ const id = toast.add({
     not: "what it did, told in the conversation (`run-steps`).",
   },
   questionnaire: {
-    use: "The agent asks back: one question at a time, a choice, several or free words, and all answers once more before they are sent.",
+    use: "The agent asks back: one question at a time, a choice, several or free words, and all answers once more before they are sent. Every choice ends with a row for the user's own words, and a message sent from the `composer` below answers as well (`closed`).",
     not: "a yes or no to an action (`approval`), a form the user opened (`field`).",
   },
   "model-picker": {
@@ -400,7 +400,7 @@ const id = toast.add({
     not: "the days of a list (`day-label`).",
   },
   approval: {
-    use: "The agent asks before it acts, in the flow of the conversation; the answer stays where the buttons were.",
+    use: "The agent asks before it acts, in the flow of the conversation; the answer stays where the buttons were. A refusal takes a line on what should be done instead.",
     not: "a question about the user's own press (`alert-dialog`).",
   },
   "code-block": {
@@ -454,7 +454,7 @@ const id = toast.add({
     use: "Folders and files from a list of paths, and the sum of their changed lines.",
   },
   "questionnaire-state": {
-    use: "When a question counts as answered, the answer in words, and which question comes next.",
+    use: "When a question counts as answered, what is sent of the form, the answer in words, and which question comes next.",
   },
   "error-reports": { use: "Where the errors a `pane` caught are sent." },
 };

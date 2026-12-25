@@ -3,7 +3,10 @@
 import { ArrowLeft } from "lucide-react";
 import {
   type ComponentProps,
+  type FocusEvent,
   type KeyboardEvent,
+  type MouseEvent,
+  type RefObject,
   useEffect,
   useId,
   useLayoutEffect,
@@ -17,21 +20,26 @@ import { sendsMessage } from "./composer-keys";
 import { Exchange } from "./exchange";
 import { DrawnCheck } from "./feedback";
 import { Icon } from "./icon";
-import { Input } from "./input";
+import { isComposing } from "./is-composing";
 import { classes } from "./part";
 import {
-  type Answer,
   type Answers,
+  answerIn,
+  answersIn,
   answerWords,
-  emptyAnswer,
+  type Draft,
+  draftOf,
+  type Drafts,
   isAnswered,
   placeText,
-  otherValue,
   type Place,
   placeAfter,
   placeBefore,
   type Question,
+  withOption,
   without,
+  withOwn,
+  withWords,
 } from "./questionnaire-state";
 import { Radio, RadioGroup } from "./radio-group";
 import { StableText } from "./stable-text";
@@ -46,31 +54,122 @@ export interface QuestionnaireProps extends Omit<
   "children" | "onSubmit"
 > {
   readonly questions: readonly Question[];
+  // The answers by the id of the question. One that was passed over is missing; `text` holds the user's own words.
   readonly onSubmit: (answers: Answers) => void;
   readonly defaultAnswers?: Answers;
+  // The user has answered with a message instead. While questions are open, keep the `Composer` below usable, pass what
+  // is sent there to the agent as the answer, and set this: nothing can be chosen any more.
+  readonly closed?: boolean;
   readonly summaryTitle?: string;
   readonly submitLabel?: string;
   readonly sentText?: string;
+  readonly closedText?: string;
+}
+
+const ownValue = "own-words";
+
+interface OwnWordsProps {
+  readonly question: Question;
+  readonly draft: Draft;
+  readonly label: string;
+  readonly field: RefObject<HTMLTextAreaElement | null>;
+  readonly onDraft: (draft: Draft) => void;
+}
+
+// The last row of a choice is a field: a press anywhere on it chooses it and puts the caret in it.
+function OwnWords({ question, draft, label, field, onDraft }: OwnWordsProps) {
+  const single = question.kind === "single";
+  const control = useRef<HTMLElement>(null);
+  const write = ({ target }: MouseEvent) => {
+    // The check box can also let the row go.
+    if (!single && target instanceof Node && control.current?.contains(target))
+      return;
+    if (!draft.own) onDraft(withOwn(question, draft));
+    field.current?.focus();
+  };
+  const keepFocus = (event: MouseEvent) => {
+    if (event.target instanceof Element && !event.target.closest("[tabindex]"))
+      if (event.target !== field.current) event.preventDefault();
+  };
+  const letGo = ({ currentTarget, relatedTarget }: FocusEvent) => {
+    if (single || !draft.own || draft.text.trim() !== "") return;
+    if (!currentTarget.contains(relatedTarget))
+      onDraft({ ...draft, own: false });
+  };
+  // The arrows belong to the text. In an empty field there is none, so they go on through the options.
+  const move = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (isComposing(event)) {
+      event.stopPropagation();
+      return;
+    }
+    if (event.key === "Escape") {
+      event.stopPropagation();
+      control.current?.focus();
+    }
+    if (!event.key.startsWith("Arrow")) return;
+    event.stopPropagation();
+    const back = event.key === "ArrowUp";
+    if (!single || draft.text !== "" || !(back || event.key === "ArrowDown"))
+      return;
+    const radios = event.currentTarget
+      .closest("[role='radiogroup']")
+      ?.querySelectorAll<HTMLElement>("[role='radio']");
+    const next = [...(radios ?? [])].at(back ? -2 : 0);
+    event.preventDefault();
+    next?.click();
+    next?.focus();
+  };
+  return (
+    <div
+      className="ui-choice ui-choice--card ui-touch ui-questionnaire__own"
+      onMouseDown={keepFocus}
+      onClick={write}
+      onBlur={letGo}
+    >
+      <span className="ui-choice__control">
+        {single ? (
+          <Radio ref={control} value={ownValue} label={label} />
+        ) : (
+          <CheckBox ref={control} value={ownValue} label={label} />
+        )}
+      </span>
+      <Textarea
+        ref={field}
+        aria-label={label}
+        placeholder={question.placeholder ?? label}
+        enterKeyHint="next"
+        minRows={1}
+        maxRows={8}
+        value={draft.text}
+        onValueChange={(text) => onDraft(withWords(question, draft, text))}
+        onKeyDown={move}
+        // The group would select the whole text.
+        onFocus={(event) => event.stopPropagation()}
+        className="ui-questionnaire__words"
+      />
+    </div>
+  );
 }
 
 interface AskProps {
   readonly question: Question;
-  readonly answer: Answer;
+  readonly draft: Draft;
   readonly labelledBy: string;
-  readonly otherLabel: string;
-  readonly onAnswer: (answer: Answer) => void;
+  readonly ownLabel: string;
+  readonly onDraft: (draft: Draft) => void;
   readonly onNext: () => void;
 }
 
 function Ask({
   question,
-  answer,
+  draft,
   labelledBy,
-  otherLabel,
-  onAnswer,
+  ownLabel,
+  onDraft,
   onNext,
 }: AskProps) {
-  const { kind, options = [], allowsOther = false, placeholder } = question;
+  const { kind, options = [], onlyOptions = false, placeholder } = question;
+  const field = useRef<HTMLTextAreaElement>(null);
   if (kind === "text")
     return (
       <Textarea
@@ -78,69 +177,70 @@ function Ask({
         placeholder={placeholder}
         minRows={3}
         maxRows={8}
-        value={answer.text}
-        onValueChange={(text) => onAnswer({ chosen: [], text })}
+        value={draft.text}
+        onValueChange={(text) => onDraft(withWords(question, draft, text))}
         onSubmit={onNext}
       />
     );
   const single = kind === "single";
-  const choices = options.map(({ value, label, note }) => (
-    <Choice
-      key={value}
-      card
-      description={note}
-      control={single ? <Radio value={value} /> : <CheckBox value={value} />}
-    >
-      {label}
-    </Choice>
-  ));
-  const other = allowsOther && (
+  const rows = (
     <>
-      <Choice
-        key={otherValue}
-        card
-        control={
-          single ? (
-            <Radio value={otherValue} />
-          ) : (
-            <CheckBox value={otherValue} />
-          )
-        }
-      >
-        {otherLabel}
-      </Choice>
-      {answer.chosen.includes(otherValue) && (
-        <Input
-          autoFocus
-          aria-label={otherLabel}
-          placeholder={placeholder}
-          value={answer.text}
-          onValueChange={(text) => onAnswer({ ...answer, text })}
-          onEnter={onNext}
-          className="ui-questionnaire__other"
+      {options.map(({ value, label, note }) => (
+        <Choice
+          key={value}
+          card
+          description={note}
+          control={
+            single ? <Radio value={value} /> : <CheckBox value={value} />
+          }
+        >
+          {label}
+        </Choice>
+      ))}
+      {!onlyOptions && (
+        <OwnWords
+          question={question}
+          draft={draft}
+          label={ownLabel}
+          field={field}
+          onDraft={onDraft}
         />
       )}
     </>
   );
+  // Within the press itself, or a phone would not bring up its keyboard.
+  const chooseOwn = (next: Draft) => {
+    onDraft(next);
+    field.current?.focus();
+  };
   return single ? (
     <RadioGroup
       aria-labelledby={labelledBy}
-      value={answer.chosen[0] ?? ""}
+      value={draft.own ? ownValue : (draft.chosen[0] ?? "")}
       onValueChange={(value: string) =>
-        onAnswer({ ...answer, chosen: [value] })
+        value === ownValue
+          ? chooseOwn(withOwn(question, draft))
+          : onDraft(withOption(draft, value))
       }
     >
-      {choices}
-      {other}
+      {rows}
     </RadioGroup>
   ) : (
     <CheckBoxGroup
       aria-labelledby={labelledBy}
-      value={[...answer.chosen]}
-      onValueChange={(chosen) => onAnswer({ ...answer, chosen })}
+      value={[...draft.chosen, ...(draft.own ? [ownValue] : [])]}
+      onValueChange={(values) => {
+        const own = values.includes(ownValue);
+        const next = {
+          ...draft,
+          chosen: values.filter((value) => value !== ownValue),
+          own,
+        };
+        if (own && !draft.own) chooseOwn(next);
+        else onDraft(next);
+      }}
     >
-      {choices}
-      {other}
+      {rows}
     </CheckBoxGroup>
   );
 }
@@ -166,9 +266,11 @@ export function Questionnaire({
   questions,
   onSubmit,
   defaultAnswers = {},
+  closed = false,
   summaryTitle,
   submitLabel,
   sentText,
+  closedText,
   className,
   ...rest
 }: QuestionnaireProps) {
@@ -181,13 +283,14 @@ export function Questionnaire({
         confirm: "確認へ",
         skip: "スキップ",
         several: "いくつでも選べます。",
-        other: "その他",
+        own: "自由に入力",
         summary: "この内容でよろしいですか？",
         answers: "回答の内容",
         edit: "変更",
         skipped: "回答なし",
         submit: "送信",
         sent: "回答を送信しました",
+        closed: "メッセージで回答しました",
       },
       zh: {
         back: "上一步",
@@ -195,13 +298,14 @@ export function Questionnaire({
         confirm: "去确认",
         skip: "跳过",
         several: "可以选择多项。",
-        other: "其他",
+        own: "自己填写",
         summary: "请确认你的回答",
         answers: "你的回答",
         edit: "修改",
         skipped: "未回答",
         submit: "提交",
         sent: "回答已提交",
+        closed: "已通过消息回答",
       },
       "zh-Hant": {
         back: "上一步",
@@ -209,13 +313,14 @@ export function Questionnaire({
         confirm: "前往確認",
         skip: "略過",
         several: "可以選擇多項。",
-        other: "其他",
+        own: "自行填寫",
         summary: "請確認你的回答",
         answers: "你的回答",
         edit: "修改",
         skipped: "未回答",
         submit: "送出",
         sent: "回答已送出",
+        closed: "已用訊息回答",
       },
       ko: {
         back: "이전",
@@ -223,13 +328,14 @@ export function Questionnaire({
         confirm: "확인하기",
         skip: "건너뛰기",
         several: "여러 개를 선택할 수 있습니다.",
-        other: "기타",
+        own: "직접 입력",
         summary: "이대로 보낼까요?",
         answers: "답변 내용",
         edit: "수정",
         skipped: "답변 없음",
         submit: "보내기",
         sent: "답변을 보냈습니다",
+        closed: "메시지로 답변했습니다",
       },
       en: {
         back: "Back",
@@ -237,18 +343,32 @@ export function Questionnaire({
         confirm: "Review",
         skip: "Skip",
         several: "Choose as many as you like.",
-        other: "Something else",
+        own: "Type your own answer",
         summary: "Does this look right?",
         answers: "Your answers",
         edit: "Change",
         skipped: "No answer",
         submit: "Send",
         sent: "Your answers have been sent",
+        closed: "Answered in a message",
       },
     },
-    { summary: summaryTitle, submit: submitLabel, sent: sentText },
+    {
+      summary: summaryTitle,
+      submit: submitLabel,
+      sent: sentText,
+      closed: closedText,
+    },
   );
-  const [answers, setAnswers] = useState<Answers>(defaultAnswers);
+  const [drafts, setDrafts] = useState<Drafts>(() =>
+    Object.fromEntries(
+      questions.map((each) => [
+        each.id,
+        draftOf(each, defaultAnswers[each.id]),
+      ]),
+    ),
+  );
+  const answers = answersIn(questions, drafts);
   const [place, setPlace] = useState<Place>({ at: 0, fromSummary: false });
   const [forward, setForward] = useState(true);
   const [sent, setSent] = useState(false);
@@ -260,12 +380,14 @@ export function Questionnaire({
   // The page that goes is still there for a moment, so each has a title of its own.
   const titleId = `${id}-${at}`;
   const alone = questions.length === 1;
+  const answeredElsewhere = closed && !sent;
   const question = questions[at];
-  const answer =
-    question === undefined
-      ? emptyAnswer
-      : (answers[question.id] ?? emptyAnswer);
-  const answered = question !== undefined && isAnswered(question, answer);
+  const draft = question && (drafts[question.id] ?? draftOf(question));
+  const answered = draft !== undefined && isAnswered(answerIn(draft));
+  // A question opened again from the summary can come back without its answer.
+  const complete = questions.every(
+    ({ id, optional }) => optional === true || answers[id] !== undefined,
+  );
 
   // The focus goes with the question, so it is read out and Tab goes on to its answers.
   useEffect(() => {
@@ -294,15 +416,17 @@ export function Questionnaire({
   };
   const skip = () => {
     if (question === undefined) return;
-    const given = without(answers, question.id);
-    setAnswers(given);
-    goOn(given);
+    const given = without(drafts, question.id);
+    setDrafts(given);
+    goOn(answersIn(questions, given));
   };
   const nextOnEnter = (event: KeyboardEvent) => {
     if (
       !sendsMessage(event) ||
       !(event.target instanceof Element) ||
-      event.target.closest("[role='radio'], [role='checkbox']") === null
+      event.target.closest(
+        "[role='radio'], [role='checkbox'], .ui-questionnaire__own",
+      ) === null
     )
       return;
     event.preventDefault();
@@ -318,96 +442,109 @@ export function Questionnaire({
 
   return (
     <section
-      aria-labelledby={titleId}
+      aria-labelledby={answeredElsewhere ? undefined : titleId}
+      aria-label={answeredElsewhere ? text.closed : undefined}
       {...rest}
       className={classes("ui-questionnaire ui-lined", className)}
     >
       <div className="ui-questionnaire__stage">
         <div ref={content} className="ui-questionnaire__content">
-          <Exchange value={at} inTurn glides={false}>
-            <div
-              className="ui-questionnaire__page"
-              data-forward={forward || undefined}
-              onKeyDown={nextOnEnter}
-            >
-              <div className="ui-questionnaire__head">
-                <p
-                  id={titleId}
-                  tabIndex={-1}
-                  className="ui-questionnaire__title"
-                >
-                  {question?.question ?? (sent ? text.answers : text.summary)}
-                </p>
-                {question !== undefined && !alone && (
-                  <span className="ui-questionnaire__count ui-tabular">
-                    {placeText(at + 1, questions.length, locale)}
-                  </span>
+          <Exchange
+            value={answeredElsewhere ? "closed" : at}
+            inTurn
+            glides={false}
+          >
+            {answeredElsewhere ? (
+              <ul className="ui-questionnaire__closed">
+                {questions.map((each) => (
+                  <li key={each.id}>{each.question}</li>
+                ))}
+              </ul>
+            ) : (
+              <div
+                className="ui-questionnaire__page"
+                data-forward={forward || undefined}
+                onKeyDown={nextOnEnter}
+              >
+                <div className="ui-questionnaire__head">
+                  <p
+                    id={titleId}
+                    tabIndex={-1}
+                    className="ui-questionnaire__title"
+                  >
+                    {question?.question ?? (sent ? text.answers : text.summary)}
+                  </p>
+                  {question !== undefined && !alone && (
+                    <span className="ui-questionnaire__count ui-tabular">
+                      {placeText(at + 1, questions.length, locale)}
+                    </span>
+                  )}
+                </div>
+                {question === undefined ? (
+                  <ul className="ui-questionnaire__summary">
+                    {questions.map((each, index) => {
+                      const given = answers[each.id];
+                      return (
+                        <li key={each.id}>
+                          <span className="ui-questionnaire__asked">
+                            {each.question}
+                          </span>
+                          <span
+                            className="ui-questionnaire__given"
+                            data-skipped={given === undefined || undefined}
+                          >
+                            {given === undefined
+                              ? text.skipped
+                              : answerWords(each, given).map((words, line) => (
+                                  <span key={line}>{words}</span>
+                                ))}
+                          </span>
+                          <Button
+                            tone="quiet"
+                            size="compact"
+                            aria-label={`${text.edit} ${each.question}`}
+                            className="ui-questionnaire__edit"
+                            inert={sent}
+                            onClick={() =>
+                              go({ at: index, fromSummary: true }, false)
+                            }
+                          >
+                            {text.edit}
+                          </Button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : (
+                  <>
+                    {(question.note !== undefined ||
+                      question.kind === "multiple") && (
+                      <p className="ui-questionnaire__note">
+                        {question.note ?? text.several}
+                      </p>
+                    )}
+                    <Ask
+                      question={question}
+                      draft={drafts[question.id] ?? draftOf(question)}
+                      labelledBy={titleId}
+                      ownLabel={text.own}
+                      onDraft={(next) =>
+                        setDrafts({ ...drafts, [question.id]: next })
+                      }
+                      onNext={next}
+                    />
+                  </>
                 )}
               </div>
-              {question === undefined ? (
-                <ul className="ui-questionnaire__summary">
-                  {questions.map((each, index) => {
-                    const given = answers[each.id];
-                    return (
-                      <li key={each.id}>
-                        <span className="ui-questionnaire__asked">
-                          {each.question}
-                        </span>
-                        <span
-                          className="ui-questionnaire__given"
-                          data-skipped={given === undefined || undefined}
-                        >
-                          {given === undefined
-                            ? text.skipped
-                            : answerWords(each, given).map((words) => (
-                                <span key={words}>{words}</span>
-                              ))}
-                        </span>
-                        <Button
-                          tone="quiet"
-                          size="compact"
-                          aria-label={`${text.edit} ${each.question}`}
-                          className="ui-questionnaire__edit"
-                          inert={sent}
-                          onClick={() =>
-                            go({ at: index, fromSummary: true }, false)
-                          }
-                        >
-                          {text.edit}
-                        </Button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              ) : (
-                <>
-                  {(question.note !== undefined ||
-                    question.kind === "multiple") && (
-                    <p className="ui-questionnaire__note">
-                      {question.note ?? text.several}
-                    </p>
-                  )}
-                  <Ask
-                    question={question}
-                    answer={answer}
-                    labelledBy={titleId}
-                    otherLabel={text.other}
-                    onAnswer={(given) =>
-                      setAnswers({ ...answers, [question.id]: given })
-                    }
-                    onNext={next}
-                  />
-                </>
-              )}
-            </div>
+            )}
           </Exchange>
         </div>
       </div>
-      <Exchange value={sent} inTurn className="ui-questionnaire__end">
-        {sent ? (
+      <Exchange value={sent || closed} inTurn className="ui-questionnaire__end">
+        {sent || closed ? (
           <p ref={result} tabIndex={-1} className="ui-questionnaire__sent">
             <DrawnCheck size={16} />
-            {text.sent}
+            {sent ? text.sent : text.closed}
           </p>
         ) : (
           <div className="ui-questionnaire__foot">
@@ -435,7 +572,7 @@ export function Questionnaire({
               )}
               <Button
                 tone="primary"
-                disabled={question !== undefined && !answered}
+                disabled={question === undefined ? !complete : !answered}
                 focusableWhenDisabled
                 onClick={question === undefined ? () => submit(answers) : next}
               >

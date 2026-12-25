@@ -102,18 +102,20 @@ function Steps({ turn }: { readonly turn: AgentTurn }) {
 interface AskedProps {
   readonly turn: AgentTurn;
   readonly request: Request;
-  readonly onDecide: (decision: "allowed" | "refused") => void;
+  readonly insteadPlaceholder: string;
+  readonly onDecide: (decision: "allowed" | "refused", words?: string) => void;
 }
 
-function Asked({ turn, request, onDecide }: AskedProps) {
+function Asked({ turn, request, insteadPlaceholder, onDecide }: AskedProps) {
   const locale = useUiLocale();
   return (
     <Approval
       request={request.request}
       facts={request.facts}
       decision={turn.decision}
-      onDecide={(decision) =>
-        onDecide(decision === "refused" ? "refused" : "allowed")
+      words={turn.words}
+      onDecide={(decision, words) =>
+        onDecide(decision === "refused" ? "refused" : "allowed", words)
       }
       decidedBy={
         turn.decidedAt === undefined
@@ -122,6 +124,7 @@ function Asked({ turn, request, onDecide }: AskedProps) {
       }
       allowLabel={request.allow}
       refuseLabel={request.refuse}
+      insteadPlaceholder={insteadPlaceholder}
       allowedText={request.allowed}
       refusedText={request.refused}
     />
@@ -137,22 +140,25 @@ interface InquiredProps {
 function Inquired({ inquiry, answers, onAnswer }: InquiredProps) {
   // The part shows what it has sent itself; after a visit to another conversation the answers alone are left.
   const [isOwn, setOwn] = useState(false);
-  if (answers === undefined || isOwn)
+  const given = inquiry.questions.filter(
+    ({ id }) => answers?.[id] !== undefined,
+  );
+  if (isOwn || given.length === 0)
     return (
       <Questionnaire
         questions={inquiry.questions}
-        onSubmit={(given) => {
+        closed={answers !== undefined && !isOwn}
+        onSubmit={(sent) => {
           setOwn(true);
-          onAnswer(given);
+          onAnswer(sent);
         }}
       />
     );
-  const given = inquiry.questions.filter(({ id }) => answers[id] !== undefined);
-  return given.length === 0 ? null : (
+  return (
     <FactList
       items={given.map((question) => [
         question.question,
-        answerWords(question, answers[question.id] ?? emptyAnswer).join(" "),
+        answerWords(question, answers?.[question.id] ?? emptyAnswer).join(" "),
       ])}
     />
   );
@@ -234,7 +240,10 @@ export const ChatAnswer = memo(function ChatAnswer({
             <Asked
               turn={turn}
               request={approval}
-              onDecide={(decision) => agent.decide(chat, decision)}
+              insteadPlaceholder={t.instead}
+              onDecide={(decision, words) =>
+                agent.decide(chat, decision, words)
+              }
             />
           )}
           {inquiry !== undefined && (

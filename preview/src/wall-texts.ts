@@ -53,6 +53,7 @@ export const wallTexts = defineTexts({
     switch: "スイッチ",
 
     chat: "社内文書への質問",
+    example: "デモ",
     question: "保守契約を更新しない場合、いつまでに連絡が必要ですか？",
     answers: [
       {
@@ -79,7 +80,7 @@ export const wallTexts = defineTexts({
     reply:
       "次の文面でいかがでしょうか。「保守契約につきまして、次回の更新は行わず、契約期間の満了をもって終了いたします。」送付先は契約書の最終ページに記載されています。",
     unknown:
-      "社内の文書を確認しましたが、該当する記載は見つかりませんでした。担当の部署に直接お問い合わせください。",
+      "これは画面の見本なので、用意した質問にしかお答えできません。入力した内容は、どこにも送信されていません。",
     attach: "ファイルを添付",
     scope: "検索範囲",
     scopes: ["契約書", "社内規程", "議事録"] as readonly string[],
@@ -122,6 +123,7 @@ export const wallTexts = defineTexts({
     ] as readonly (readonly [string, string])[],
     allow: "送信を許可",
     refuse: "許可しない",
+    instead: "例：送信は明日にしてください",
     allowed: "メールを送信しました",
     refused: "送信を取りやめました",
 
@@ -239,6 +241,7 @@ export const wallTexts = defineTexts({
     switch: "开关",
 
     chat: "公司文档问答",
+    example: "演示",
     question: "维保合同到期后不续签的话，最晚什么时候要通知对方？",
     answers: [
       { text: "需要在到期日前 60 天，以书面形式通知对方。", source: 1 },
@@ -259,7 +262,8 @@ export const wallTexts = defineTexts({
     draft: "再帮我写一份不续签的通知。",
     reply:
       "可以这样写：“贵我双方签订的维保合同到期后，我方不再续签，特此通知。”收件地址见合同最后一页。",
-    unknown: "我查了公司内部的文档，没有找到相关内容。建议直接咨询负责的部门。",
+    unknown:
+      "这是界面演示，只能回答事先准备好的问题。你输入的内容没有发送到任何地方。",
     attach: "添加文件",
     scope: "搜索范围",
     scopes: ["合同", "规章制度", "会议纪要"],
@@ -295,6 +299,7 @@ export const wallTexts = defineTexts({
     ],
     allow: "允许发送",
     refuse: "不发送",
+    instead: "例如：明天再发",
     allowed: "邮件已发送",
     refused: "已取消发送",
 
@@ -407,6 +412,7 @@ export const wallTexts = defineTexts({
     switch: "Switch",
 
     chat: "Ask the company documents",
+    example: "Demo",
     question: "How early must we cancel the maintenance contract?",
     answers: [
       {
@@ -436,7 +442,7 @@ export const wallTexts = defineTexts({
     reply:
       "How about this: “We will not be renewing the maintenance contract and will let it end on its expiry date.” The address for notices is on the last page of the contract.",
     unknown:
-      "I looked through the company documents and found nothing about this. It is best to ask the team in charge.",
+      "This is a sample, so I can only answer the question it was made for. What you typed hasn’t been sent anywhere.",
     attach: "Attach a file",
     scope: "Search in",
     scopes: ["Contracts", "Policies", "Minutes"],
@@ -476,6 +482,7 @@ export const wallTexts = defineTexts({
     ],
     allow: "Allow",
     refuse: "Don’t send",
+    instead: "For example, send it tomorrow",
     allowed: "The email has been sent",
     refused: "The email was not sent",
 

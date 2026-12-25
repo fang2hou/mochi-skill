@@ -41,6 +41,9 @@ export interface ChatTexts {
   readonly waits: string;
   readonly works: string;
   readonly attach: string;
+  readonly example: string;
+  readonly exampleNote: string;
+  readonly instead: string;
   readonly models: readonly (readonly [
     value: string,
     label: string,
@@ -61,6 +64,8 @@ export interface ChatTexts {
   // By the words of the question.
   readonly scripts: Readonly<Record<string, Script>>;
   readonly unknown: Script;
+  // To an answer in the user's own words.
+  readonly heeded: Script;
   // To files with words the scripts do not know.
   readonly withFiles: Script;
   readonly saved: readonly SavedChat[];
@@ -85,6 +90,10 @@ export const chatTexts = defineTexts<ChatTexts>({
     waits: "確認待ち",
     works: "作業中",
     attach: "ファイルを添付",
+    example: "デモ",
+    exampleNote:
+      "画面の見本です。返答はあらかじめ用意したもので、入力した内容は送信されません。",
+    instead: "例：送信は明日にしてください",
     models: [
       ["standard", "標準", "ふだんの仕事に向いています"],
       ["fast", "高速", "短い質問にすぐ答えます"],
@@ -272,7 +281,7 @@ export const chatTexts = defineTexts<ChatTexts>({
         file: { name: "見積書_松本様_20個.pdf", bytes: 118_000 },
       },
       "金曜日の午後に空いている会議室はありますか？": {
-        text: "金曜日の午後は、2つの会議室が空いています。\n\n- **2階の会議室**は14時から16時まで空いていて、8名まで入れます。\n- **4階の会議室**は15時から18時まで空いていて、20名まで入れます。\n\n予約に必要なことを2つだけ教えてください。",
+        text: "金曜日の午後は、2つの会議室が空いています。\n\n- **2階の会議室**は14時から16時まで空いていて、8名まで入れます。\n- **4階の会議室**は15時から18時まで空いていて、20名まで入れます。\n\n予約に必要なことを2つだけ教えてください。どれも合わなければ、下の入力欄にご希望をそのまま書いてください。",
         inquiry: {
           questions: [
             {
@@ -293,7 +302,6 @@ export const chatTexts = defineTexts<ChatTexts>({
                 { value: "15:00", label: "15時から30分" },
                 { value: "15:00-16:00", label: "15時から1時間" },
               ],
-              allowsOther: true,
             },
           ],
           then: {
@@ -303,24 +311,21 @@ export const chatTexts = defineTexts<ChatTexts>({
       },
     },
     withFiles: {
-      steps: [
-        {
-          plan: "添付されたファイルを読んでいます",
-          result: "添付されたファイルを読みました",
-          ms: 2200,
-        },
+      text: "これは画面の見本なので、添付したファイルは読み込んでいません。ファイルも入力した内容も、どこにも送信されていません。",
+      next: [
+        "来週の大阪出張の費用を見積もってください",
+        "金曜日の午後に空いている会議室はありますか？",
       ],
-      text: "ファイルの内容を確認しました。要点の整理、数字の確認、前回の資料との比較ができます。どれから始めましょうか？",
     },
     unknown: {
-      steps: [
-        {
-          plan: "社内の資料を探しています",
-          result: "社内の資料を探しました",
-          ms: 1800,
-        },
+      text: "これは画面の見本なので、用意した質問にしかお答えできません。入力した内容は、どこにも送信されていません。\n\n下の質問を選ぶと、エージェントが調べて答えるまでの流れをご覧いただけます。",
+      next: [
+        "来週の大阪出張の費用を見積もってください",
+        "金曜日の午後に空いている会議室はありますか？",
       ],
-      text: "社内の資料とメールを探しましたが、はっきりした答えは見つかりませんでした。関係する部署や時期が分かれば、範囲をしぼってもう一度調べます。資料をお持ちの場合は、ここに添付してください。",
+    },
+    heeded: {
+      text: "ご希望を、質問への答えとして受け取りました。\n\nこれは画面の見本なので、この先の返答は用意していません。実際のエージェントなら、いただいた言葉に合わせて進め方を変えます。",
     },
     saved: [
       {
@@ -500,6 +505,10 @@ export const chatTexts = defineTexts<ChatTexts>({
     waits: "待确认",
     works: "处理中",
     attach: "添加文件",
+    example: "演示",
+    exampleNote:
+      "这是界面演示。回复都是事先准备好的，你输入的内容不会发送到任何地方。",
+    instead: "例如：明天再发",
     models: [
       ["standard", "标准", "适合日常工作"],
       ["fast", "快速", "简短的问题马上回答"],
@@ -676,7 +685,7 @@ export const chatTexts = defineTexts<ChatTexts>({
         file: { name: "报价单_周可欣_20件.pdf", bytes: 118_000 },
       },
       "周五下午有空的会议室吗？": {
-        text: "周五下午有两间会议室空着。\n\n- **二楼会议室**下午两点到四点有空，能坐 8 人。\n- **四楼会议室**下午三点到六点有空，能坐 20 人。\n\n预订之前，还有两件事需要你来定。",
+        text: "周五下午有两间会议室空着。\n\n- **二楼会议室**下午两点到四点有空，能坐 8 人。\n- **四楼会议室**下午三点到六点有空，能坐 20 人。\n\n预订之前，还有两件事需要你来定。如果都不合适，直接在下面的输入框里写出你的要求就好。",
         inquiry: {
           questions: [
             {
@@ -697,7 +706,6 @@ export const chatTexts = defineTexts<ChatTexts>({
                 { value: "15:00", label: "下午三点，半小时" },
                 { value: "15:00-16:00", label: "下午三点，一小时" },
               ],
-              allowsOther: true,
             },
           ],
           then: {
@@ -707,24 +715,15 @@ export const chatTexts = defineTexts<ChatTexts>({
       },
     },
     withFiles: {
-      steps: [
-        {
-          plan: "正在阅读你添加的文件",
-          result: "读完了你添加的文件",
-          ms: 2200,
-        },
-      ],
-      text: "文件已经看过了。我可以整理要点、核对数字，或者和上一次的资料做比较。先从哪一项开始？",
+      text: "这是界面演示，没有读取你添加的文件。文件和你输入的内容都没有发送到任何地方。",
+      next: ["请估算下周去上海出差的费用", "周五下午有空的会议室吗？"],
     },
     unknown: {
-      steps: [
-        {
-          plan: "正在查找内部资料",
-          result: "已查找内部资料",
-          ms: 1800,
-        },
-      ],
-      text: "我查了内部资料和邮件，没有找到明确的答案。如果知道相关的部门或时间，我可以缩小范围再查一次。手头有资料的话，也可以直接添加到这里。",
+      text: "这是界面演示，只能回答事先准备好的问题。你输入的内容没有发送到任何地方。\n\n选择下面的问题，可以看到智能体从查找到回答的整个过程。",
+      next: ["请估算下周去上海出差的费用", "周五下午有空的会议室吗？"],
+    },
+    heeded: {
+      text: "你写的内容已经作为回答收下了。\n\n这是界面演示，后面的回复没有准备。真正的智能体会按你说的调整接下来的做法。",
     },
     saved: [
       {
@@ -896,6 +895,10 @@ export const chatTexts = defineTexts<ChatTexts>({
     waits: "Needs you",
     works: "Working",
     attach: "Attach a file",
+    example: "Demo",
+    exampleNote:
+      "This is a sample screen. The replies are written in advance, and nothing you type is sent anywhere.",
+    instead: "For example, send it tomorrow",
     models: [
       ["standard", "Standard", "For everyday work"],
       ["fast", "Fast", "Quick answers to short questions"],
@@ -1082,7 +1085,7 @@ export const chatTexts = defineTexts<ChatTexts>({
         file: { name: "Quote Ines Duarte 20 units.pdf", bytes: 118_000 },
       },
       "Is there a meeting room free on Friday afternoon?": {
-        text: "Two rooms are free on Friday afternoon.\n\n- **The room on the second floor** is free from 2 to 4 pm and seats 8.\n- **The room on the fourth floor** is free from 3 to 6 pm and seats 20.\n\nI need to know two things before I book one.",
+        text: "Two rooms are free on Friday afternoon.\n\n- **The room on the second floor** is free from 2 to 4 pm and seats 8.\n- **The room on the fourth floor** is free from 3 to 6 pm and seats 20.\n\nI need to know two things before I book one. If nothing here fits, just write what you need in the box below.",
         inquiry: {
           questions: [
             {
@@ -1111,7 +1114,6 @@ export const chatTexts = defineTexts<ChatTexts>({
                 { value: "15:00", label: "At 3 pm for half an hour" },
                 { value: "15:00-16:00", label: "At 3 pm for an hour" },
               ],
-              allowsOther: true,
             },
           ],
           then: {
@@ -1121,24 +1123,21 @@ export const chatTexts = defineTexts<ChatTexts>({
       },
     },
     withFiles: {
-      steps: [
-        {
-          plan: "Reading the files you attached",
-          result: "Read the files you attached",
-          ms: 2200,
-        },
+      text: "This is a sample screen, so your files haven’t been read. Neither they nor what you typed has been sent anywhere.",
+      next: [
+        "Estimate the cost of next week’s trip to Leeds",
+        "Is there a meeting room free on Friday afternoon?",
       ],
-      text: "I’ve read through your files. I can pull out the main points, check the figures or compare them with the last version. Where shall I start?",
     },
     unknown: {
-      steps: [
-        {
-          plan: "Searching your files",
-          result: "Searched your files",
-          ms: 1800,
-        },
+      text: "This is a sample screen, so I can only answer the questions it was made for. What you typed hasn’t been sent anywhere.\n\nPick one of the questions below to see how an agent looks things up and answers.",
+      next: [
+        "Estimate the cost of next week’s trip to Leeds",
+        "Is there a meeting room free on Friday afternoon?",
       ],
-      text: "I searched your files and mail but didn’t find a clear answer. If you know which team or month it concerns, I can narrow it down and look again. If you have a document, you can attach it here.",
+    },
+    heeded: {
+      text: "I’ve taken your message as the answer to my question.\n\nThis is a sample screen, so the conversation has no prepared reply from here. A real agent would now change its plan to match what you said.",
     },
     saved: [
       {

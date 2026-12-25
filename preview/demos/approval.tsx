@@ -21,6 +21,7 @@ type Facts = readonly (readonly [string, string])[];
 interface ApprovalTexts {
   readonly scene: string;
   readonly sceneNote: string;
+  readonly instead: string;
   readonly again: string;
   readonly mail: string;
   readonly mailFacts: Facts;
@@ -33,13 +34,16 @@ interface ApprovalTexts {
   readonly share: string;
   readonly shareFacts: Facts;
   readonly folder: string;
+  readonly said: string;
   readonly by: string;
 }
 
 const texts = defineTexts<ApprovalTexts>({
   ja: {
     scene: "送る前に確かめる",
-    sceneNote: "答えるとボタンのあった場所に結果が残り、下の内容は動きません。",
+    sceneNote:
+      "許可しないときは、代わりにしてほしいことを書き添えられます。何も書かずに断ることもできます。",
+    instead: "例：送信は明日にしてください",
     again: "もう一度たずねる",
     mail: "未払いの取引先3社に、支払いのお願いをメールで送ります。",
     mailFacts: [
@@ -56,11 +60,13 @@ const texts = defineTexts<ApprovalTexts>({
     share: "見積書のフォルダを、社外の方にも見えるようにします。",
     shareFacts: [["共有先", "リンクを知っている全員"]],
     folder: "議事録を「2026年度 企画会議」のフォルダに保存します。",
+    said: "社外の方には、フォルダではなく見積書のPDFを1つずつ送ってください。",
     by: "佐藤さん",
   },
   zh: {
     scene: "发送之前先确认",
-    sceneNote: "回答之后，结果留在按钮原来的位置，下面的内容不会移动。",
+    sceneNote: "选择不允许时，可以写下希望怎么改，也可以什么都不写，直接拒绝。",
+    instead: "例如：明天再发",
     again: "重新询问",
     mail: "我准备给三家逾期未付款的客户发邮件，提醒他们付款。",
     mailFacts: [
@@ -77,12 +83,14 @@ const texts = defineTexts<ApprovalTexts>({
     share: "我准备把报价单文件夹开放给公司以外的人查看。",
     shareFacts: [["可以查看的人", "所有拿到链接的人"]],
     folder: "我准备把会议纪要存到“2026 年企划会”文件夹。",
+    said: "不要开放整个文件夹，把需要的报价单单独发给对方就好。",
     by: "王建国",
   },
   en: {
     scene: "Asking before it sends",
     sceneNote:
-      "The answer takes the place of the buttons, so nothing below it moves.",
+      "When you refuse, you can say what should happen instead, or leave the line empty.",
+    instead: "For example, send it tomorrow",
     again: "Ask again",
     mail: "I’d like to email three customers to remind them of an unpaid invoice.",
     mailFacts: [
@@ -102,6 +110,7 @@ const texts = defineTexts<ApprovalTexts>({
       "I’d like to let people outside the company see the folder with our quotes.",
     shareFacts: [["Who can see it", "Anyone with the link"]],
     folder: "I’d like to save the minutes in the folder “Planning 2026”.",
+    said: "Please send each customer their own quote as a PDF instead.",
     by: "Emma Clark",
   },
 });
@@ -115,13 +124,18 @@ export default function ApprovalDemo() {
   const [round, setRound] = useState(0);
   return (
     <>
-      <DemoSection title={t.scene} props={["onDecide"]} note={t.sceneNote}>
+      <DemoSection
+        title={t.scene}
+        props={["onDecide", "insteadPlaceholder"]}
+        note={t.sceneNote}
+      >
         <Approval
           key={round}
           request={t.mail}
           facts={t.mailFacts}
           decision={decision}
-          onDecide={setDecision}
+          insteadPlaceholder={t.instead}
+          onDecide={(next) => setDecision(next)}
         />
         <DemoRow>
           <Button
@@ -146,7 +160,7 @@ export default function ApprovalDemo() {
           <CodeCommand command={refresh} />
         </Approval>
       </DemoSection>
-      <DemoSection title={t.decided} props={["decision", "decidedBy"]}>
+      <DemoSection title={t.decided} props={["decision", "words", "decidedBy"]}>
         <Approval
           request={t.calendar}
           facts={t.calendarFacts}
@@ -158,6 +172,7 @@ export default function ApprovalDemo() {
           request={t.share}
           facts={t.shareFacts}
           decision="refused"
+          words={t.said}
           decidedBy={[t.by, "14:35"]}
         />
       </DemoSection>

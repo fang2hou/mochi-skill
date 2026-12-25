@@ -100,7 +100,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 ## AI agents
 
-- `approval`: The agent asks before it acts, in the flow of the conversation; the answer stays where the buttons were. Not for: a question about the user's own press (`alert-dialog`).
+- `approval`: The agent asks before it acts, in the flow of the conversation; the answer stays where the buttons were. A refusal takes a line on what should be done instead. Not for: a question about the user's own press (`alert-dialog`).
 - `attachment`: A file that goes with a message: its name, size, upload and failure, with a small picture where there is one; several in an `AttachmentList`. Not for: the files of a folder (`list`).
 - `chat-thread`: The scrolling conversation with an agent: a question goes to the top and its answer grows below it, the view follows until the reader scrolls up, earlier messages load above without a jump. Not for: a few turns on a page that scrolls anyway (`Conversation` from `message`), a list of records (`list`).
 - `checkpoint`: A point between two turns of a conversation one can return to. Not for: the days of a list (`day-label`).
@@ -112,7 +112,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `message`: One turn of a conversation with an agent: the user's in a bubble at the end side, the agent's as plain text over the full width, with files above and actions below; `writing` while the answer is on its way. Not for: a chat between people with many names (`list`), a Markdown renderer or a client for a model; pass what yours makes as children.
 - `model-picker`: Which model answers and how long it thinks, two menus in one control for the row of a `composer`. Not for: a choice in a form (`select-menu`).
 - `plan`: What an agent intends to do and how far it is, visible while the work goes on; also a queue or a list of tasks. Not for: what it did, told in the conversation (`run-steps`).
-- `questionnaire`: The agent asks back: one question at a time, a choice, several or free words, and all answers once more before they are sent. Not for: a yes or no to an action (`approval`), a form the user opened (`field`).
+- `questionnaire`: The agent asks back: one question at a time, a choice, several or free words, and all answers once more before they are sent. Every choice ends with a row for the user's own words, and a message sent from the `composer` below answers as well (`closed`). Not for: a yes or no to an action (`approval`), a form the user opened (`field`).
 - `reasoning`: What an agent thinks: open while the words come, one line afterwards. Not for: the answer itself (`message`), work in steps (`run-steps`).
 - `run-steps`: What an agent does and did, step by step; one line once it is finished. Not for: steps the user goes through, a share that can be measured (`progress-bar`).
 - `source`: Where a statement comes from: the small number in the sentence with its card (`SourceMark`), and the list under the answer (`SourceList`). Not for: an ordinary link in a text (`preview-card`).
@@ -141,7 +141,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `minutes-since`: The whole minutes since a moment, kept up to date.
 - `plate-motion`: The springs of a plate that can be sent elsewhere at any moment, and the row under the pointer.
 - `press`: Which class makes a control of your own give way under a press (`pressClass`), and how far (`pressScale`). Not for: `button`, `toggle`, `menu`, `list` and the other parts, which do it already.
-- `questionnaire-state`: When a question counts as answered, the answer in words, and which question comes next.
+- `questionnaire-state`: When a question counts as answered, what is sent of the form, the answer in words, and which question comes next.
 - `run-line`: The one shape of everything an agent does: icon, sentence, time and what lies behind it. `run-steps`, `reasoning`, `tool-call`, `terminal-run` and `sub-agent` are built on it.
 - `run-state`: Whether a run of steps goes on, is done or has failed.
 - `time-format`: Clock times, durations and dates in any locale.

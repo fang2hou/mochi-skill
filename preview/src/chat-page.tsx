@@ -468,6 +468,9 @@ function Talk({ current, chat, agent, asked, onCreate }: TalkProps) {
         <h1 className={`pv-talk__title ${exchangedWord}`}>
           {chat?.title ?? t.create}
         </h1>
+        <Badge size="row" className="pv-talk__example">
+          {t.example}
+        </Badge>
         <QuestionMenu turns={chat?.turns ?? []} thread={thread} />
         <IconButton
           label={t.create}
@@ -488,12 +491,15 @@ function Talk({ current, chat, agent, asked, onCreate }: TalkProps) {
         }
         loadingEarlier={chat?.loading}
         foot={
-          <Writer
-            chat={chat}
-            field={field}
-            onSend={send}
-            onStop={() => agent.stop(current)}
-          />
+          <>
+            <Writer
+              chat={chat}
+              field={field}
+              onSend={send}
+              onStop={() => agent.stop(current)}
+            />
+            <p className="pv-talk__note">{t.exampleNote}</p>
+          </>
         }
       >
         {chat === undefined ? (

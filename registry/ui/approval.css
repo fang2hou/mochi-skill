@@ -37,6 +37,60 @@
     padding-inline: var(--space-2);
   }
 
+  /* Grows by the height of the line, which is not cut off but fades in once there is room for it. */
+  .ui-approval__instead {
+    display: grid;
+    grid-template-rows: 0fr;
+    margin-top: calc(var(--space-6) * -1);
+    overflow: clip;
+    transition:
+      grid-template-rows var(--duration-screen) var(--ease-in-out),
+      overflow 0s var(--duration-screen) allow-discrete;
+  }
+
+  .ui-approval__instead[data-open] {
+    grid-template-rows: 1fr;
+    overflow: visible;
+    transition: grid-template-rows var(--duration-screen) var(--ease-in-out);
+  }
+
+  .ui-approval__room {
+    min-height: 0;
+    opacity: 0;
+    transition: opacity var(--fade-out);
+  }
+
+  .ui-approval__instead[data-open] > .ui-approval__room {
+    opacity: 1;
+    transition: opacity var(--fade-in) calc(var(--duration-screen) / 2);
+  }
+
+  .ui-approval__room > * {
+    margin-top: var(--space-6);
+  }
+
+  /* The box of the line without its frame, so the words stay where they were written. */
+  .ui-approval__said {
+    margin-bottom: 0;
+    padding: 9px var(--space-6);
+    border-radius: var(--surface-radius-control);
+    corner-shape: squircle;
+    background: var(--color-fill-quiet);
+    color: var(--color-text);
+    font-size: var(--text-md);
+    line-height: 22px;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+
+  /* Safari zooms in on smaller letters. */
+  @media (pointer: coarse) {
+    .ui-approval .ui-textarea__input,
+    .ui-approval__said {
+      font-size: var(--text-xl);
+    }
+  }
+
   /* The answer takes the place of the buttons, so nothing below moves. */
   .ui-approval__foot {
     display: grid;
