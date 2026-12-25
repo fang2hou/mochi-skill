@@ -32,7 +32,7 @@ export const frameTexts = defineTexts({
   zh: {
     navigation: "组件",
     overview: "开始",
-    tokens: "令牌",
+    tokens: "设计变量",
     search: "按名称查找",
     nothingFound: (word: string) => `没有与“${word}”匹配的组件`,
     language: "显示语言",

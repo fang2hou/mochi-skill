@@ -83,8 +83,9 @@ The registry check enforces the ones it can; the others hold all the same.
 
 **Demos and registry**
 
-- `preview/demos/<name>.tsx` exports `meta = { title, group, order }` and a default component that shows every size, tone and state, and the part in a realistic little scene. Groups: 基础, 输入, 浮层, 展示, 布局, 时间, 动效. Use `DemoSection` and `DemoRow` from `../src/demo`; styles only a demo needs go into `preview/demos/<name>.css` with classes `pv-<name>-…`.
-- The frame of the preview is Chinese. Sample content is natural Japanese product text, without markers that it is made up.
+- `preview/demos/<name>.tsx` exports `meta = { title, group, order }` and a default component that shows every size, tone and state, and the part in a realistic little scene. The title is given in `ja`, `zh` and `en`; the group is one of `basics`, `inputs`, `overlays`, `display`, `layout`, `time`, `motion`. Sample text goes through `defineTexts` and `useTexts`. Use `DemoSection` and `DemoRow` from `../src/demo`; styles only a demo needs go into `preview/demos/<name>.css` with classes `pv-<name>-…`.
+- The preview speaks Japanese, Simplified Chinese and English, frame and samples alike. Each language is written natively, with its own names and dates, without markers that the content is made up.
+- The name, the mark and the install address live in `tooling/brand.ts`.
 - `registry.json` is worked out from the files: one item per file in `registry/ui`, its npm packages and its other items from the imports, title and group from the demo's `meta`. A component exports nothing extra for it.
 
 ## Adding a component
