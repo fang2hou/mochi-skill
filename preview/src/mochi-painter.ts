@@ -33,6 +33,7 @@ function programOf(gl: WebGL2RenderingContext): WebGLProgram | undefined {
 }
 
 interface Painter {
+  readonly dye: (atNight: boolean) => void;
   readonly draw: (options: DrawOptions) => void;
 }
 
@@ -51,7 +52,6 @@ interface DrawOptions {
 function painterOf(
   canvas: HTMLCanvasElement,
   body: HTMLElement,
-  atNight: boolean,
 ): Painter | undefined {
   const gl = canvas.getContext("webgl2", {
     alpha: false,
@@ -72,16 +72,6 @@ function painterOf(
   gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
 
   const uniform = (name: string) => gl.getUniformLocation(program, name);
-  for (const [name, token] of [
-    ["powder", "--pv-kinako"],
-    ["dough", "--pv-mochi"],
-    ["page", "--color-surface"],
-    ["night", "--pv-night"],
-  ] as const) {
-    const [red, green, blue] = colourOf(token, canvas);
-    gl.uniform3f(uniform(name), red / 255, green / 255, blue / 255);
-  }
-  gl.uniform1i(uniform("atNight"), atNight ? 1 : 0);
   const at = {
     size: uniform("size"),
     ratio: uniform("ratio"),
@@ -92,6 +82,18 @@ function painterOf(
   };
 
   return {
+    dye(atNight) {
+      for (const [name, token] of [
+        ["powder", "--pv-kinako"],
+        ["dough", "--pv-mochi"],
+        ["page", "--color-surface"],
+        ["night", "--pv-night"],
+      ] as const) {
+        const [red, green, blue] = colourOf(token, canvas);
+        gl.uniform3f(uniform(name), red / 255, green / 255, blue / 255);
+      }
+      gl.uniform1i(uniform("atNight"), atNight ? 1 : 0);
+    },
     draw({ press, moving }) {
       const frame = canvas.getBoundingClientRect();
       if (frame.width === 0 || frame.height === 0) return;
@@ -138,26 +140,30 @@ function painterOf(
   };
 }
 
+export interface Painting {
+  // Takes the colours the page has now; a bounce goes on.
+  readonly dye: (atNight: boolean) => void;
+  readonly end: () => void;
+}
+
 // Paints the mochi over `host` where `body` stands, and lets it answer a press. It draws when something has changed and
-// can be seen, never on its own. `host` has `data-drawn` as long as the painting is there.
-export function paintMochi(
-  host: HTMLElement,
-  body: HTMLElement,
-  atNight: boolean,
-): () => void {
+// can be seen, never on its own. `host` has `data-drawn` as long as the painting is there. Nothing is painted before the
+// first `dye`.
+export function paintMochi(host: HTMLElement, body: HTMLElement): Painting {
   const canvas = document.createElement("canvas");
   host.append(canvas);
   const ending = new AbortController();
   const { signal } = ending;
   const press: Press = { x: 0, z: 0, amount: 0 };
-  let painter = painterOf(canvas, body, atNight);
+  let painter = painterOf(canvas, body);
+  let night: boolean | undefined;
   let motion: AnimationPlaybackControls | undefined;
   let settling = 0;
   let onScreen = false;
   let outdated = true;
 
   const draw = (moving: boolean) => {
-    if (painter === undefined) return;
+    if (painter === undefined || night === undefined) return;
     outdated = !onScreen || document.hidden;
     if (outdated) return;
     painter.draw({ press, moving });
@@ -206,7 +212,8 @@ export function paintMochi(
   canvas.addEventListener(
     "webglcontextrestored",
     () => {
-      painter = painterOf(canvas, body, atNight);
+      painter = painterOf(canvas, body);
+      if (night !== undefined) painter?.dye(night);
       press.amount = 0;
       draw(false);
     },
@@ -229,17 +236,24 @@ export function paintMochi(
   seen.observe(host);
   resized.observe(host);
 
-  return () => {
-    ending.abort();
-    motion?.stop();
-    clearTimeout(settling);
-    seen.disconnect();
-    resized.disconnect();
-    canvas
-      .getContext("webgl2")
-      ?.getExtension("WEBGL_lose_context")
-      ?.loseContext();
-    canvas.remove();
-    delete host.dataset["drawn"];
+  return {
+    dye(atNight) {
+      night = atNight;
+      painter?.dye(atNight);
+      draw(false);
+    },
+    end() {
+      ending.abort();
+      motion?.stop();
+      clearTimeout(settling);
+      seen.disconnect();
+      resized.disconnect();
+      canvas
+        .getContext("webgl2")
+        ?.getExtension("WEBGL_lose_context")
+        ?.loseContext();
+      canvas.remove();
+      delete host.dataset["drawn"];
+    },
   };
 }
