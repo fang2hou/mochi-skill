@@ -10,6 +10,8 @@ import {
 import { Button, type ButtonProps } from "./button";
 import { confirmGlow } from "./confirm-glow";
 import { classes } from "./part";
+import { ShimmerText } from "./shimmer-text";
+import { Spinner } from "./spinner";
 import { useUiText } from "./ui-text";
 import "./feedback.css";
 
@@ -85,35 +87,6 @@ export function DrawnCheck({ size = 20, className, ...rest }: GlyphProps) {
   );
 }
 
-export function Spinner({ size = 16, className, ...rest }: GlyphProps) {
-  return (
-    <svg
-      aria-hidden
-      {...rest}
-      className={classes("ui-icon", "ui-spinner", className)}
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-    >
-      <circle
-        cx="12"
-        cy="12"
-        r="9"
-        stroke="currentColor"
-        strokeOpacity={0.25}
-        strokeWidth={2.5}
-      />
-      <path
-        d="M12 3a9 9 0 0 1 9 9"
-        stroke="currentColor"
-        strokeWidth={2.5}
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
 export type FeedbackButtonProps = ButtonProps & {
   readonly feedback: Feedback;
   readonly workingLabel?: string;
@@ -183,7 +156,7 @@ export function FeedbackButton({
           </span>
         )}
         {children !== undefined && (
-          <span className="ui-feedback-button__label">{children}</span>
+          <ShimmerText active={feedback === "working"}>{children}</ShimmerText>
         )}
         {trailing}
       </span>

@@ -1,0 +1,83 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-spinner {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    overflow: visible;
+    animation: ui-spinner-in var(--fade-in);
+  }
+
+  .ui-spinner__track {
+    stroke-opacity: 0.2;
+    stroke-width: 2.2;
+  }
+
+  /* The slow turn carries the resting places along, so the dough is never gathered twice at the same spot. */
+  .ui-spinner__turn {
+    transform-origin: 12px 12px;
+    animation: ui-spinner-turn 5400ms linear infinite;
+  }
+
+  /* Pulled long it is thin, gathered it is thick. The path is 100 long, so half a round is 50. */
+  .ui-spinner__dough {
+    stroke-dasharray: 34 66;
+    stroke-width: 2.6;
+    animation: ui-spinner-knead 1800ms infinite;
+  }
+
+  @keyframes ui-spinner-knead {
+    0% {
+      stroke-dasharray: 9 91;
+      stroke-dashoffset: 0;
+      stroke-width: 3.8;
+      animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+    }
+
+    24% {
+      stroke-dasharray: 46 54;
+      stroke-dashoffset: -4;
+      stroke-width: 2.3;
+      animation-timing-function: cubic-bezier(0.5, 0, 0.25, 1);
+    }
+
+    50% {
+      stroke-dasharray: 9 91;
+      stroke-dashoffset: -50;
+      stroke-width: 3.8;
+      animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+    }
+
+    74% {
+      stroke-dasharray: 46 54;
+      stroke-dashoffset: -54;
+      stroke-width: 2.3;
+      animation-timing-function: cubic-bezier(0.5, 0, 0.25, 1);
+    }
+
+    100% {
+      stroke-dasharray: 9 91;
+      stroke-dashoffset: -100;
+      stroke-width: 3.8;
+    }
+  }
+
+  @keyframes ui-spinner-turn {
+    to {
+      rotate: 1turn;
+    }
+  }
+
+  @keyframes ui-spinner-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-spinner :is(.ui-spinner__turn, .ui-spinner__dough) {
+      animation: none;
+    }
+  }
+}

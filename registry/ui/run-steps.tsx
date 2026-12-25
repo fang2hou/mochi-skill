@@ -14,7 +14,7 @@ import {
   CollapsiblePanel,
   CollapsibleTrigger,
 } from "./collapsible";
-import { DrawnCheck, Spinner } from "./feedback";
+import { DrawnCheck } from "./feedback";
 import { Icon } from "./icon";
 import { classes } from "./part";
 import {
@@ -24,6 +24,7 @@ import {
   type RunStepState,
   underWayText,
 } from "./run-state";
+import { Spinner } from "./spinner";
 import { StableText } from "./stable-text";
 import { formatSeconds } from "./time-format";
 import { useUiLocale, useUiText } from "./ui-text";

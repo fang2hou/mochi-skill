@@ -92,12 +92,6 @@
     animation: ui-run-steps-in var(--fade-in);
   }
 
-  .ui-run-steps__icon > .ui-spinner {
-    animation:
-      ui-spinner-turn 900ms linear infinite,
-      ui-run-steps-in var(--fade-in);
-  }
-
   .ui-run-steps__text {
     min-width: 0;
     overflow-wrap: anywhere;

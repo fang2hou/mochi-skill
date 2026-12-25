@@ -146,7 +146,7 @@ const id = toast.add({
   },
   "progress-bar": {
     use: "How far a piece of work is.",
-    not: "a share of a limit (`meter`), work without a known end (`feedback`: `Spinner`).",
+    not: "a share of a limit (`meter`), work without a known end (`spinner`).",
   },
   meter: {
     use: "A measured share of a limit: storage, a quota.",
@@ -166,7 +166,7 @@ const id = toast.add({
     not: "a state (`badge`), columns that line up from row to row (`list`, `table`), the figures a page is about (`stat-tile`).",
   },
   feedback: {
-    use: "A button whose work takes time: the spinner and the drawn check appear inside it, and its edge glows once (`FeedbackButton`, `useFeedback`).",
+    use: "A button whose work takes time: the turning mark and the drawn check appear inside it, and its edge glows once (`FeedbackButton`, `useFeedback`).",
     sample: `const saving = useFeedback();
 
 <FeedbackButton
@@ -177,6 +177,14 @@ const id = toast.add({
   保存
 </FeedbackButton>;`,
     not: "work the page does by itself (`skeleton`, `progress-bar`).",
+  },
+  spinner: {
+    use: "The turning mark for work without a known end, in the text colour and the sizes of the icons: in a button, a badge, a field, an empty state.",
+    not: "content whose shape is known (`skeleton`), work that can be measured (`progress-bar`), a press on a button (`feedback` brings it).",
+  },
+  "shimmer-text": {
+    use: "A few words that say what is being worked on, with a soft light passing over them until it is done.",
+    not: "words that are to be noticed (`badge`, `notice`), text one reads at length.",
   },
   "error-bar": {
     use: "What failed in this place, and the way on.",

@@ -5,7 +5,6 @@ import {
   DrawnCheck,
   type Feedback,
   FeedbackButton,
-  Spinner,
   Thinking,
   useFeedback,
 } from "../../registry/ui/feedback";
@@ -138,14 +137,7 @@ export default function FeedbackDemo() {
           </DemoRow>
         ))}
       </DemoSection>
-      <DemoSection
-        title={t.alone}
-        props={["Spinner", "Thinking", "DrawnCheck"]}
-      >
-        <DemoRow name="Spinner">
-          <Spinner />
-          <Spinner size={20} />
-        </DemoRow>
+      <DemoSection title={t.alone} props={["Thinking", "DrawnCheck"]}>
         <DemoRow name="Thinking">
           <Thinking label={t.drafting} />
           <Thinking aria-label={t.working} />
