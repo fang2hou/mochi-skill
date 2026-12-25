@@ -1,0 +1,101 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-preview-card__trigger.ui-context-meter {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-3);
+    height: 32px;
+    margin: 0;
+    padding: 0 var(--space-5) 0 var(--space-4);
+    border: 0;
+    border-radius: var(--radius-button);
+    background: none;
+    color: var(--color-text-2);
+    font: inherit;
+    font-size: var(--text-xs);
+    line-height: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--fade-out);
+  }
+
+  .ui-context-meter:is(:hover, [data-popup-open]) {
+    background: var(--color-subtle);
+    transition-duration: var(--duration-fade-in);
+  }
+
+  .ui-preview-card__trigger.ui-context-meter[data-level="low"] {
+    color: var(--color-warning);
+  }
+
+  .ui-preview-card__trigger.ui-context-meter[data-level="full"] {
+    color: var(--color-danger);
+  }
+
+  .ui-context-meter__ring {
+    rotate: -90deg;
+  }
+
+  .ui-context-meter__ring > circle {
+    fill: none;
+    stroke: var(--color-border-strong);
+    stroke-width: 2.5;
+  }
+
+  .ui-context-meter__ring > circle:last-child {
+    stroke: currentColor;
+    stroke-dasharray: 1;
+    transition: stroke-dashoffset 400ms var(--spring-snappy);
+  }
+
+  .ui-context-meter__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    width: 280px;
+    padding: var(--space-6) var(--space-7);
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  .ui-context-meter__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+
+  .ui-context-meter__title {
+    color: var(--color-text-strong);
+    font-weight: 700;
+  }
+
+  .ui-context-meter__sum {
+    flex: none;
+    color: var(--color-text-2);
+    font-size: var(--text-xs);
+  }
+
+  .ui-context-meter__bar {
+    flex: none;
+  }
+
+  .ui-context-meter__parts {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .ui-context-meter__parts dd {
+    text-align: end;
+  }
+
+  .ui-context-meter__note {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-2);
+    font-size: var(--text-xs);
+    line-height: 18px;
+  }
+}

@@ -25,6 +25,7 @@
         "fang2hou/mochi-skill/card",
         "fang2hou/mochi-skill/caret",
         "fang2hou/mochi-skill/check-box",
+        "fang2hou/mochi-skill/checkpoint",
         "fang2hou/mochi-skill/chip",
         "fang2hou/mochi-skill/choice",
         "fang2hou/mochi-skill/code-block",
@@ -34,6 +35,8 @@
         "fang2hou/mochi-skill/composer-keys",
         "fang2hou/mochi-skill/confirm-glow",
         "fang2hou/mochi-skill/context-menu",
+        "fang2hou/mochi-skill/context-meter",
+        "fang2hou/mochi-skill/context-use",
         "fang2hou/mochi-skill/copy-button",
         "fang2hou/mochi-skill/date-picker",
         "fang2hou/mochi-skill/day-label",
@@ -47,7 +50,9 @@
         "fang2hou/mochi-skill/feedback",
         "fang2hou/mochi-skill/field",
         "fang2hou/mochi-skill/field-box",
+        "fang2hou/mochi-skill/file-changes",
         "fang2hou/mochi-skill/file-name",
+        "fang2hou/mochi-skill/file-tree",
         "fang2hou/mochi-skill/floating-bar",
         "fang2hou/mochi-skill/floating-panel",
         "fang2hou/mochi-skill/floating-placement",
@@ -65,6 +70,7 @@
         "fang2hou/mochi-skill/message",
         "fang2hou/mochi-skill/meter",
         "fang2hou/mochi-skill/minutes-since",
+        "fang2hou/mochi-skill/model-picker",
         "fang2hou/mochi-skill/notice",
         "fang2hou/mochi-skill/number-field",
         "fang2hou/mochi-skill/option-list",
@@ -72,14 +78,19 @@
         "fang2hou/mochi-skill/page-header",
         "fang2hou/mochi-skill/pane",
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/plan",
         "fang2hou/mochi-skill/plate-motion",
         "fang2hou/mochi-skill/popover",
         "fang2hou/mochi-skill/portal-host",
         "fang2hou/mochi-skill/presence",
         "fang2hou/mochi-skill/preview-card",
         "fang2hou/mochi-skill/progress-bar",
+        "fang2hou/mochi-skill/questionnaire",
+        "fang2hou/mochi-skill/questionnaire-state",
         "fang2hou/mochi-skill/radio-group",
+        "fang2hou/mochi-skill/reasoning",
         "fang2hou/mochi-skill/run-in-background",
+        "fang2hou/mochi-skill/run-line",
         "fang2hou/mochi-skill/run-state",
         "fang2hou/mochi-skill/run-steps",
         "fang2hou/mochi-skill/scroll-area",
@@ -99,10 +110,12 @@
         "fang2hou/mochi-skill/stable-text",
         "fang2hou/mochi-skill/stat-tile",
         "fang2hou/mochi-skill/steady-corners",
+        "fang2hou/mochi-skill/sub-agent",
         "fang2hou/mochi-skill/surface",
         "fang2hou/mochi-skill/switch",
         "fang2hou/mochi-skill/table",
         "fang2hou/mochi-skill/tabs",
+        "fang2hou/mochi-skill/terminal-run",
         "fang2hou/mochi-skill/textarea",
         "fang2hou/mochi-skill/theme",
         "fang2hou/mochi-skill/time-format",
@@ -111,10 +124,12 @@
         "fang2hou/mochi-skill/toast",
         "fang2hou/mochi-skill/toggle",
         "fang2hou/mochi-skill/toggle-group",
+        "fang2hou/mochi-skill/tool-call",
         "fang2hou/mochi-skill/toolbar",
         "fang2hou/mochi-skill/tooltip",
         "fang2hou/mochi-skill/ui-text",
         "fang2hou/mochi-skill/use-auto-height",
+        "fang2hou/mochi-skill/use-follow-end",
         "fang2hou/mochi-skill/use-now"
       ]
     },
@@ -474,6 +489,33 @@
       ]
     },
     {
+      "name": "checkpoint",
+      "type": "registry:ui",
+      "title": "Checkpoint",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/button",
+        "fang2hou/mochi-skill/facts",
+        "fang2hou/mochi-skill/icon",
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/theme",
+        "fang2hou/mochi-skill/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/checkpoint.tsx",
+          "type": "registry:ui",
+          "target": "@ui/checkpoint.tsx"
+        },
+        {
+          "path": "registry/ui/checkpoint.css",
+          "type": "registry:ui",
+          "target": "@ui/checkpoint.css"
+        }
+      ]
+    },
+    {
       "name": "chip",
       "type": "registry:ui",
       "title": "Chip",
@@ -679,6 +721,51 @@
           "path": "registry/ui/context-menu.tsx",
           "type": "registry:ui",
           "target": "@ui/context-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-meter",
+      "type": "registry:ui",
+      "title": "Context meter",
+      "categories": ["agents"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/context-use",
+        "fang2hou/mochi-skill/facts",
+        "fang2hou/mochi-skill/meter",
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/preview-card",
+        "fang2hou/mochi-skill/theme",
+        "fang2hou/mochi-skill/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/context-meter.tsx",
+          "type": "registry:ui",
+          "target": "@ui/context-meter.tsx"
+        },
+        {
+          "path": "registry/ui/context-meter.css",
+          "type": "registry:ui",
+          "target": "@ui/context-meter.css"
+        }
+      ]
+    },
+    {
+      "name": "context-use",
+      "type": "registry:ui",
+      "title": "context-use",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/locale",
+        "fang2hou/mochi-skill/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/context-use.ts",
+          "type": "registry:ui",
+          "target": "@ui/context-use.ts"
         }
       ]
     },
@@ -999,6 +1086,35 @@
       ]
     },
     {
+      "name": "file-changes",
+      "type": "registry:ui",
+      "title": "File changes",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/collapsible",
+        "fang2hou/mochi-skill/file-name",
+        "fang2hou/mochi-skill/file-tree",
+        "fang2hou/mochi-skill/icon",
+        "fang2hou/mochi-skill/locale",
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/theme",
+        "fang2hou/mochi-skill/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/file-changes.tsx",
+          "type": "registry:ui",
+          "target": "@ui/file-changes.tsx"
+        },
+        {
+          "path": "registry/ui/file-changes.css",
+          "type": "registry:ui",
+          "target": "@ui/file-changes.css"
+        }
+      ]
+    },
+    {
       "name": "file-name",
       "type": "registry:ui",
       "title": "file-name",
@@ -1012,6 +1128,20 @@
           "path": "registry/ui/file-name.ts",
           "type": "registry:ui",
           "target": "@ui/file-name.ts"
+        }
+      ]
+    },
+    {
+      "name": "file-tree",
+      "type": "registry:ui",
+      "title": "file-tree",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi-skill/theme"],
+      "files": [
+        {
+          "path": "registry/ui/file-tree.ts",
+          "type": "registry:ui",
+          "target": "@ui/file-tree.ts"
         }
       ]
     },
@@ -1425,6 +1555,33 @@
       ]
     },
     {
+      "name": "model-picker",
+      "type": "registry:ui",
+      "title": "Model picker",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/icon",
+        "fang2hou/mochi-skill/menu",
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/stable-text",
+        "fang2hou/mochi-skill/theme",
+        "fang2hou/mochi-skill/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/model-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/model-picker.tsx"
+        },
+        {
+          "path": "registry/ui/model-picker.css",
+          "type": "registry:ui",
+          "target": "@ui/model-picker.css"
+        }
+      ]
+    },
+    {
       "name": "notice",
       "type": "registry:ui",
       "title": "Notice",
@@ -1590,6 +1747,34 @@
       ]
     },
     {
+      "name": "plan",
+      "type": "registry:ui",
+      "title": "Plan",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/collapsible",
+        "fang2hou/mochi-skill/icon",
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/progress-bar",
+        "fang2hou/mochi-skill/run-steps",
+        "fang2hou/mochi-skill/theme",
+        "fang2hou/mochi-skill/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/plan.tsx",
+          "type": "registry:ui",
+          "target": "@ui/plan.tsx"
+        },
+        {
+          "path": "registry/ui/plan.css",
+          "type": "registry:ui",
+          "target": "@ui/plan.css"
+        }
+      ]
+    },
+    {
       "name": "plate-motion",
       "type": "registry:ui",
       "title": "plate-motion",
@@ -1714,6 +1899,54 @@
       ]
     },
     {
+      "name": "questionnaire",
+      "type": "registry:ui",
+      "title": "Questionnaire",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/button",
+        "fang2hou/mochi-skill/check-box",
+        "fang2hou/mochi-skill/choice",
+        "fang2hou/mochi-skill/composer-keys",
+        "fang2hou/mochi-skill/feedback",
+        "fang2hou/mochi-skill/icon",
+        "fang2hou/mochi-skill/input",
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/questionnaire-state",
+        "fang2hou/mochi-skill/radio-group",
+        "fang2hou/mochi-skill/textarea",
+        "fang2hou/mochi-skill/theme",
+        "fang2hou/mochi-skill/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/questionnaire.tsx",
+          "type": "registry:ui",
+          "target": "@ui/questionnaire.tsx"
+        },
+        {
+          "path": "registry/ui/questionnaire.css",
+          "type": "registry:ui",
+          "target": "@ui/questionnaire.css"
+        }
+      ]
+    },
+    {
+      "name": "questionnaire-state",
+      "type": "registry:ui",
+      "title": "questionnaire-state",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi-skill/theme"],
+      "files": [
+        {
+          "path": "registry/ui/questionnaire-state.ts",
+          "type": "registry:ui",
+          "target": "@ui/questionnaire-state.ts"
+        }
+      ]
+    },
+    {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio group",
@@ -1737,6 +1970,33 @@
       ]
     },
     {
+      "name": "reasoning",
+      "type": "registry:ui",
+      "title": "Reasoning",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/run-line",
+        "fang2hou/mochi-skill/scroll-area",
+        "fang2hou/mochi-skill/theme",
+        "fang2hou/mochi-skill/ui-text",
+        "fang2hou/mochi-skill/use-follow-end"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/reasoning.tsx",
+          "type": "registry:ui",
+          "target": "@ui/reasoning.tsx"
+        },
+        {
+          "path": "registry/ui/reasoning.css",
+          "type": "registry:ui",
+          "target": "@ui/reasoning.css"
+        }
+      ]
+    },
+    {
       "name": "run-in-background",
       "type": "registry:ui",
       "title": "run-in-background",
@@ -1750,6 +2010,38 @@
           "path": "registry/ui/run-in-background.ts",
           "type": "registry:ui",
           "target": "@ui/run-in-background.ts"
+        }
+      ]
+    },
+    {
+      "name": "run-line",
+      "type": "registry:ui",
+      "title": "run-line",
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/announcement",
+        "fang2hou/mochi-skill/collapsible",
+        "fang2hou/mochi-skill/feedback",
+        "fang2hou/mochi-skill/icon",
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/run-state",
+        "fang2hou/mochi-skill/spinner",
+        "fang2hou/mochi-skill/stable-text",
+        "fang2hou/mochi-skill/theme",
+        "fang2hou/mochi-skill/time-format",
+        "fang2hou/mochi-skill/ui-text",
+        "fang2hou/mochi-skill/use-now"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/run-line.tsx",
+          "type": "registry:ui",
+          "target": "@ui/run-line.tsx"
+        },
+        {
+          "path": "registry/ui/run-line.css",
+          "type": "registry:ui",
+          "target": "@ui/run-line.css"
         }
       ]
     },
@@ -1775,20 +2067,14 @@
       "type": "registry:ui",
       "title": "Run steps",
       "categories": ["agents"],
-      "dependencies": ["lucide-react@^1.91.0"],
+      "dependencies": [],
       "registryDependencies": [
-        "fang2hou/mochi-skill/announcement",
-        "fang2hou/mochi-skill/collapsible",
-        "fang2hou/mochi-skill/feedback",
-        "fang2hou/mochi-skill/icon",
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/run-line",
         "fang2hou/mochi-skill/run-state",
-        "fang2hou/mochi-skill/spinner",
-        "fang2hou/mochi-skill/stable-text",
         "fang2hou/mochi-skill/theme",
         "fang2hou/mochi-skill/time-format",
-        "fang2hou/mochi-skill/ui-text",
-        "fang2hou/mochi-skill/use-now"
+        "fang2hou/mochi-skill/ui-text"
       ],
       "files": [
         {
@@ -2213,6 +2499,33 @@
       ]
     },
     {
+      "name": "sub-agent",
+      "type": "registry:ui",
+      "title": "Sub-agent",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/run-line",
+        "fang2hou/mochi-skill/run-state",
+        "fang2hou/mochi-skill/run-steps",
+        "fang2hou/mochi-skill/theme",
+        "fang2hou/mochi-skill/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/sub-agent.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sub-agent.tsx"
+        },
+        {
+          "path": "registry/ui/sub-agent.css",
+          "type": "registry:ui",
+          "target": "@ui/sub-agent.css"
+        }
+      ]
+    },
+    {
       "name": "surface",
       "type": "registry:ui",
       "title": "Surface",
@@ -2304,6 +2617,35 @@
           "path": "registry/ui/tabs.css",
           "type": "registry:ui",
           "target": "@ui/tabs.css"
+        }
+      ]
+    },
+    {
+      "name": "terminal-run",
+      "type": "registry:ui",
+      "title": "Terminal run",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/code-block",
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/run-line",
+        "fang2hou/mochi-skill/run-state",
+        "fang2hou/mochi-skill/scroll-area",
+        "fang2hou/mochi-skill/theme",
+        "fang2hou/mochi-skill/ui-text",
+        "fang2hou/mochi-skill/use-follow-end"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/terminal-run.tsx",
+          "type": "registry:ui",
+          "target": "@ui/terminal-run.tsx"
+        },
+        {
+          "path": "registry/ui/terminal-run.css",
+          "type": "registry:ui",
+          "target": "@ui/terminal-run.css"
         }
       ]
     },
@@ -2485,6 +2827,34 @@
       ]
     },
     {
+      "name": "tool-call",
+      "type": "registry:ui",
+      "title": "Tool call",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/facts",
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/run-line",
+        "fang2hou/mochi-skill/run-state",
+        "fang2hou/mochi-skill/shimmer-text",
+        "fang2hou/mochi-skill/theme",
+        "fang2hou/mochi-skill/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/tool-call.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tool-call.tsx"
+        },
+        {
+          "path": "registry/ui/tool-call.css",
+          "type": "registry:ui",
+          "target": "@ui/tool-call.css"
+        }
+      ]
+    },
+    {
       "name": "toolbar",
       "type": "registry:ui",
       "title": "Toolbar",
@@ -2563,6 +2933,20 @@
           "path": "registry/ui/use-auto-height.ts",
           "type": "registry:ui",
           "target": "@ui/use-auto-height.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-follow-end",
+      "type": "registry:ui",
+      "title": "use-follow-end",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi-skill/theme"],
+      "files": [
+        {
+          "path": "registry/ui/use-follow-end.ts",
+          "type": "registry:ui",
+          "target": "@ui/use-follow-end.ts"
         }
       ]
     },

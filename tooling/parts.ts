@@ -162,7 +162,7 @@ const id = toast.add({
     not: "a mark between two words or facts (space, colour, a `chip`), a line between a header and its page.",
   },
   facts: {
-    use: "Facts or figures side by side in one line, told apart by space and weight (`Facts`, `Tallies`).",
+    use: "Facts or figures side by side in one line, told apart by space and weight (`Facts`, `Tallies`), or each with its name in two columns (`FactList`).",
     not: "a state (`badge`), columns that line up from row to row (`list`, `table`), the figures a page is about (`stat-tile`).",
   },
   feedback: {
@@ -326,11 +326,11 @@ const id = toast.add({
     not: "a chat between people with many names (`list`), a Markdown renderer or a client for a model; pass what yours makes as children.",
   },
   composer: {
-    use: "The box in which one writes to an agent: grows, takes files and tools, sends with Enter, and its send button becomes stop while the agent works.",
+    use: "The box in which one writes to an agent: grows, takes tools and files, also pasted or dropped, sends with Enter, and its send button becomes stop while the agent works.",
     not: "a comment or a field in a form (`textarea`).",
   },
   attachment: {
-    use: "A file that goes with a message: its name, size, upload and failure; several in an `AttachmentList`.",
+    use: "A file that goes with a message: its name, size, upload and failure, with a small picture where there is one; several in an `AttachmentList`.",
     not: "the files of a folder (`list`).",
   },
   source: {
@@ -340,6 +340,46 @@ const id = toast.add({
   "run-steps": {
     use: "What an agent does and did, step by step; one line once it is finished.",
     not: "steps the user goes through, a share that can be measured (`progress-bar`).",
+  },
+  reasoning: {
+    use: "What an agent thinks: open while the words come, one line afterwards.",
+    not: "the answer itself (`message`), work in steps (`run-steps`).",
+  },
+  "tool-call": {
+    use: "One use of a tool from input to result or error (`ToolCall`); inside a step of `run-steps`, `ToolCallDetail`.",
+    not: "several in a row (`run-steps`), a command (`terminal-run`).",
+  },
+  "terminal-run": {
+    use: "A command an agent runs, with its output as it comes in (`TerminalRun`); inside a step of `run-steps`, `TerminalOutput`.",
+    not: "a command the user is to copy (`code-block`).",
+  },
+  "sub-agent": {
+    use: "Another agent that was given a part of the work: its task, its own steps and its report.",
+    not: "the agent's own steps (`run-steps`).",
+  },
+  plan: {
+    use: "What an agent intends to do and how far it is, visible while the work goes on; also a queue or a list of tasks.",
+    not: "what it did, told in the conversation (`run-steps`).",
+  },
+  questionnaire: {
+    use: "The agent asks back: one question at a time, a choice, several or free words, and all answers once more before they are sent.",
+    not: "a yes or no to an action (`approval`), a form the user opened (`field`).",
+  },
+  "model-picker": {
+    use: "Which model answers and how long it thinks, two menus in one control for the row of a `composer`.",
+    not: "a choice in a form (`select-menu`).",
+  },
+  "context-meter": {
+    use: "How much of the room of a conversation is used: a small ring for the row of a `composer`, with the parts on hover or press.",
+    not: "any other share of a limit (`meter`).",
+  },
+  "file-changes": {
+    use: "The files an agent changed, folder by folder, with the lines added and removed.",
+    not: "the files of a folder (`list`), files that go with a message (`attachment`).",
+  },
+  checkpoint: {
+    use: "A point between two turns of a conversation one can return to.",
+    not: "the days of a list (`day-label`).",
   },
   approval: {
     use: "The agent asks before it acts, in the flow of the conversation; the answer stays where the buttons were.",
@@ -364,6 +404,21 @@ const id = toast.add({
   },
   "composer-keys": {
     use: "Whether a key press sends a message: Enter alone, and never while an input method converts.",
+  },
+  "run-line": {
+    use: "The one shape of everything an agent does: icon, sentence, time and what lies behind it. `run-steps`, `reasoning`, `tool-call`, `terminal-run` and `sub-agent` are built on it.",
+  },
+  "use-follow-end": {
+    use: "Keeps the end of growing text in sight in a `scroll-area`, until the user scrolls up.",
+  },
+  "context-use": {
+    use: "The share of a conversation's room that is used, when it runs low, and large amounts as each language writes them.",
+  },
+  "file-tree": {
+    use: "Folders and files from a list of paths, and the sum of their changed lines.",
+  },
+  "questionnaire-state": {
+    use: "When a question counts as answered, the answer in words, and which question comes next.",
   },
   "error-reports": { use: "Where the errors a `pane` caught are sent." },
 };

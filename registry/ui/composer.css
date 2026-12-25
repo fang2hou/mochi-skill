@@ -1,19 +1,25 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-  .ui-composer.ui-textarea {
+  .ui-composer {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ui-composer__box.ui-textarea {
     --composer-inset: 8px;
     --holder-radius: calc(
       (var(--radius-tool) + var(--composer-inset)) * var(--squircle-extent)
     );
   }
 
-  .ui-composer.ui-textarea,
-  .ui-composer > .ui-textarea__scroll {
+  .ui-composer__box.ui-textarea,
+  .ui-composer__box > .ui-textarea__scroll {
     border-radius: var(--holder-radius);
   }
 
-  .ui-composer > .ui-textarea__scroll {
+  .ui-composer__box > .ui-textarea__scroll {
     margin-block-end: 0;
   }
 
@@ -21,7 +27,7 @@
     padding: 10.5px 14.5px 4.5px;
   }
 
-  .ui-composer > .ui-textarea__foot {
+  .ui-composer__box > .ui-textarea__foot {
     justify-content: space-between;
     border: var(--composer-inset) solid transparent;
     border-block-start-width: 4px;
@@ -60,5 +66,28 @@
   .ui-composer__send[data-working] > .ui-icon:first-child {
     opacity: 0;
     scale: 0.7;
+  }
+
+  .ui-composer__drop {
+    position: absolute;
+    z-index: var(--layer-raised);
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid var(--color-accent);
+    border-radius: calc((var(--radius-tool) + 8px) * var(--squircle-extent));
+    corner-shape: squircle;
+    background: var(--color-accent-tint);
+    color: var(--color-accent);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--fade-out);
+  }
+
+  .ui-composer[data-dropping] > .ui-composer__drop {
+    opacity: 1;
+    transition: opacity var(--fade-in);
   }
 }

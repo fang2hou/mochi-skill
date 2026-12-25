@@ -4,35 +4,43 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 
 ## By need
 
-| Somebody has to…                       | Take                                          | Not                             |
-| -------------------------------------- | --------------------------------------------- | ------------------------------- |
-| choose one of 2 to 4 words             | `segmented-control`                           | `select`, `tabs`                |
-| choose one of 2 to 5 sentences         | `radio-group` with `Choice`                   | `segmented-control`             |
-| choose one of 5 to 20                  | `select`, or `select-menu` from an array      | `<select>`, `menu`              |
-| find one of many                       | `combobox`                                    | `select`                        |
-| turn a setting on, at once             | `switch` in a `Choice` with `controlAtEnd`    | `check-box`                     |
-| agree, or pick several, then send      | `check-box` in a `Choice`                     | `switch`                        |
-| keep a filter pressed                  | `toggle`, `toggle-group`                      | `chip`, `badge`                 |
-| run a command out of several           | `menu`, and `context-menu` for the same       | `select`                        |
-| finish something short before going on | `dialog`                                      | `popover`                       |
-| confirm what cannot be undone          | `ConfirmDialog` from `alert-dialog`           | `window.confirm`, `dialog`      |
-| see or set a detail beside its trigger | `popover`                                     | `dialog`, `tooltip`             |
-| know the name of an icon button        | nothing: `IconButton` shows its `label`       | `title`, `tooltip` around it    |
-| know that the button worked            | `FeedbackButton` from `feedback`              | `toast`                         |
-| know what happened elsewhere, or undo  | `toast`                                       | `alert-dialog`                  |
-| know a lasting state of the page       | `notice`                                      | `toast`                         |
-| know what failed here, and go on       | `error-bar`; in a field, `FieldMessage error` | `toast`                         |
-| wait for content                       | `skeleton` in the final size                  | a spinner in an empty page      |
-| know that something is being worked on | `spinner` with words, or `shimmer-text` alone | both at once in every row       |
-| see the state of a thing               | `badge`                                       | coloured text, a coloured dot   |
-| see its properties                     | `facts` in a line, `chip`, or a column        | words joined by `·`             |
-| open one of several records            | `list`                                        | `table` with a link in each row |
-| compare records by columns             | `table`                                       | `list`                          |
-| write to an agent                      | `composer`                                    | `textarea` with a button        |
-| read what an agent says                | `message`                                     | `card` for each turn            |
-| see what an agent does                 | `run-steps`                                   | `progress-bar`, a spinner alone |
-| allow what an agent wants to do        | `approval`                                    | `alert-dialog`                  |
-| check where a statement comes from     | `source`                                      | a bare link at the end          |
+| Somebody has to…                       | Take                                          | Not                              |
+| -------------------------------------- | --------------------------------------------- | -------------------------------- |
+| choose one of 2 to 4 words             | `segmented-control`                           | `select`, `tabs`                 |
+| choose one of 2 to 5 sentences         | `radio-group` with `Choice`                   | `segmented-control`              |
+| choose one of 5 to 20                  | `select`, or `select-menu` from an array      | `<select>`, `menu`               |
+| find one of many                       | `combobox`                                    | `select`                         |
+| turn a setting on, at once             | `switch` in a `Choice` with `controlAtEnd`    | `check-box`                      |
+| agree, or pick several, then send      | `check-box` in a `Choice`                     | `switch`                         |
+| keep a filter pressed                  | `toggle`, `toggle-group`                      | `chip`, `badge`                  |
+| run a command out of several           | `menu`, and `context-menu` for the same       | `select`                         |
+| finish something short before going on | `dialog`                                      | `popover`                        |
+| confirm what cannot be undone          | `ConfirmDialog` from `alert-dialog`           | `window.confirm`, `dialog`       |
+| see or set a detail beside its trigger | `popover`                                     | `dialog`, `tooltip`              |
+| know the name of an icon button        | nothing: `IconButton` shows its `label`       | `title`, `tooltip` around it     |
+| know that the button worked            | `FeedbackButton` from `feedback`              | `toast`                          |
+| know what happened elsewhere, or undo  | `toast`                                       | `alert-dialog`                   |
+| know a lasting state of the page       | `notice`                                      | `toast`                          |
+| know what failed here, and go on       | `error-bar`; in a field, `FieldMessage error` | `toast`                          |
+| wait for content                       | `skeleton` in the final size                  | a spinner in an empty page       |
+| know that something is being worked on | `spinner` with words, or `shimmer-text` alone | both at once in every row        |
+| see the state of a thing               | `badge`                                       | coloured text, a coloured dot    |
+| see its properties                     | `facts` in a line, `chip`, or a column        | words joined by `·`              |
+| open one of several records            | `list`                                        | `table` with a link in each row  |
+| compare records by columns             | `table`                                       | `list`                           |
+| write to an agent                      | `composer`                                    | `textarea` with a button         |
+| read what an agent says                | `message`                                     | `card` for each turn             |
+| see what an agent does                 | `run-steps`                                   | `progress-bar`, a spinner alone  |
+| follow what an agent thinks            | `reasoning`                                   | grey text in the answer          |
+| check one tool, command or helper      | `tool-call`, `terminal-run`, `sub-agent`      | `accordion`, a raw log           |
+| see what an agent intends to do        | `plan`                                        | check boxes one cannot tick      |
+| allow what an agent wants to do        | `approval`                                    | `alert-dialog`                   |
+| answer what an agent asks              | `questionnaire`                               | several questions in a `message` |
+| choose who answers, and how            | `model-picker`                                | two `select` in the `composer`   |
+| see how much room is left              | `context-meter`                               | a number of tokens alone         |
+| check what an agent changed            | `file-changes`                                | `table` of paths                 |
+| go back in a conversation              | `checkpoint`                                  | `alert-dialog` before it         |
+| check where a statement comes from     | `source`                                      | a bare link at the end           |
 
 ## Frames of pages
 

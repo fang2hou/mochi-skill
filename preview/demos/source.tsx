@@ -5,7 +5,7 @@ import "./source.css";
 export const meta: DemoMeta = {
   title: { ja: "出典", zh: "引用来源", en: "Source" },
   group: "agents",
-  order: 4,
+  order: 6,
 };
 
 interface SourceTexts {

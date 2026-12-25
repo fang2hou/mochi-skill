@@ -13,7 +13,7 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "実行の許可", zh: "执行确认", en: "Approval" },
   group: "agents",
-  order: 6,
+  order: 13,
 };
 
 type Facts = readonly (readonly [string, string])[];

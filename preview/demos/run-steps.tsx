@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { Button } from "../../registry/ui/button";
+import { useState } from "react";
 import { CodeCommand } from "../../registry/ui/code-block";
 import { type RunStep, RunSteps } from "../../registry/ui/run-steps";
 import {
@@ -9,11 +8,12 @@ import {
   defineTexts,
   useTexts,
 } from "../src/demo";
+import { Replay, useStage } from "../src/replay";
 
 export const meta: DemoMeta = {
   title: { ja: "作業の手順", zh: "执行步骤", en: "Run steps" },
   group: "agents",
-  order: 5,
+  order: 7,
 };
 
 interface Sentences {
@@ -27,7 +27,6 @@ interface RunTexts {
   readonly statesNote: string;
   readonly scene: string;
   readonly sceneNote: string;
-  readonly again: string;
   readonly steps: readonly Sentences[];
   readonly failed: string;
   readonly found: string;
@@ -41,7 +40,6 @@ const texts = defineTexts<RunTexts>({
     scene: "始まりから終わりまで",
     sceneNote:
       "作業中は手順が開いたまま進み、すべて終わると1行にまとまります。押せばいつでも開けます。",
-    again: "もう一度実行",
     steps: [
       {
         planned: "11月分の請求書を会計システムから取り出します",
@@ -80,7 +78,6 @@ const texts = defineTexts<RunTexts>({
     statesNote: "点击某一步，可以查看它的详细内容。",
     scene: "从开始到完成",
     sceneNote: "执行时步骤保持展开，全部完成后收成一行，随时可以再点开。",
-    again: "重新执行",
     steps: [
       {
         planned: "从财务系统导出 11 月的发票",
@@ -119,7 +116,6 @@ const texts = defineTexts<RunTexts>({
     scene: "From start to finish",
     sceneNote:
       "The steps stay open while it works and close to one line when all are done. Press the line to open them again.",
-    again: "Run again",
     steps: [
       {
         planned: "Take the November invoices out of the accounting system",
@@ -185,7 +181,7 @@ function useSteps(current: number, failedAt?: number): readonly RunStep[] {
 }
 
 function Run() {
-  const steps = useSteps(useRunning());
+  const steps = useSteps(useStage(took.length, 1700));
   const [since] = useState(() => Date.now());
   return (
     <RunSteps
@@ -196,21 +192,8 @@ function Run() {
   );
 }
 
-function useRunning(): number {
-  const [current, setCurrent] = useState(0);
-  useEffect(() => {
-    const timer = window.setInterval(
-      () => setCurrent((step) => Math.min(step + 1, took.length)),
-      1700,
-    );
-    return () => window.clearInterval(timer);
-  }, []);
-  return current;
-}
-
 export default function RunStepsDemo() {
   const t = useTexts(texts);
-  const [round, setRound] = useState(0);
   const [since] = useState(() => Date.now() - 24_000);
   return (
     <>
@@ -219,16 +202,9 @@ export default function RunStepsDemo() {
         props={["steps", "since", "tookMs"]}
         note={t.sceneNote}
       >
-        <Run key={round} />
-        <DemoRow>
-          <Button
-            tone="quiet"
-            size="compact"
-            onClick={() => setRound(round + 1)}
-          >
-            {t.again}
-          </Button>
-        </DemoRow>
+        <Replay>
+          <Run />
+        </Replay>
       </DemoSection>
       <DemoSection
         title={t.states}

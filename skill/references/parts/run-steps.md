@@ -8,13 +8,14 @@ Not for: steps the user goes through, a share that can be measured (`progress-ba
 bunx shadcn@latest add fang2hou/mochi-skill/run-steps
 ```
 
-Files: `run-steps.tsx`, `run-steps.css`. Comes with: `announcement`, `collapsible`, `feedback`, `icon`, `part`, `run-state`, `spinner`, `stable-text`, `time-format`, `ui-text`, `use-now`. npm: `lucide-react@^1.91.0`.
+Files: `run-steps.tsx`, `run-steps.css`. Comes with: `part`, `run-line`, `run-state`, `time-format`, `ui-text`.
 
 ## Components
 
-- `RunSteps`: `steps: readonly RunStep[]`, `since?: number`, `tookMs?: number`, `open?: boolean`, `onOpenChange?: (open: boolean) => void`, `runningLabel?: string`, `doneLabel?: string`, `failedLabel?: string`; plus the props of `<div>`
+- `RunStepList`: `steps: readonly RunStep[]`; plus the props of `<ol>`
+- `RunSteps`: `steps: readonly RunStep[]`, `since?: number`, `tookMs?: number`, `runningLabel?: string`, `doneLabel?: string`, `failedLabel?: string`, `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: (open: boolean) => void`; plus the props of `<div>`
   - `since`: When the work began; the clock runs from here until `tookMs` is known.
-  - `open`: Open while it works and closed to one line once all is done, unless the user or this says otherwise.
+  - `open`: Open while it works and closed to one line once it is done, unless the user or this says otherwise.
 
 ## Types
 
