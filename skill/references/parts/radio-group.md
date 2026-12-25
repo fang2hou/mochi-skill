@@ -8,7 +8,7 @@ Not for: options of one word (`segmented-control`).
 bunx shadcn@latest add fang2hou/mochi-skill/radio-group
 ```
 
-Files: `radio-group.tsx`, `radio-group.css`. Comes with: `part`. npm: `@base-ui/react@^1.10.0`.
+Files: `radio-group.tsx`, `radio-group.css`. Comes with: `part`, `press`. npm: `@base-ui/react@^1.10.0`.
 
 ## Components
 

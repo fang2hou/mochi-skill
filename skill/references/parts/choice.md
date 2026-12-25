@@ -6,7 +6,7 @@ The label, the description and the card around a check box, radio or switch.
 bunx shadcn@latest add fang2hou/mochi-skill/choice
 ```
 
-Files: `choice.tsx`, `choice.css`. Comes with: `part`.
+Files: `choice.tsx`, `choice.css`. Comes with: `part`, `press`.
 
 ## Components
 

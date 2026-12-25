@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { classes } from "./part";
+import { pressClass } from "./press";
 import "./choice.css";
 
 export interface ChoiceProps {
@@ -27,7 +28,7 @@ export function Choice({
     <label
       className={classes(
         "ui-choice",
-        card && "ui-choice--card",
+        card && `ui-choice--card ${pressClass}`,
         controlAtEnd && "ui-choice--end",
         className,
       )}

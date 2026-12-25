@@ -8,7 +8,7 @@ Not for: figures to compare (`table`).
 bunx shadcn@latest add fang2hou/mochi-skill/list
 ```
 
-Files: `list.tsx`, `list.css`. Comes with: `icon`, `part`. npm: `lucide-react@^1.91.0`.
+Files: `list.tsx`, `list.css`. Comes with: `icon`, `part`, `press`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

@@ -43,19 +43,14 @@
 
   button.ui-run-line__row {
     cursor: pointer;
-    transition:
-      background-color var(--fade-out),
-      color var(--fade-in);
   }
 
   button.ui-run-line__row:hover {
     background: var(--color-row-hover);
-    transition: background-color var(--fade-in);
   }
 
   button.ui-run-line__row:active {
     background: var(--color-fill);
-    transition-duration: var(--duration-press);
   }
 
   button.ui-run-line__row:focus-visible {
@@ -87,6 +82,17 @@
     top: 6px;
     left: 8px;
     pointer-events: none;
+    transition: translate var(--duration-release) var(--spring-release);
+  }
+
+  /* It stands beside the row and goes along with it: about what the left end of a pressed row moves. */
+  .ui-run-line:has(> .ui-collapsible > button:active) > .ui-run-line__icon {
+    transition: translate var(--duration-press) var(--ease-out);
+
+    @media (prefers-reduced-motion: no-preference) {
+      translate: 1.3px 0;
+      will-change: translate;
+    }
   }
 
   .ui-run-line__icon[data-state="done"]:not([data-kind]) {

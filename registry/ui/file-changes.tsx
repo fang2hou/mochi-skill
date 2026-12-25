@@ -23,6 +23,7 @@ import {
 import { Icon } from "./icon";
 import { type ByLanguage, textIn } from "./locale";
 import { classes } from "./part";
+import { pressClass } from "./press";
 import { useUiLocale, useUiText } from "./ui-text";
 import "./file-changes.css";
 
@@ -98,7 +99,10 @@ function Branch({ nodes, depth, onOpenFile }: BranchProps) {
               <Collapsible defaultOpen>
                 <CollapsibleTrigger
                   render={
-                    <button type="button" className="ui-file-changes__row" />
+                    <button
+                      type="button"
+                      className={`ui-file-changes__row ${pressClass}`}
+                    />
                   }
                 >
                   <span className="ui-file-changes__chevron">
@@ -145,7 +149,7 @@ function Branch({ nodes, depth, onOpenFile }: BranchProps) {
             ) : (
               <button
                 type="button"
-                className="ui-file-changes__row"
+                className={`ui-file-changes__row ${pressClass}`}
                 data-change={change}
                 onClick={() => onOpenFile(file)}
               >

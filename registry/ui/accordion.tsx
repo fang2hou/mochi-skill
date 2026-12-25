@@ -5,6 +5,7 @@ import { ChevronDown } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { Icon } from "./icon";
 import { classes } from "./part";
+import { pressClass } from "./press";
 import "./accordion.css";
 
 type Part<T extends React.ElementType> = Omit<
@@ -58,7 +59,7 @@ export function AccordionTrigger({
   return (
     <Primitive.Header className="ui-accordion__header">
       <Primitive.Trigger
-        className={classes("ui-accordion__trigger", className)}
+        className={classes("ui-accordion__trigger", pressClass, className)}
         {...rest}
       >
         {leading}

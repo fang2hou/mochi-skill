@@ -8,7 +8,7 @@ Not for: a setting in a form (`switch`).
 bunx shadcn@latest add fang2hou/mochi-skill/toggle
 ```
 
-Files: `toggle.tsx`, `toggle.css`. Comes with: `part`. npm: `@base-ui/react@^1.10.0`.
+Files: `toggle.tsx`, `toggle.css`. Comes with: `part`, `press`. npm: `@base-ui/react@^1.10.0`.
 
 ## Components
 

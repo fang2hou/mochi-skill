@@ -8,7 +8,7 @@ Not for: work the user waits for (`feedback`), an on and off state (`toggle`).
 bunx shadcn@latest add fang2hou/mochi-skill/button
 ```
 
-Files: `button.tsx`, `button.css`. Comes with: `part`. npm: `@base-ui/react@^1.10.0`.
+Files: `button.tsx`, `button.css`. Comes with: `part`, `press`. npm: `@base-ui/react@^1.10.0`.
 
 ## Components
 

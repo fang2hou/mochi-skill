@@ -6,6 +6,7 @@ import type { ReactNode, Ref } from "react";
 import { FieldBox, fieldIconSize, type FieldSize } from "./field-box";
 import { Icon } from "./icon";
 import { classes } from "./part";
+import { pressClass } from "./press";
 import { useUiText } from "./ui-text";
 import "./number-field.css";
 
@@ -72,13 +73,13 @@ export function NumberField({
                   {steppers && (
                     <span className="ui-number-field__steps">
                       <BaseNumberField.Decrement
-                        className="ui-number-field__step ui-field-box__plate ui-hover-fade ui-press"
+                        className={`ui-number-field__step ui-field-box__plate ui-hover-fade ${pressClass}`}
                         aria-label={text.decrease}
                       >
                         <Icon icon={Minus} size={fieldIconSize[size]} />
                       </BaseNumberField.Decrement>
                       <BaseNumberField.Increment
-                        className="ui-number-field__step ui-field-box__plate ui-hover-fade ui-press"
+                        className={`ui-number-field__step ui-field-box__plate ui-hover-fade ${pressClass}`}
                         aria-label={text.increase}
                       >
                         <Icon icon={Plus} size={fieldIconSize[size]} />

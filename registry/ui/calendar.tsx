@@ -28,6 +28,7 @@ import {
 } from "./calendar-days";
 import { Icon } from "./icon";
 import { classes } from "./part";
+import { pressClass } from "./press";
 import {
   formatDate,
   formatDigits,
@@ -250,7 +251,7 @@ export function Calendar({
               key={day.day}
               ref={day.day === focusDay ? dayRef : undefined}
               type="button"
-              className="ui-calendar__day ui-hover-fade ui-press ui-tabular"
+              className={`ui-calendar__day ui-hover-fade ui-tabular ${pressClass}`}
               aria-label={formatDate(date.getTime(), locale, {
                 year: true,
                 month: "long",

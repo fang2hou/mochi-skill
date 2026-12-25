@@ -21,12 +21,15 @@
     border-radius: inherit;
     corner-shape: inherit;
     background: var(--plate-current, var(--color-accent-tint));
-    transition: inset 160ms var(--spring-snappy);
+    transition: scale var(--duration-release) var(--spring-release);
   }
 
   .ui-following-plate[data-pressed]::before {
-    inset: 1px;
-    transition-duration: var(--duration-press);
+    transition: scale var(--duration-press) var(--ease-out);
+
+    @media (prefers-reduced-motion: no-preference) {
+      scale: var(--press-scale);
+    }
   }
 
   .ui-following-plate--hover {

@@ -6,6 +6,10 @@
     --attachment-inset: 14px;
     --attachment-ground: var(--color-control);
     --attachment-line: var(--color-border);
+    --attachment-leave:
+      width var(--duration-screen) var(--ease-in-out),
+      padding-inline var(--duration-screen) var(--ease-in-out),
+      opacity var(--duration-pop-out) var(--ease);
 
     position: relative;
     display: flex;
@@ -23,11 +27,9 @@
     font-size: var(--text-sm);
     line-height: 20px;
     transition:
-      width var(--duration-screen) var(--ease-in-out),
-      padding-inline var(--duration-screen) var(--ease-in-out),
       background-color var(--fade-out),
       box-shadow var(--fade-out),
-      opacity var(--duration-pop-out) var(--ease);
+      var(--attachment-leave);
   }
 
   .ui-attachment--compact {
@@ -43,6 +45,10 @@
     --attachment-line: var(--color-danger-line);
   }
 
+  .ui-attachment--opens {
+    --press-also: var(--attachment-leave);
+  }
+
   .ui-attachment--opens:hover {
     --attachment-line: var(--color-border-hover);
     --attachment-ground: var(--color-row-hover);
@@ -50,10 +56,9 @@
 
   .ui-attachment--opens:has(> .ui-attachment__text > button:active) {
     --attachment-ground: var(--color-fill);
-    transition-duration: var(--duration-press);
   }
 
-  .ui-attachment:has(.ui-attachment__open:focus-visible) {
+  .ui-attachment:has(.ui-attachment__open:focus-visible)::before {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }

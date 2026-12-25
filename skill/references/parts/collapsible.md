@@ -8,7 +8,7 @@ Not for: several of a kind (`accordion`).
 bunx shadcn@latest add fang2hou/mochi-skill/collapsible
 ```
 
-Files: `collapsible.tsx`, `collapsible.css`. Comes with: `icon`, `part`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `collapsible.tsx`, `collapsible.css`. Comes with: `icon`, `part`, `press`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
 
 ## Components
 

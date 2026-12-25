@@ -10,6 +10,7 @@ import {
 } from "motion/react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { leading, still, trailing } from "./glide";
+import { pressScale } from "./press";
 import "./selection-thumb.css";
 
 interface Glide {
@@ -154,6 +155,7 @@ export function SelectionThumb({ group }: SelectionThumbProps) {
         scaleX,
         borderRadius,
         originX: 0,
+        ...{ "--press-scale": pressScale(width, box?.height ?? 1) },
       }}
     />
   );

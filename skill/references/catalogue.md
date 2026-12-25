@@ -129,8 +129,10 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `file-tree`: Folders and files from a list of paths, and the sum of their changed lines.
 - `glide`: The springs of something that moves along one axis.
 - `is-composing`: Whether a key press belongs to an input method; ask it before Enter or Escape does anything.
+- `light-room`: How far the light of `confirm-glow` may shine on each side of a control.
 - `minutes-since`: The whole minutes since a moment, kept up to date.
 - `plate-motion`: The springs of a plate that can be sent elsewhere at any moment, and the row under the pointer.
+- `press`: Which class makes a control of your own give way under a press (`pressClass`), and how far (`pressScale`). Not for: `button`, `toggle`, `menu`, `list` and the other parts, which do it already.
 - `questionnaire-state`: When a question counts as answered, the answer in words, and which question comes next.
 - `run-line`: The one shape of everything an agent does: icon, sentence, time and what lies behind it. `run-steps`, `reasoning`, `tool-call`, `terminal-run` and `sub-agent` are built on it.
 - `run-state`: Whether a run of steps goes on, is done or has failed.

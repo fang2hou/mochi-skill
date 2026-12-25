@@ -12,7 +12,7 @@
     gap: var(--space-3);
     flex: none;
     margin: 0;
-    border: 1px solid transparent;
+    border: 1px solid var(--press-line);
     border-radius: var(--radius-button);
     corner-shape: squircle;
     font: inherit;
@@ -21,9 +21,6 @@
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
-    transition:
-      background-color var(--fade-out),
-      color var(--fade-out);
   }
 
   .ui-button:hover:not(:disabled, [data-disabled]),
@@ -37,18 +34,24 @@
   }
 
   .ui-button:is(
-      .ui-button--primary,
       .ui-button--danger,
       .ui-button--warning,
       .ui-button--ai
     ):active:not(:disabled, [data-disabled]),
   .ui-icon-button:is(
-      .ui-icon-button--primary,
       .ui-icon-button--danger,
       .ui-icon-button--success
     ):active:not(:disabled, [data-disabled]) {
-    --press-shade: 0%;
-    --press-filter: brightness(0.8);
+    --press-ink: var(--color-text-strong);
+    --press-shade: 24%;
+  }
+
+  :is(.ui-button--primary, .ui-icon-button--primary):active:not(
+      :disabled,
+      [data-disabled]
+    ) {
+    --press-ink: var(--color-accent-pressed);
+    --press-shade: 100%;
   }
 
   .ui-button:is(:disabled, [data-disabled]),
@@ -154,28 +157,23 @@
   }
 
   .ui-icon-button {
+    --icon-button-size: 36px;
+    width: var(--icon-button-size);
+    height: var(--icon-button-size);
     padding: 0;
   }
 
-  .ui-icon-button--regular {
-    width: 36px;
-    height: 36px;
-  }
-
   .ui-icon-button--small {
-    width: 32px;
-    height: 32px;
+    --icon-button-size: 32px;
   }
 
   .ui-icon-button--compact {
-    width: 28px;
-    height: 28px;
+    --icon-button-size: 28px;
     border-radius: var(--radius-button-compact);
   }
 
   .ui-icon-button--tiny {
-    width: 24px;
-    height: 24px;
+    --icon-button-size: 24px;
     border-radius: var(--radius-button-tiny);
   }
 
@@ -218,8 +216,6 @@
   .ui-icon-button:is([aria-pressed="true"], [data-pressed]) {
     background: var(--color-accent-fill);
     color: var(--color-on-accent-fill);
-    transition-duration: var(--duration-fade-in);
-    transition-timing-function: var(--ease);
   }
 
   .ui-icon-button--ghost:is([aria-pressed="true"], [data-pressed]) {
@@ -228,10 +224,7 @@
 
   /* The tooltip lies in the layers of its button, so the button rises above its neighbours while the tooltip shows. */
   .ui-icon-button[data-tooltip] {
-    transition:
-      background-color var(--fade-out),
-      color var(--fade-out),
-      z-index 0s var(--duration-fade-out);
+    --press-also: z-index 0s var(--duration-fade-out);
   }
 
   .ui-icon-button[data-tooltip]:is(:hover, :focus-visible) {
@@ -246,6 +239,7 @@
   }
 
   .ui-icon-button[data-tooltip]::after {
+    --tooltip-reach: calc(7px + var(--icon-button-size) / 2);
     content: attr(data-tooltip);
     position: absolute;
     z-index: var(--layer-tooltip);
@@ -267,20 +261,31 @@
     pointer-events: none;
     opacity: 0;
     translate: 0 -2px;
+    /* The middle of the button, so that the tooltip can stand still while the button is pressed. */
+    transform-origin: 50% calc(var(--tooltip-reach) * -1);
     transition:
       opacity var(--fade-out),
-      translate var(--fade-out);
+      translate var(--fade-out),
+      scale var(--duration-release) var(--spring-release);
   }
 
   .ui-icon-button[data-tooltip][data-tooltip-align="end"]::after {
     left: auto;
     right: 0;
+    transform-origin: calc(100% + 1px - var(--icon-button-size) / 2)
+      calc(var(--tooltip-reach) * -1);
   }
 
   .ui-icon-button[data-tooltip][data-tooltip-side="top"]::after {
     top: auto;
     bottom: calc(100% + 8px);
     translate: 0 2px;
+    transform-origin: 50% calc(100% + var(--tooltip-reach));
+  }
+
+  .ui-icon-button[data-tooltip-align="end"][data-tooltip-side="top"]::after {
+    transform-origin: calc(100% + 1px - var(--icon-button-size) / 2)
+      calc(100% + var(--tooltip-reach));
   }
 
   .ui-icon-button[data-tooltip]:is(:hover, :focus-visible)::after {
@@ -288,11 +293,20 @@
     translate: none;
     transition:
       opacity var(--fade-in) 400ms,
-      translate var(--fade-in) 400ms;
+      translate var(--fade-in) 400ms,
+      scale var(--duration-release) var(--spring-release);
   }
 
   .ui-icon-button[data-tooltip]:focus-visible::after {
     transition-delay: 0ms;
+  }
+
+  .ui-icon-button[data-tooltip]:active:not(:disabled, [data-disabled])::after {
+    transition: scale var(--duration-press) var(--ease-out);
+
+    @media (prefers-reduced-motion: no-preference) {
+      scale: calc(1 / var(--press-scale));
+    }
   }
 
   /* It would lie over the menu or panel its button has opened. */

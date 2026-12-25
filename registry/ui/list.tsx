@@ -11,6 +11,7 @@ import {
 } from "react";
 import { Icon } from "./icon";
 import { classes, type PartProps, usePart } from "./part";
+import { pressClass } from "./press";
 import "./list.css";
 
 export interface ListLayout {
@@ -138,7 +139,7 @@ export function ListRow({
     "aria-current": selected || undefined,
     "aria-busy": busy || undefined,
   };
-  return usePart("button", "ui-list__row", {
+  return usePart("button", `ui-list__row ${pressClass}`, {
     ...attributes,
     ...rest,
     render,

@@ -30,17 +30,14 @@
     font: inherit;
     text-align: start;
     cursor: pointer;
-    transition: background-color var(--fade-out);
   }
 
   .ui-plan__head:hover {
     background: var(--color-row-hover);
-    transition: background-color var(--fade-in);
   }
 
   .ui-plan__head:active {
     background: var(--color-fill);
-    transition-duration: var(--duration-press);
   }
 
   .ui-plan__head:focus-visible {

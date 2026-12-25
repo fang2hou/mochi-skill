@@ -3,6 +3,7 @@
 import { Toggle as BaseToggle } from "@base-ui/react/toggle";
 import type { ReactNode } from "react";
 import { classes } from "./part";
+import { pressClass } from "./press";
 import "./toggle.css";
 
 export type ToggleSize = "regular" | "small" | "compact" | "tiny";
@@ -36,7 +37,8 @@ export function Toggle<Value extends string>({
     <BaseToggle<Value>
       aria-label={label}
       className={classes(
-        "ui-toggle ui-hover-fade ui-press",
+        "ui-toggle ui-hover-fade",
+        pressClass,
         `ui-toggle--${tone}`,
         `ui-toggle--${size}`,
         label !== undefined && "ui-toggle--icon",

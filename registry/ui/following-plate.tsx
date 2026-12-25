@@ -11,6 +11,7 @@ import {
   selectionFeel,
   type Span,
 } from "./plate-motion";
+import { pressClass, pressScale } from "./press";
 import "./following-plate.css";
 
 const rowSelector = ".ui-plate-row";
@@ -231,14 +232,15 @@ function followRows(
     if (pointer !== undefined) frame.read(look);
   };
   const onDown = (event: PointerEvent) => {
-    if (event.pointerType === "touch" || event.button !== 0) return;
-    if (!(event.target instanceof Element)) return;
-    const row = event.target.closest(rowSelector);
-    if (row === null) return;
-    (row === selected ? currentPlate : hoverPlate).setAttribute(
-      "data-pressed",
-      "",
+    if (event.button !== 0 || !(event.target instanceof Element)) return;
+    const row = event.target.closest<HTMLElement>(
+      `${rowSelector}.${pressClass}`,
     );
+    if (row === null) return;
+    const plate = row === selected ? currentPlate : hoverPlate;
+    const scale = pressScale(row.offsetWidth, row.offsetHeight);
+    plate.style.setProperty("--press-scale", scale.toFixed(4));
+    plate.setAttribute("data-pressed", "");
   };
   const onUp = () => {
     hoverPlate.removeAttribute("data-pressed");

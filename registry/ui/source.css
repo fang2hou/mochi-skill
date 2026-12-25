@@ -24,15 +24,11 @@
     text-decoration: none;
     vertical-align: 1px;
     cursor: pointer;
-    transition:
-      background-color var(--fade-out),
-      color var(--fade-out);
   }
 
   .ui-source-mark:is(:hover, [data-popup-open]) {
     background: var(--color-accent-fill);
     color: var(--color-on-accent-fill);
-    transition-duration: var(--duration-fade-in);
   }
 
   .ui-source-card {
@@ -95,17 +91,14 @@
     font-size: var(--text-sm);
     line-height: 20px;
     text-decoration: none;
-    transition: background-color var(--fade-out);
   }
 
   a.ui-source-list__row:hover {
     background: var(--color-row-hover);
-    transition: background-color var(--fade-in);
   }
 
   a.ui-source-list__row:active {
     background: var(--color-fill);
-    transition-duration: var(--duration-press);
   }
 
   .ui-source-list__row:focus-visible {

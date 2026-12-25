@@ -4,6 +4,7 @@ import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 import type { ComponentProps } from "react";
 import { classes } from "./part";
+import { pressClass } from "./press";
 import "./radio-group.css";
 
 export interface RadioGroupProps<Value> extends Omit<
@@ -38,7 +39,7 @@ export function Radio({ label, className, ...rest }: RadioProps) {
   return (
     <BaseRadio.Root
       aria-label={label}
-      className={classes("ui-radio", className)}
+      className={classes("ui-radio", pressClass, className)}
       {...rest}
     />
   );

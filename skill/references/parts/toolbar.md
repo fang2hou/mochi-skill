@@ -8,7 +8,7 @@ Not for: the actions of a page (`page-header`).
 bunx shadcn@latest add fang2hou/mochi-skill/toolbar
 ```
 
-Files: `toolbar.tsx`, `toolbar.css`. Comes with: `button`, `icon`, `part`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `toolbar.tsx`, `toolbar.css`. Comes with: `button`, `icon`, `part`, `press`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
 
 ## Components
 

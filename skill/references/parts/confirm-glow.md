@@ -8,6 +8,6 @@ Not for: `feedback`, `check-box` and `toast`, which do it already; a value that 
 bunx shadcn@latest add fang2hou/mochi-skill/confirm-glow
 ```
 
-Files: `confirm-glow.ts`, `confirm-glow.css`.
+Files: `confirm-glow.ts`, `confirm-glow.css`. Comes with: `light-room`.
 
 Also exports: `confirmGlow( control: HTMLElement, { after = 0, holds = "*" }: ConfirmGlowOptions = {}, ): void`.

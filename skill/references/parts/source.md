@@ -8,7 +8,7 @@ Not for: an ordinary link in a text (`preview-card`).
 bunx shadcn@latest add fang2hou/mochi-skill/source
 ```
 
-Files: `source.tsx`, `source.css`. Comes with: `part`, `preview-card`, `ui-text`.
+Files: `source.tsx`, `source.css`. Comes with: `part`, `press`, `preview-card`, `ui-text`.
 
 ## Components
 

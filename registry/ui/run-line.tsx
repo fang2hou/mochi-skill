@@ -17,6 +17,7 @@ import {
 import { DrawnCheck } from "./feedback";
 import { Icon } from "./icon";
 import { classes } from "./part";
+import { pressClass } from "./press";
 import type { RunState, RunStepState } from "./run-state";
 import { Spinner } from "./spinner";
 import { StableText } from "./stable-text";
@@ -226,7 +227,12 @@ export function RunLine({
       ) : (
         <Collapsible open={open} onOpenChange={onOpenChange}>
           <CollapsibleTrigger
-            render={<button type="button" className="ui-run-line__row" />}
+            render={
+              <button
+                type="button"
+                className={`ui-run-line__row ${pressClass}`}
+              />
+            }
           >
             {line}
           </CollapsibleTrigger>
