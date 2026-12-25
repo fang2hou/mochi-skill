@@ -15,6 +15,7 @@ import { Icon } from "./icon";
 import {
   type PortalContainer,
   TriggerHost,
+  usePopupFocus,
   usePortalContainer,
   useTriggerRef,
 } from "./portal-host";
@@ -138,8 +139,10 @@ export function DialogContent({
   container,
   keepMounted,
   backdropClassName,
+  initialFocus,
   ...rest
 }: DialogContentProps) {
+  const [hold, popup] = usePopupFocus(ref);
   return (
     <BaseDialog.Portal
       container={usePortalContainer(container)}
@@ -150,7 +153,8 @@ export function DialogContent({
         className={classes("ui-dialog__backdrop", backdropClassName)}
       />
       <BaseDialog.Popup
-        ref={useEasedHeight(ref)}
+        ref={useEasedHeight(hold)}
+        initialFocus={initialFocus ?? popup}
         className={classes("ui-dialog", className)}
         {...rest}
       />

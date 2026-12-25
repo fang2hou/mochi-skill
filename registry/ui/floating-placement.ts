@@ -84,44 +84,16 @@ export function placeFloating(
       left: `${Math.round(result.x)}px`,
       top: `${Math.round(result.y)}px`,
     });
-    const side = result.placement.split("-")[0] ?? "bottom";
-    floating.style.transformOrigin = originAt(
-      reference.getBoundingClientRect(),
-      floating,
-      side,
-      result,
-    );
-    floating.dataset["side"] = side;
-    floating.dataset["placed"] = "true";
+    floating.dataset["side"] = result.placement.split("-")[0] ?? "bottom";
+    if (floating.dataset["placed"] === undefined) {
+      // The entrance starts from the shift of the side found just now, not from the one the panel was mounted with.
+      floating.style.transition = "none";
+      floating.getBoundingClientRect();
+      floating.style.transition = "";
+      floating.dataset["placed"] = "true";
+    }
   };
   return autoUpdate(reference, floating, () => void place());
-}
-
-function clamp(value: number, max: number): number {
-  return Math.round(Math.min(max, Math.max(0, value)));
-}
-
-function originAt(
-  trigger: { left: number; top: number; width: number; height: number },
-  floating: HTMLElement,
-  side: string,
-  at: { x: number; y: number },
-): string {
-  const width = floating.offsetWidth;
-  const height = floating.offsetHeight;
-  const x =
-    side === "left"
-      ? width
-      : side === "right"
-        ? 0
-        : clamp(trigger.left + trigger.width / 2 - at.x, width);
-  const y =
-    side === "top"
-      ? height
-      : side === "bottom"
-        ? 0
-        : clamp(trigger.top + trigger.height / 2 - at.y, height);
-  return `${x}px ${y}px`;
 }
 
 export function useAnchoredPopover(

@@ -95,6 +95,10 @@
     background: var(--color-row-hover);
   }
 
+  .ui-calendar__day:active:not(:disabled) {
+    --press-shade: 8%;
+  }
+
   .ui-calendar__day[aria-current="date"] {
     background: var(--color-sunken);
   }

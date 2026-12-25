@@ -89,7 +89,7 @@ export function SearchField({
       trailing={
         <button
           type="button"
-          className="ui-search-field__clear ui-field-box__plate ui-hover-fade"
+          className="ui-search-field__clear ui-field-box__plate ui-hover-fade ui-press"
           aria-label={text.clear}
           tabIndex={-1}
           data-shown={current === "" ? undefined : ""}

@@ -40,6 +40,5 @@
     box-shadow: var(--shadow-popover);
     color: var(--color-text);
     outline: none;
-    transform-origin: var(--transform-origin);
   }
 }

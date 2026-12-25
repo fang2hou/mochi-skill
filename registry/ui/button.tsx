@@ -44,7 +44,7 @@ export function Button({
   return (
     <BaseButton
       className={classes(
-        "ui-button",
+        "ui-button ui-press",
         `ui-button--${tone}`,
         `ui-button--${size}`,
         className,
@@ -90,7 +90,7 @@ export function IconButton({
       data-tooltip-align={tooltipAlign === "end" ? "end" : undefined}
       data-tooltip-side={tooltipSide === "top" ? "top" : undefined}
       className={classes(
-        "ui-icon-button",
+        "ui-icon-button ui-press",
         `ui-icon-button--${size}`,
         `ui-icon-button--${tone}`,
         className,

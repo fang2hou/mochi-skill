@@ -22,7 +22,6 @@
     box-shadow: var(--shadow-popover);
     outline: none;
     overflow-y: auto;
-    transform-origin: var(--transform-origin, top);
   }
 
   .ui-popover > * {

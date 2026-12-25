@@ -2,9 +2,12 @@
 
 @layer components {
   .ui-inline-field {
+    --inline-field-selection-radius: var(--radius-tag);
+
     display: grid;
     flex: 1 1 auto;
     min-width: 0;
+    isolation: isolate;
   }
 
   .ui-inline-field__mirror,
@@ -27,11 +30,17 @@
     user-select: none;
   }
 
+  .ui-inline-field__marks {
+    grid-area: 1 / 1;
+    position: relative;
+    z-index: -1;
+    min-width: 0;
+    pointer-events: none;
+  }
+
   .ui-inline-field__selection {
-    border-radius: var(--radius-tag);
-    background: var(--color-ai-selected);
-    box-shadow: 0 0 0 2px var(--color-ai-selected);
-    box-decoration-break: clone;
+    position: absolute;
+    background: var(--color-accent-line);
   }
 
   .ui-inline-field__input {
@@ -48,6 +57,11 @@
     padding-inline: var(--space-2);
     overflow: hidden;
     white-space: pre;
+  }
+
+  .ui-inline-field--single > .ui-inline-field__marks {
+    margin-inline: -4px;
+    overflow: hidden;
   }
 
   .ui-inline-field__input::selection {

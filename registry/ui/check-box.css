@@ -17,8 +17,7 @@
     outline: none;
     transition:
       background-color var(--fade-out),
-      box-shadow var(--fade-out),
-      scale 160ms var(--spring-snappy);
+      box-shadow var(--fade-out);
   }
 
   .ui-check-box::before {
@@ -32,13 +31,23 @@
     box-shadow: inset 0 0 0 1.5px var(--color-text-muted);
   }
 
-  .ui-check-box:active:not([data-disabled], [data-readonly]) {
-    scale: 0.92;
-  }
-
   .ui-check-box:is([data-checked], [data-indeterminate]) {
     background: var(--color-accent);
     box-shadow: inset 0 0 0 1.5px var(--color-accent);
+  }
+
+  .ui-check-box:active:not([data-disabled], [data-readonly]) {
+    background: var(--color-sunken);
+    box-shadow: inset 0 0 0 1.5px var(--color-border-hold);
+    transition-duration: var(--duration-press);
+  }
+
+  .ui-check-box:is([data-checked], [data-indeterminate]):active:not(
+      [data-disabled],
+      [data-readonly]
+    ) {
+    background: var(--color-accent-pressed);
+    box-shadow: inset 0 0 0 1.5px var(--color-accent-pressed);
   }
 
   .ui-check-box[data-invalid]:not([data-checked], [data-indeterminate]) {

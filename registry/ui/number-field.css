@@ -28,7 +28,7 @@
     background: var(--color-subtle);
     color: var(--color-text-2);
     cursor: pointer;
-    transition-property: background-color, color, opacity, scale;
+    transition-property: background-color, color, opacity;
   }
 
   .ui-number-field__step:hover:not([data-disabled]) {
@@ -38,7 +38,6 @@
 
   .ui-number-field__step:active:not([data-disabled]) {
     background: var(--color-tag-hover);
-    scale: 0.94;
   }
 
   .ui-number-field__step[data-disabled] {

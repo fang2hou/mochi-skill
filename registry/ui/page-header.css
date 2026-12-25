@@ -93,7 +93,6 @@
     opacity: 0;
     transition:
       opacity var(--fade-out),
-      scale 160ms var(--spring-snappy),
       background-color var(--fade-out),
       color var(--fade-out);
   }
@@ -103,7 +102,6 @@
     opacity: 1;
     transition:
       opacity var(--fade-in),
-      scale 160ms var(--spring-snappy),
       background-color var(--fade-in),
       color var(--fade-in);
   }
