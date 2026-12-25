@@ -38,6 +38,9 @@ export const selectionFeel: Feel = {
   trail: 0.064,
 };
 
+// In a row of tabs or segments.
+export const thumbFeel: Feel = { duration: 0.32, bounce: 0.12, trail: 0.045 };
+
 export const hoverFeel: Feel = { duration: 0.2, bounce: 0.3, trail: 0.03 };
 
 // A bounce is a share of the way, so a long way would throw the plate over its neighbours.

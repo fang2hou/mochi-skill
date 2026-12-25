@@ -64,8 +64,6 @@
         "fang2hou/mochi-skill/following-plate",
         "fang2hou/mochi-skill/glide",
         "fang2hou/mochi-skill/ground-arrival",
-        "fang2hou/mochi-skill/ground-copy",
-        "fang2hou/mochi-skill/ground-window",
         "fang2hou/mochi-skill/icon",
         "fang2hou/mochi-skill/inline-field",
         "fang2hou/mochi-skill/input",
@@ -117,6 +115,7 @@
         "fang2hou/mochi-skill/skeleton",
         "fang2hou/mochi-skill/skeleton-shape",
         "fang2hou/mochi-skill/slider",
+        "fang2hou/mochi-skill/sliding-ground",
         "fang2hou/mochi-skill/source",
         "fang2hou/mochi-skill/spinner",
         "fang2hou/mochi-skill/stable-text",
@@ -131,7 +130,6 @@
         "fang2hou/mochi-skill/terminal-run",
         "fang2hou/mochi-skill/textarea",
         "fang2hou/mochi-skill/theme",
-        "fang2hou/mochi-skill/thumb-course",
         "fang2hou/mochi-skill/time-format",
         "fang2hou/mochi-skill/time-range-picker",
         "fang2hou/mochi-skill/time-slots",
@@ -1384,14 +1382,14 @@
       "name": "following-plate",
       "type": "registry:ui",
       "title": "Following plate",
-      "description": "The ground that follows the pointer and the one that slides to the current row, in a column of rows of your own. A row turns bold and takes the ink once the plate lies under it; ui-bold-room with data-text keeps the room of a bold name.",
+      "description": "The ground that follows the pointer and the one that slides to the current row, in a column of rows of your own. A row takes the ink while the plate is on its way and turns bold once it lies under it; ui-bold-room with data-text keeps the room of a bold name.",
       "categories": ["motion"],
       "dependencies": ["motion@^14.14.0"],
       "registryDependencies": [
-        "fang2hou/mochi-skill/glide",
-        "fang2hou/mochi-skill/ground-window",
+        "fang2hou/mochi-skill/ground-arrival",
         "fang2hou/mochi-skill/plate-motion",
         "fang2hou/mochi-skill/press",
+        "fang2hou/mochi-skill/sliding-ground",
         "fang2hou/mochi-skill/theme"
       ],
       "files": [
@@ -1483,7 +1481,7 @@
       "name": "ground-arrival",
       "type": "registry:ui",
       "title": "ground-arrival",
-      "description": "The way of a ground that slides, frame by frame, and when it lies under the chosen item, which turns bold then.",
+      "description": "The way of a ground that slides, frame by frame, when it lies under the chosen item, which turns bold then, and how much of the letters it covers.",
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi-skill/theme"],
       "files": [
@@ -1491,39 +1489,6 @@
           "path": "registry/ui/ground-arrival.ts",
           "type": "registry:ui",
           "target": "@ui/ground-arrival.ts"
-        }
-      ]
-    },
-    {
-      "name": "ground-copy",
-      "type": "registry:ui",
-      "title": "ground-copy",
-      "description": "The items of a track once more, in the ink of the ground that slides over them.",
-      "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi-skill/theme"],
-      "files": [
-        {
-          "path": "registry/ui/ground-copy.ts",
-          "type": "registry:ui",
-          "target": "@ui/ground-copy.ts"
-        }
-      ]
-    },
-    {
-      "name": "ground-window",
-      "type": "registry:ui",
-      "title": "ground-window",
-      "description": "Moves a ground of changing length by the browser alone, so that a busy page does not hold it up and its corners keep their shape.",
-      "dependencies": [],
-      "registryDependencies": [
-        "fang2hou/mochi-skill/ground-arrival",
-        "fang2hou/mochi-skill/theme"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/ground-window.ts",
-          "type": "registry:ui",
-          "target": "@ui/ground-window.ts"
         }
       ]
     },
@@ -2572,17 +2537,15 @@
       "name": "selection-thumb",
       "type": "registry:ui",
       "title": "Selection thumb",
-      "description": "The ground that slides to the selected item in a control of your own. Put it first in the track. It carries the items once more in its own ink, so give them color: var(--ground-ink, var(--color-text-2)) and a radius, isolation: isolate to the track, and write the bold look for [data-selected]:not([data-awaits-ground]): that is on the item until the ground is there. The copies are hidden from screen readers and from the pointer, but a selector for all items finds them too: ask for the children of the track.",
+      "description": "The ground that slides to the selected item in a control of your own. Put it first in the track. Give the items color: var(--ground-ink, var(--color-text-2)) and a radius, say another ink of theirs, such as that of a hover, in --track-ink, give the track isolation: isolate, and write the bold look for [data-selected]: the part holds it back until the ground is there.",
       "categories": ["motion"],
       "dependencies": [],
       "registryDependencies": [
-        "fang2hou/mochi-skill/glide",
         "fang2hou/mochi-skill/ground-arrival",
-        "fang2hou/mochi-skill/ground-copy",
-        "fang2hou/mochi-skill/ground-window",
+        "fang2hou/mochi-skill/plate-motion",
         "fang2hou/mochi-skill/press",
-        "fang2hou/mochi-skill/theme",
-        "fang2hou/mochi-skill/thumb-course"
+        "fang2hou/mochi-skill/sliding-ground",
+        "fang2hou/mochi-skill/theme"
       ],
       "files": [
         {
@@ -2768,6 +2731,26 @@
           "path": "registry/ui/slider.css",
           "type": "registry:ui",
           "target": "@ui/slider.css"
+        }
+      ]
+    },
+    {
+      "name": "sliding-ground",
+      "type": "registry:ui",
+      "title": "sliding-ground",
+      "description": "One element that slides to a place of any length by its transform, keeps its corners, and goes on from its place and at its speed when it is sent elsewhere.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/glide",
+        "fang2hou/mochi-skill/ground-arrival",
+        "fang2hou/mochi-skill/plate-motion",
+        "fang2hou/mochi-skill/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/sliding-ground.ts",
+          "type": "registry:ui",
+          "target": "@ui/sliding-ground.ts"
         }
       ]
     },
@@ -3118,25 +3101,6 @@
           "path": "registry/ui/base.css",
           "type": "registry:ui",
           "target": "@ui/base.css"
-        }
-      ]
-    },
-    {
-      "name": "thumb-course",
-      "type": "registry:ui",
-      "title": "thumb-course",
-      "description": "The springs of the ground in a row of segments or tabs.",
-      "dependencies": ["motion@^14.14.0"],
-      "registryDependencies": [
-        "fang2hou/mochi-skill/glide",
-        "fang2hou/mochi-skill/ground-arrival",
-        "fang2hou/mochi-skill/theme"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/thumb-course.ts",
-          "type": "registry:ui",
-          "target": "@ui/thumb-course.ts"
         }
       ]
     },

@@ -1,59 +1,54 @@
 @layer theme, base, components, utilities;
 
+@property --ground-shift {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --ground-stretch {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
 @layer components {
-  /* A plate may pass its target by `--plate-room`; the rest is cut off, for its boxes are far longer than they look. */
+  /* It keeps its layer at rest: Safari on a phone may show nothing while it makes one. */
   .ui-following-plate {
-    --plate-room: 4px;
     --following-radius: var(--plate-radius, var(--radius-button));
 
     position: absolute;
-    inset: calc(var(--plate-room) * -1) 0;
-    overflow: clip;
+    top: 0;
+    right: 0;
+    left: 0;
+    transform: translateY(var(--ground-shift)) scaleY(var(--ground-stretch));
+    border-radius: var(--following-radius) /
+      calc(var(--following-radius) / var(--ground-stretch));
+    corner-shape: squircle;
+    background: var(--plate-current, var(--color-accent-tint));
     pointer-events: none;
+    transition:
+      scale var(--duration-release) var(--spring-release),
+      opacity var(--fade-out);
+    will-change: transform;
   }
 
-  .ui-following-plate__body {
-    position: absolute;
-    inset: var(--plate-room) 0;
-    transform-origin: 50% var(--plate-middle);
-    transition: scale var(--duration-release) var(--spring-release);
-  }
-
-  .ui-following-plate[data-pressed] > .ui-following-plate__body {
-    transition: scale var(--duration-press) var(--ease-out);
+  .ui-following-plate[data-pressed] {
+    transition-duration: var(--duration-press);
+    transition-timing-function: var(--ease-out);
 
     @media (prefers-reduced-motion: no-preference) {
       scale: var(--press-scale);
     }
   }
 
-  .ui-following-plate__start,
-  .ui-following-plate__end {
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
-    border-radius: var(--following-radius);
-    corner-shape: squircle;
-    overflow: clip;
-  }
-
-  .ui-following-plate__end {
-    background: var(--plate-current, var(--color-accent-tint));
-  }
-
   .ui-following-plate--hover {
+    background: var(--plate-hover, var(--color-control-hover));
     opacity: 0;
-    transition: opacity var(--fade-out);
   }
 
   .ui-following-plate--hover[data-shown] {
     opacity: 1;
-    transition: opacity var(--fade-in);
-  }
-
-  .ui-following-plate--hover .ui-following-plate__end {
-    background: var(--plate-hover, var(--color-control-hover));
   }
 
   .ui-following-plate[data-away] {
@@ -65,16 +60,17 @@
     user-select: none;
     --touch-block: calc(var(--menu-gap) / -2);
     --touch-inline: 0px;
-    --press-also: color var(--duration-press) var(--ease);
+    /* The ink fades for as long as the plate is on its way. */
+    --plate-fade: 380ms var(--ease);
+    --press-also: color var(--plate-fade);
   }
 
-  /* `data-awaits-ground` is on the current row until the plate lies under it. */
   .ui-plate-row:is(
-      [aria-current]:not([aria-current="false"]),
-      [data-selected]
-    ):not([data-awaits-ground]) {
-    --plate-quiet-ink: currentcolor;
-    color: var(--plate-current-ink, var(--color-on-accent-tint));
+    [aria-current]:not([aria-current="false"]),
+    [data-selected]
+  ) {
+    --plate-quiet-ink: var(--plate-current-ink, var(--color-on-accent-tint));
+    color: var(--plate-quiet-ink);
     font-weight: 700;
   }
 }

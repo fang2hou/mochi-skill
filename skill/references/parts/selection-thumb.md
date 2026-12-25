@@ -1,6 +1,6 @@
 # selection-thumb
 
-The ground that slides to the selected item in a control of your own. Put it first in the track. It carries the items once more in its own ink, so give them `color: var(--ground-ink, var(--color-text-2))` and a radius, `isolation: isolate` to the track, and write the bold look for `[data-selected]:not([data-awaits-ground])`: that is on the item until the ground is there. The copies are hidden from screen readers and from the pointer, but a selector for all items finds them too: ask for the children of the track.
+The ground that slides to the selected item in a control of your own. Put it first in the track. Give the items `color: var(--ground-ink, var(--color-text-2))` and a radius, say another ink of theirs, such as that of a hover, in `--track-ink`, give the track `isolation: isolate`, and write the bold look for `[data-selected]`: the part holds it back until the ground is there.
 
 Not for: `tabs` and `segmented-control`; they have it.
 
@@ -8,7 +8,7 @@ Not for: `tabs` and `segmented-control`; they have it.
 bunx shadcn@latest add fang2hou/mochi-skill/selection-thumb
 ```
 
-Files: `selection-thumb.tsx`, `selection-thumb.css`. Comes with: `glide`, `ground-arrival`, `ground-copy`, `ground-window`, `press`, `thumb-course`.
+Files: `selection-thumb.tsx`, `selection-thumb.css`. Comes with: `ground-arrival`, `plate-motion`, `press`, `sliding-ground`.
 
 ## Components
 

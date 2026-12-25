@@ -21,9 +21,6 @@
     background: var(--color-track);
     font-size: var(--text-md);
     line-height: 22px;
-    /* The thumb still slides to its place after the window became narrower. */
-    overflow-x: clip;
-    overflow-clip-margin: border-box;
   }
 
   .ui-segmented--fill {
@@ -46,8 +43,6 @@
   .ui-segmented__item {
     --touch-block: min(var(--control-inset) * -1, (100% - 44px) / 2);
     --touch-inline: 0px;
-
-    --press-also: color var(--duration-press) var(--ease);
 
     position: relative;
     display: inline-flex;
@@ -74,10 +69,6 @@
     align-self: center;
   }
 
-  .ui-segmented > .ui-selection-thumb {
-    --thumb-ring: light-dark(var(--color-accent), var(--color-on-thumb));
-  }
-
   .ui-selection-thumb + .ui-segmented__item {
     --touch-inline: calc(var(--control-inset) * -1) 0px;
   }
@@ -97,13 +88,11 @@
         [data-active],
         [data-selected]
       ) {
-      color: var(--color-text);
+      --track-ink: var(--color-text);
     }
   }
 
-  .ui-segmented__item:is([data-checked], [data-active], [data-selected]):not(
-      [data-awaits-ground]
-    ) {
+  .ui-segmented__item:is([data-checked], [data-active], [data-selected]) {
     font-weight: 700;
   }
 
@@ -120,12 +109,28 @@
     outline-offset: -2px;
   }
 
+  .ui-segmented__item:is(
+      [data-checked],
+      [data-active],
+      [data-selected]
+    ):focus-visible::before {
+    outline-color: light-dark(var(--color-accent), var(--color-on-thumb));
+  }
+
   .ui-segmented__item .ui-skeleton {
-    --skeleton-base: var(--ground-skeleton, var(--color-tag-hover));
+    --skeleton-base: color-mix(
+      in srgb,
+      light-dark(
+          var(--color-tag-hover),
+          color-mix(in srgb, var(--color-on-thumb) 28%, transparent)
+        )
+        var(--ground-cover, 0%),
+      var(--color-tag-hover)
+    );
   }
 
   .ui-segmented__count {
-    color: var(--ground-quiet-ink, var(--color-text-2));
+    color: var(--ground-ink, var(--color-text-2));
     font-size: var(--text-xs);
     line-height: 18px;
     font-weight: 500;

@@ -309,24 +309,18 @@ const id = toast.add({
     use: "Corners that keep their radius while a box is animated by Motion. The box is never lower than twice its radius.",
   },
   "selection-thumb": {
-    use: "The ground that slides to the selected item in a control of your own. Put it first in the track. It carries the items once more in its own ink, so give them `color: var(--ground-ink, var(--color-text-2))` and a radius, `isolation: isolate` to the track, and write the bold look for `[data-selected]:not([data-awaits-ground])`: that is on the item until the ground is there. The copies are hidden from screen readers and from the pointer, but a selector for all items finds them too: ask for the children of the track.",
+    use: "The ground that slides to the selected item in a control of your own. Put it first in the track. Give the items `color: var(--ground-ink, var(--color-text-2))` and a radius, say another ink of theirs, such as that of a hover, in `--track-ink`, give the track `isolation: isolate`, and write the bold look for `[data-selected]`: the part holds it back until the ground is there.",
     not: "`tabs` and `segmented-control`; they have it.",
   },
   "following-plate": {
-    use: "The ground that follows the pointer and the one that slides to the current row, in a column of rows of your own. A row turns bold and takes the ink once the plate lies under it; `ui-bold-room` with `data-text` keeps the room of a bold name.",
+    use: "The ground that follows the pointer and the one that slides to the current row, in a column of rows of your own. A row takes the ink while the plate is on its way and turns bold once it lies under it; `ui-bold-room` with `data-text` keeps the room of a bold name.",
     not: "`sidebar`; it has it. A row of segments or tabs (`selection-thumb`).",
   },
   "ground-arrival": {
-    use: "The way of a ground that slides, frame by frame, and when it lies under the chosen item, which turns bold then.",
+    use: "The way of a ground that slides, frame by frame, when it lies under the chosen item, which turns bold then, and how much of the letters it covers.",
   },
-  "ground-window": {
-    use: "Moves a ground of changing length by the browser alone, so that a busy page does not hold it up and its corners keep their shape.",
-  },
-  "ground-copy": {
-    use: "The items of a track once more, in the ink of the ground that slides over them.",
-  },
-  "thumb-course": {
-    use: "The springs of the ground in a row of segments or tabs.",
+  "sliding-ground": {
+    use: "One element that slides to a place of any length by its transform, keeps its corners, and goes on from its place and at its speed when it is sent elsewhere.",
   },
   "plate-motion": {
     use: "The springs of a plate that can be sent elsewhere at any moment, and the row under the pointer.",

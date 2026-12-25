@@ -12,4 +12,4 @@ Files: `plate-motion.ts`. Comes with: `ground-arrival`. npm: `motion@^14.14.0`.
 
 - `PlateMotion`
 
-Also exports: `rowAt(rows: readonly Span[], y: number): number | undefined`, `selectionFeel`, `hoverFeel`.
+Also exports: `rowAt(rows: readonly Span[], y: number): number | undefined`, `selectionFeel`, `thumbFeel`, `hoverFeel`.

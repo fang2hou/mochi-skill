@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { arrivalMs, courseFrames } from "./ground-arrival";
+import { arrivalMs, courseFrames, coverOf } from "./ground-arrival";
 
 const place = { start: 100, end: 132 };
 const evenly = (from: number, to: number, ms: number) => ({
@@ -32,4 +32,10 @@ test("the chosen item is lit when the ground lies under it, before the end of th
 
 test("a ground that only passes lights nothing before it stands", () => {
   expect(arrivalMs(evenly(0, 200, 100), place)).toBe(100);
+});
+
+test("letters are covered as far as the ground lies under them", () => {
+  expect(coverOf({ start: 0, end: 80 }, place)).toBe(0);
+  expect(coverOf({ start: 116, end: 200 }, place)).toBe(0.5);
+  expect(coverOf({ start: 90, end: 140 }, place)).toBe(1);
 });

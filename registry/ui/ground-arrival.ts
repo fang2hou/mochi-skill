@@ -44,3 +44,11 @@ export function arrivalMs(course: Course, place: Stretch): number {
   });
   return arrived === -1 ? course.ms : arrived * passed;
 }
+
+// How much of the letters the ground lies under, from 0 to 1.
+export function coverOf(ground: Stretch, letters: Stretch): number {
+  const under =
+    Math.min(ground.end, letters.end) - Math.max(ground.start, letters.start);
+  const length = letters.end - letters.start;
+  return length > 0 ? Math.min(Math.max(under / length, 0), 1) : 0;
+}
