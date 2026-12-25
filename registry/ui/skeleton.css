@@ -4,9 +4,17 @@
   .ui-skeleton {
     --skeleton-base: var(--color-sunken);
     --skeleton-shine: var(--color-subtle);
-    display: block;
+    display: grid;
+    align-items: center;
     flex: none;
     max-width: 100%;
+  }
+
+  .ui-skeleton::before {
+    content: "";
+    height: var(--skeleton-bar);
+    border-radius: inherit;
+    corner-shape: inherit;
     background: linear-gradient(
       100deg,
       var(--skeleton-base) 0%,

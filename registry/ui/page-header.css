@@ -7,7 +7,9 @@
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
     gap: var(--space-8);
-    min-height: 76px;
+    /* 76 px with the padding; the line under it is not part of them, so the content stays on whole pixels. */
+    box-sizing: content-box;
+    min-height: 60px;
     padding: var(--space-4) var(--space-16);
     border-bottom: 1px solid var(--color-border);
   }

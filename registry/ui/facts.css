@@ -1,0 +1,25 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-fact:not(:last-child) {
+    margin-inline-end: var(--space-3);
+    font-weight: 700;
+  }
+
+  .ui-fact + .ui-fact {
+    font-weight: 500;
+  }
+
+  .ui-tally {
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .ui-tally:not(:last-child) {
+    margin-inline-end: var(--space-4);
+  }
+
+  .ui-tally > strong {
+    font-weight: 700;
+  }
+}

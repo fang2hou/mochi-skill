@@ -6,7 +6,7 @@
     flex-direction: column;
     gap: var(--space-1);
     box-sizing: border-box;
-    width: 268px;
+    width: 266px;
     padding: var(--space-4);
   }
 
@@ -30,7 +30,8 @@
   .ui-calendar__weekdays,
   .ui-calendar__days {
     display: grid;
-    grid-template-columns: repeat(7, 36px);
+    grid-template-columns: repeat(7, 34px);
+    column-gap: var(--menu-gap);
   }
 
   .ui-calendar__weekdays {
@@ -40,7 +41,7 @@
   /* Six weeks for every month, so nothing below moves from one month to the next. */
   .ui-calendar__days {
     grid-template-rows: repeat(6, 32px);
-    row-gap: var(--space-1);
+    row-gap: var(--menu-gap);
   }
 
   .ui-calendar__days[data-direction="back"] {

@@ -11,8 +11,8 @@
     display: inline-flex;
     flex-wrap: nowrap;
     width: fit-content;
-    gap: var(--space-1);
-    padding: var(--space-2);
+    gap: var(--control-gap);
+    border: var(--control-inset) solid transparent;
     border-radius: var(--radius-button-group);
     corner-shape: squircle;
     background: var(--color-sunken);
@@ -29,7 +29,7 @@
 
   .ui-toggle-group--joined > .ui-toggle[data-pressed],
   .ui-toggle-group--joined > .ui-toggle[data-pressed]:hover {
-    background: var(--color-surface);
+    background: var(--color-accent-fill);
     color: var(--color-accent);
   }
 }

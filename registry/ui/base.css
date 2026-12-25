@@ -91,6 +91,17 @@
     corner-shape: squircle;
   }
 
+  /* What holds a control inside itself. It says its height, its radius and its inset; the control in it takes
+     `--inner-radius`, which keeps the two curves parallel also where the height cuts the outer one short. The inset
+     itself is a transparent border: borders fall on whole device pixels, so the room is the same on every side at
+     every scale. */
+  .ui-holder {
+    --inner-radius: calc(
+      min(var(--holder-radius), var(--holder-height) / 2) -
+        var(--holder-inset, var(--control-inset)) * var(--squircle-extent)
+    );
+  }
+
   .ui-hover-fade {
     transition-property:
       background-color, border-color, color, box-shadow, opacity;

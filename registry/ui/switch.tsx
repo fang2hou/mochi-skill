@@ -24,7 +24,11 @@ export function Switch({
   return (
     <BaseSwitch.Root
       aria-label={label}
-      className={classes("ui-switch", `ui-switch--${size}`, className)}
+      className={classes(
+        "ui-switch ui-holder",
+        `ui-switch--${size}`,
+        className,
+      )}
       {...rest}
     >
       <BaseSwitch.Thumb className="ui-switch__thumb" />

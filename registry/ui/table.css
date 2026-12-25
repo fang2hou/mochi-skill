@@ -3,7 +3,9 @@
 @layer components {
   .ui-table {
     width: 100%;
-    border-collapse: collapse;
+    /* Collapsed borders lie half in each row and put the text on half pixels. */
+    border-collapse: separate;
+    border-spacing: 0;
     color: var(--color-text);
     font-size: var(--text-sm);
     line-height: 20px;
@@ -43,7 +45,7 @@
   }
 
   .ui-table__header .ui-table__head {
-    height: 32px;
+    height: 33px;
     padding-block: 0;
     border-bottom: 1px solid var(--color-border);
     color: var(--color-text-2);
@@ -57,7 +59,8 @@
     font-weight: 500;
   }
 
-  .ui-table__body > .ui-table__row:not(:last-child) {
+  .ui-table__body > .ui-table__row:not(:last-child) > * {
+    height: 45px;
     border-bottom: 1px solid var(--color-border);
   }
 
@@ -66,17 +69,16 @@
     font-weight: 700;
   }
 
-  .ui-table__footer > .ui-table__row {
-    border-top: 1px solid var(--color-border-strong);
-  }
-
   .ui-table__footer > .ui-table__row > * {
+    height: 45px;
+    border-top: 1px solid var(--color-border-strong);
     color: var(--color-text-strong);
     font-weight: 700;
   }
 
   .ui-table .ui-skeleton {
-    display: inline-block;
-    vertical-align: middle;
+    display: inline-grid;
+    min-height: 1lh;
+    vertical-align: top;
   }
 }

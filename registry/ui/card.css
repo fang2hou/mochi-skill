@@ -8,13 +8,13 @@
     gap: var(--space-6);
     min-width: 0;
     /* A lower card would have to flatten its corners. */
-    min-height: calc(var(--surface-radius-card) * 2);
+    min-height: round(up, var(--surface-radius-card) * 2, 1px);
     padding: var(--space-10);
   }
 
   .ui-card--large {
     gap: var(--space-8);
-    min-height: calc(var(--surface-radius-dialog) * 2);
+    min-height: round(up, var(--surface-radius-dialog) * 2, 1px);
     padding: var(--space-12);
   }
 

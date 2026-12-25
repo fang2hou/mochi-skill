@@ -1,19 +1,12 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-  .ui-field-box.ui-search-field {
-    padding-inline-end: calc((var(--field-height) - 24px) / 2);
-  }
-
   .ui-search-field__clear {
     display: grid;
     place-items: center;
-    width: 24px;
-    height: 24px;
     margin: 0;
     padding: 0;
     border: 0;
-    border-radius: var(--radius-button-tiny);
     corner-shape: squircle;
     background: none;
     color: var(--color-text-2);

@@ -4,7 +4,9 @@
   .ui-field-box {
     --field-line: var(--color-border);
     --field-height: 36px;
-    --field-inset: 4px;
+    --holder-height: var(--field-height);
+    --holder-radius: var(--radius-button);
+    --holder-inset: 5px;
 
     display: flex;
     align-items: center;
@@ -13,7 +15,7 @@
     min-width: 0;
     height: var(--field-height);
     padding: 0 var(--space-6);
-    border-radius: var(--radius-button);
+    border-radius: var(--holder-radius);
     corner-shape: squircle;
     background: var(--color-surface);
     box-shadow: inset 0 0 0 1px var(--field-line);
@@ -29,11 +31,13 @@
 
   .ui-field-box--large {
     --field-height: 40px;
-    border-radius: var(--surface-radius-control);
+    --holder-radius: var(--surface-radius-control);
+    --holder-inset: 6px;
   }
 
   .ui-field-box--small {
     --field-height: 32px;
+    --holder-inset: var(--control-inset);
     padding: 0 var(--space-5);
     font-size: var(--text-sm);
     line-height: 20px;
@@ -41,9 +45,9 @@
 
   .ui-field-box--compact {
     --field-height: 28px;
-    --field-inset: 2px;
+    --holder-radius: var(--radius-button-compact);
+    --holder-inset: var(--control-inset);
     padding: 0 var(--space-4);
-    border-radius: var(--radius-button-compact);
     font-size: var(--text-xs);
     line-height: 18px;
   }
@@ -86,8 +90,27 @@
     color: var(--color-text-2);
   }
 
-  .ui-field-box:has(> .ui-field-box__side--end > button:last-child) {
-    padding-inline-end: var(--field-inset);
+  /* The field sets the size of the buttons in it, whatever size they were given. */
+  .ui-field-box:has(> .ui-field-box__side--end button) {
+    padding-inline-end: 0;
+  }
+
+  .ui-field-box__side--end:has(button) {
+    align-self: stretch;
+    gap: var(--control-gap);
+    border: var(--holder-inset) solid transparent;
+    border-inline-start: 0;
+  }
+
+  .ui-field-box__side--end button {
+    height: 100%;
+    border-radius: var(--inner-radius);
+  }
+
+  .ui-field-box__side--end > .ui-icon-button,
+  .ui-field-box__plate {
+    width: auto;
+    aspect-ratio: 1;
   }
 
   .ui-field-box__control {

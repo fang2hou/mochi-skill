@@ -52,6 +52,25 @@ The registry check enforces the ones it can; the others hold all the same.
 - Corners: `corner-shape: squircle` with the radius times `--squircle-extent`. A button's radius follows its height only: 32–36 px → 10, 28 → 8, smaller → 6. Never pills. A container 4 px around buttons uses the group radius (inner + gap), so the edges stay parallel. An expanding part keeps its radius through the animation.
 - Icons are Lucide, matched by visual size through `Icon`. No icon on a tinted tile.
 - Everything fades or moves: hover, press, menus and popovers from the trigger side, opening and closing; a selection slides. `prefers-reduced-motion` is respected.
+- A control inside another one keeps at least `--control-inset` to the edge around it, the same above, below and at the end, and `--control-gap` to its neighbour. The outer one takes `ui-holder` and makes the inset a transparent border, the inner one takes `--inner-radius`; a field gives its buttons their size and `fieldIconSize` their icon. Lines are borders, never a box 1 px high, so they and the insets fall on whole device pixels at every zoom.
+
+  | Around it                 | Height | Inset | Control in it | Icon |
+  | ------------------------- | ------ | ----- | ------------- | ---- |
+  | Field `large`             | 40     | 6     | 28            | 16   |
+  | Field `regular`           | 36     | 5     | 26            | 16   |
+  | Field `small`             | 32     | 4     | 24            | 14   |
+  | Field `compact`           | 28     | 4     | 20            | 12   |
+  | Field of chips            | 40     | 6     | 28            |      |
+  | Chip with a remove button | 28     | 4     | 20            | 12   |
+  | Segments `large`          | 40     | 4     | 32            | 16   |
+  | Segments `regular`        | 36     | 4     | 28            | 16   |
+  | Segments `compact`        | 32     | 4     | 24            | 14   |
+  | Toolbar                   | 40     | 4     | 32            | 16   |
+  | Row `regular`             | 56     | 14    | 28            | 16   |
+  | Row `compact`             | 40     | 6     | 28            | 16   |
+  | Switch `regular`, thumb   | 24     | 2     | 20            |      |
+  | Switch `small`, thumb     | 20     | 2     | 16            |      |
+
 - Hover and selected backgrounds keep a gap from edges, dividers and each other. Buttons hug icon and label with equal side padding; buttons of one level are equally wide.
 - No layout shift: a label that changes keeps its width (`StableText`), work and success show inside the button (`FeedbackButton`, a green button with a drawn check).
 - Never the browser scrollbar (`ScrollArea`); its fades exist from the first frame. Dialog backdrops are frosted page colour.

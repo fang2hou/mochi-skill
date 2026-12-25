@@ -2,7 +2,8 @@
 
 import { Search, X } from "lucide-react";
 import { useRef, useState } from "react";
-import { Icon } from "./icon";
+import { type FieldSize, fieldIconSize } from "./field-box";
+import { Icon, type IconSize } from "./icon";
 import { Input, type InputProps } from "./input";
 import { isComposing } from "./is-composing";
 import { classes } from "./part";
@@ -14,6 +15,13 @@ const texts = {
   zh: { label: "搜索", clear: "清除搜索词" },
   ko: { label: "검색", clear: "검색어 지우기" },
   en: { label: "Search", clear: "Clear search" },
+};
+
+const glassSize: Record<FieldSize, IconSize> = {
+  large: 20,
+  regular: 16,
+  small: 16,
+  compact: 14,
 };
 
 export interface SearchFieldProps extends Omit<
@@ -77,17 +85,17 @@ export function SearchField({
         event.stopPropagation();
         change("");
       }}
-      leading={<Icon icon={Search} size={size === "large" ? 20 : 16} />}
+      leading={<Icon icon={Search} size={glassSize[size]} />}
       trailing={
         <button
           type="button"
-          className="ui-search-field__clear ui-hover-fade"
+          className="ui-search-field__clear ui-field-box__plate ui-hover-fade"
           aria-label={text.clear}
           tabIndex={-1}
           data-shown={current === "" ? undefined : ""}
           onClick={clear}
         >
-          <Icon icon={X} size={14} />
+          <Icon icon={X} size={fieldIconSize[size]} />
         </button>
       }
       {...rest}

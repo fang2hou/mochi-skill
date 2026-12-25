@@ -62,7 +62,9 @@ export function SegmentedControl<Value extends string>({
           aria-label={iconOnly ? option.label : undefined}
           className={segmentClass()}
         >
-          {option.icon !== undefined && <Icon icon={option.icon} />}
+          {option.icon !== undefined && (
+            <Icon icon={option.icon} size={size === "compact" ? 14 : 16} />
+          )}
           {!iconOnly && (
             <span className="ui-segmented__label" data-text={option.label}>
               {option.label}

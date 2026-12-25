@@ -3,7 +3,12 @@
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { ChevronDown, Search, X } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
-import { FieldBox, fieldTriggerClass, type FieldSize } from "./field-box";
+import {
+  FieldBox,
+  fieldIconSize,
+  type FieldSize,
+  fieldTriggerClass,
+} from "./field-box";
 import { Icon } from "./icon";
 import {
   type OptionAlign,
@@ -114,17 +119,17 @@ export function ComboboxInput({
               {clearable && (
                 <BaseCombobox.Clear
                   keepMounted
-                  className="ui-combobox__button ui-combobox__clear ui-hover-fade"
+                  className="ui-combobox__button ui-combobox__clear ui-field-box__plate ui-hover-fade"
                   aria-label={text.clear}
                 >
-                  <Icon icon={X} size={14} />
+                  <Icon icon={X} size={fieldIconSize[size]} />
                 </BaseCombobox.Clear>
               )}
               <BaseCombobox.Trigger
-                className="ui-combobox__button ui-hover-fade"
+                className="ui-combobox__button ui-field-box__plate ui-hover-fade"
                 aria-label={text.open}
               >
-                <Icon icon={ChevronDown} />
+                <Icon icon={ChevronDown} size={fieldIconSize[size]} />
               </BaseCombobox.Trigger>
             </>
           }
@@ -199,7 +204,7 @@ export function ComboboxChip({
   const text = useUiText(texts, { remove: removeLabel });
   return (
     <BaseCombobox.Chip
-      className={classes("ui-combobox-chip", className)}
+      className={classes("ui-combobox-chip ui-holder", className)}
       {...rest}
     >
       <span className="ui-combobox-chip__text">{children}</span>
@@ -207,7 +212,7 @@ export function ComboboxChip({
         className="ui-combobox-chip__remove ui-hover-fade"
         aria-label={text.remove}
       >
-        <Icon icon={X} size={14} />
+        <Icon icon={X} size={12} />
       </BaseCombobox.ChipRemove>
     </BaseCombobox.Chip>
   );
