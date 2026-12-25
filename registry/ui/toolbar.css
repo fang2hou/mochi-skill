@@ -1,0 +1,147 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-toolbar {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    padding: var(--space-2);
+    border-radius: var(--radius-button-group);
+    corner-shape: squircle;
+    background: var(--color-subtle);
+  }
+
+  .ui-toolbar,
+  .ui-toolbar__group {
+    gap: var(--space-1);
+  }
+
+  .ui-toolbar__group {
+    display: flex;
+    flex: none;
+    align-items: center;
+  }
+
+  .ui-toolbar:is([aria-orientation="vertical"], [data-orientation="vertical"]),
+  .ui-toolbar[data-orientation="vertical"] > .ui-toolbar__group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ui-toolbar[data-orientation="vertical"] {
+    width: max-content;
+  }
+
+  .ui-toolbar__separator {
+    flex: none;
+    width: 1px;
+    height: 20px;
+    margin: 0 4px;
+    background: var(--color-border-strong);
+  }
+
+  .ui-toolbar[data-orientation="vertical"] > .ui-toolbar__separator {
+    width: 20px;
+    height: 1px;
+    margin: 4px auto;
+  }
+
+  .ui-toolbar__button {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    height: 32px;
+    padding: 0 var(--space-5);
+    border: 0;
+    border-radius: var(--radius-button);
+    corner-shape: squircle;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--text-md);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      scale 160ms var(--spring-snappy),
+      background-color var(--fade-out),
+      box-shadow var(--fade-out),
+      color var(--fade-out);
+  }
+
+  .ui-toolbar__button:active:not([data-disabled]) {
+    scale: 0.97;
+  }
+
+  .ui-toolbar__button:hover:not([data-disabled]) {
+    background: var(--color-sunken);
+    transition-duration:
+      160ms, var(--duration-fade-in), var(--duration-fade-in),
+      var(--duration-fade-in);
+  }
+
+  .ui-toolbar .ui-toolbar__tool {
+    transition:
+      scale 160ms var(--spring-snappy),
+      background-color var(--fade-out),
+      box-shadow var(--fade-out),
+      color var(--fade-out);
+  }
+
+  .ui-toolbar .ui-toolbar__tool:hover:not([data-disabled]) {
+    color: var(--color-text);
+  }
+
+  .ui-toolbar
+    :is(.ui-toolbar__tool, .ui-toolbar__button):is(
+      [aria-pressed="true"],
+      [aria-expanded="true"],
+      [data-popup-open]
+    ) {
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--color-border-strong);
+    color: var(--color-text);
+  }
+
+  .ui-toolbar :is(.ui-toolbar__tool, .ui-toolbar__button):focus-visible {
+    z-index: 1;
+    outline: 2px solid var(--color-accent);
+    outline-offset: 0;
+  }
+
+  .ui-toolbar :is(.ui-toolbar__tool, .ui-toolbar__button)[data-disabled] {
+    background: none;
+    color: var(--color-text-3);
+    cursor: default;
+    opacity: 0.5;
+  }
+
+  .ui-toolbar__input {
+    flex: 1;
+    min-width: 0;
+    height: 32px;
+    padding: 0 var(--space-5);
+    border: 0;
+    border-radius: var(--radius-button);
+    corner-shape: squircle;
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--color-border);
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--text-sm);
+    outline: none;
+    transition: box-shadow var(--fade-out);
+  }
+
+  .ui-toolbar__input::placeholder {
+    color: var(--color-text-3);
+  }
+
+  .ui-toolbar__input:focus {
+    box-shadow: inset 0 0 0 1.5px var(--color-accent);
+    transition: box-shadow var(--fade-in);
+  }
+}

@@ -1,0 +1,17 @@
+.pv-surface-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-6);
+}
+
+.pv-surface-tile {
+  display: grid;
+  place-items: center;
+  height: 72px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.pv-surface-tile--tall {
+  height: 120px;
+}

@@ -1,0 +1,120 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-page-header {
+    display: grid;
+    flex: none;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-8);
+    min-height: 76px;
+    padding: var(--space-4) var(--space-16);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .ui-page-header__nav {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  .ui-page-header__actions {
+    display: flex;
+    grid-column: 3;
+    justify-content: flex-end;
+    gap: var(--space-4);
+  }
+
+  .ui-page-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    min-width: 0;
+  }
+
+  .ui-page-title__icon {
+    display: flex;
+    flex: none;
+    color: var(--color-text-3);
+  }
+
+  .ui-page-title__row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    min-width: 0;
+  }
+
+  .ui-page-title__text {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    color: var(--color-text-strong);
+    font-size: var(--text-3xl);
+    line-height: 28px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .ui-page-title__text[data-placeholder] {
+    color: var(--color-text-3);
+  }
+
+  .ui-page-title__text[data-editable] {
+    cursor: text;
+  }
+
+  .ui-page-title__row > .ui-page-title__field {
+    flex: 0 1 auto;
+    border-radius: var(--radius-tag);
+    background: var(--color-surface);
+    box-shadow:
+      0 0 0 3px var(--color-surface),
+      0 0 0 4.5px var(--color-accent);
+    font-size: var(--text-3xl);
+    line-height: 28px;
+    font-weight: 700;
+  }
+
+  .ui-page-title__tail {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .ui-page-title__row[data-editing] > .ui-page-title__tail {
+    visibility: hidden;
+  }
+
+  .ui-page-title__tail > .ui-page-title__edit {
+    opacity: 0;
+    transition:
+      opacity var(--fade-out),
+      scale 160ms var(--spring-snappy),
+      background-color var(--fade-out),
+      color var(--fade-out);
+  }
+
+  .ui-page-title__row:hover .ui-page-title__edit,
+  .ui-page-title__tail > .ui-page-title__edit:focus-visible {
+    opacity: 1;
+    transition:
+      opacity var(--fade-in),
+      scale 160ms var(--spring-snappy),
+      background-color var(--fade-in),
+      color var(--fade-in);
+  }
+
+  @media (hover: none) {
+    .ui-page-title__tail > .ui-page-title__edit {
+      opacity: 1;
+    }
+  }
+
+  @media (width < 720px) {
+    .ui-page-header {
+      padding-inline: var(--space-8);
+    }
+  }
+}
