@@ -2,6 +2,7 @@
 
 import { Button as BaseButton } from "@base-ui/react/button";
 import type { ReactNode } from "react";
+import { classes } from "./part";
 import "./button.css";
 
 export type ButtonTone =
@@ -31,9 +32,6 @@ export interface ButtonProps extends BaseButtonProps {
   readonly className?: string;
 }
 
-const join = (...classes: readonly (string | undefined)[]) =>
-  classes.filter(Boolean).join(" ");
-
 export function Button({
   tone,
   size = "regular",
@@ -45,7 +43,7 @@ export function Button({
 }: ButtonProps) {
   return (
     <BaseButton
-      className={join(
+      className={classes(
         "ui-button",
         `ui-button--${tone}`,
         `ui-button--${size}`,
@@ -91,7 +89,7 @@ export function IconButton({
       data-tooltip={tooltip ? label : undefined}
       data-tooltip-align={tooltipAlign === "end" ? "end" : undefined}
       data-tooltip-side={tooltipSide === "top" ? "top" : undefined}
-      className={join(
+      className={classes(
         "ui-icon-button",
         `ui-icon-button--${size}`,
         `ui-icon-button--${tone}`,
