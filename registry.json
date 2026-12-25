@@ -43,6 +43,7 @@
         "fang2hou/mochi-skill/floating-bar",
         "fang2hou/mochi-skill/floating-panel",
         "fang2hou/mochi-skill/floating-placement",
+        "fang2hou/mochi-skill/following-plate",
         "fang2hou/mochi-skill/glide",
         "fang2hou/mochi-skill/icon",
         "fang2hou/mochi-skill/inline-field",
@@ -61,6 +62,7 @@
         "fang2hou/mochi-skill/page-header",
         "fang2hou/mochi-skill/pane",
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/plate-motion",
         "fang2hou/mochi-skill/popover",
         "fang2hou/mochi-skill/portal-host",
         "fang2hou/mochi-skill/presence",
@@ -76,6 +78,7 @@
         "fang2hou/mochi-skill/select-menu",
         "fang2hou/mochi-skill/selection-thumb",
         "fang2hou/mochi-skill/separator",
+        "fang2hou/mochi-skill/sidebar",
         "fang2hou/mochi-skill/skeleton",
         "fang2hou/mochi-skill/slider",
         "fang2hou/mochi-skill/stable-text",
@@ -866,6 +869,31 @@
       ]
     },
     {
+      "name": "following-plate",
+      "type": "registry:ui",
+      "title": "Following plate",
+      "categories": ["motion"],
+      "dependencies": ["motion@^14.14.0"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/glide",
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/plate-motion",
+        "fang2hou/mochi-skill/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/following-plate.tsx",
+          "type": "registry:ui",
+          "target": "@ui/following-plate.tsx"
+        },
+        {
+          "path": "registry/ui/following-plate.css",
+          "type": "registry:ui",
+          "target": "@ui/following-plate.css"
+        }
+      ]
+    },
+    {
       "name": "fonts",
       "type": "registry:ui",
       "title": "Fonts",
@@ -1315,6 +1343,20 @@
       ]
     },
     {
+      "name": "plate-motion",
+      "type": "registry:ui",
+      "title": "plate-motion",
+      "dependencies": ["motion@^14.14.0"],
+      "registryDependencies": ["fang2hou/mochi-skill/theme"],
+      "files": [
+        {
+          "path": "registry/ui/plate-motion.ts",
+          "type": "registry:ui",
+          "target": "@ui/plate-motion.ts"
+        }
+      ]
+    },
+    {
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
@@ -1658,6 +1700,37 @@
           "path": "registry/ui/shadcn-bridge.css",
           "type": "registry:ui",
           "target": "@ui/shadcn-bridge.css"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "categories": ["layout"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/button",
+        "fang2hou/mochi-skill/drawer",
+        "fang2hou/mochi-skill/following-plate",
+        "fang2hou/mochi-skill/glide",
+        "fang2hou/mochi-skill/icon",
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/scroll-area",
+        "fang2hou/mochi-skill/search-field",
+        "fang2hou/mochi-skill/theme",
+        "fang2hou/mochi-skill/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/sidebar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sidebar.tsx"
+        },
+        {
+          "path": "registry/ui/sidebar.css",
+          "type": "registry:ui",
+          "target": "@ui/sidebar.css"
         }
       ]
     },

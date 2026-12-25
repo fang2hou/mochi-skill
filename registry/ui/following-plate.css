@@ -1,0 +1,74 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-following-plate {
+    --following-radius: var(--plate-radius, var(--radius-button));
+
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    border-radius: var(--following-radius);
+    corner-shape: squircle;
+    transform-origin: top;
+    pointer-events: none;
+  }
+
+  .ui-following-plate::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    corner-shape: inherit;
+    background: var(--plate-current, var(--color-accent-tint));
+    transition: inset 160ms var(--spring-snappy);
+  }
+
+  .ui-following-plate[data-pressed]::before {
+    inset: 1px;
+    transition-duration: var(--duration-press);
+  }
+
+  .ui-following-plate--hover {
+    opacity: 0;
+    transition: opacity var(--fade-out);
+  }
+
+  .ui-following-plate--hover[data-shown] {
+    opacity: 1;
+    transition: opacity var(--fade-in);
+  }
+
+  .ui-following-plate--hover::before {
+    background: var(--plate-hover, var(--color-control-hover));
+  }
+
+  .ui-following-plate[data-away] {
+    visibility: hidden;
+  }
+
+  .ui-plate-row {
+    position: relative;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ui-plate-row__lit {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+    color: var(--plate-current-ink, var(--color-accent));
+    font-weight: 700;
+  }
+
+  /* How a row looks at rest. While the plate is on its way, the script clips both faces along its edge. */
+  .ui-plate-row:is([aria-current]:not([aria-current="false"]), [data-selected])
+    > .ui-plate-row__lit {
+    visibility: visible;
+  }
+
+  .ui-plate-row:is([aria-current]:not([aria-current="false"]), [data-selected])
+    > .ui-plate-row__plain {
+    opacity: 0;
+  }
+}

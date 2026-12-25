@@ -218,6 +218,28 @@ const id = toast.add({
     use: "Rows that open something, with a state and actions of their own.",
     not: "figures to compare (`table`).",
   },
+  sidebar: {
+    use: "The pages of an app or a site beside the content, in groups, with search; a drawer by itself in a narrow window (`SidebarProvider` around the page, `SidebarTrigger` in its header).",
+    sample: `<SidebarProvider>
+  <header>
+    <SidebarTrigger />
+  </header>
+  <Sidebar label="ノートの場所">
+    <SidebarSearch value={word} onValueChange={setWord} />
+    <SidebarContent>
+      <SidebarGroup heading="自分用">
+        <SidebarItem href="/inbox" icon={Inbox} trailing={12} current>
+          受信箱
+        </SidebarItem>
+        <SidebarItem href="/drafts" icon={NotebookPen}>
+          下書き
+        </SidebarItem>
+      </SidebarGroup>
+    </SidebarContent>
+  </Sidebar>
+</SidebarProvider>;`,
+    not: "views of one page (`tabs`), records that open (`list`), commands (`menu`).",
+  },
   page: {
     use: "The frame of a screen that fills the window, in columns; `EntryPage` for a single card.",
   },
@@ -266,6 +288,13 @@ const id = toast.add({
   "selection-thumb": {
     use: "The ground that slides to the selected item in a control of your own.",
     not: "`tabs` and `segmented-control`; they have it.",
+  },
+  "following-plate": {
+    use: "The ground that follows the pointer and the one that slides to the current row, in a column of rows of your own; `PlateFaces` changes weight and ink along its edge.",
+    not: "`sidebar`; it has it. A row of segments or tabs (`selection-thumb`).",
+  },
+  "plate-motion": {
+    use: "The springs of a plate that can be sent elsewhere at any moment, and the row under the pointer.",
   },
   choice: {
     use: "The label, the description and the card around a check box, radio or switch.",
