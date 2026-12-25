@@ -34,6 +34,10 @@
     padding: 0;
   }
 
+  .ui-composer__box > .ui-textarea__foot .ui-press {
+    --touch-block: -4px calc(var(--composer-inset) * -1);
+  }
+
   .ui-composer__tools {
     display: flex;
     align-items: center;

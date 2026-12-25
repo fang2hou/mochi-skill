@@ -18,6 +18,9 @@
   }
 
   .ui-model-picker__half {
+    --touch-block: calc(var(--control-inset) * -2);
+    --touch-inline: calc(var(--space-1) / -2);
+
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
@@ -39,8 +42,14 @@
     color: var(--color-text-3);
   }
 
-  .ui-model-picker__half:is(:hover, [data-popup-open]):not([data-disabled]) {
+  .ui-model-picker__half[data-popup-open]:not([data-disabled]) {
     background: var(--color-fill);
+  }
+
+  @media (hover: hover) {
+    .ui-model-picker__half:hover:not([data-disabled]) {
+      background: var(--color-fill);
+    }
   }
 
   .ui-model-picker__half:active:not([data-disabled]) {

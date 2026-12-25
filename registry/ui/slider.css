@@ -37,6 +37,8 @@
   }
 
   .ui-slider__control {
+    --touch-inline: calc(var(--space-4) * -1);
+
     display: flex;
     align-items: center;
     width: 100%;
@@ -58,8 +60,10 @@
     transition: background-color var(--fade-out);
   }
 
-  .ui-slider__control:hover .ui-slider__track {
-    background: var(--color-control-hover);
+  @media (hover: hover) {
+    .ui-slider__control:hover .ui-slider__track {
+      background: var(--color-control-hover);
+    }
   }
 
   .ui-slider__fill {
@@ -80,8 +84,10 @@
     transition: scale 200ms var(--spring-snappy);
   }
 
-  .ui-slider__thumb:hover {
-    scale: 1.08;
+  @media (hover: hover) {
+    .ui-slider__thumb:hover {
+      scale: 1.08;
+    }
   }
 
   .ui-slider__thumb[data-dragging] {

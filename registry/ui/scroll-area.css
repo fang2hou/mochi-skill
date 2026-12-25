@@ -136,7 +136,7 @@
     will-change: transform;
   }
 
-  .ui-scroll-area:is(:hover, [data-scrolling], [data-dragging])
+  .ui-scroll-area:is([data-scrolling], [data-dragging])
     > .ui-scroll-area__track
     > .ui-scroll-area__thumb {
     opacity: 1;
@@ -146,18 +146,40 @@
       background-color var(--fade-in);
   }
 
-  .ui-scroll-area__track:hover,
+  @media (hover: hover) {
+    .ui-scroll-area:hover > .ui-scroll-area__track > .ui-scroll-area__thumb {
+      opacity: 1;
+      transition:
+        opacity var(--fade-in),
+        width var(--fade-in),
+        background-color var(--fade-in);
+    }
+  }
+
   .ui-scroll-area[data-dragging] > .ui-scroll-area__track {
     background: var(--color-scrollbar-track);
     transition: background-color var(--fade-in);
   }
 
-  .ui-scroll-area__track:hover > .ui-scroll-area__thumb,
+  @media (hover: hover) {
+    .ui-scroll-area__track:hover {
+      background: var(--color-scrollbar-track);
+      transition: background-color var(--fade-in);
+    }
+  }
+
   .ui-scroll-area[data-dragging]
     > .ui-scroll-area__track
     > .ui-scroll-area__thumb {
     width: 8px;
     background: var(--color-scrollbar-active);
+  }
+
+  @media (hover: hover) {
+    .ui-scroll-area__track:hover > .ui-scroll-area__thumb {
+      width: 8px;
+      background: var(--color-scrollbar-active);
+    }
   }
 
   /* Scrolls the header and the content sideways together; only the viewport in it scrolls up and down. */
@@ -251,11 +273,16 @@
       background-color var(--fade-out);
   }
 
-  .ui-scroll-area__track--x:hover > .ui-scroll-area__thumb,
   .ui-scroll-area[data-dragging]
     > .ui-scroll-area__track--x
     > .ui-scroll-area__thumb {
     height: 8px;
+  }
+
+  @media (hover: hover) {
+    .ui-scroll-area__track--x:hover > .ui-scroll-area__thumb {
+      height: 8px;
+    }
   }
 
   /* The bar at the bottom has a place of its own as well, unless the area lets it reach outside. */

@@ -80,6 +80,9 @@
   }
 
   .ui-list__row {
+    --touch-block: calc(var(--menu-gap) / -2);
+    --touch-inline: 0px;
+
     position: relative;
     min-height: 56px;
     padding-block: var(--space-3);
@@ -93,6 +96,11 @@
     line-height: 22px;
     text-align: start;
     text-decoration: none;
+  }
+
+  .ui-list[data-divided] > .ui-list__item > .ui-list__row {
+    --touch-block: calc(var(--space-2) * -1 - 0.5px);
+    --touch-inline: calc(var(--space-2) * -1);
   }
 
   .ui-list[data-size="compact"] > .ui-list__item > .ui-list__row {
@@ -110,14 +118,17 @@
     cursor: pointer;
   }
 
-  .ui-list__item:is(
-      :hover,
-      :has([aria-expanded="true"]),
-      :has([data-popup-open])
-    )
+  .ui-list__item:is(:has([aria-expanded="true"]), :has([data-popup-open]))
     > .ui-list__row:is(a, button, :has(+ .ui-list__actions)),
   .ui-list__row[aria-busy="true"] {
     background: var(--color-row-hover);
+  }
+
+  @media (hover: hover) {
+    .ui-list__item:hover
+      > .ui-list__row:is(a, button, :has(+ .ui-list__actions)) {
+      background: var(--color-row-hover);
+    }
   }
 
   .ui-list__item > .ui-list__row:is(a, button):active {
@@ -172,9 +183,11 @@
     transition: translate var(--fade-out);
   }
 
-  .ui-list__item:hover > .ui-list__row > .ui-list__arrow {
-    translate: 2px 0;
-    transition: translate var(--fade-in);
+  @media (hover: hover) {
+    .ui-list__item:hover > .ui-list__row > .ui-list__arrow {
+      translate: 2px 0;
+      transition: translate var(--fade-in);
+    }
   }
 
   .ui-list__actions {
@@ -198,7 +211,6 @@
   }
 
   .ui-list__item:is(
-      :hover,
       :focus-within,
       :has([aria-expanded="true"]),
       :has([data-popup-open])
@@ -207,6 +219,13 @@
   .ui-list__actions[data-always] {
     opacity: 1;
     transition: opacity var(--fade-in);
+  }
+
+  @media (hover: hover) {
+    .ui-list__item:hover > .ui-list__actions {
+      opacity: 1;
+      transition: opacity var(--fade-in);
+    }
   }
 
   .ui-list__actions > * {
@@ -290,8 +309,10 @@
       transition-property: opacity;
     }
 
-    .ui-list__item:hover > .ui-list__row > .ui-list__arrow {
-      translate: none;
+    @media (hover: hover) {
+      .ui-list__item:hover > .ui-list__row > .ui-list__arrow {
+        translate: none;
+      }
     }
   }
 }

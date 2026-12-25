@@ -89,10 +89,10 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 ## Motion
 
 - `caret`: The drawn text cursor in an editor of your own.
-- `following-plate`: The ground that follows the pointer and the one that slides to the current row, in a column of rows of your own; `PlateFaces` changes weight and ink along its edge. Not for: `sidebar`; it has it. A row of segments or tabs (`selection-thumb`).
+- `following-plate`: The ground that follows the pointer and the one that slides to the current row, in a column of rows of your own. A row turns bold and takes the ink once the plate lies under it; `ui-bold-room` with `data-text` keeps the room of a bold name. Not for: `sidebar`; it has it. A row of segments or tabs (`selection-thumb`).
 - `lazy-code`: A heavy part loaded on hover or in idle time, without a flash.
 - `presence`: Fading and moving out of an element the parts do not cover. Not for: overlays; each brings its motion.
-- `selection-thumb`: The ground that slides to the selected item in a control of your own. Not for: `tabs` and `segmented-control`; they have it.
+- `selection-thumb`: The ground that slides to the selected item in a control of your own. Until it is there the track has `data-ground-moves`: write the bold look for `[data-selected]:not([data-ground-moves] > *)`, and give the words `ui-ground-ink` with `--ink-off` and `--ink-on` on the item. Not for: `tabs` and `segmented-control`; they have it.
 - `shimmer-text`: A few words that say what is being worked on, with a soft white light passing over them until it is done. `--shimmer-color` gives it a colour of your own. Not for: words that are to be noticed (`badge`, `notice`), text one reads at length.
 - `steady-corners`: Corners that keep their radius while a box is animated by Motion. The box is never lower than twice its radius.
 
@@ -133,6 +133,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `file-name`: The kind of a file, its size in words, and its name cut so that the extension stays.
 - `file-tree`: Folders and files from a list of paths, and the sum of their changed lines.
 - `glide`: The springs of something that moves along one axis.
+- `ground-arrival`: When a ground that slides lies under the chosen item, which turns bold then.
 - `is-composing`: Whether a key press belongs to an input method; ask it before Enter or Escape does anything.
 - `light-room`: How far the light of `confirm-glow` may shine on each side of a control.
 - `minutes-since`: The whole minutes since a moment, kept up to date.

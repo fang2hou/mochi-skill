@@ -100,7 +100,7 @@ function Editable({
       ) : (
         <button
           type="button"
-          className="pv-inline__text ui-hover-fade"
+          className="pv-inline__text ui-hover-fade ui-touch"
           onClick={() => setEditing(true)}
         >
           {text}

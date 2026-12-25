@@ -2,6 +2,9 @@
 
 @layer components {
   .ui-choice {
+    --touch-block: calc(var(--space-4) / -2);
+    --touch-inline: 0px;
+
     display: flex;
     align-items: flex-start;
     gap: var(--space-4);
@@ -9,6 +12,16 @@
     font-size: var(--text-md);
     line-height: 22px;
     cursor: pointer;
+  }
+
+  /* The label answers for the control in it, and only as far as its text goes. */
+  .ui-choice :is(.ui-press, .ui-touch) {
+    --touch-block: 0px;
+    --touch-inline: 0px;
+  }
+
+  .ui-choice:not(.ui-choice--card, .ui-choice--end) {
+    width: fit-content;
   }
 
   .ui-choice--end {
@@ -60,8 +73,10 @@
     --press-scale: var(--press-rest) !important;
   }
 
-  .ui-choice--card:hover:not(:has([data-disabled])) {
-    background: var(--color-row-hover);
+  @media (hover: hover) {
+    .ui-choice--card:hover:not(:has([data-disabled])) {
+      background: var(--color-row-hover);
+    }
   }
 
   .ui-choice--card:has([data-checked]) {
@@ -69,11 +84,13 @@
     box-shadow: inset 0 0 0 1.5px var(--color-accent);
   }
 
-  .ui-choice--card:has([data-checked]):hover:not(:has([data-disabled])) {
-    background: color-mix(
-      in srgb,
-      var(--color-accent) 4%,
-      var(--color-accent-tint)
-    );
+  @media (hover: hover) {
+    .ui-choice--card:has([data-checked]):hover:not(:has([data-disabled])) {
+      background: color-mix(
+        in srgb,
+        var(--color-accent) 4%,
+        var(--color-accent-tint)
+      );
+    }
   }
 }

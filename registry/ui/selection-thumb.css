@@ -19,8 +19,29 @@
     transition: scale var(--duration-release) var(--spring-release);
   }
 
+  /* The words of an item under the edge of the thumb: `--ink-off` beside it and `--ink-on` upon it. Safari
+     paints an edge beyond the end of a word wrongly without the stops at both ends. */
+  [data-ground-crosses] > .ui-ground-ink {
+    background: linear-gradient(
+        to right,
+        var(--ink-off) 0,
+        var(--ink-off) var(--ground-from),
+        var(--ink-on) var(--ground-from),
+        var(--ink-on) var(--ground-to),
+        var(--ink-off) var(--ground-to),
+        var(--ink-off) 100%
+      )
+      text;
+    color: transparent;
+  }
+
   /* The selected item gives way together with the ground it stands on. */
-  :has(> .ui-press:is([data-selected], [data-active], [data-checked]):active)
+  :has(
+      > .ui-press:is([data-selected], [data-active], [data-checked]):is(
+          :active,
+          [data-held]
+        )
+    )
     > .ui-selection-thumb::before {
     transition: scale var(--duration-press) var(--ease-out);
 

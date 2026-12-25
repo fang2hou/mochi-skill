@@ -29,6 +29,10 @@
     outline: none;
   }
 
+  .ui-radio:where(:only-child) {
+    --touch-inline: calc((100% - 44px) / 2);
+  }
+
   .ui-radio::after {
     content: "";
     width: 6px;
@@ -42,9 +46,11 @@
       scale 200ms var(--spring-snappy);
   }
 
-  .ui-radio:hover,
-  .ui-choice:hover .ui-radio:not([data-checked]) {
-    box-shadow: inset 0 0 0 1.5px var(--color-text-muted);
+  @media (hover: hover) {
+    .ui-radio:hover,
+    .ui-choice:hover .ui-radio:not([data-checked]) {
+      box-shadow: inset 0 0 0 1.5px var(--color-text-muted);
+    }
   }
 
   .ui-radio[data-checked] {

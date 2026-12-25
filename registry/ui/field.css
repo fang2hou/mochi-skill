@@ -21,6 +21,8 @@
   }
 
   .ui-field__label {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
     align-self: flex-start;
     max-width: 100%;
   }

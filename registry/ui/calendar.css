@@ -22,11 +22,19 @@
     border-radius: var(--radius-button-tiny);
   }
 
+  .ui-calendar__head > .ui-icon-button {
+    --touch-inline: calc((100% - 44px) / 2);
+  }
+
   .ui-calendar__title {
     font-size: var(--text-md);
     line-height: 22px;
     white-space: nowrap;
     unicode-bidi: plaintext;
+  }
+
+  .ui-calendar__foot > .ui-button {
+    --touch-block: calc(var(--space-1) / -2) calc(var(--space-4) * -1);
   }
 
   .ui-calendar__head > .ui-icon-button:dir(rtl) .ui-icon {
@@ -85,6 +93,9 @@
   }
 
   .ui-calendar__day {
+    --touch-block: calc(var(--menu-gap) / -2);
+    --touch-inline: calc(var(--menu-gap) / -2);
+
     display: grid;
     place-items: center;
     margin: 0;
@@ -105,8 +116,10 @@
     color: var(--color-danger);
   }
 
-  .ui-calendar__day:hover {
-    background: var(--color-row-hover);
+  @media (hover: hover) {
+    .ui-calendar__day:hover {
+      background: var(--color-row-hover);
+    }
   }
 
   .ui-calendar__day:active:not(:disabled) {

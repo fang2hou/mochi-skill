@@ -96,14 +96,18 @@
   transition: box-shadow var(--fade-out);
 }
 
-.pv-tile:hover .pv-tile__stage {
-  box-shadow: var(--shadow-floating);
-  transition-duration: var(--duration-fade-in);
+@media (hover: hover) {
+  .pv-tile:hover .pv-tile__stage {
+    box-shadow: var(--shadow-floating);
+    transition-duration: var(--duration-fade-in);
+  }
 }
 
-.pv-tile:hover .pv-tile__stage::after {
-  box-shadow: inset 0 0 0 1px var(--color-border-hover);
-  transition-duration: var(--duration-fade-in);
+@media (hover: hover) {
+  .pv-tile:hover .pv-tile__stage::after {
+    box-shadow: inset 0 0 0 1px var(--color-border-hover);
+    transition-duration: var(--duration-fade-in);
+  }
 }
 
 .pv-tile__zoom {
@@ -172,9 +176,16 @@
     translate var(--fade-out);
 }
 
-.pv-tile:is(:hover, :has(> :focus-visible)) .pv-tile__name .ui-icon {
+.pv-tile:has(> :focus-visible) .pv-tile__name .ui-icon {
   opacity: 1;
   translate: 0;
+}
+
+@media (hover: hover) {
+  .pv-tile:hover .pv-tile__name .ui-icon {
+    opacity: 1;
+    translate: 0;
+  }
 }
 
 @container (width < 820px) {

@@ -106,6 +106,16 @@
     flex: none;
   }
 
+  /* Keeps the room of the bold form of a name, which stands in `data-text`, so nothing moves when it turns bold. */
+  .ui-bold-room[data-text]::after {
+    content: attr(data-text) / "";
+    display: block;
+    height: 0;
+    overflow: hidden;
+    font-weight: 700;
+    visibility: hidden;
+  }
+
   .ui-surface {
     corner-shape: squircle;
   }
@@ -139,7 +149,6 @@
   }
 
   .ui-hover-fade:is(
-    :hover,
     [data-highlighted],
     :focus-visible,
     [aria-expanded="true"],
@@ -150,14 +159,63 @@
     [data-checked],
     [data-selected],
     [data-pressed]
-  ),
-  .ui-hover-fade:hover .ui-hover-fade:not(.ui-press) {
+  ) {
     transition-duration: var(--duration-fade-in);
     transition-timing-function: var(--ease);
   }
 
+  @media (hover: hover) {
+    .ui-hover-fade:hover,
+    .ui-hover-fade:hover .ui-hover-fade:not(.ui-press) {
+      transition-duration: var(--duration-fade-in);
+      transition-timing-function: var(--ease);
+    }
+  }
+
   .ui-hover-fade:active {
     transition-duration: var(--duration-press);
+  }
+
+  /* `ui-touch` is for what can be pressed and does not give way, such as a row of a list that opens. Our own look
+     answers the finger, not the grey of the browser, and a double tap does not zoom. */
+  :where(.ui-press, .ui-touch) {
+    position: relative;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ui-touch {
+    isolation: isolate;
+  }
+
+  /* What answers a finger: 44 px where there is room, but beside the control only half the gap to a neighbour. A part
+     whose controls stand closer or freer sets `--touch-block` and `--touch-inline`, the insets of the area, itself. */
+  @media (pointer: coarse) {
+    :where(.ui-press, .ui-touch) {
+      --touch-block: min(var(--press-edge, 0px) * -1, (100% - 44px) / 2);
+      --touch-inline: min(
+        var(--press-edge, 0px) * -1,
+        max(var(--group-gap) / -2 - var(--press-edge, 0px), (100% - 44px) / 2)
+      );
+    }
+
+    :where(.ui-press, .ui-touch):only-child {
+      --touch-inline: min(
+        var(--press-edge, 0px) * -1,
+        max(var(--group-gap) * -1 - var(--press-edge, 0px), (100% - 44px) / 2)
+      );
+    }
+
+    .ui-touch::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+    }
+
+    :is(.ui-press, .ui-touch):not(:focus-visible)::before {
+      inset-block: var(--touch-block);
+      inset-inline: var(--touch-inline);
+    }
   }
 
   /* A pressed control shrinks as one body, plate, line, icon and letters, by the few pixels that `press.ts` works out
@@ -174,7 +232,6 @@
     --press-ink: currentColor;
     --press-shade: 0%;
     --press-also: visibility 0s;
-    position: relative;
   }
 
   .ui-press.ui-press {

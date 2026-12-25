@@ -38,7 +38,7 @@ export function PreviewCardTrigger({
   return (
     <BasePreviewCard.Trigger
       ref={useTriggerRef(ref)}
-      className={classes("ui-preview-card__trigger", className)}
+      className={classes("ui-preview-card__trigger ui-touch", className)}
       {...rest}
     />
   );

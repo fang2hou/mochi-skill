@@ -3,6 +3,10 @@
 @layer components {
   .ui-combobox__button,
   .ui-combobox-chip__remove {
+    --touch-block: calc(var(--holder-inset) * -1 - var(--group-gap) / 2);
+    --touch-inline: calc(var(--control-gap) * -1)
+      calc(var(--holder-inset) * -1 - var(--group-gap) / 2);
+
     display: grid;
     flex: none;
     place-items: center;
@@ -15,9 +19,11 @@
     cursor: pointer;
   }
 
-  .ui-combobox__button:hover {
-    background: var(--color-tag);
-    color: var(--color-text);
+  @media (hover: hover) {
+    .ui-combobox__button:hover {
+      background: var(--color-tag);
+      color: var(--color-text);
+    }
   }
 
   .ui-combobox__button:active {
@@ -117,9 +123,11 @@
     opacity: 0.7;
   }
 
-  .ui-combobox-chip__remove:hover {
-    background: color-mix(in srgb, currentColor 10%, transparent);
-    opacity: 1;
+  @media (hover: hover) {
+    .ui-combobox-chip__remove:hover {
+      background: color-mix(in srgb, currentColor 10%, transparent);
+      opacity: 1;
+    }
   }
 
   .ui-combobox-search {

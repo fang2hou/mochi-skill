@@ -23,11 +23,22 @@
 
   .ui-drawer__viewport {
     --ui-drawer-inset: var(--space-6);
+    --ui-drawer-room-left: max(
+      var(--ui-drawer-inset),
+      env(safe-area-inset-left, 0px)
+    );
+    --ui-drawer-room-right: max(
+      var(--ui-drawer-inset),
+      env(safe-area-inset-right, 0px)
+    );
     position: fixed;
     inset: 0;
     z-index: var(--layer-panel);
     display: flex;
-    padding: var(--ui-drawer-inset);
+    padding: max(var(--ui-drawer-inset), env(safe-area-inset-top, 0px))
+      var(--ui-drawer-room-right)
+      max(var(--ui-drawer-inset), env(safe-area-inset-bottom, 0px))
+      var(--ui-drawer-room-left);
     overflow: hidden;
   }
 
@@ -85,11 +96,11 @@
   }
 
   .ui-drawer--right {
-    --ui-drawer-away-x: calc(100% + var(--ui-drawer-inset));
+    --ui-drawer-away-x: calc(100% + var(--ui-drawer-room-right));
   }
 
   .ui-drawer--left {
-    --ui-drawer-away-x: calc(-100% - var(--ui-drawer-inset));
+    --ui-drawer-away-x: calc(-100% - var(--ui-drawer-room-left));
   }
 
   .ui-drawer--bottom,
@@ -108,6 +119,7 @@
   .ui-drawer--top {
     --ui-drawer-away-y: -100%;
     flex-direction: column-reverse;
+    padding-top: calc(var(--space-12) + env(safe-area-inset-top, 0px));
     padding-bottom: var(--space-5);
     border-radius: 0 0 var(--surface-radius-sheet) var(--surface-radius-sheet);
   }
@@ -179,6 +191,7 @@
   }
 
   .ui-drawer .ui-drawer__close {
+    --touch-inline: calc((100% - 44px) / 2);
     grid-column: 2;
     grid-row: 1 / span 2;
     border-radius: var(--surface-radius-control);

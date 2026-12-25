@@ -13,7 +13,7 @@ export const optionPopupClass = (className?: string) =>
   classes("ui-option-popup", popMotion, className);
 
 export const optionClass = (className?: string) =>
-  classes("ui-option ui-hover-fade", className);
+  classes("ui-option ui-hover-fade ui-touch", className);
 
 // Names the figures in the cells of the rows below it.
 export interface OptionColumnsProps {
@@ -81,7 +81,7 @@ export function OptionRow({
       {icon !== undefined && <Icon icon={icon} />}
       <span className="ui-option__text">
         <span className="ui-option__line">
-          <span className="ui-option__label" data-text={text}>
+          <span className="ui-option__label ui-bold-room" data-text={text}>
             {label}
           </span>
           {tag}

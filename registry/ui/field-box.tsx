@@ -25,7 +25,7 @@ const fieldBoxClass = (size: FieldSize, className?: string) =>
   classes("ui-field-box ui-holder", `ui-field-box--${size}`, className);
 
 export const fieldTriggerClass = (size: FieldSize, className?: string) =>
-  fieldBoxClass(size, classes("ui-field-trigger", className));
+  fieldBoxClass(size, classes("ui-field-trigger ui-touch", className));
 
 const interactive = "button, a, input, textarea, select, [tabindex]";
 

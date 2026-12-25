@@ -10,6 +10,7 @@ import {
 } from "motion/react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { leading, still, trailing } from "./glide";
+import { litItem, mostlyOn, type Stretch } from "./ground-arrival";
 import { pressScale } from "./press";
 import "./selection-thumb.css";
 
@@ -35,10 +36,13 @@ function sharedGlide(name: string): Glide {
   return glide;
 }
 
+const isMoving = ({ moves }: Glide) =>
+  moves.some(({ state }) => state === "running");
+
 function moveTo(glide: Glide, left: number, right: number, glides: boolean) {
   const [oldLeft, oldRight] = glide.target ?? [];
   if (oldLeft === left && oldRight === right) return;
-  const moving = glide.moves.some(({ state }) => state === "running");
+  const moving = isMoving(glide);
   glide.target = [left, right];
   for (const move of glide.moves) move.stop();
   if (oldLeft === undefined || !(glides || moving) || still()) {
@@ -58,6 +62,14 @@ interface Box {
   readonly top: number;
   readonly width: number;
   readonly height: number;
+}
+
+interface Item extends Stretch {
+  readonly item: HTMLElement;
+  readonly inks: readonly {
+    readonly element: HTMLElement;
+    readonly left: number;
+  }[];
 }
 
 // How a tab, a radio and an item of our own say that they are the selected one.
@@ -83,9 +95,44 @@ export function SelectionThumb({ group }: SelectionThumbProps) {
     const track = thumb.current?.parentElement;
     if (track === null || track === undefined) return undefined;
     let item: HTMLElement | null = null;
+    let items: readonly Item[] = [];
+    let lit: HTMLElement | undefined;
+    // The sheet lights the selected item by itself, also where no script runs; `data-ground-moves` holds it back until
+    // the background is there. On its way only the ink answers: `data-on-ground` is on an item that is mostly
+    // covered, and the words of the class `ui-ground-ink` change colour along the edges.
+    const light = () => {
+      const moving = isMoving(glide);
+      const ground = { start: glide.left.get(), end: glide.right.get() };
+      const speed = Math.max(
+        Math.abs(glide.left.getVelocity()),
+        Math.abs(glide.right.getVelocity()),
+      );
+      const chosen = items.find((each) => each.item === item);
+      lit = litItem(lit, chosen, { ...ground, moving, speed });
+      track.toggleAttribute(
+        "data-ground-moves",
+        chosen !== undefined && lit === undefined,
+      );
+      for (const each of items) {
+        const met =
+          moving && ground.end > each.start && ground.start < each.end;
+        each.item.toggleAttribute(
+          "data-on-ground",
+          met && mostlyOn(ground, each),
+        );
+        each.item.toggleAttribute("data-ground-crosses", met);
+        if (!met) continue;
+        for (const { element, left } of each.inks) {
+          const { style } = element;
+          style.setProperty("--ground-from", `${ground.start - left}px`);
+          style.setProperty("--ground-to", `${ground.end - left}px`);
+        }
+      }
+    };
     const place = (glides: boolean) => {
       if (item === null) {
         setBox(undefined);
+        light();
         return;
       }
       const { offsetLeft, offsetTop, offsetWidth } = item;
@@ -100,7 +147,24 @@ export function SelectionThumb({ group }: SelectionThumbProps) {
           ? now
           : { top: offsetTop, width: offsetWidth, height },
       );
+      items = [...track.children].flatMap((child) =>
+        child instanceof HTMLElement && child !== thumb.current
+          ? {
+              item: child,
+              start: child.offsetLeft,
+              end: child.offsetLeft + child.offsetWidth,
+              inks: [
+                ...child.querySelectorAll<HTMLElement>(".ui-ground-ink"),
+              ].map((element) => ({
+                element,
+                left: child.offsetLeft + element.offsetLeft,
+              })),
+            }
+          : [],
+      );
       moveTo(glide, offsetLeft, offsetLeft + offsetWidth, glides);
+      light();
+      for (const move of glide.moves) void move.finished.then(light);
     };
     const resize = new ResizeObserver(() => place(false));
     const watchSizes = () => {
@@ -113,6 +177,9 @@ export function SelectionThumb({ group }: SelectionThumbProps) {
       const next = track.querySelector<HTMLElement>(selectedItem);
       const changed = next !== item;
       item = next;
+      // Before anything is measured, or the ink of the new item would already be on its way.
+      if (changed && next !== null && glide.target !== undefined && !still())
+        track.setAttribute("data-ground-moves", "");
       place(changed);
     };
     // Its callback runs before the next paint, so the background never lags a frame behind the label.
@@ -127,7 +194,16 @@ export function SelectionThumb({ group }: SelectionThumbProps) {
     });
     follow();
     watchSizes();
+    const watching = [glide.left, glide.right].map((edge) =>
+      edge.on("change", light),
+    );
     return () => {
+      for (const stop of watching) stop();
+      track.removeAttribute("data-ground-moves");
+      for (const { item: each } of items) {
+        each.removeAttribute("data-on-ground");
+        each.removeAttribute("data-ground-crosses");
+      }
       selection.disconnect();
       resize.disconnect();
     };

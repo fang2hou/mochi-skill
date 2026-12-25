@@ -63,6 +63,9 @@
   }
 
   .ui-time-column__slot {
+    --touch-block: calc(var(--space-1) / -2);
+    --touch-inline: 0px;
+
     display: flex;
     flex: none;
     align-items: center;
@@ -79,8 +82,10 @@
     cursor: pointer;
   }
 
-  .ui-time-column__slot:hover {
-    background: var(--color-row-hover);
+  @media (hover: hover) {
+    .ui-time-column__slot:hover {
+      background: var(--color-row-hover);
+    }
   }
 
   .ui-time-column__slot:focus-visible {

@@ -49,9 +49,11 @@
     --press-also: var(--attachment-leave);
   }
 
-  .ui-attachment--opens:hover {
-    --attachment-line: var(--color-border-hover);
-    --attachment-ground: var(--color-row-hover);
+  @media (hover: hover) {
+    .ui-attachment--opens:hover {
+      --attachment-line: var(--color-border-hover);
+      --attachment-ground: var(--color-row-hover);
+    }
   }
 
   .ui-attachment--opens:has(> .ui-attachment__text > button:active) {
@@ -130,6 +132,8 @@
   }
 
   .ui-attachment__open {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
     cursor: pointer;
   }
 
@@ -176,6 +180,8 @@
   }
 
   .ui-attachment__actions {
+    --group-gap: var(--control-gap);
+
     position: relative;
     display: flex;
     flex: none;

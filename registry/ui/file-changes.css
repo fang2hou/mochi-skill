@@ -36,6 +36,9 @@
   }
 
   .ui-file-changes__row {
+    --touch-block: 0px;
+    --touch-inline: 0px;
+
     display: flex;
     align-items: center;
     gap: var(--space-3);
@@ -56,8 +59,10 @@
     cursor: pointer;
   }
 
-  button.ui-file-changes__row:hover {
-    background: var(--color-row-hover);
+  @media (hover: hover) {
+    button.ui-file-changes__row:hover {
+      background: var(--color-row-hover);
+    }
   }
 
   button.ui-file-changes__row:active {

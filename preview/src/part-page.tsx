@@ -52,7 +52,7 @@ function Install({ demo }: { readonly demo: Demo }) {
               <dd>
                 {others.map((each) =>
                   demos.some((other) => other.name === each) ? (
-                    <a key={each} href={`#/${each}`}>
+                    <a key={each} className="ui-touch" href={`#/${each}`}>
                       <Code>{each}</Code>
                     </a>
                   ) : (

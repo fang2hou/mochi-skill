@@ -66,7 +66,10 @@ export function SegmentedControl<Value extends string>({
             <Icon icon={option.icon} size={size === "compact" ? 14 : 16} />
           )}
           {!iconOnly && (
-            <span className="ui-segmented__label" data-text={option.label}>
+            <span
+              className="ui-segmented__label ui-bold-room ui-ground-ink"
+              data-text={option.label}
+            >
               {option.label}
             </span>
           )}
@@ -74,7 +77,7 @@ export function SegmentedControl<Value extends string>({
             <Skeleton width={8} height={8} line={18} />
           ) : (
             option.count !== undefined && (
-              <span className="ui-segmented__count ui-tabular">
+              <span className="ui-segmented__count ui-ground-ink ui-tabular">
                 {option.count}
               </span>
             )

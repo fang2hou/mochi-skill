@@ -301,12 +301,15 @@ const id = toast.add({
     use: "Corners that keep their radius while a box is animated by Motion. The box is never lower than twice its radius.",
   },
   "selection-thumb": {
-    use: "The ground that slides to the selected item in a control of your own.",
+    use: "The ground that slides to the selected item in a control of your own. Until it is there the track has `data-ground-moves`: write the bold look for `[data-selected]:not([data-ground-moves] > *)`, and give the words `ui-ground-ink` with `--ink-off` and `--ink-on` on the item.",
     not: "`tabs` and `segmented-control`; they have it.",
   },
   "following-plate": {
-    use: "The ground that follows the pointer and the one that slides to the current row, in a column of rows of your own; `PlateFaces` changes weight and ink along its edge.",
+    use: "The ground that follows the pointer and the one that slides to the current row, in a column of rows of your own. A row turns bold and takes the ink once the plate lies under it; `ui-bold-room` with `data-text` keeps the room of a bold name.",
     not: "`sidebar`; it has it. A row of segments or tabs (`selection-thumb`).",
+  },
+  "ground-arrival": {
+    use: "When a ground that slides lies under the chosen item, which turns bold then.",
   },
   "plate-motion": {
     use: "The springs of a plate that can be sent elsewhere at any moment, and the row under the pointer.",

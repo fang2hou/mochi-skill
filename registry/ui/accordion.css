@@ -44,6 +44,9 @@
   }
 
   .ui-accordion__trigger {
+    --touch-block: calc(var(--space-2) * -1);
+    --touch-inline: 0px;
+
     display: flex;
     align-items: center;
     gap: var(--space-5);
@@ -63,13 +66,17 @@
     cursor: pointer;
   }
 
-  .ui-accordion__trigger:hover:not([data-disabled]) {
-    background: var(--color-row-hover);
+  @media (hover: hover) {
+    .ui-accordion__trigger:hover:not([data-disabled]) {
+      background: var(--color-row-hover);
+    }
   }
 
-  .ui-accordion[data-variant="surfaces"]
-    .ui-accordion__trigger:hover:not([data-disabled]) {
-    background: var(--color-control-hover);
+  @media (hover: hover) {
+    .ui-accordion[data-variant="surfaces"]
+      .ui-accordion__trigger:hover:not([data-disabled]) {
+      background: var(--color-control-hover);
+    }
   }
 
   .ui-accordion[data-variant]

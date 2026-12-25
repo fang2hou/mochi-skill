@@ -27,7 +27,7 @@ export function Choice({
   return (
     <label
       className={classes(
-        "ui-choice",
+        "ui-choice ui-touch",
         card && `ui-choice--card ${pressClass}`,
         controlAtEnd && "ui-choice--end",
         className,
