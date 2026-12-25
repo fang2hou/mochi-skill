@@ -20,9 +20,13 @@ import { demos, type Demo } from "./demos";
 import { useLanguage, useTexts } from "./language";
 import { loadsAhead, nothingToLoad, pageCode } from "./loading";
 import { PropsSkeleton, SamplesSkeleton } from "./page-skeletons";
+import { useRoute } from "./route";
 import { frameTexts } from "./texts";
 
 export type PartView = "samples" | "props";
+
+export const viewOf = (part: string | undefined): PartView =>
+  part === "props" ? "props" : "samples";
 
 export const propsCode = pageCode(() => import("./props-view"));
 
@@ -87,7 +91,10 @@ interface PartHeadProps {
   readonly view: PartView;
 }
 
+// The switch shows where the address points, a moment before the page is there.
 function PartHead({ demo, view }: PartHeadProps) {
+  const [name, askedView] = useRoute().split("/");
+  const asked = name === demo.name ? viewOf(askedView) : view;
   const t = useTexts(frameTexts);
   const language = useLanguage();
   return (
@@ -106,7 +113,7 @@ function PartHead({ demo, view }: PartHeadProps) {
               { value: "samples", label: t.samples },
               { value: "props", label: t.props },
             ]}
-            value={view}
+            value={asked}
             onValueChange={(next) => {
               location.hash = `#/${demo.name}${next === "props" ? "/props" : ""}`;
             }}

@@ -36,15 +36,16 @@ import { demos, findDemos, groupNames, groups, type Demo } from "./demos";
 import {
   languageNames,
   languages,
-  setLanguage,
   useLanguage,
+  useLanguageChoice,
   useTexts,
 } from "./language";
 import { loadsAhead, loadWhenIdle, nothingToLoad, pageCode } from "./loading";
 import { Mark, Wordmark } from "./mark";
 import { OpeningPage } from "./opening-page";
 import { ChatSkeleton } from "./page-skeletons";
-import { PartPage, PartSkeleton, type PartView, propsCode } from "./part-page";
+import { PartPage, PartSkeleton, propsCode, viewOf } from "./part-page";
+import { useRoute, useShownRoute } from "./route";
 import { setSide, sides, useSide } from "./side";
 import { setSpeed, useSpeed } from "./speed";
 import { frameTexts } from "./texts";
@@ -52,24 +53,9 @@ import { TokensPage } from "./tokens-page";
 
 const chatCode = pageCode(() => import("./chat-page"));
 
-const routeOf = () => decodeURIComponent(location.hash.replace(/^#\/?/, ""));
-
-function useRoute() {
-  const [route, setRoute] = useState(routeOf);
-  useEffect(() => {
-    const update = () => setRoute(routeOf());
-    addEventListener("hashchange", update);
-    return () => removeEventListener("hashchange", update);
-  }, []);
-  return route;
-}
-
-interface NavigationProps {
-  readonly route: string;
-  readonly current: Demo | undefined;
-}
-
-function Navigation({ route, current }: NavigationProps) {
+function Navigation() {
+  const [route] = useRoute().split("/");
+  const current = demos.find((demo) => demo.name === route);
   const t = useTexts(frameTexts);
   const language = useLanguage();
   const [word, setWord] = useState("");
@@ -137,7 +123,11 @@ function Navigation({ route, current }: NavigationProps) {
               <SidebarItem
                 href="#/"
                 icon={Blocks}
-                current={current === undefined && route !== "tokens"}
+                current={
+                  current === undefined &&
+                  route !== "tokens" &&
+                  route !== "chat"
+                }
               >
                 {t.overview}
               </SidebarItem>
@@ -152,6 +142,7 @@ function Navigation({ route, current }: NavigationProps) {
                 href="#/chat"
                 icon={MessagesSquare}
                 trailing={<Badge size="row">{t.example}</Badge>}
+                current={route === "chat"}
                 {...loadsAhead(chatCode)}
               >
                 {t.chat}
@@ -207,7 +198,7 @@ const languageOptions = languages.map((each) => ({
 
 function Settings() {
   const t = useTexts(frameTexts);
-  const language = useLanguage();
+  const { chosen, choose } = useLanguageChoice();
   const speed = useSpeed();
   return (
     <Popover>
@@ -231,8 +222,8 @@ function Settings() {
             size="large"
             fill
             options={languageOptions}
-            value={language}
-            onValueChange={setLanguage}
+            value={chosen}
+            onValueChange={choose}
           />
         </div>
         <div className="pv-settings__row">
@@ -262,7 +253,7 @@ interface HeadProps {
 
 function Head({ navigation }: HeadProps) {
   const t = useTexts(frameTexts);
-  const language = useLanguage();
+  const { chosen, choose } = useLanguageChoice();
   const speed = useSpeed();
   return (
     <header className="pv-head">
@@ -291,8 +282,8 @@ function Head({ navigation }: HeadProps) {
           label={t.language}
           size="compact"
           options={languageOptions}
-          value={language}
-          onValueChange={setLanguage}
+          value={chosen}
+          onValueChange={choose}
         />
       </div>
       <Settings />
@@ -301,11 +292,11 @@ function Head({ navigation }: HeadProps) {
 }
 
 export function App() {
-  const route = useRoute();
+  const route = useShownRoute();
   const language = useLanguage();
   const [name, view] = route.split("/");
   const current = demos.find((demo) => demo.name === name);
-  const partView: PartView = view === "props" ? "props" : "samples";
+  const partView = viewOf(view);
   const chats = name === "chat";
   const ChatPage = useLazyCode(chats ? chatCode : nothingToLoad);
   const Samples = useLazyCode(current?.code ?? nothingToLoad);
@@ -325,7 +316,7 @@ export function App() {
               <ChatPage key={language} />
             ) : (
               <>
-                <Navigation route={name ?? ""} current={current} />
+                <Navigation />
                 <main className="pv-sheet">
                   <Exchange
                     value={current?.name ?? (name === "tokens" ? name : "")}

@@ -95,9 +95,9 @@ A pressed control gives way as one body: plate, line, icon and letters shrink to
 - Right: ``<button className={`my-tile ${pressClass}`}>``
 - Wrong: `:active { transform: scale(0.95); }`, which redraws the letters at every step and takes more from a wide control than from a small one; a plate that moves under a label that stands still.
 
-A ground that slides from one item to another changes nothing in the letters it passes. The chosen name turns bold once the ground lies under it, the one left is plain at once, and the room for the bold form is kept. `Sidebar`, `SegmentedControl` and `Tabs` do it; a row of your own with `SelectionThumb` writes its bold look for `:not([data-ground-moves] > *)` and gives the name `ui-bold-room` with `data-text`.
+A ground that slides from one item to another changes nothing in the letters it passes. The chosen name turns bold once the ground lies under it, the one left is plain at once, and the room for the bold form is kept. `Sidebar`, `SegmentedControl` and `Tabs` do it; a row of your own with `SelectionThumb` writes its bold look for `:not([data-awaits-ground])`, its colour as `var(--ground-ink, …)`, and gives the name `ui-bold-room` with `data-text`.
 
-- Right: `.my-item[data-selected]:not([data-ground-moves] > *) { font-weight: 700; }`
+- Right: `.my-item[data-selected]:not([data-awaits-ground]) { font-weight: 700; }`
 - Wrong: `.my-item[data-selected] { font-weight: 700; }`, which is bold before the ground is there.
 
 **14. A thing moves along one axis**: from the side of its trigger, or along the row or column it belongs to. Not diagonally, and not growing on both axes while it moves.

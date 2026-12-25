@@ -40,3 +40,26 @@ export function loadWhenIdle(codes: readonly LazyCode<unknown>[]): () => void {
   }, settledMs);
   return () => window.clearTimeout(timer);
 }
+
+// Safari hands a slide over to its compositor some frames after it began; work that starts sooner holds it up.
+const framesFirst = 4;
+const unseenMs = 250;
+
+// What was pressed is painted and on its way before the work it sets off begins. A page that is not seen paints
+// nothing and does not wait for it.
+export function afterPaint(work: () => void) {
+  let begun = false;
+  const begin = () => {
+    if (begun) return;
+    begun = true;
+    work();
+  };
+  let left = framesFirst;
+  const count = () => {
+    left -= 1;
+    if (left > 0) requestAnimationFrame(count);
+    else window.setTimeout(begin);
+  };
+  requestAnimationFrame(count);
+  window.setTimeout(begin, unseenMs);
+}

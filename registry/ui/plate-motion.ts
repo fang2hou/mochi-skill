@@ -1,6 +1,7 @@
 "use client";
 
 import { type KeyframeGenerator, spring } from "motion/react";
+import type { Course } from "./ground-arrival";
 
 export interface Span {
   readonly top: number;
@@ -44,6 +45,10 @@ const mostOvershoot = 4;
 const mostStretch = 48;
 const turn = 4;
 
+// Between two places of a plate, so that it takes the same way when it is worked out again up to a moment.
+const stepMs = 1000 / 120;
+const mostSteps = 600;
+
 function dampingRatio(bounce: number, distance: number): number {
   const ratio = 1 - bounce;
   if (distance <= mostOvershoot) return ratio;
@@ -58,6 +63,17 @@ class Edge {
   #path: KeyframeGenerator<number> | undefined;
   #start = 0;
   #now = 0;
+
+  copy(): Edge {
+    const copy = new Edge();
+    copy.position = this.position;
+    copy.velocity = this.velocity;
+    copy.target = this.target;
+    copy.#path = this.#path;
+    copy.#start = this.#start;
+    copy.#now = this.#now;
+    return copy;
+  }
 
   jump(target: number) {
     this.position = target;
@@ -102,14 +118,12 @@ class Edge {
 // A plate that moves from row to row and can be sent elsewhere at any moment: it goes on from where it is, as fast as
 // it is. The edge in front is on the spring and the one behind chases it, so the plate is longer the faster it moves.
 export class PlateMotion {
-  readonly #top = new Edge();
-  readonly #bottom = new Edge();
+  #top = new Edge();
+  #bottom = new Edge();
   readonly #feel: Feel;
   #chaser = 0;
   #now = 0;
   moving = false;
-  // Of the faster edge, in pixels per second.
-  speed = 0;
 
   constructor(feel: Feel) {
     this.#feel = feel;
@@ -117,10 +131,6 @@ export class PlateMotion {
 
   get #middle(): number {
     return (this.#top.position + this.#bottom.position) / 2;
-  }
-
-  get height(): number {
-    return this.#bottom.target - this.#top.target;
   }
 
   get span(): Span {
@@ -139,10 +149,9 @@ export class PlateMotion {
     this.#bottom.jump(bottom);
     this.#chaser = this.#middle;
     this.moving = false;
-    this.speed = 0;
   }
 
-  aim({ top, bottom }: Span, now: number) {
+  aim({ top, bottom }: Span, now = this.#now) {
     if (!this.moving) this.#now = now;
     this.#top.aim(top, now, this.#feel);
     this.#bottom.aim(bottom, now, this.#feel);
@@ -153,18 +162,53 @@ export class PlateMotion {
     if (!this.moving) return;
     const passed = Math.max(now - this.#now, 0) / 1000;
     this.#now = Math.max(now, this.#now);
-    const before = this.span;
     const top = this.#top.advance(now);
     const bottom = this.#bottom.advance(now);
     const share = Math.exp(-passed / this.#feel.trail);
     this.#chaser = this.#middle + (this.#chaser - this.#middle) * share;
     this.moving = top || bottom || Math.abs(this.#middle - this.#chaser) > 0.05;
     if (!this.moving) this.#chaser = this.#middle;
-    const after = this.span;
-    const way = Math.max(
-      Math.abs(after.top - before.top),
-      Math.abs(after.bottom - before.bottom),
-    );
-    if (passed > 0) this.speed = way / passed;
+  }
+
+  #copy(): PlateMotion {
+    const copy = new PlateMotion(this.#feel);
+    copy.#top = this.#top.copy();
+    copy.#bottom = this.#bottom.copy();
+    copy.#chaser = this.#chaser;
+    copy.#now = this.#now;
+    copy.moving = this.moving;
+    return copy;
+  }
+
+  // The rest of the way, without going it.
+  course(): Course {
+    const ahead = this.#copy();
+    const from = this.#now;
+    const places = [ahead.span];
+    while (ahead.moving && places.length < mostSteps) {
+      ahead.advance(from + places.length * stepMs);
+      places.push(ahead.span);
+    }
+    const last = places.length - 1;
+    return {
+      ms: last * stepMs,
+      at: (ms) => {
+        const step = Math.min(Math.floor(ms / stepMs), last);
+        const before = places[step] ?? ahead.span;
+        const after = places[step + 1] ?? before;
+        const share = ms / stepMs - step;
+        const between = (side: keyof Span) =>
+          before[side] + (after[side] - before[side]) * share;
+        return { start: between("top"), end: between("bottom") };
+      },
+    };
+  }
+
+  // Goes on along its course for so long.
+  follow(ms: number) {
+    const from = this.#now;
+    for (let gone = stepMs; gone < ms; gone += stepMs)
+      this.advance(from + gone);
+    this.advance(from + ms);
   }
 }

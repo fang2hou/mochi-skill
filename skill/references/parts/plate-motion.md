@@ -6,7 +6,7 @@ The springs of a plate that can be sent elsewhere at any moment, and the row und
 bunx shadcn@latest add fang2hou/mochi-skill/plate-motion
 ```
 
-Files: `plate-motion.ts`. npm: `motion@^14.14.0`.
+Files: `plate-motion.ts`. Comes with: `ground-arrival`. npm: `motion@^14.14.0`.
 
 ## Components
 

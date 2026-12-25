@@ -4,34 +4,43 @@ export interface Stretch {
   readonly end: number;
 }
 
-export interface Ground extends Stretch {
-  readonly moving: boolean;
-  // In pixels per second.
-  readonly speed: number;
+// The whole way of a ground, known before it begins.
+export interface Course {
+  readonly ms: number;
+  readonly at: (ms: number) => Stretch;
+}
+
+// As fine as the fastest screens, so that the straight line between two frames is never seen as one.
+const frameMs = 1000 / 120;
+
+export function courseFrames({ ms, at }: Course): readonly Stretch[] {
+  const count = Math.max(1, Math.ceil(ms / frameMs));
+  return Array.from({ length: count + 1 }, (_, frame) =>
+    at((ms * frame) / count),
+  );
 }
 
 // What is left of the way when the eye takes the ground for arrived; the spring settles for a while after that.
 const shortBy = 2;
+// In pixels per second.
 const slow = 150;
 
-const liesUnder = (ground: Ground, place: Stretch) =>
-  ground.speed <= slow &&
-  ground.start - place.start <= shortBy &&
-  place.end - ground.end <= shortBy;
-
-// Which item is bold and has the ink of the ground: the chosen one, once the ground lies under it, and no other. One
-// that is lit stays so while the ground settles.
-export function litItem<Item>(
-  lit: Item | undefined,
-  chosen: (Stretch & { readonly item: Item }) | undefined,
-  ground: Ground,
-): Item | undefined {
-  if (chosen === undefined) return undefined;
-  if (chosen.item === lit) return lit;
-  return !ground.moving || liesUnder(ground, chosen) ? chosen.item : undefined;
+// When the ground lies under a place, which is bold and has its ink from then on. One that only passes does not count.
+export function arrivalMs(course: Course, place: Stretch): number {
+  const frames = courseFrames(course);
+  const passed = course.ms / (frames.length - 1);
+  const arrived = frames.findIndex((ground, frame) => {
+    const before = frames[frame - 1];
+    if (before === undefined) return false;
+    const way = Math.max(
+      Math.abs(ground.start - before.start),
+      Math.abs(ground.end - before.end),
+    );
+    return (
+      (way / passed) * 1000 <= slow &&
+      Math.abs(ground.start - place.start) <= shortBy &&
+      Math.abs(ground.end - place.end) <= shortBy
+    );
+  });
+  return arrived === -1 ? course.ms : arrived * passed;
 }
-
-// Whether more than half of a place lies on the ground.
-export const mostlyOn = (ground: Stretch, place: Stretch): boolean =>
-  Math.min(ground.end, place.end) - Math.max(ground.start, place.start) >
-  (place.end - place.start) / 2;

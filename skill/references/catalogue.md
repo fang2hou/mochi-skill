@@ -94,7 +94,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `following-plate`: The ground that follows the pointer and the one that slides to the current row, in a column of rows of your own. A row turns bold and takes the ink once the plate lies under it; `ui-bold-room` with `data-text` keeps the room of a bold name. Not for: `sidebar`; it has it. A row of segments or tabs (`selection-thumb`).
 - `lazy-code`: A heavy part loaded on hover or in idle time, without a flash.
 - `presence`: Fading and moving out of an element the parts do not cover. Not for: overlays; each brings its motion.
-- `selection-thumb`: The ground that slides to the selected item in a control of your own. Until it is there the track has `data-ground-moves`: write the bold look for `[data-selected]:not([data-ground-moves] > *)`, and give the words `ui-ground-ink` with `--ink-off` and `--ink-on` on the item. Not for: `tabs` and `segmented-control`; they have it.
+- `selection-thumb`: The ground that slides to the selected item in a control of your own. Put it first in the track. It carries the items once more in its own ink, so give them `color: var(--ground-ink, var(--color-text-2))` and a radius, `isolation: isolate` to the track, and write the bold look for `[data-selected]:not([data-awaits-ground])`: that is on the item until the ground is there. The copies are hidden from screen readers and from the pointer, but a selector for all items finds them too: ask for the children of the track. Not for: `tabs` and `segmented-control`; they have it.
 - `shimmer-text`: A few words that say what is being worked on, with a soft white light passing over them until it is done. `--shimmer-color` gives it a colour of your own. Not for: words that are to be noticed (`badge`, `notice`), text one reads at length.
 - `steady-corners`: Corners that keep their radius while a box is animated by Motion. The box is never lower than twice its radius.
 
@@ -135,7 +135,9 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `file-name`: The kind of a file, its size in words, and its name cut so that the extension stays.
 - `file-tree`: Folders and files from a list of paths, and the sum of their changed lines.
 - `glide`: The springs of something that moves along one axis.
-- `ground-arrival`: When a ground that slides lies under the chosen item, which turns bold then.
+- `ground-arrival`: The way of a ground that slides, frame by frame, and when it lies under the chosen item, which turns bold then.
+- `ground-copy`: The items of a track once more, in the ink of the ground that slides over them.
+- `ground-window`: Moves a ground of changing length by the browser alone, so that a busy page does not hold it up and its corners keep their shape.
 - `is-composing`: Whether a key press belongs to an input method; ask it before Enter or Escape does anything.
 - `light-room`: How far the light of `confirm-glow` may shine on each side of a control.
 - `minutes-since`: The whole minutes since a moment, kept up to date.
@@ -144,6 +146,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `questionnaire-state`: When a question counts as answered, what is sent of the form, the answer in words, and which question comes next.
 - `run-line`: The one shape of everything an agent does: icon, sentence, time and what lies behind it. `run-steps`, `reasoning`, `tool-call`, `terminal-run` and `sub-agent` are built on it.
 - `run-state`: Whether a run of steps goes on, is done or has failed.
+- `thumb-course`: The springs of the ground in a row of segments or tabs.
 - `time-format`: Clock times, durations and dates in any locale.
 - `use-auto-height`: The height of a text box that follows its content.
 - `use-follow-end`: Keeps the end of growing text in sight in a `scroll-area`, until the user scrolls up.

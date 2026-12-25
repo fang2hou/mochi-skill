@@ -103,10 +103,7 @@ export function TabsTab({ className, children, ...rest }: TabsTabProps) {
       {text === undefined ? (
         children
       ) : (
-        <span
-          className="ui-segmented__label ui-bold-room ui-ground-ink"
-          data-text={text}
-        >
+        <span className="ui-segmented__label ui-bold-room" data-text={text}>
           {text}
         </span>
       )}

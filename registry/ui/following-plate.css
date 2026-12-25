@@ -1,35 +1,45 @@
 @layer theme, base, components, utilities;
 
 @layer components {
+  /* A plate may pass its target by `--plate-room`; the rest is cut off, for its boxes are far longer than they look. */
   .ui-following-plate {
+    --plate-room: 4px;
     --following-radius: var(--plate-radius, var(--radius-button));
 
+    position: absolute;
+    inset: calc(var(--plate-room) * -1) 0;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  .ui-following-plate__body {
+    position: absolute;
+    inset: var(--plate-room) 0;
+    transform-origin: 50% var(--plate-middle);
+    transition: scale var(--duration-release) var(--spring-release);
+  }
+
+  .ui-following-plate[data-pressed] > .ui-following-plate__body {
+    transition: scale var(--duration-press) var(--ease-out);
+
+    @media (prefers-reduced-motion: no-preference) {
+      scale: var(--press-scale);
+    }
+  }
+
+  .ui-following-plate__start,
+  .ui-following-plate__end {
     position: absolute;
     top: 0;
     right: 0;
     left: 0;
     border-radius: var(--following-radius);
     corner-shape: squircle;
-    transform-origin: top;
-    pointer-events: none;
+    overflow: clip;
   }
 
-  .ui-following-plate::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    corner-shape: inherit;
+  .ui-following-plate__end {
     background: var(--plate-current, var(--color-accent-tint));
-    transition: scale var(--duration-release) var(--spring-release);
-  }
-
-  .ui-following-plate[data-pressed]::before {
-    transition: scale var(--duration-press) var(--ease-out);
-
-    @media (prefers-reduced-motion: no-preference) {
-      scale: var(--press-scale);
-    }
   }
 
   .ui-following-plate--hover {
@@ -42,7 +52,7 @@
     transition: opacity var(--fade-in);
   }
 
-  .ui-following-plate--hover::before {
+  .ui-following-plate--hover .ui-following-plate__end {
     background: var(--plate-hover, var(--color-control-hover));
   }
 
@@ -58,11 +68,11 @@
     --press-also: color var(--duration-press) var(--ease);
   }
 
-  /* `data-ground-moves` is on the column while the plate is on its way: until it is there no row is lit. */
+  /* `data-awaits-ground` is on the current row until the plate lies under it. */
   .ui-plate-row:is(
       [aria-current]:not([aria-current="false"]),
       [data-selected]
-    ):not([data-ground-moves] *) {
+    ):not([data-awaits-ground]) {
     --plate-quiet-ink: currentcolor;
     color: var(--plate-current-ink, var(--color-on-accent-tint));
     font-weight: 700;
