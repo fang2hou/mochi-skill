@@ -1,0 +1,22 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-reasoning {
+    position: relative;
+    min-width: 0;
+  }
+
+  .ui-reasoning__scroll {
+    --scroll-fade-top: 32px;
+    --scroll-fade-bottom: 32px;
+
+    max-width: 660px;
+    max-height: 184px;
+  }
+
+  .ui-reasoning__text {
+    max-width: 640px;
+    line-height: 22px;
+    white-space: pre-wrap;
+  }
+}

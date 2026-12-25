@@ -48,7 +48,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `badge`: The state of a thing in one word, filled. Not for: a property, a topic or a person (`chip`), anything to press (`button`).
 - `chip`: A property, a topic or a small fact beside others. Not for: a state (`badge`), a filter to press (`toggle`).
 - `error-bar`: What failed in this place, and the way on. Not for: advice or a state (`notice`), an error of one field (`field`).
-- `facts`: Facts or figures side by side in one line, told apart by space and weight (`Facts`, `Tallies`). Not for: a state (`badge`), columns that line up from row to row (`list`, `table`), the figures a page is about (`stat-tile`).
+- `facts`: Facts or figures side by side in one line, told apart by space and weight (`Facts`, `Tallies`), or each with its name in two columns (`FactList`). Not for: a state (`badge`), columns that line up from row to row (`list`, `table`), the figures a page is about (`stat-tile`).
 - `feedback`: A button whose work takes time: the turning mark and the drawn check appear inside it, and its edge glows once (`FeedbackButton`, `useFeedback`). Not for: work the page does by itself (`skeleton`, `progress-bar`).
 - `kbd`: A key or a shortcut in a text or at the end of a row.
 - `meter`: A measured share of a limit: storage, a quota. Not for: progress (`progress-bar`).
@@ -99,12 +99,22 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 ## AI agents
 
 - `approval`: The agent asks before it acts, in the flow of the conversation; the answer stays where the buttons were. Not for: a question about the user's own press (`alert-dialog`).
-- `attachment`: A file that goes with a message: its name, size, upload and failure; several in an `AttachmentList`. Not for: the files of a folder (`list`).
+- `attachment`: A file that goes with a message: its name, size, upload and failure, with a small picture where there is one; several in an `AttachmentList`. Not for: the files of a folder (`list`).
+- `checkpoint`: A point between two turns of a conversation one can return to. Not for: the days of a list (`day-label`).
 - `code-block`: Code with its file name and a copy button (`CodeBlock`), and a command in one line (`CodeCommand`). Not for: a key or a shortcut (`kbd`), code one can edit.
-- `composer`: The box in which one writes to an agent: grows, takes files and tools, sends with Enter, and its send button becomes stop while the agent works. Not for: a comment or a field in a form (`textarea`).
+- `composer`: The box in which one writes to an agent: grows, takes tools and files, also pasted or dropped, sends with Enter, and its send button becomes stop while the agent works. Not for: a comment or a field in a form (`textarea`).
+- `context-meter`: How much of the room of a conversation is used: a small ring for the row of a `composer`, with the parts on hover or press. Not for: any other share of a limit (`meter`).
+- `file-changes`: The files an agent changed, folder by folder, with the lines added and removed. Not for: the files of a folder (`list`), files that go with a message (`attachment`).
 - `message`: One turn of a conversation with an agent: the user's in a bubble at the end side, the agent's as plain text over the full width, with files above and actions below; `writing` while the answer is on its way. Not for: a chat between people with many names (`list`), a Markdown renderer or a client for a model; pass what yours makes as children.
+- `model-picker`: Which model answers and how long it thinks, two menus in one control for the row of a `composer`. Not for: a choice in a form (`select-menu`).
+- `plan`: What an agent intends to do and how far it is, visible while the work goes on; also a queue or a list of tasks. Not for: what it did, told in the conversation (`run-steps`).
+- `questionnaire`: The agent asks back: one question at a time, a choice, several or free words, and all answers once more before they are sent. Not for: a yes or no to an action (`approval`), a form the user opened (`field`).
+- `reasoning`: What an agent thinks: open while the words come, one line afterwards. Not for: the answer itself (`message`), work in steps (`run-steps`).
 - `run-steps`: What an agent does and did, step by step; one line once it is finished. Not for: steps the user goes through, a share that can be measured (`progress-bar`).
 - `source`: Where a statement comes from: the small number in the sentence with its card (`SourceMark`), and the list under the answer (`SourceList`). Not for: an ordinary link in a text (`preview-card`).
+- `sub-agent`: Another agent that was given a part of the work: its task, its own steps and its report. Not for: the agent's own steps (`run-steps`).
+- `terminal-run`: A command an agent runs, with its output as it comes in (`TerminalRun`); inside a step of `run-steps`, `TerminalOutput`. Not for: a command the user is to copy (`code-block`).
+- `tool-call`: One use of a tool from input to result or error (`ToolCall`); inside a step of `run-steps`, `ToolCallDetail`. Not for: several in a row (`run-steps`), a command (`terminal-run`).
 
 ## Helpers
 
@@ -112,14 +122,19 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `choice`: The label, the description and the card around a check box, radio or switch.
 - `composer-keys`: Whether a key press sends a message: Enter alone, and never while an input method converts.
 - `confirm-glow`: One soft light from the edge of a control of your own, once its check is drawn: call `confirmGlow(control, { after })` in the handler of the press. `--glow-color`, `--glow-spread` and `--glow-duration` set it. Not for: `feedback`, `check-box` and `toast`, which do it already; a value that changed by itself, a first render, an error, decoration.
+- `context-use`: The share of a conversation's room that is used, when it runs low, and large amounts as each language writes them.
 - `copy-button`: A button that puts a text into the clipboard and draws a check, as an icon or with its word.
 - `error-reports`: Where the errors a `pane` caught are sent.
 - `file-name`: The kind of a file, its size in words, and its name cut so that the extension stays.
+- `file-tree`: Folders and files from a list of paths, and the sum of their changed lines.
 - `glide`: The springs of something that moves along one axis.
 - `is-composing`: Whether a key press belongs to an input method; ask it before Enter or Escape does anything.
 - `minutes-since`: The whole minutes since a moment, kept up to date.
 - `plate-motion`: The springs of a plate that can be sent elsewhere at any moment, and the row under the pointer.
+- `questionnaire-state`: When a question counts as answered, the answer in words, and which question comes next.
+- `run-line`: The one shape of everything an agent does: icon, sentence, time and what lies behind it. `run-steps`, `reasoning`, `tool-call`, `terminal-run` and `sub-agent` are built on it.
 - `run-state`: Whether a run of steps goes on, is done or has failed.
 - `time-format`: Clock times, durations and dates in any locale.
 - `use-auto-height`: The height of a text box that follows its content.
+- `use-follow-end`: Keeps the end of growing text in sight in a `scroll-area`, until the user scrolls up.
 - `use-now`: The current time, for everything that counts.

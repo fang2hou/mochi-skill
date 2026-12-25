@@ -75,6 +75,19 @@
     color: var(--color-danger);
   }
 
+  /* The same room above, below and before it. */
+  .ui-attachment__picture {
+    --picture-inset: 6px;
+
+    flex: none;
+    width: calc(var(--attachment-height) - var(--picture-inset) * 2);
+    height: calc(var(--attachment-height) - var(--picture-inset) * 2);
+    margin-inline-start: calc(var(--picture-inset) - var(--attachment-inset));
+    border-radius: calc(8px * var(--squircle-extent));
+    corner-shape: squircle;
+    object-fit: cover;
+  }
+
   .ui-attachment__text {
     display: flex;
     flex: 1;

@@ -11,7 +11,7 @@ import {
 } from "react";
 import { useAnnouncement } from "./announcement";
 import { Button } from "./button";
-import { Facts } from "./facts";
+import { FactList, Facts } from "./facts";
 import { DrawnCheck } from "./feedback";
 import { Icon } from "./icon";
 import { classes } from "./part";
@@ -160,14 +160,7 @@ export function Approval({
         {request}
       </p>
       {facts.length > 0 && (
-        <dl className="ui-approval__facts">
-          {facts.map(([name, value]) => (
-            <div key={name} className="ui-approval__fact">
-              <dt>{name}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
+        <FactList items={facts} className="ui-approval__facts" />
       )}
       {children}
       <div className="ui-approval__foot">

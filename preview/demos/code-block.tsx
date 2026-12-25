@@ -5,7 +5,7 @@ import "./code-block.css";
 export const meta: DemoMeta = {
   title: { ja: "コード", zh: "代码块", en: "Code block" },
   group: "agents",
-  order: 7,
+  order: 17,
 };
 
 const texts = defineTexts({

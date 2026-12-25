@@ -61,6 +61,8 @@ export interface AttachmentProps extends Omit<
   readonly bytes?: number;
   // Worked out from the extension; say it where the name does not tell.
   readonly kind?: FileKind;
+  // The address of a small picture in the place of the icon.
+  readonly thumbnail?: string;
   // From 0 to 100 while it is sent; null as long as the end is not known.
   readonly progress?: number | null;
   // It could not be sent: true, or a few words that say why.
@@ -79,6 +81,7 @@ export function Attachment({
   size = "regular",
   bytes,
   kind = fileKindOf(name),
+  thumbnail,
   progress,
   failed = false,
   onOpen,
@@ -177,11 +180,15 @@ export function Attachment({
       data-leaving={leaving || undefined}
       inert={leaving}
     >
-      <Icon
-        icon={icons[kind]}
-        size={size === "regular" ? 20 : 16}
-        className="ui-attachment__icon"
-      />
+      {thumbnail === undefined ? (
+        <Icon
+          icon={icons[kind]}
+          size={size === "regular" ? 20 : 16}
+          className="ui-attachment__icon"
+        />
+      ) : (
+        <img src={thumbnail} alt="" className="ui-attachment__picture" />
+      )}
       <span className="ui-attachment__text">
         {onOpen === undefined ? (
           <span className="ui-attachment__name">{shownName}</span>

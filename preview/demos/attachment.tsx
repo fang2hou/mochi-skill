@@ -12,7 +12,7 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "添付ファイル", zh: "附件", en: "Attachment" },
   group: "agents",
-  order: 3,
+  order: 5,
 };
 
 const texts = defineTexts({
@@ -20,6 +20,7 @@ const texts = defineTexts({
     sizes: "大きさ",
     sizesNote:
       "長い名前は途中を省きます。末尾の版数や日付と拡張子は必ず残ります。",
+    picture: "画像",
     states: "状態",
     ready: "添付済み",
     uploading: "アップロード中",
@@ -39,6 +40,7 @@ const texts = defineTexts({
   zh: {
     sizes: "尺寸",
     sizesNote: "名称过长时省略中间，末尾的版本、日期和扩展名始终保留。",
+    picture: "图片",
     states: "状态",
     ready: "已添加",
     uploading: "正在上传",
@@ -59,6 +61,7 @@ const texts = defineTexts({
     sizes: "Sizes",
     sizesNote:
       "A long name gives way in the middle, so the version, the date and the extension at its end stay.",
+    picture: "Picture",
     states: "States",
     ready: "Attached",
     uploading: "Uploading",
@@ -76,6 +79,11 @@ const texts = defineTexts({
     archive: "Invoices of the last three years.zip",
   },
 });
+
+// A whiteboard with three notes, in place of a photograph.
+const picture = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#8fa3b0" d="M0 0h64v64H0z"/><path fill="#f7f5ef" d="M6 10h52v36H6z"/><path fill="#f2c94c" d="M12 16h11v11H12z"/><path fill="#e88a7d" d="M27 20h11v11H27z"/><path fill="#7fb69a" d="M42 15h11v11H42z"/><path stroke="#5b6b75" stroke-width="2" d="M12 36h30M12 41h20"/><path fill="#6b5a4a" d="M0 52h64v12H0z"/></svg>',
+)}`;
 
 const files = ["expenses", "slides", "recording"] as const;
 
@@ -138,6 +146,23 @@ export default function AttachmentDemo() {
         <DemoRow name="compact" measure="40px">
           <Attachment size="compact" name={t.contract} bytes={842_000} />
           <Attachment size="compact" name={t.expenses} bytes={2_440_000} />
+        </DemoRow>
+      </DemoSection>
+      <DemoSection title={t.picture} props={["thumbnail"]}>
+        <DemoRow>
+          <Attachment
+            name={t.photo}
+            bytes={4_100_000}
+            thumbnail={picture}
+            onOpen={() => undefined}
+          />
+          <Attachment
+            size="compact"
+            name={t.photo}
+            bytes={4_100_000}
+            thumbnail={picture}
+            onRemove={() => undefined}
+          />
         </DemoRow>
       </DemoSection>
       <DemoSection title={t.states} props={["progress", "failed"]}>

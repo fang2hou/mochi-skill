@@ -43,3 +43,21 @@ export function Tallies({ items, className, ...rest }: TalliesProps) {
     </span>
   );
 }
+
+export interface FactListProps extends Omit<ComponentProps<"dl">, "children"> {
+  readonly items: readonly (readonly [name: string, value: ReactNode])[];
+}
+
+// Facts under each other, the names in a column of their own.
+export function FactList({ items, className, ...rest }: FactListProps) {
+  return (
+    <dl {...rest} className={classes("ui-fact-list", className)}>
+      {items.map(([name, value]) => (
+        <div key={name} className="ui-fact-list__item">
+          <dt>{name}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
