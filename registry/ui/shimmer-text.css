@@ -18,17 +18,18 @@
     .ui-shimmer-text {
       --shimmer-half: var(--shimmer-spread, calc(1.6em + 16px));
       /* White light: dark letters brighten as far as they can still be read, light ones rest dimmer and reach white.
-         Ink and grey lose their warmth in it, letters with a hue keep it. The rest is in oklab, as Chrome drops the hue
-         of a near grey in oklch. */
+         Dark letters keep their own slight warmth in it, as a pure grey looks cold on gold. All in oklab, as Chrome
+         drops the hue of a near grey in oklch. */
       --shimmer-rest: oklab(
         from currentColor l a b /
           calc(alpha - var(--shimmer-glow) * clamp(0, l - 0.6, 0.4))
       );
       --shimmer-light: var(
         --shimmer-color,
-        oklch(
+        oklab(
           from currentColor calc(0.65 + 0.35 * clamp(0, (l - 0.62) * 20, 1))
-            calc(c * clamp(0, (c - 0.05) * 25, 1)) h
+            calc(a * (1 - 0.75 * clamp(0, (l - 0.62) * 20, 1)))
+            calc(b * (1 - 0.75 * clamp(0, (l - 0.62) * 20, 1)))
         )
       );
       --shimmer-faint: color-mix(
