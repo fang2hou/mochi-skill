@@ -142,7 +142,7 @@ const id = toast.add({
     not: "a free text; a changing number takes the class `ui-tabular`.",
   },
   avatar: {
-    use: "A person, as a picture or initials; several in an `AvatarGroup`.",
+    use: "A person, as a picture, a short name or initials; several in an `AvatarGroup`.",
   },
   "progress-bar": {
     use: "How far a piece of work is.",

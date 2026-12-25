@@ -19,7 +19,7 @@ Each rule can be answered with yes or no. **P** marks what `scripts/review.ts` f
 - Right: a bar with `padding: 4px; border-radius: var(--radius-button-group)` around regular buttons.
 - Wrong: the same radius outside and inside.
 
-A control inside another one, such as a button in a field, keeps the same room above, below and at the end: at least `--control-inset` (4 px), and `--control-gap` to its neighbour. Buttons in a row of tools stand `--group-gap` (6 px) apart, and two groups at least twice as far. The parts do it; put such a button into `leading` or `trailing` instead of placing it by hand.
+A control inside another one, such as a button in a field, keeps the same room above, below and at the end: at least `--control-inset` (4 px), and `--control-gap` to its neighbour. Separate neighbours of one group, such as buttons in a row of tools, chips, badges and names, stand at least `--group-gap` (6 px) apart, and two groups at least twice as far; the segments of a `SegmentedControl` are one control. The parts do it; put such a button into `leading` or `trailing` instead of placing it by hand.
 
 **4. Only tokens paint (P).** No colour, shadow or font size is written by hand.
 
@@ -118,3 +118,12 @@ A control inside another one, such as a button in a field, keeps the same room a
 
 - Right: `<IconButton label="閉じる"><Icon icon={X} /></IconButton>`
 - Wrong: `<Input placeholder="メールアドレス" />` with nothing else.
+
+## People
+
+**22. A person is never one character of a longer name.** `Avatar` works it out from the full name, which stays its accessible name.
+
+- Chinese, Japanese, Korean: a tag with the family name (佐藤 美咲 → 佐藤), or the whole name when the family name is one character or no space marks it (林 晓雯 → 林晓雯).
+- Latin: the initials in a square (Emma Clark → EC).
+- Right: `<AvatarGroup><Avatar name="佐藤 美咲" /><Avatar name="鈴木 健" /></AvatarGroup>`
+- Wrong: `<Avatar>佐</Avatar>`; a name tag right beside the same name in full.

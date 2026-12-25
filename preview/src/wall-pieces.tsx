@@ -241,13 +241,21 @@ export function EventPiece() {
       </div>
       <h2 className="pv-event__title">{t.event}</h2>
       <div className="pv-event__people">
+        <span className="ui-tabular">{t.going(others + (going ? 1 : 0))}</span>
         <AvatarGroup>
-          {going ? <Avatar name={t.you} size="small" tone="accent" /> : null}
-          {t.people.slice(1, going ? 4 : 5).map(({ name }) => (
+          {t.people.slice(1, 4).map(({ name }) => (
             <Avatar key={name} name={name} size="small" />
           ))}
+          <Avatar
+            className="pv-event__you"
+            name={t.you}
+            size="small"
+            tone="accent"
+            aria-hidden={!going}
+          >
+            {t.you}
+          </Avatar>
         </AvatarGroup>
-        <span className="ui-tabular">{t.going(others + (going ? 1 : 0))}</span>
       </div>
       <SegmentedControl
         label={t.answer}
@@ -328,7 +336,6 @@ export function SearchPiece() {
       <ul className="pv-wall-people" aria-live="polite">
         {found.map(({ name, team }) => (
           <li key={name}>
-            <Avatar name={name} size="small" />
             <strong>
               <Hit text={name} word={word} />
             </strong>

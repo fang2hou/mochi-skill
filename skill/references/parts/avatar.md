@@ -1,6 +1,6 @@
 # avatar
 
-A person, as a picture or initials; several in an `AvatarGroup`.
+A person, as a picture, a short name or initials; several in an `AvatarGroup`.
 
 ```sh
 bunx shadcn@latest add fang2hou/mochi-skill/avatar
