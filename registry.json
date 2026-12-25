@@ -90,10 +90,12 @@
         "fang2hou/mochi-skill/select-menu",
         "fang2hou/mochi-skill/selection-thumb",
         "fang2hou/mochi-skill/separator",
+        "fang2hou/mochi-skill/shimmer-text",
         "fang2hou/mochi-skill/sidebar",
         "fang2hou/mochi-skill/skeleton",
         "fang2hou/mochi-skill/slider",
         "fang2hou/mochi-skill/source",
+        "fang2hou/mochi-skill/spinner",
         "fang2hou/mochi-skill/stable-text",
         "fang2hou/mochi-skill/stat-tile",
         "fang2hou/mochi-skill/steady-corners",
@@ -932,6 +934,8 @@
         "fang2hou/mochi-skill/button",
         "fang2hou/mochi-skill/confirm-glow",
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/shimmer-text",
+        "fang2hou/mochi-skill/spinner",
         "fang2hou/mochi-skill/theme",
         "fang2hou/mochi-skill/ui-text"
       ],
@@ -1779,6 +1783,7 @@
         "fang2hou/mochi-skill/icon",
         "fang2hou/mochi-skill/part",
         "fang2hou/mochi-skill/run-state",
+        "fang2hou/mochi-skill/spinner",
         "fang2hou/mochi-skill/stable-text",
         "fang2hou/mochi-skill/theme",
         "fang2hou/mochi-skill/time-format",
@@ -1996,6 +2001,29 @@
       ]
     },
     {
+      "name": "shimmer-text",
+      "type": "registry:ui",
+      "title": "Shimmer text",
+      "categories": ["motion"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/shimmer-text.tsx",
+          "type": "registry:ui",
+          "target": "@ui/shimmer-text.tsx"
+        },
+        {
+          "path": "registry/ui/shimmer-text.css",
+          "type": "registry:ui",
+          "target": "@ui/shimmer-text.css"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
@@ -2094,6 +2122,30 @@
           "path": "registry/ui/source.css",
           "type": "registry:ui",
           "target": "@ui/source.css"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "categories": ["display"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/icon",
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/spinner.tsx",
+          "type": "registry:ui",
+          "target": "@ui/spinner.tsx"
+        },
+        {
+          "path": "registry/ui/spinner.css",
+          "type": "registry:ui",
+          "target": "@ui/spinner.css"
         }
       ]
     },

@@ -1,0 +1,79 @@
+.pv-shimmer-text-grounds {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: var(--space-5);
+}
+
+.pv-shimmer-text-ground {
+  display: grid;
+  place-items: center;
+  min-height: 72px;
+  padding: var(--space-6);
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.pv-shimmer-text-ground--quiet {
+  color: var(--color-text-3);
+  font-weight: 500;
+}
+
+.pv-shimmer-text-ground--dark {
+  border-radius: var(--surface-radius-control);
+  corner-shape: squircle;
+  background: var(--color-accent);
+  color: var(--color-surface);
+}
+
+.pv-shimmer-text-ground[data-tone="ai"] {
+  color: var(--color-ai);
+}
+
+.pv-shimmer-text-ground[data-tone="danger"] {
+  color: var(--color-danger);
+}
+
+.pv-shimmer-text-ground[data-tone="success"] {
+  color: var(--color-success);
+}
+
+.pv-shimmer-text-lines {
+  max-width: 460px;
+  margin: 0;
+  color: var(--color-text-2);
+  line-height: 24px;
+}
+
+.pv-shimmer-text-large {
+  font-size: var(--text-4xl);
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.pv-shimmer-text-slow {
+  --shimmer-duration: 5s;
+}
+
+.pv-shimmer-text-violet {
+  --shimmer-color: var(--color-ai-border);
+}
+
+.pv-shimmer-text-wide {
+  --shimmer-spread: 120px;
+}
+
+.pv-shimmer-text-scene {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  width: 100%;
+  max-width: 460px;
+}
+
+.pv-shimmer-text-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--color-text-2);
+}

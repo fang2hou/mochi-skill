@@ -55,22 +55,6 @@
     scale: 0.8;
   }
 
-  .ui-feedback-button[data-feedback="working"] .ui-feedback-button__label {
-    mask-image: linear-gradient(90deg, #000 30%, #0008 50%, #000 70%);
-    mask-size: 300% 100%;
-    animation: ui-label-shimmer 1600ms var(--ease-in-out) infinite;
-  }
-
-  @keyframes ui-label-shimmer {
-    from {
-      mask-position: 100% 0;
-    }
-
-    to {
-      mask-position: 0 0;
-    }
-  }
-
   .ui-button.ui-feedback-button:not([data-feedback="idle"]) {
     cursor: default;
   }
@@ -82,25 +66,6 @@
     color: var(--color-surface);
     transition-duration: var(--duration-press);
     transition-timing-function: var(--ease);
-  }
-
-  .ui-spinner {
-    animation:
-      ui-spinner-turn 900ms linear infinite,
-      ui-spinner-in var(--fade-in);
-  }
-
-  @keyframes ui-spinner-turn {
-    to {
-      rotate: 1turn;
-    }
-  }
-
-  @keyframes ui-spinner-in {
-    from {
-      opacity: 0;
-      scale: 0.8;
-    }
   }
 
   .ui-drawn-check path {

@@ -12,7 +12,8 @@ Files: `empty-state.tsx`, `empty-state.css`. Comes with: `icon`, `part`. npm: `l
 
 ## Components
 
-- `EmptyState`: `icon?: LucideIcon`, `title: ReactNode`, `description?: ReactNode`, `actions?: ReactNode`; plus the props of `<div>`
+- `EmptyState`: `icon?: LucideIcon | ReactElement`, `title: ReactNode`, `description?: ReactNode`, `actions?: ReactNode`; plus the props of `<div>`
+  - `icon`: Or an element of 24 px, such as a `Spinner` while the first search runs.
 
 ## Sample
 

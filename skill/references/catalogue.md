@@ -49,12 +49,13 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `chip`: A property, a topic or a small fact beside others. Not for: a state (`badge`), a filter to press (`toggle`).
 - `error-bar`: What failed in this place, and the way on. Not for: advice or a state (`notice`), an error of one field (`field`).
 - `facts`: Facts or figures side by side in one line, told apart by space and weight (`Facts`, `Tallies`). Not for: a state (`badge`), columns that line up from row to row (`list`, `table`), the figures a page is about (`stat-tile`).
-- `feedback`: A button whose work takes time: the spinner and the drawn check appear inside it, and its edge glows once (`FeedbackButton`, `useFeedback`). Not for: work the page does by itself (`skeleton`, `progress-bar`).
+- `feedback`: A button whose work takes time: the turning mark and the drawn check appear inside it, and its edge glows once (`FeedbackButton`, `useFeedback`). Not for: work the page does by itself (`skeleton`, `progress-bar`).
 - `kbd`: A key or a shortcut in a text or at the end of a row.
 - `meter`: A measured share of a limit: storage, a quota. Not for: progress (`progress-bar`).
-- `progress-bar`: How far a piece of work is. Not for: a share of a limit (`meter`), work without a known end (`feedback`: `Spinner`).
+- `progress-bar`: How far a piece of work is. Not for: a share of a limit (`meter`), work without a known end (`spinner`).
 - `separator`: A line between groups that space alone does not part. Not for: a mark between two words or facts (space, colour, a `chip`), a line between a header and its page.
 - `skeleton`: The shape of content on its way, at its final size. Not for: a press being worked on (`feedback`).
+- `spinner`: The turning mark for work without a known end, in the text colour and the sizes of the icons: in a button, a badge, a field, an empty state. Not for: content whose shape is known (`skeleton`), work that can be measured (`progress-bar`), a press on a button (`feedback` brings it).
 - `stable-text`: A text that changes in place among a known few, at the width of the longest. Not for: a free text; a changing number takes the class `ui-tabular`.
 
 ## Layout
@@ -92,6 +93,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `lazy-code`: A heavy part loaded on hover or in idle time, without a flash.
 - `presence`: Fading and moving out of an element the parts do not cover. Not for: overlays; each brings its motion.
 - `selection-thumb`: The ground that slides to the selected item in a control of your own. Not for: `tabs` and `segmented-control`; they have it.
+- `shimmer-text`: A few words that say what is being worked on, with a soft light passing over them until it is done. Not for: words that are to be noticed (`badge`, `notice`), text one reads at length.
 - `steady-corners`: Corners that keep their radius while a box is animated by Motion. The box is never lower than twice its radius.
 
 ## AI agents

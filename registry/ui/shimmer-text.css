@@ -1,0 +1,92 @@
+@layer theme, base, components, utilities;
+
+/* Registered, so that the light fades in and out instead of being switched. */
+@property --shimmer-glow {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@layer components {
+  /* Set `--shimmer-color`, `--shimmer-duration` and `--shimmer-spread` on it or on anything around it. */
+  .ui-shimmer-text {
+    --shimmer-half: var(--shimmer-spread, calc(1.6em + 16px));
+    --shimmer-light: var(--shimmer-color, var(--color-accent-fill));
+    --shimmer-faint: color-mix(
+      in oklab,
+      currentColor,
+      var(--shimmer-light) calc(var(--shimmer-glow) * 0.15)
+    );
+    --shimmer-half-lit: color-mix(
+      in oklab,
+      currentColor,
+      var(--shimmer-light) calc(var(--shimmer-glow) * 0.5)
+    );
+    --shimmer-bright: color-mix(
+      in oklab,
+      currentColor,
+      var(--shimmer-light) calc(var(--shimmer-glow) * 0.85)
+    );
+    display: inline-block;
+    max-width: 100%;
+    background: linear-gradient(
+        100deg,
+        currentColor calc(50% - var(--shimmer-half)),
+        var(--shimmer-faint) calc(50% - var(--shimmer-half) * 0.75),
+        var(--shimmer-half-lit) calc(50% - var(--shimmer-half) * 0.5),
+        var(--shimmer-bright) calc(50% - var(--shimmer-half) * 0.25),
+        color-mix(
+            in oklab,
+            currentColor,
+            var(--shimmer-light) var(--shimmer-glow)
+          )
+          50%,
+        var(--shimmer-bright) calc(50% + var(--shimmer-half) * 0.25),
+        var(--shimmer-half-lit) calc(50% + var(--shimmer-half) * 0.5),
+        var(--shimmer-faint) calc(50% + var(--shimmer-half) * 0.75),
+        currentColor calc(50% + var(--shimmer-half))
+      )
+      150% 0 / 200% 100%;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: ui-shimmer-text-sweep var(--shimmer-duration, 2600ms) linear
+      infinite paused;
+    transition: --shimmer-glow var(--duration-screen) var(--ease);
+  }
+
+  .ui-shimmer-text[data-active] {
+    --shimmer-glow: 62%;
+    animation-play-state: running;
+  }
+
+  .ui-shimmer-text:dir(rtl) {
+    animation-direction: reverse;
+  }
+
+  @starting-style {
+    .ui-shimmer-text[data-active] {
+      --shimmer-glow: 0%;
+    }
+  }
+
+  /* The ground is twice as wide as the text and repeats, so after two widths it lies where it began. */
+  @keyframes ui-shimmer-text-sweep {
+    to {
+      background-position: -50% 0;
+    }
+  }
+
+  /* The fill is transparent, so selected letters need one of their own. */
+  .ui-shimmer-text::selection,
+  .ui-shimmer-text ::selection {
+    -webkit-text-fill-color: var(--color-text-strong);
+  }
+
+  @media (prefers-reduced-motion: reduce), print, (forced-colors: active) {
+    .ui-shimmer-text {
+      background: none;
+      -webkit-text-fill-color: currentColor;
+      animation: none;
+    }
+  }
+}

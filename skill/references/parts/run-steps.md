@@ -8,7 +8,7 @@ Not for: steps the user goes through, a share that can be measured (`progress-ba
 bunx shadcn@latest add fang2hou/mochi-skill/run-steps
 ```
 
-Files: `run-steps.tsx`, `run-steps.css`. Comes with: `announcement`, `collapsible`, `feedback`, `icon`, `part`, `run-state`, `stable-text`, `time-format`, `ui-text`, `use-now`. npm: `lucide-react@^1.91.0`.
+Files: `run-steps.tsx`, `run-steps.css`. Comes with: `announcement`, `collapsible`, `feedback`, `icon`, `part`, `run-state`, `spinner`, `stable-text`, `time-format`, `ui-text`, `use-now`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

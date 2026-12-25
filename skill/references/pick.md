@@ -23,6 +23,7 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 | know a lasting state of the page       | `notice`                                      | `toast`                         |
 | know what failed here, and go on       | `error-bar`; in a field, `FieldMessage error` | `toast`                         |
 | wait for content                       | `skeleton` in the final size                  | a spinner in an empty page      |
+| know that something is being worked on | `spinner` with words, or `shimmer-text` alone | both at once in every row       |
 | see the state of a thing               | `badge`                                       | coloured text, a coloured dot   |
 | see its properties                     | `facts` in a line, `chip`, or a column        | words joined by `·`             |
 | open one of several records            | `list`                                        | `table` with a link in each row |

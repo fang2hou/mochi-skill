@@ -2,7 +2,7 @@
 
 How far a piece of work is.
 
-Not for: a share of a limit (`meter`), work without a known end (`feedback`: `Spinner`).
+Not for: a share of a limit (`meter`), work without a known end (`spinner`).
 
 ```sh
 bunx shadcn@latest add fang2hou/mochi-skill/progress-bar
