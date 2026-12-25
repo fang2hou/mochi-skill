@@ -3,8 +3,11 @@ import {
   endOf,
   followsAfter,
   isEndHidden,
+  mayMove,
+  quietMs,
   roomBelow,
   type ThreadSizes,
+  withinReach,
 } from "./chat-follow";
 import { still } from "./glide";
 
@@ -41,6 +44,8 @@ const upwards = new Set(["ArrowUp", "PageUp", "Home"]);
 interface Mark {
   readonly element: Element;
   readonly offset: number;
+  // Where the view stood then.
+  readonly top: number;
 }
 
 // Moves the view of a conversation. Nothing here goes through React, so a long thread is not rendered while it scrolls.
@@ -54,6 +59,20 @@ export function followChat({
 }: ChatScrollOptions): ChatScroll {
   let following = false;
   let held = false;
+  // From the first touch to the end of the glide after it. Until then the reader alone moves the view.
+  let moving = false;
+  const fingers = new Set<number>();
+  let dragged = false;
+  let scrolled = false;
+  let ended = false;
+  let lastMove = 0;
+  let lastTop = 0;
+  let restTimer = 0;
+  // What has changed above the lines being read meanwhile, taken back by a margin until the view may move.
+  let pushed = 0;
+  // The end this movement has reached. The answer may have grown since, while the view still springs back to there.
+  let reached = Infinity;
+  let afterwards: (() => void) | undefined;
   let away = false;
   let turn: HTMLElement | undefined;
   let turnIds: readonly string[] = [];
@@ -73,10 +92,13 @@ export function followChat({
   ];
   const idsOf = (elements: readonly HTMLElement[]) =>
     elements.map((element) => element.dataset["message"] ?? "");
-  const topOf = (item: HTMLElement) => Math.max(0, item.offsetTop - peek);
+  const topOf = (item: HTMLElement) =>
+    Math.max(0, item.offsetTop + pushed - peek);
+  const lowest = () => view.scrollHeight - view.clientHeight;
+  const place = () => withinReach(view.scrollTop, lowest());
   const sizes = (): ThreadSizes => ({
     view: view.clientHeight,
-    content: column.offsetHeight,
+    content: column.offsetHeight + pushed,
     turnTop: turn === undefined ? undefined : topOf(turn),
   });
   const offsetOf = (element: Element) =>
@@ -86,6 +108,10 @@ export function followChat({
     at = top;
     view.scrollTop = top;
   };
+  const push = (by: number) => {
+    pushed = by;
+    column.style.marginBlockStart = by === 0 ? "" : `${by}px`;
+  };
   const report = () => {
     const next = !following && goal === undefined && isEndHidden(sizes(), at);
     if (next === away) return;
@@ -94,7 +120,9 @@ export function followChat({
   };
 
   const hold = (element: Element | null | undefined) => {
-    mark = element ? { element, offset: offsetOf(element) } : undefined;
+    mark = element
+      ? { element, offset: offsetOf(element), top: view.scrollTop }
+      : undefined;
   };
   // The smallest block at the upper edge: a step that closes above the lines being read must not move them.
   const holdPlace = () => {
@@ -123,7 +151,10 @@ export function followChat({
   const keepPlace = () => {
     if (mark === undefined || !mark.element.isConnected) return;
     const shift = offsetOf(mark.element) - mark.offset;
-    if (Math.abs(shift) > 0.5) moveTo(view.scrollTop + shift);
+    if (moving) {
+      const grown = shift + view.scrollTop - mark.top;
+      if (Math.abs(grown) > 0.5) push(pushed - grown);
+    } else if (Math.abs(shift) > 0.5) moveTo(view.scrollTop + shift);
   };
 
   const halt = () => {
@@ -140,7 +171,7 @@ export function followChat({
   };
   const step = (now: number) => {
     frame = 0;
-    if (goal === undefined || held) return;
+    if (goal === undefined || held || moving) return;
     const to = goal();
     const passed = lastFrame === 0 ? 16 : Math.min(64, now - lastFrame);
     lastFrame = now;
@@ -153,7 +184,7 @@ export function followChat({
     moveTo(at + way * (1 - Math.exp(-passed / glideMs)));
     frame = requestAnimationFrame(step);
   };
-  // The goal is asked anew in every frame, because an answer grows and heights that were estimated become known.
+  // The goal is asked anew in every frame, because an answer grows meanwhile.
   const glide = (to: () => number, done?: () => void) => {
     goal = to;
     arrived = done;
@@ -176,19 +207,22 @@ export function followChat({
     if (at <= 0) return;
     following = false;
     halt();
-    at = view.scrollTop;
+    at = place();
     holdPlace();
     report();
   };
 
   // Takes over where the reader has moved the view.
   const catchUp = () => {
-    const top = view.scrollTop;
+    const top = place();
+    if (moving && top >= lowest() - 1) reached = Math.min(reached, top);
     if (Math.abs(top - at) <= ownMove) return;
-    const lowest = view.scrollHeight - view.clientHeight;
-    const isCutShort = top < at && top >= lowest - 1;
+    const isCutShort = top < at && top >= lowest() - 1;
+    if (moving && !isCutShort) keepPlace();
     if (!isCutShort)
-      following = follows() && followsAfter(following, at, top, endOf(sizes()));
+      following =
+        follows() &&
+        followsAfter(following, at, top, Math.min(endOf(sizes()), reached));
     if (!following) halt();
     at = top;
     holdPlace();
@@ -197,13 +231,17 @@ export function followChat({
 
   const settle = () => {
     if (turn?.isConnected === false) turn = undefined;
-    const top = view.scrollTop;
-    const isCutShort =
-      top < at - ownMove && top >= view.scrollHeight - view.clientHeight - 1;
+    const top = place();
+    const isCutShort = top < at - ownMove && top >= lowest() - 1;
     room.style.height = `${roomBelow(sizes())}px`;
+    if (moving) {
+      if (!isCutShort) keepPlace();
+      catchUp();
+      report();
+      return;
+    }
     // The room may have made up for what the content has lost.
-    if (isCutShort && !held)
-      moveTo(Math.min(at, view.scrollHeight - view.clientHeight));
+    if (isCutShort && !held) moveTo(Math.min(at, lowest()));
     else catchUp();
     if (held) return;
     if (goal === undefined) keepPlace();
@@ -218,6 +256,7 @@ export function followChat({
   const open = () => {
     turn = undefined;
     room.style.height = "0px";
+    push(0);
     const last = turns().at(-1);
     const end = endOf(sizes());
     const startsAtTurn = openAt === "last-turn" && last !== undefined;
@@ -231,20 +270,10 @@ export function followChat({
     report();
   };
 
-  const near = new IntersectionObserver(
-    (entries) => {
-      for (const { target, isIntersecting } of entries)
-        target.toggleAttribute("data-far", !isIntersecting);
-    },
-    { root: view, rootMargin: "100% 0px" },
-  );
-  const watched = new WeakSet<Element>();
-  const watch = () => {
-    for (const item of items())
-      if (!watched.has(item)) {
-        watched.add(item);
-        near.observe(item);
-      }
+  // What the reader has asked for by a press waits for the end of the glide as well.
+  const whenStill = (act: () => void) => {
+    if (moving) afterwards = act;
+    else act();
   };
 
   const takeTurns = () => {
@@ -252,20 +281,27 @@ export function followChat({
     const ids = idsOf(all);
     const change = changeOfTurns(turnIds, ids);
     turnIds = ids;
-    watch();
     if (change === "opened") {
+      // Another text altogether: it shows its own place at once, even in the middle of a glide.
       halt();
+      afterwards = undefined;
       open();
       return;
     }
     if (change === "asked") {
       turn = all.at(-1);
-      following = follows();
-      settle();
-      glideToEnd();
+      if (moving) settle();
+      whenStill(() => {
+        following = follows();
+        settle();
+        glideToEnd();
+      });
       return;
     }
-    if (following && goal === undefined) hold([...items()].at(-1));
+    if (following && goal === undefined) {
+      if (moving) keepPlace();
+      hold([...items()].at(-1));
+    }
     settle();
   };
 
@@ -280,21 +316,7 @@ export function followChat({
     if (upwards.has(event.key) || (event.key === " " && event.shiftKey))
       letGo();
   };
-  // A finger on the page or a selection being drawn: the text stands still until it is over.
-  const onPress = (event: Event) => {
-    if (
-      event instanceof PointerEvent &&
-      (event.pointerType === "touch" || event.button !== 0)
-    )
-      return;
-    held = true;
-  };
-  const onRelease = (event: Event) => {
-    // The pointer of a finger that scrolls ends at once; its touch goes on.
-    const isTouchPointer =
-      event instanceof PointerEvent && event.pointerType === "touch";
-    if (!held || isTouchPointer) return;
-    held = false;
+  const release = () => {
     const selection = document.getSelection();
     if (
       selection !== null &&
@@ -306,65 +328,160 @@ export function followChat({
     settle();
     if (goal !== undefined && frame === 0) frame = requestAnimationFrame(step);
   };
+  // A selection being drawn: the text stands still until it is over.
+  const onPress = (event: PointerEvent) => {
+    if (event.pointerType !== "touch" && event.button === 0) held = true;
+  };
+  const onRelease = (event: PointerEvent) => {
+    // The pointer of a finger that scrolls ends at once; its touch goes on.
+    if (!held || event.pointerType === "touch") return;
+    held = false;
+    release();
+  };
+
+  // The margin and the place change in one frame, so nothing is seen of it.
+  const rest = () => {
+    catchUp();
+    keepPlace();
+    window.clearTimeout(restTimer);
+    moving = false;
+    reached = Infinity;
+    if (pushed !== 0) {
+      const top = view.scrollTop - pushed;
+      push(0);
+      moveTo(top);
+    }
+    at = place();
+    holdPlace();
+    release();
+    const act = afterwards;
+    afterwards = undefined;
+    act?.();
+  };
+  const restIfStill = () => {
+    if (!moving) return;
+    window.clearTimeout(restTimer);
+    // Read here as well: on a busy page this can run before the event of a scroll that has happened.
+    if (view.scrollTop !== lastTop) {
+      lastTop = view.scrollTop;
+      lastMove = performance.now();
+    }
+    const isStill = mayMove({
+      fingers: fingers.size,
+      dragged,
+      scrolled,
+      ended,
+      tellsEnd: "onscrollend" in window,
+      quiet: performance.now() - lastMove,
+      top: view.scrollTop,
+      lowest: lowest(),
+    });
+    if (isStill) rest();
+    else if (fingers.size === 0)
+      restTimer = window.setTimeout(restIfStill, quietMs);
+  };
+  const onScroll = () => {
+    if (moving) {
+      scrolled = true;
+      ended = false;
+    }
+    catchUp();
+    restIfStill();
+  };
+  const onScrollEnd = () => {
+    ended = true;
+    restIfStill();
+  };
+  const onTouchMove = () => {
+    dragged = true;
+  };
+  const onTouchEnd = (event: TouchEvent) => {
+    for (const { identifier } of event.changedTouches)
+      fingers.delete(identifier);
+    lastMove = performance.now();
+    restIfStill();
+  };
+  const onTouchStart = (event: TouchEvent) => {
+    // An answer being written may replace the element under the finger, and then only that element hears the end.
+    for (const type of ["touchend", "touchcancel"] as const)
+      event.target?.addEventListener(type, onTouchEnd as EventListener, {
+        once: true,
+      });
+    for (const { identifier } of event.changedTouches) fingers.add(identifier);
+    window.clearTimeout(restTimer);
+    if (!moving) {
+      catchUp();
+      holdPlace();
+    }
+    moving = true;
+    dragged = false;
+    scrolled = false;
+    ended = false;
+    lastTop = view.scrollTop;
+    reached = Infinity;
+    catchUp();
+    afterwards = undefined;
+  };
 
   const sized = new ResizeObserver(settle);
   const changed = new MutationObserver(takeTurns);
   turnIds = idsOf(turns());
-  watch();
   open();
   sized.observe(column);
   sized.observe(view);
   changed.observe(column, { childList: true });
-  view.addEventListener("scroll", catchUp, { passive: true });
+  view.addEventListener("scroll", onScroll, { passive: true });
+  view.addEventListener("scrollend", onScrollEnd);
   view.addEventListener("wheel", onWheel, { passive: true });
   view.addEventListener("keydown", onKeyDown);
   column.addEventListener("pointerdown", onPress);
   window.addEventListener("pointerup", onRelease);
   window.addEventListener("pointercancel", onRelease);
-  view.addEventListener("touchstart", onPress, { passive: true });
-  view.addEventListener("touchend", onRelease);
-  view.addEventListener("touchcancel", onRelease);
+  view.addEventListener("touchstart", onTouchStart, { passive: true });
+  view.addEventListener("touchmove", onTouchMove, { passive: true });
 
   return {
-    toEnd: () => {
-      following = follows();
-      glideToEnd();
-    },
+    toEnd: () =>
+      whenStill(() => {
+        following = follows();
+        glideToEnd();
+      }),
     toMessage: (id) => {
       const item = [...items()].find((each) => each.dataset["message"] === id);
       if (item === undefined) return false;
-      following = false;
-      glide(
-        () => Math.min(topOf(item), endOf(sizes())),
-        () => {
-          hold(item);
-          item.tabIndex = -1;
-          item.focus({ preventScroll: true });
-          item.setAttribute("data-found", "");
-          window.clearTimeout(foundTimer);
-          foundTimer = window.setTimeout(
-            () => item.removeAttribute("data-found"),
-            foundMs,
-          );
-        },
-      );
+      const showFound = () => {
+        hold(item);
+        item.tabIndex = -1;
+        item.focus({ preventScroll: true });
+        item.setAttribute("data-found", "");
+        window.clearTimeout(foundTimer);
+        foundTimer = window.setTimeout(
+          () => item.removeAttribute("data-found"),
+          foundMs,
+        );
+      };
+      whenStill(() => {
+        following = false;
+        glide(() => Math.min(topOf(item), endOf(sizes())), showFound);
+      });
       return true;
     },
     stop: () => {
       cancelAnimationFrame(frame);
       window.clearTimeout(foundTimer);
+      window.clearTimeout(restTimer);
+      moving = false;
       sized.disconnect();
       changed.disconnect();
-      near.disconnect();
-      view.removeEventListener("scroll", catchUp);
+      view.removeEventListener("scroll", onScroll);
+      view.removeEventListener("scrollend", onScrollEnd);
       view.removeEventListener("wheel", onWheel);
       view.removeEventListener("keydown", onKeyDown);
       column.removeEventListener("pointerdown", onPress);
       window.removeEventListener("pointerup", onRelease);
       window.removeEventListener("pointercancel", onRelease);
-      view.removeEventListener("touchstart", onPress);
-      view.removeEventListener("touchend", onRelease);
-      view.removeEventListener("touchcancel", onRelease);
+      view.removeEventListener("touchstart", onTouchStart);
+      view.removeEventListener("touchmove", onTouchMove);
     },
   };
 }

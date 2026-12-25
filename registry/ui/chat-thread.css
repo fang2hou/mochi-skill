@@ -59,12 +59,7 @@
   .ui-chat-thread__item {
     position: relative;
     min-width: 0;
-    contain-intrinsic-block-size: auto 160px;
     outline: none;
-  }
-
-  .ui-chat-thread__item[data-far] {
-    content-visibility: auto;
   }
 
   /* The ground that says "here" after a jump. */
