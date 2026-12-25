@@ -1,5 +1,8 @@
 :root {
   --pv-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --pv-o-body: #fff3d6;
+  --pv-o-foot: #dfa53c;
+  --pv-o-dimple: #c07a16;
 }
 
 #root {
