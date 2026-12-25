@@ -1,4 +1,5 @@
 // The mochi and its bed of powder, traced for each pixel from the token colours.
+// The hashes and the noise are by Inigo Quilez and David Hoskins; their notices are in preview/public/THIRD_PARTY_NOTICES.md.
 // One unit is 100 px of the shape at its designed width, `designWidth` in mochi-painter.ts.
 
 export const vertexShader = `#version 300 es
