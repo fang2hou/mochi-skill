@@ -1,6 +1,6 @@
 import { importsOf, resolveSibling } from "./registry-contracts";
 
-export const repository = "fang2hou/ui-kit";
+export const repository = "fang2hou/mochi-skill";
 
 export interface RegistryFile {
   readonly path: string;
@@ -209,7 +209,7 @@ export function registryJson(items: readonly RegistryItem[]): string {
   return `${JSON.stringify(
     {
       $schema: "https://ui.shadcn.com/schema/registry.json",
-      name: "ui-kit",
+      name: "mochi",
       homepage: `https://github.com/${repository}`,
       items,
     },

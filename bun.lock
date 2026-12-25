@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "ui-kit",
+      "name": "mochi",
       "dependencies": {
         "@base-ui/react": "1.10.0",
         "@floating-ui/dom": "1.8.1",
