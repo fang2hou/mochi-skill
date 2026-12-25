@@ -3,6 +3,8 @@
 @layer components {
   .ui-button,
   .ui-icon-button {
+    --press-edge: 1px;
+
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -20,41 +22,38 @@
     cursor: pointer;
     user-select: none;
     transition:
-      scale 160ms var(--spring-snappy),
       background-color var(--fade-out),
-      border-color var(--fade-out),
       color var(--fade-out);
   }
 
-  .ui-button::before,
-  .ui-icon-button::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    corner-shape: inherit;
-    background: currentColor;
-    opacity: 0;
-    transition: opacity var(--fade-out);
-    pointer-events: none;
+  .ui-button:hover:not(:disabled, [data-disabled]),
+  .ui-icon-button:hover:not(:disabled, [data-disabled]) {
+    --press-shade: 6%;
   }
 
-  .ui-button:hover:not(:disabled, [data-disabled])::before,
-  .ui-icon-button:hover:not(:disabled, [data-disabled])::before {
-    opacity: 0.06;
-    transition: opacity var(--fade-in);
+  .ui-button:active:not(:disabled, [data-disabled]),
+  .ui-icon-button:active:not(:disabled, [data-disabled]) {
+    --press-shade: 14%;
   }
 
-  .ui-button:active,
-  .ui-icon-button:active {
-    scale: 0.97;
+  .ui-button:is(
+      .ui-button--primary,
+      .ui-button--danger,
+      .ui-button--warning,
+      .ui-button--ai
+    ):active:not(:disabled, [data-disabled]),
+  .ui-icon-button:is(
+      .ui-icon-button--danger,
+      .ui-icon-button--success
+    ):active:not(:disabled, [data-disabled]) {
+    --press-shade: 0%;
+    --press-filter: brightness(0.8);
   }
 
   .ui-button:is(:disabled, [data-disabled]),
   .ui-icon-button:is(:disabled, [data-disabled]) {
     cursor: default;
     opacity: 0.55;
-    scale: 1;
   }
 
   .ui-button:focus-visible,
@@ -102,7 +101,7 @@
 
   .ui-button--ghost {
     background: var(--color-surface);
-    border-color: var(--color-border-strong);
+    --press-line: var(--color-border-strong);
     color: var(--color-text);
   }
 
@@ -123,7 +122,7 @@
 
   .ui-button--danger-soft {
     background: var(--color-surface);
-    border-color: var(--color-danger-line);
+    --press-line: var(--color-danger-line);
     color: var(--color-danger);
   }
 
@@ -139,7 +138,7 @@
 
   .ui-button--warning-soft {
     background: var(--color-surface);
-    border-color: var(--color-warning-line);
+    --press-line: var(--color-warning-line);
     color: var(--color-warning);
   }
 
@@ -191,7 +190,7 @@
 
   .ui-icon-button--ghost {
     background: var(--color-surface);
-    border-color: var(--color-border-strong);
+    --press-line: var(--color-border-strong);
     color: var(--color-text);
   }
 
@@ -218,7 +217,20 @@
   }
 
   .ui-icon-button--ghost:is([aria-pressed="true"], [data-pressed]) {
-    border-color: var(--color-text-3);
+    --press-line: var(--color-text-3);
+  }
+
+  /* The tooltip lies in the layers of its button, so the button rises above its neighbours while the tooltip shows. */
+  .ui-icon-button[data-tooltip] {
+    transition:
+      background-color var(--fade-out),
+      color var(--fade-out),
+      z-index 0s var(--duration-fade-out);
+  }
+
+  .ui-icon-button[data-tooltip]:is(:hover, :focus-visible) {
+    z-index: var(--layer-tooltip);
+    transition-delay: 0s;
   }
 
   .ui-icon-button[data-tooltip]::after {
@@ -269,5 +281,14 @@
 
   .ui-icon-button[data-tooltip]:focus-visible::after {
     transition-delay: 0ms;
+  }
+
+  /* It would lie over the menu or panel its button has opened. */
+  .ui-icon-button[data-tooltip]:is(
+      [aria-expanded="true"],
+      [data-popup-open]
+    )::after {
+    opacity: 0;
+    transition: opacity var(--fade-out);
   }
 }

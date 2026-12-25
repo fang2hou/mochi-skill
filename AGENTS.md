@@ -41,7 +41,7 @@ The registry check enforces the ones it can; the others hold all the same.
 - Every sheet starts with `@layer theme, base, components, utilities;`, so the order holds whichever sheet loads first. Component rules are in `@layer components`. The names are Tailwind v4's, so its utilities override us; a project without Tailwind overrides with plain rules.
 - Classes are prefixed: `ui-button`, `ui-button--primary`, `ui-button__label`. States come from data attributes, Base UI's where it has them.
 - Colours, radii, sizes, durations and layers only through the tokens in `tokens.css`. Never write a colour value. Token names do not change. A value one component needs alone is a local variable in its own sheet.
-- Shared helpers are in `base.css`: `ui-hover-fade`, `ui-label`, `ui-tabular`, `ui-surface`. Use the class; do not copy the rule.
+- Shared helpers are in `base.css`: `ui-hover-fade`, `ui-press`, `ui-label`, `ui-tabular`, `ui-surface`. Use the class; do not copy the rule.
 
 **API**
 
@@ -54,6 +54,8 @@ The registry check enforces the ones it can; the others hold all the same.
 - Corners: `corner-shape: squircle` with the radius times `--squircle-extent`. A button's radius follows its height only: 32–36 px → 10, 28 → 8, smaller → 6. Never pills. A container 4 px around buttons uses the group radius (inner + gap), so the edges stay parallel. An expanding part keeps its radius through the animation.
 - Icons are Lucide, matched by visual size through `Icon`. No icon on a tinted tile.
 - Everything fades or moves: hover, press, menus and popovers from the trigger side, opening and closing; a selection slides. `prefers-reduced-motion` is respected.
+- A popup moves along one axis, away from its trigger, and is never scaled (`ui-pop`), so its width and its text stand still. A press moves the plate by one whole pixel on each side and never the icon or label (`ui-press`): no `scale` on `:active`.
+- Selected text is ink on gold everywhere (`::selection` in `base.css`). A selection we paint ourselves follows `selectionchange` in the frame it changes, never the `select` event.
 - A control inside another one keeps at least `--control-inset` to the edge around it, the same above, below and at the end, and `--control-gap` to its neighbour. The outer one takes `ui-holder` and makes the inset a transparent border, the inner one takes `--inner-radius`; a field gives its buttons their size and `fieldIconSize` their icon. Lines are borders, never a box 1 px high, so they and the insets fall on whole device pixels at every zoom.
 
   | Around it                 | Height | Inset | Control in it | Icon |

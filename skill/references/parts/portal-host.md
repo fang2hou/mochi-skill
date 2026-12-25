@@ -15,7 +15,7 @@ Files: `portal-host.tsx`.
 - `PortalHost`: `container: PortalContainer | null | undefined`, `children: ReactNode`
 - `TriggerHost`: `children: ReactNode`
 
-Also exports: `foreignBody( element: Element | null | undefined, ): HTMLElement | undefined`, `useTriggerRef<Target extends Element>( ref: Ref<Target> | undefined, ): RefCallback<Target>`, `usePortalContainer( explicit?: PortalContainer | null, ): PortalContainer | undefined`.
+Also exports: `foreignBody( element: Element | null | undefined, ): HTMLElement | undefined`, `useTriggerRef<Target extends Element>( ref: Ref<Target> | undefined, ): RefCallback<Target>`, `usePopupFocus<Target extends HTMLElement>( ref: Ref<Target> | undefined, ): readonly [hold: RefCallback<Target>, popup: RefObject<Target | null>]`, `usePortalContainer( explicit?: PortalContainer | null, ): PortalContainer | undefined`.
 
 ## Types
 

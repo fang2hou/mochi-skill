@@ -226,7 +226,7 @@ export function Calendar({
               key={day.day}
               ref={day.day === focusDay ? dayRef : undefined}
               type="button"
-              className="ui-calendar__day ui-hover-fade ui-tabular"
+              className="ui-calendar__day ui-hover-fade ui-press ui-tabular"
               aria-label={formatDate(date.getTime(), language, {
                 year: true,
                 month: "long",

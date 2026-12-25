@@ -119,14 +119,14 @@ export function ComboboxInput({
               {clearable && (
                 <BaseCombobox.Clear
                   keepMounted
-                  className="ui-combobox__button ui-combobox__clear ui-field-box__plate ui-hover-fade"
+                  className="ui-combobox__button ui-combobox__clear ui-field-box__plate ui-hover-fade ui-press"
                   aria-label={text.clear}
                 >
                   <Icon icon={X} size={fieldIconSize[size]} />
                 </BaseCombobox.Clear>
               )}
               <BaseCombobox.Trigger
-                className="ui-combobox__button ui-field-box__plate ui-hover-fade"
+                className="ui-combobox__button ui-field-box__plate ui-hover-fade ui-press"
                 aria-label={text.open}
               >
                 <Icon icon={ChevronDown} size={fieldIconSize[size]} />
@@ -209,7 +209,7 @@ export function ComboboxChip({
     >
       <span className="ui-combobox-chip__text">{children}</span>
       <BaseCombobox.ChipRemove
-        className="ui-combobox-chip__remove ui-hover-fade"
+        className="ui-combobox-chip__remove ui-hover-fade ui-press"
         aria-label={text.remove}
       >
         <Icon icon={X} size={12} />

@@ -9,6 +9,7 @@ import { Icon } from "./icon";
 import {
   type PortalContainer,
   TriggerHost,
+  usePopupFocus,
   usePortalContainer,
   useTriggerRef,
 } from "./portal-host";
@@ -71,12 +72,15 @@ export type DrawerContentProps = Styled<
 };
 
 export function DrawerContent({
+  ref,
   container,
   className,
   backdropClassName,
+  initialFocus,
   children,
   ...rest
 }: DrawerContentProps) {
+  const [hold, popup] = usePopupFocus(ref);
   const side = use(SideContext);
   const sheet = side === "bottom" || side === "top";
   return (
@@ -88,6 +92,8 @@ export function DrawerContent({
         className={`ui-drawer__viewport ui-drawer__viewport--${side}`}
       >
         <BaseDrawer.Popup
+          ref={hold}
+          initialFocus={initialFocus ?? popup}
           className={classes("ui-drawer", `ui-drawer--${side}`, className)}
           {...rest}
         >

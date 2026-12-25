@@ -127,19 +127,41 @@ export function attachTextareaCaret(field: HTMLTextAreaElement): () => void {
   };
 
   let frame = 0;
+  let held = false;
+  let seen = "";
+  // A pointer move changes the selection in the frame it arrives in, and its event only after that frame.
+  const follow = () => {
+    const now = `${field.selectionStart} ${field.selectionEnd} ${field.scrollTop} ${field.scrollLeft}`;
+    if (now !== seen) caret.place(measure());
+    seen = now;
+    frame = held ? requestAnimationFrame(follow) : 0;
+  };
   const update = () => {
+    seen = "";
     cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => caret.place(measure()));
+    frame = requestAnimationFrame(follow);
+  };
+  const press = () => {
+    held = true;
+    update();
+  };
+  const release = () => {
+    held = false;
+    update();
   };
   const events = [
     "focus",
     "blur",
     "input",
     "scroll",
+    "keydown",
     "keyup",
-    "pointerup",
+    "selectionchange",
   ] as const;
   for (const event of events) field.addEventListener(event, update);
+  field.addEventListener("pointerdown", press);
+  document.addEventListener("pointerup", release, true);
+  document.addEventListener("pointercancel", release, true);
   document.addEventListener("selectionchange", update);
   const resize = new ResizeObserver(update);
   resize.observe(field);
@@ -147,6 +169,9 @@ export function attachTextareaCaret(field: HTMLTextAreaElement): () => void {
   return () => {
     cancelAnimationFrame(frame);
     for (const event of events) field.removeEventListener(event, update);
+    field.removeEventListener("pointerdown", press);
+    document.removeEventListener("pointerup", release, true);
+    document.removeEventListener("pointercancel", release, true);
     document.removeEventListener("selectionchange", update);
     resize.disconnect();
     mirror.remove();

@@ -94,7 +94,7 @@ export function ToolbarButton({
 }: ToolbarButtonProps) {
   return (
     <Primitive.Button
-      className={classes("ui-toolbar__button", className)}
+      className={classes("ui-toolbar__button ui-press", className)}
       {...rest}
     >
       {leading}
@@ -110,7 +110,7 @@ export function ToolbarLink({
 }: Part<typeof Primitive.Link>) {
   return (
     <Primitive.Link
-      className={classes("ui-toolbar__button", className)}
+      className={classes("ui-toolbar__button ui-press", className)}
       {...rest}
     />
   );

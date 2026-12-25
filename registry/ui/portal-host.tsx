@@ -5,9 +5,11 @@ import {
   type ReactNode,
   type Ref,
   type RefCallback,
+  type RefObject,
   use,
   useCallback,
   useMemo,
+  useRef,
   useState,
 } from "react";
 
@@ -74,6 +76,24 @@ export function useTriggerRef<Target extends Element>(
     },
     [ref, track],
   );
+}
+
+// The first control of a dialog is often the button that closes it, and a browser that marks the focus after a press
+// would ring that button and show its tooltip. The popup takes the focus itself, and Tab goes on from there.
+export function usePopupFocus<Target extends HTMLElement>(
+  ref: Ref<Target> | undefined,
+): readonly [hold: RefCallback<Target>, popup: RefObject<Target | null>] {
+  const popup = useRef<Target | null>(null);
+  const hold = useCallback(
+    (element: Target | null) => {
+      popup.current = element;
+      if (typeof ref === "function") return ref(element);
+      if (ref) ref.current = element;
+      return undefined;
+    },
+    [ref],
+  );
+  return [hold, popup];
 }
 
 // Undefined leaves the choice to Base UI: the portal of the overlay around it, or the body.

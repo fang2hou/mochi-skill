@@ -24,7 +24,6 @@
     line-height: 18px;
     font-weight: 700;
     pointer-events: none;
-    transform-origin: var(--transform-origin);
     opacity: 0;
     translate: var(--ui-tooltip-shift-x) var(--ui-tooltip-shift-y);
     transition:

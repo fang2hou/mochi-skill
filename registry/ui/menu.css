@@ -21,7 +21,6 @@
     color: var(--color-text);
     overflow-y: auto;
     outline: none;
-    transform-origin: var(--transform-origin);
   }
 
   .ui-menu > *,

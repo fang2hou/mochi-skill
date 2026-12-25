@@ -30,7 +30,6 @@
     background: var(--color-surface);
     box-shadow: var(--shadow-popover);
     color: var(--color-text);
-    transform-origin: var(--transform-origin);
     outline: none;
   }
 

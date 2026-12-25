@@ -36,7 +36,7 @@ export function Toggle<Value extends string>({
     <BaseToggle<Value>
       aria-label={label}
       className={classes(
-        "ui-toggle ui-hover-fade",
+        "ui-toggle ui-hover-fade ui-press",
         `ui-toggle--${tone}`,
         `ui-toggle--${size}`,
         label !== undefined && "ui-toggle--icon",

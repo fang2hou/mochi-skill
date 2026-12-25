@@ -1,5 +1,18 @@
 @layer theme, base, components, utilities;
 
+/* Registered, so that the line and the shade of a pressed plate fade although they are worked out from the text colour. */
+@property --press-line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --press-shade {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
 @layer base {
   *,
   *::before,
@@ -70,6 +83,12 @@
       transition-duration: 0.01ms !important;
     }
   }
+
+  /* Ink on gold wherever text is selected, so that light text on a dark ground stays readable too. */
+  ::selection {
+    background-color: var(--color-accent-line);
+    color: var(--color-text-strong);
+  }
 }
 
 @layer components {
@@ -128,6 +147,57 @@
   }
 
   .ui-hover-fade:active {
+    transition-duration: var(--duration-press);
+  }
+
+  /* A pressed control gives way by one whole pixel on each side, and what stands on it does not move. Its plate is a
+     copy of its own background drawn over it, so the control keeps its own only behind its letters, where the copy
+     covers it; that has to hold against every `background` a tone or a state sets. `--press-line` is a line around
+     the plate, `--press-shade` how much of the text colour lies over it, `--press-filter` darkens a filled one. */
+  .ui-press {
+    isolation: isolate;
+    background-clip: text !important;
+  }
+
+  :where(.ui-press) {
+    --press-give: 0px;
+    --press-line: transparent;
+    --press-shade: 0%;
+    position: relative;
+  }
+
+  .ui-press::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: calc(var(--press-give) - var(--press-edge, 0px));
+    border-radius: inherit;
+    corner-shape: inherit;
+    background: inherit;
+    background-clip: border-box;
+    box-shadow:
+      inset 0 0 0 var(--press-line-width, 1px) var(--press-line),
+      inset 0 0 0 100vmax
+        color-mix(in srgb, currentColor var(--press-shade), transparent);
+    filter: var(--press-filter, none);
+    pointer-events: none;
+    transition:
+      inset 160ms var(--spring-snappy),
+      filter 160ms var(--ease),
+      --press-line var(--fade-out),
+      --press-shade var(--fade-out);
+  }
+
+  .ui-press:active:not(:disabled, [data-disabled]) {
+    --press-give: 1px;
+  }
+
+  .ui-press:hover::before {
+    transition-duration:
+      160ms, 160ms, var(--duration-fade-in), var(--duration-fade-in);
+  }
+
+  .ui-press:active::before {
     transition-duration: var(--duration-press);
   }
 }

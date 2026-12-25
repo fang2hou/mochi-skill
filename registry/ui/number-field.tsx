@@ -71,13 +71,13 @@ export function NumberField({
                   {steppers && (
                     <span className="ui-number-field__steps">
                       <BaseNumberField.Decrement
-                        className="ui-number-field__step ui-field-box__plate ui-hover-fade"
+                        className="ui-number-field__step ui-field-box__plate ui-hover-fade ui-press"
                         aria-label={text.decrease}
                       >
                         <Icon icon={Minus} size={fieldIconSize[size]} />
                       </BaseNumberField.Decrement>
                       <BaseNumberField.Increment
-                        className="ui-number-field__step ui-field-box__plate ui-hover-fade"
+                        className="ui-number-field__step ui-field-box__plate ui-hover-fade ui-press"
                         aria-label={text.increase}
                       >
                         <Icon icon={Plus} size={fieldIconSize[size]} />

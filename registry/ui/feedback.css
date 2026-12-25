@@ -76,16 +76,13 @@
   }
 
   .ui-button.ui-feedback-button[data-feedback="done"] {
-    border-color: var(--color-success);
+    --press-line: var(--color-success);
+    --press-shade: 0%;
     background: var(--color-success);
     color: var(--color-surface);
     animation: ui-success-glow 360ms var(--ease) 340ms both;
     transition-duration: var(--duration-press);
     transition-timing-function: var(--ease);
-  }
-
-  .ui-button.ui-feedback-button[data-feedback="done"]::before {
-    opacity: 0;
   }
 
   @keyframes ui-success-glow {

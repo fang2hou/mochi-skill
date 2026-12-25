@@ -115,6 +115,10 @@
     transform: translate(var(--ui-drawer-away-x), var(--ui-drawer-away-y));
   }
 
+  .ui-drawer[data-closed] {
+    pointer-events: none;
+  }
+
   .ui-drawer[data-ending-style] {
     transition-duration: calc(
       var(--drawer-swipe-strength, 1) * var(--duration-screen)
