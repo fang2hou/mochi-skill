@@ -14,6 +14,9 @@ import "./exchange.css";
 
 export const layerClass = "ui-exchange__layer";
 
+// For a title or another short word inside exchanged content: it is gone before the next one comes in its place.
+export const exchangedWord = "ui-exchange__word";
+
 // What is there sooner needs no skeleton; the old content stays as long.
 const patienceMs = 120;
 // A skeleton that has come stays long enough to be seen as one.
@@ -28,6 +31,8 @@ export interface ExchangeProps extends Omit<ComponentProps<"div">, "children"> {
   // The content is on its way: the old one stays for a moment, then the skeleton comes.
   readonly loading?: boolean;
   readonly skeleton?: ReactNode;
+  // For a word, a figure or a label: the old one is gone before the new one comes, so the two are never read as one.
+  readonly inTurn?: boolean;
   // Off where the box around it takes care of its own height.
   readonly glides?: boolean;
 }
@@ -39,6 +44,7 @@ export function Exchange({
   children,
   loading = false,
   skeleton,
+  inTurn = false,
   glides = true,
   className,
   ...rest
@@ -97,6 +103,7 @@ export function Exchange({
       {...rest}
       ref={root}
       className={classes("ui-exchange", className)}
+      data-in-turn={inTurn || undefined}
       data-exchanging={kept.length > 1 || undefined}
     >
       {kept.map((key) => (
@@ -104,7 +111,14 @@ export function Exchange({
           key={key}
           away={key !== front}
           late={onSkeleton && skeletonIs === "late"}
-          added={painted}
+          comes={
+            !painted
+              ? undefined
+              : key !== skeletonKey && kept.includes(skeletonKey)
+                ? "after-skeleton"
+                : "after-content"
+          }
+          skeleton={key === skeletonKey}
           left={key !== front || (key !== target && key !== skeletonKey)}
           live={key === front && (onSkeleton || (key === target && !loading))}
           onGone={() => setKept((now) => now.filter((each) => each !== key))}
@@ -120,7 +134,8 @@ interface LayerProps {
   readonly away: boolean;
   readonly late: boolean;
   // Counts at the moment the layer comes.
-  readonly added: boolean;
+  readonly comes: "after-content" | "after-skeleton" | undefined;
+  readonly skeleton: boolean;
   // Nobody is to reach it any more, although it may still be seen.
   readonly left: boolean;
   readonly live: boolean;
@@ -131,13 +146,14 @@ interface LayerProps {
 function Layer({
   away,
   late,
-  added,
+  comes,
+  skeleton,
   left,
   live,
   onGone,
   children,
 }: LayerProps) {
-  const [fadesIn] = useState(added);
+  const [added] = useState(comes);
   const layer = useRef<HTMLDivElement>(null);
   const held = useRef<ReactNode>(null);
   const gone = useRef(onGone);
@@ -164,7 +180,8 @@ function Layer({
       className={layerClass}
       data-away={away || undefined}
       data-late={late || undefined}
-      data-added={fadesIn || undefined}
+      data-added={added}
+      data-skeleton={skeleton || undefined}
       aria-hidden={left || undefined}
       inert={left}
     >

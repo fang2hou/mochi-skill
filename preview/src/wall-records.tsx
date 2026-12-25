@@ -15,6 +15,7 @@ import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
 import { SelectMenu } from "../../registry/ui/select-menu";
 import { Slider } from "../../registry/ui/slider";
+import { StableText } from "../../registry/ui/stable-text";
 import { Switch } from "../../registry/ui/switch";
 import {
   Table,
@@ -145,9 +146,13 @@ export function ClaimsPiece() {
                 <span className="pv-claims__person">{person}</span>
               </TableCell>
               <TableCell>
-                <Exchange value={state}>
-                  <Badge tone={toneOf[state]}>{t.status[state]}</Badge>
-                </Exchange>
+                <Badge tone={toneOf[state]}>
+                  <StableText
+                    align="center"
+                    current={t.status[state]}
+                    variants={Object.values(t.status)}
+                  />
+                </Badge>
               </TableCell>
               <TableCell numeric>{t.money(amount)}</TableCell>
             </MovingRow>
@@ -155,7 +160,7 @@ export function ClaimsPiece() {
         </TableBody>
       </Table>
       <div className="pv-claims__foot">
-        <Exchange value={`${chosen.size} ${total}`}>
+        <Exchange value={`${chosen.size} ${total}`} inTurn>
           <Tallies items={[[t.chosen(chosen.size), t.money(total)]]} />
         </Exchange>
         <FeedbackButton
@@ -230,11 +235,11 @@ function Bars({ bars, main }: BarsProps) {
               } as CSSProperties
             }
           >
-            <Exchange value={written} className="ui-tabular">
+            <Exchange value={written} inTurn className="ui-tabular">
               {index === main ? <strong>{written}</strong> : written}
             </Exchange>
             <i data-main={index === main || undefined} />
-            <Exchange value={name}>
+            <Exchange value={name} inTurn>
               {index === main ? <strong>{name}</strong> : name}
             </Exchange>
           </li>

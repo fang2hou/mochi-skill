@@ -83,7 +83,7 @@
     }
 
     /* Content that is exchanged in its place fades over without moving. */
-    *:not(.ui-exchange__layer, .ui-stable-text__item),
+    *:not(.ui-exchange__layer, .ui-exchange__word, .ui-stable-text__item),
     *::before,
     *::after {
       transition-duration: 0.01ms !important;

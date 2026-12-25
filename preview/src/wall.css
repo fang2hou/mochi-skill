@@ -446,8 +446,3 @@
   margin-top: 2px;
   color: light-dark(var(--color-hit), var(--color-accent-fill));
 }
-
-.pv-approval__state {
-  width: 50%;
-  text-align: end;
-}

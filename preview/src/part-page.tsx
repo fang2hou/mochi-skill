@@ -2,7 +2,7 @@ import { Download } from "lucide-react";
 import type { ComponentType } from "react";
 import { installCommand } from "../../tooling/brand";
 import { Button } from "../../registry/ui/button";
-import { Exchange } from "../../registry/ui/exchange";
+import { Exchange, exchangedWord } from "../../registry/ui/exchange";
 import { Icon } from "../../registry/ui/icon";
 import { useLazyCode } from "../../registry/ui/lazy-code";
 import {
@@ -93,8 +93,10 @@ function PartHead({ demo, view }: PartHeadProps) {
   return (
     <header className="pv-top">
       <div className="pv-top__text">
-        <h1 className="pv-top__title">{demo.title[language]}</h1>
-        <code className="pv-top__name">{demo.name}</code>
+        <h1 className={`pv-top__title ${exchangedWord}`}>
+          {demo.title[language]}
+        </h1>
+        <code className={`pv-top__name ${exchangedWord}`}>{demo.name}</code>
       </div>
       <div className="pv-top__tools">
         {demo.item?.files.some((file) => file.endsWith(".tsx")) ? (

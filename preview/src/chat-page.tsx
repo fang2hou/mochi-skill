@@ -30,7 +30,7 @@ import { Checkpoint } from "../../registry/ui/checkpoint";
 import { Composer } from "../../registry/ui/composer";
 import { ContextMeter } from "../../registry/ui/context-meter";
 import { DayLabel } from "../../registry/ui/day-label";
-import { Exchange } from "../../registry/ui/exchange";
+import { Exchange, exchangedWord } from "../../registry/ui/exchange";
 import { Icon } from "../../registry/ui/icon";
 import { Marker } from "../../registry/ui/marker";
 import {
@@ -465,7 +465,9 @@ function Talk({ current, chat, agent, asked, onCreate }: TalkProps) {
   return (
     <div className="pv-talk">
       <header className="pv-talk__head">
-        <h1 className="pv-talk__title">{chat?.title ?? t.create}</h1>
+        <h1 className={`pv-talk__title ${exchangedWord}`}>
+          {chat?.title ?? t.create}
+        </h1>
         <QuestionMenu turns={chat?.turns ?? []} thread={thread} />
         <IconButton
           label={t.create}

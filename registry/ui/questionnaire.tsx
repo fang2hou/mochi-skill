@@ -324,7 +324,7 @@ export function Questionnaire({
     >
       <div className="ui-questionnaire__stage">
         <div ref={content} className="ui-questionnaire__content">
-          <Exchange value={at} glides={false}>
+          <Exchange value={at} inTurn glides={false}>
             <div
               className="ui-questionnaire__page"
               data-forward={forward || undefined}
@@ -403,7 +403,7 @@ export function Questionnaire({
           </Exchange>
         </div>
       </div>
-      <Exchange value={sent} className="ui-questionnaire__end">
+      <Exchange value={sent} inTurn className="ui-questionnaire__end">
         {sent ? (
           <p ref={result} tabIndex={-1} className="ui-questionnaire__sent">
             <DrawnCheck size={16} />

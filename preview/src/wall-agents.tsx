@@ -7,7 +7,6 @@ import { Button, IconButton } from "../../registry/ui/button";
 import { CheckBox, CheckBoxGroup } from "../../registry/ui/check-box";
 import { Choice } from "../../registry/ui/choice";
 import { Composer } from "../../registry/ui/composer";
-import { Exchange } from "../../registry/ui/exchange";
 import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import {
   Field,
@@ -36,6 +35,7 @@ import {
 import { RunSteps } from "../../registry/ui/run-steps";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SourceList, SourceMark } from "../../registry/ui/source";
+import { StableText } from "../../registry/ui/stable-text";
 import { Textarea } from "../../registry/ui/textarea";
 import { formatClock } from "../../registry/ui/time-format";
 import { useLanguage, useTexts } from "./language";
@@ -357,11 +357,13 @@ export function ApprovalPiece() {
     <Piece name="approval" label={t.approval} tone="cream">
       <div className="pv-piece__head">
         <h2>{t.approval}</h2>
-        <Exchange value={state} className="pv-approval__state">
-          <Badge size="row" tone={approvalTones[state]}>
-            {t.approvalState[state]}
-          </Badge>
-        </Exchange>
+        <Badge size="row" tone={approvalTones[state]}>
+          <StableText
+            align="center"
+            current={t.approvalState[state]}
+            variants={Object.values(t.approvalState)}
+          />
+        </Badge>
       </div>
       <Approval
         request={t.ask}
