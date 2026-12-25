@@ -100,11 +100,13 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 - `approval`: The agent asks before it acts, in the flow of the conversation; the answer stays where the buttons were. Not for: a question about the user's own press (`alert-dialog`).
 - `attachment`: A file that goes with a message: its name, size, upload and failure, with a small picture where there is one; several in an `AttachmentList`. Not for: the files of a folder (`list`).
+- `chat-thread`: The scrolling conversation with an agent: a question goes to the top and its answer grows below it, the view follows until the reader scrolls up, earlier messages load above without a jump. Not for: a few turns on a page that scrolls anyway (`Conversation` from `message`), a list of records (`list`).
 - `checkpoint`: A point between two turns of a conversation one can return to. Not for: the days of a list (`day-label`).
 - `code-block`: Code with its file name and a copy button (`CodeBlock`), and a command in one line (`CodeCommand`). Not for: a key or a shortcut (`kbd`), code one can edit.
 - `composer`: The box in which one writes to an agent: grows, takes tools and files, also pasted or dropped, sends with Enter, and its send button becomes stop while the agent works. Not for: a comment or a field in a form (`textarea`).
 - `context-meter`: How much of the room of a conversation is used: a small ring for the row of a `composer`, with the parts on hover or press. Not for: any other share of a limit (`meter`).
 - `file-changes`: The files an agent changed, folder by folder, with the lines added and removed. Not for: the files of a folder (`list`), files that go with a message (`attachment`).
+- `marker`: One line in a conversation that nobody has said: a state, an event, a date, where something new begins. Not for: the steps of an agent (`run-steps`), a failure with a way on (`error-bar`), a line between groups of a page (`separator`).
 - `message`: One turn of a conversation with an agent: the user's in a bubble at the end side, the agent's as plain text over the full width, with files above and actions below; `writing` while the answer is on its way. Not for: a chat between people with many names (`list`), a Markdown renderer or a client for a model; pass what yours makes as children.
 - `model-picker`: Which model answers and how long it thinks, two menus in one control for the row of a `composer`. Not for: a choice in a form (`select-menu`).
 - `plan`: What an agent intends to do and how far it is, visible while the work goes on; also a queue or a list of tasks. Not for: what it did, told in the conversation (`run-steps`).
@@ -113,12 +115,15 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `run-steps`: What an agent does and did, step by step; one line once it is finished. Not for: steps the user goes through, a share that can be measured (`progress-bar`).
 - `source`: Where a statement comes from: the small number in the sentence with its card (`SourceMark`), and the list under the answer (`SourceList`). Not for: an ordinary link in a text (`preview-card`).
 - `sub-agent`: Another agent that was given a part of the work: its task, its own steps and its report. Not for: the agent's own steps (`run-steps`).
+- `suggestion`: Short prompts that one press sends, at the start of a conversation or after an answer. Not for: filters (`toggle-group`), commands (`menu`), a choice the agent waits for (`approval`).
 - `terminal-run`: A command an agent runs, with its output as it comes in (`TerminalRun`); inside a step of `run-steps`, `TerminalOutput`. Not for: a command the user is to copy (`code-block`).
 - `tool-call`: One use of a tool from input to result or error (`ToolCall`); inside a step of `run-steps`, `ToolCallDetail`. Not for: several in a row (`run-steps`), a command (`terminal-run`).
 
 ## Helpers
 
 - `announcement`: One sentence said politely by a screen reader when something changes that has no text of its own on the page. Not for: an error (`error-bar`), news (`toast`); both are announced already.
+- `chat-follow`: Where the view of a `chat-thread` belongs, worked out from its sizes.
+- `chat-scroll`: Moves the view of a `chat-thread`: follows, lets go, keeps the place.
 - `choice`: The label, the description and the card around a check box, radio or switch.
 - `composer-keys`: Whether a key press sends a message: Enter alone, and never while an input method converts.
 - `confirm-glow`: One soft light from the edge of a control of your own, once its check is drawn: call `confirmGlow(control, { after })` in the handler of the press. `--glow-color`, `--glow-spread` and `--glow-duration` set it. Not for: `feedback`, `check-box` and `toast`, which do it already; a value that changed by itself, a first render, an error, decoration.

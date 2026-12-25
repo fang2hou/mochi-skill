@@ -1,4 +1,4 @@
-import { localeOf } from "./locale";
+import { type ByLanguage, localeOf, textIn } from "./locale";
 
 export type ContextLevel = "enough" | "low" | "full";
 
@@ -16,3 +16,17 @@ export const formatAmount = (amount: number, locale: string): string =>
     notation: "compact",
     maximumFractionDigits: 1,
   }).format(amount);
+
+const usedOf: ByLanguage<(used: string, limit: string) => string> = {
+  ja: (used, limit) => `${limit}のうち${used}を使用`,
+  zh: (used, limit) => `已用 ${used}，共 ${limit}`,
+  "zh-Hant": (used, limit) => `已用 ${used}，共 ${limit}`,
+  ko: (used, limit) => `${limit} 중 ${used} 사용`,
+  en: (used, limit) => `${used} of ${limit} used`,
+};
+
+export const usedText = (used: number, limit: number, locale: string): string =>
+  textIn(usedOf, locale)(
+    formatAmount(used, locale),
+    formatAmount(limit, locale),
+  );

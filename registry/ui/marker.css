@@ -1,0 +1,58 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-marker {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-width: 0;
+    min-height: 24px;
+    color: var(--color-text-3);
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  .ui-marker__body {
+    display: flex;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  /* In the middle of the first line, however many follow. */
+  .ui-marker__leading {
+    display: flex;
+    flex: none;
+    align-items: center;
+    height: 1lh;
+  }
+
+  .ui-marker__text {
+    min-width: 0;
+  }
+
+  .ui-marker > .ui-button {
+    margin-inline-start: var(--space-2);
+  }
+
+  .ui-marker--line {
+    justify-content: center;
+    font-size: var(--text-xs);
+    line-height: 18px;
+  }
+
+  .ui-marker--line::before,
+  .ui-marker--line::after {
+    content: "";
+    flex: 1;
+    min-width: var(--space-10);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .ui-marker--line::before {
+    margin-inline-end: var(--space-2);
+  }
+
+  .ui-marker--line::after {
+    margin-inline-start: var(--space-2);
+  }
+}

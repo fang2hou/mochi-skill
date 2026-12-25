@@ -1,0 +1,112 @@
+@layer components {
+  .pv-talk {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* The state of a conversation is shown whole; the title gives way to it. */
+  .pv-talk-list .ui-sidebar__trailing {
+    display: flex;
+    flex: none;
+    margin-inline-start: auto;
+  }
+
+  .pv-talk__head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--group-gap);
+    height: 56px;
+    padding-inline: var(--space-10) var(--space-5);
+  }
+
+  .pv-talk__title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    color: var(--color-text-strong);
+    font-size: var(--text-xl);
+    line-height: 24px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-menu.pv-talk-questions {
+    width: 380px;
+  }
+
+  .pv-talk-questions__at {
+    flex: none;
+    margin-inline-start: auto;
+    padding-inline-start: var(--space-6);
+    color: var(--color-text-3);
+    font-size: var(--text-xs);
+  }
+
+  .pv-talk-questions__text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* The start of a conversation stands in the middle of the view. */
+  .pv-talk .ui-chat-thread__column:has(> .pv-talk-start) {
+    justify-content: center;
+    min-height: 100%;
+  }
+
+  .pv-talk-start {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .pv-talk-start__greeting,
+  .pv-talk-start__note {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  .pv-talk-start__greeting {
+    color: var(--color-text-strong);
+    font-size: var(--text-4xl);
+    line-height: 32px;
+  }
+
+  .pv-talk-start__note {
+    margin-bottom: var(--space-8);
+    color: var(--color-text-2);
+    font-size: var(--text-md);
+    line-height: 22px;
+  }
+
+  .pv-talk-after:empty {
+    display: none;
+  }
+
+  .pv-talk-after {
+    margin-top: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    animation: pv-talk-late var(--duration-screen) var(--ease);
+  }
+
+  .pv-talk-next {
+    animation: pv-talk-late var(--duration-screen) var(--ease);
+  }
+
+  @keyframes pv-talk-late {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pv-talk-after,
+    .pv-talk-next {
+      animation: none;
+    }
+  }
+}

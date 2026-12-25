@@ -6,6 +6,7 @@ import {
   contextLevelOf,
   formatAmount,
   shareOfContext,
+  usedText,
 } from "./context-use";
 import { FactList } from "./facts";
 import { Meter, type MeterTone } from "./meter";
@@ -99,7 +100,7 @@ export function ContextMeter({
         <span className="ui-context-meter__head">
           <span className="ui-context-meter__title">{text.label}</span>
           <span className="ui-context-meter__sum ui-tabular">
-            {formatAmount(used, locale)} / {formatAmount(limit, locale)}
+            {usedText(used, limit, locale)}
           </span>
         </span>
         <Meter

@@ -8,4 +8,4 @@ bunx shadcn@latest add fang2hou/mochi-skill/run-state
 
 Files: `run-state.ts`. Comes with: `locale`.
 
-Also exports: `runStateOf(states: readonly RunStepState[]): RunState`, `underWayText`, `finishedText`.
+Also exports: `runStateOf(states: readonly RunStepState[]): RunState`, `doneOfText`, `underWayText`, `finishedText`.

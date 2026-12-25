@@ -24,6 +24,9 @@
         "fang2hou/mochi-skill/calendar-days",
         "fang2hou/mochi-skill/card",
         "fang2hou/mochi-skill/caret",
+        "fang2hou/mochi-skill/chat-follow",
+        "fang2hou/mochi-skill/chat-scroll",
+        "fang2hou/mochi-skill/chat-thread",
         "fang2hou/mochi-skill/check-box",
         "fang2hou/mochi-skill/checkpoint",
         "fang2hou/mochi-skill/chip",
@@ -67,6 +70,7 @@
         "fang2hou/mochi-skill/light-room",
         "fang2hou/mochi-skill/list",
         "fang2hou/mochi-skill/locale",
+        "fang2hou/mochi-skill/marker",
         "fang2hou/mochi-skill/menu",
         "fang2hou/mochi-skill/message",
         "fang2hou/mochi-skill/meter",
@@ -113,6 +117,7 @@
         "fang2hou/mochi-skill/stat-tile",
         "fang2hou/mochi-skill/steady-corners",
         "fang2hou/mochi-skill/sub-agent",
+        "fang2hou/mochi-skill/suggestion",
         "fang2hou/mochi-skill/surface",
         "fang2hou/mochi-skill/switch",
         "fang2hou/mochi-skill/table",
@@ -471,6 +476,67 @@
       ]
     },
     {
+      "name": "chat-follow",
+      "type": "registry:ui",
+      "title": "chat-follow",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi-skill/theme"],
+      "files": [
+        {
+          "path": "registry/ui/chat-follow.ts",
+          "type": "registry:ui",
+          "target": "@ui/chat-follow.ts"
+        }
+      ]
+    },
+    {
+      "name": "chat-scroll",
+      "type": "registry:ui",
+      "title": "chat-scroll",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/chat-follow",
+        "fang2hou/mochi-skill/glide",
+        "fang2hou/mochi-skill/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/chat-scroll.ts",
+          "type": "registry:ui",
+          "target": "@ui/chat-scroll.ts"
+        }
+      ]
+    },
+    {
+      "name": "chat-thread",
+      "type": "registry:ui",
+      "title": "Chat thread",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/button",
+        "fang2hou/mochi-skill/chat-scroll",
+        "fang2hou/mochi-skill/icon",
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/scroll-area",
+        "fang2hou/mochi-skill/spinner",
+        "fang2hou/mochi-skill/theme",
+        "fang2hou/mochi-skill/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/chat-thread.tsx",
+          "type": "registry:ui",
+          "target": "@ui/chat-thread.tsx"
+        },
+        {
+          "path": "registry/ui/chat-thread.css",
+          "type": "registry:ui",
+          "target": "@ui/chat-thread.css"
+        }
+      ]
+    },
+    {
       "name": "check-box",
       "type": "registry:ui",
       "title": "Checkbox",
@@ -504,7 +570,7 @@
       "registryDependencies": [
         "fang2hou/mochi-skill/button",
         "fang2hou/mochi-skill/facts",
-        "fang2hou/mochi-skill/icon",
+        "fang2hou/mochi-skill/marker",
         "fang2hou/mochi-skill/part",
         "fang2hou/mochi-skill/theme",
         "fang2hou/mochi-skill/ui-text"
@@ -1486,6 +1552,31 @@
       ]
     },
     {
+      "name": "marker",
+      "type": "registry:ui",
+      "title": "Marker",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/icon",
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/shimmer-text",
+        "fang2hou/mochi-skill/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/marker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/marker.tsx"
+        },
+        {
+          "path": "registry/ui/marker.css",
+          "type": "registry:ui",
+          "target": "@ui/marker.css"
+        }
+      ]
+    },
+    {
       "name": "menu",
       "type": "registry:ui",
       "title": "Menu",
@@ -1791,6 +1882,7 @@
         "fang2hou/mochi-skill/part",
         "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/progress-bar",
+        "fang2hou/mochi-skill/run-state",
         "fang2hou/mochi-skill/run-steps",
         "fang2hou/mochi-skill/theme",
         "fang2hou/mochi-skill/ui-text"
@@ -1988,7 +2080,10 @@
       "type": "registry:ui",
       "title": "questionnaire-state",
       "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi-skill/theme"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/locale",
+        "fang2hou/mochi-skill/theme"
+      ],
       "files": [
         {
           "path": "registry/ui/questionnaire-state.ts",
@@ -2580,6 +2675,32 @@
           "path": "registry/ui/sub-agent.css",
           "type": "registry:ui",
           "target": "@ui/sub-agent.css"
+        }
+      ]
+    },
+    {
+      "name": "suggestion",
+      "type": "registry:ui",
+      "title": "Suggestion",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/button",
+        "fang2hou/mochi-skill/icon",
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/theme",
+        "fang2hou/mochi-skill/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/suggestion.tsx",
+          "type": "registry:ui",
+          "target": "@ui/suggestion.tsx"
+        },
+        {
+          "path": "registry/ui/suggestion.css",
+          "type": "registry:ui",
+          "target": "@ui/suggestion.css"
         }
       ]
     },

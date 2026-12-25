@@ -396,6 +396,24 @@ const id = toast.add({
     use: "Code with its file name and a copy button (`CodeBlock`), and a command in one line (`CodeCommand`).",
     not: "a key or a shortcut (`kbd`), code one can edit.",
   },
+  "chat-thread": {
+    use: "The scrolling conversation with an agent: a question goes to the top and its answer grows below it, the view follows until the reader scrolls up, earlier messages load above without a jump.",
+    not: "a few turns on a page that scrolls anyway (`Conversation` from `message`), a list of records (`list`).",
+  },
+  marker: {
+    use: "One line in a conversation that nobody has said: a state, an event, a date, where something new begins.",
+    not: "the steps of an agent (`run-steps`), a failure with a way on (`error-bar`), a line between groups of a page (`separator`).",
+  },
+  suggestion: {
+    use: "Short prompts that one press sends, at the start of a conversation or after an answer.",
+    not: "filters (`toggle-group`), commands (`menu`), a choice the agent waits for (`approval`).",
+  },
+  "chat-scroll": {
+    use: "Moves the view of a `chat-thread`: follows, lets go, keeps the place.",
+  },
+  "chat-follow": {
+    use: "Where the view of a `chat-thread` belongs, worked out from its sizes.",
+  },
   "copy-button": {
     use: "A button that puts a text into the clipboard and draws a check, as an icon or with its word.",
   },

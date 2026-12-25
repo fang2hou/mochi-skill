@@ -8,7 +8,7 @@ Not for: the days of a list (`day-label`).
 bunx shadcn@latest add fang2hou/mochi-skill/checkpoint
 ```
 
-Files: `checkpoint.tsx`, `checkpoint.css`. Comes with: `button`, `facts`, `icon`, `part`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `checkpoint.tsx`, `checkpoint.css`. Comes with: `button`, `facts`, `marker`, `part`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

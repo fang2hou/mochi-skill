@@ -8,7 +8,7 @@ Not for: what it did, told in the conversation (`run-steps`).
 bunx shadcn@latest add fang2hou/mochi-skill/plan
 ```
 
-Files: `plan.tsx`, `plan.css`. Comes with: `collapsible`, `icon`, `part`, `press`, `progress-bar`, `run-steps`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `plan.tsx`, `plan.css`. Comes with: `collapsible`, `icon`, `part`, `press`, `progress-bar`, `run-state`, `run-steps`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

@@ -1,13 +1,21 @@
 import {
   Blocks,
   Gauge,
+  MessagesSquare,
   Monitor,
   Moon,
   Palette,
   SlidersHorizontal,
   Sun,
 } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  lazy,
+  type ReactNode,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { IconButton } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
 import {
@@ -42,6 +50,8 @@ import { setSide, sides, useSide } from "./side";
 import { setSpeed, useSpeed } from "./speed";
 import { frameTexts } from "./texts";
 import { TokensPage } from "./tokens-page";
+
+const ChatPage = lazy(() => import("./chat-page"));
 
 const routeOf = () => decodeURIComponent(location.hash.replace(/^#\/?/, ""));
 
@@ -137,6 +147,9 @@ function Navigation({ route, current }: NavigationProps) {
                 current={route === "tokens"}
               >
                 {t.tokens}
+              </SidebarItem>
+              <SidebarItem href="#/chat" icon={MessagesSquare}>
+                {t.chat}
               </SidebarItem>
             </SidebarGroup>
             {groups.map((group) => (
@@ -283,6 +296,7 @@ function Head({ navigation }: HeadProps) {
 
 export function App() {
   const route = useRoute();
+  const language = useLanguage();
   const [name, view] = route.split("/");
   const current = demos.find((demo) => demo.name === name);
   const partView: PartView = view === "props" ? "props" : "samples";
@@ -290,16 +304,24 @@ export function App() {
     <SidebarProvider>
       <div className="pv-frame">
         <Head navigation={<SidebarTrigger />} />
-        <Navigation route={name ?? ""} current={current} />
-        <main className="pv-sheet">
-          {current !== undefined ? (
-            <PartPage key={current.name} demo={current} view={partView} />
-          ) : name === "tokens" ? (
-            <TokensPage />
-          ) : (
-            <OpeningPage />
-          )}
-        </main>
+        {name === "chat" ? (
+          <Suspense>
+            <ChatPage key={language} />
+          </Suspense>
+        ) : (
+          <>
+            <Navigation route={name ?? ""} current={current} />
+            <main className="pv-sheet">
+              {current !== undefined ? (
+                <PartPage key={current.name} demo={current} view={partView} />
+              ) : name === "tokens" ? (
+                <TokensPage />
+              ) : (
+                <OpeningPage />
+              )}
+            </main>
+          </>
+        )}
       </div>
     </SidebarProvider>
   );

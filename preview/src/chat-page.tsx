@@ -1,0 +1,537 @@
+import {
+  ArrowLeft,
+  CalendarSearch,
+  ListChecks,
+  ListTree,
+  type LucideIcon,
+  MailQuestion,
+  Paperclip,
+  SquarePen,
+  TrainFront,
+} from "lucide-react";
+import {
+  memo,
+  type ReactNode,
+  type RefObject,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { Attachment, AttachmentList } from "../../registry/ui/attachment";
+import { Badge } from "../../registry/ui/badge";
+import { IconButton } from "../../registry/ui/button";
+import {
+  ChatThread,
+  type ChatThreadActions,
+  ChatThreadItem,
+} from "../../registry/ui/chat-thread";
+import { Checkpoint } from "../../registry/ui/checkpoint";
+import { Composer } from "../../registry/ui/composer";
+import { ContextMeter } from "../../registry/ui/context-meter";
+import { DayLabel } from "../../registry/ui/day-label";
+import { Icon } from "../../registry/ui/icon";
+import { Marker } from "../../registry/ui/marker";
+import {
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuTrigger,
+} from "../../registry/ui/menu";
+import { Message, MessageContent } from "../../registry/ui/message";
+import { ModelPicker } from "../../registry/ui/model-picker";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarItem,
+  SidebarNone,
+  SidebarSearch,
+} from "../../registry/ui/sidebar";
+import { Spinner } from "../../registry/ui/spinner";
+import { Suggestion, SuggestionList } from "../../registry/ui/suggestion";
+import { formatDate } from "../../registry/ui/time-format";
+import { ToastProvider, useToast } from "../../registry/ui/toast";
+import { useUiLocale } from "../../registry/ui/ui-text";
+import { type Chat, type ChatAgent, newId, useChatAgent } from "./chat-agent";
+import { ChatAnswer } from "./chat-answer";
+import type { SentFile } from "./chat-script";
+import { type ChatTexts, chatTexts, type SuggestionIcon } from "./chat-texts";
+import { type AgentTurn, isRunning, isWaiting, type Turn } from "./chat-turns";
+import { useTexts } from "./language";
+import "./chat-page.css";
+
+const starterIcons: Readonly<Record<SuggestionIcon, LucideIcon>> = {
+  minutes: ListChecks,
+  trip: TrainFront,
+  mails: MailQuestion,
+  rooms: CalendarSearch,
+};
+
+const groups = ["today", "yesterday", "earlier"] as const;
+
+interface ChatListProps {
+  readonly chats: readonly Chat[];
+  readonly current: string;
+  readonly onOpen: (id: string) => void;
+  readonly onCreate: () => void;
+}
+
+function stateOf(chat: Chat, t: ChatTexts): ReactNode {
+  const last = chat.turns.at(-1);
+  if (isRunning(last)) return <Spinner size={14} label={t.works} />;
+  return isWaiting(last) ? (
+    <Badge tone="warning" size="row">
+      {t.waits}
+    </Badge>
+  ) : undefined;
+}
+
+function ChatList({ chats, current, onOpen, onCreate }: ChatListProps) {
+  const t = useTexts(chatTexts);
+  const [word, setWord] = useState("");
+  const wanted = word.trim().toLowerCase();
+  const found = chats.filter((chat) =>
+    chat.title.toLowerCase().includes(wanted),
+  );
+  return (
+    <Sidebar className="pv-talk-list" label={t.chats}>
+      <SidebarSearch label={t.search} value={word} onValueChange={setWord} />
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarItem
+            icon={SquarePen}
+            current={!chats.some((chat) => chat.id === current)}
+            onClick={onCreate}
+          >
+            {t.create}
+          </SidebarItem>
+        </SidebarGroup>
+        {groups.map((when) => {
+          const own = found.filter((chat) => chat.when === when);
+          return own.length === 0 ? null : (
+            <SidebarGroup key={when} heading={t.groups[when]}>
+              {own.map((chat) => (
+                <SidebarItem
+                  key={chat.id}
+                  current={chat.id === current}
+                  trailing={stateOf(chat, t)}
+                  onClick={() => onOpen(chat.id)}
+                >
+                  {chat.title}
+                </SidebarItem>
+              ))}
+            </SidebarGroup>
+          );
+        })}
+        {found.length === 0 && <SidebarNone>{t.nothing}</SidebarNone>}
+      </SidebarContent>
+      <SidebarFooter>
+        <SidebarItem href="#/" icon={ArrowLeft}>
+          {t.back}
+        </SidebarItem>
+      </SidebarFooter>
+    </Sidebar>
+  );
+}
+
+interface QuestionMenuProps {
+  readonly turns: readonly Turn[];
+  readonly thread: RefObject<ChatThreadActions | null>;
+}
+
+function QuestionMenu({ turns, thread }: QuestionMenuProps) {
+  const t = useTexts(chatTexts);
+  const locale = useUiLocale();
+  const chosen = useRef<string>(undefined);
+  const questions = turns.flatMap((turn, index) => {
+    const before = turns[index - 1];
+    return turn.from === "user"
+      ? [{ ...turn, at: before?.from === "date" ? before.at : undefined }]
+      : [];
+  });
+  if (questions.length < 2) return null;
+  return (
+    // The menu gives the focus back as it closes, and only then can the message take it.
+    <Menu
+      onOpenChangeComplete={(open) => {
+        if (open || chosen.current === undefined) return;
+        thread.current?.toMessage(chosen.current);
+        chosen.current = undefined;
+      }}
+    >
+      <MenuTrigger
+        render={
+          <IconButton label={t.questions} tone="plain" tooltipAlign="end">
+            <Icon icon={ListTree} size={20} />
+          </IconButton>
+        }
+      />
+      <MenuContent align="end" className="pv-talk-questions">
+        {questions.map((turn) => (
+          <MenuItem
+            key={turn.id}
+            onClick={() => {
+              chosen.current = turn.id;
+            }}
+          >
+            <span className="pv-talk-questions__text">
+              {turn.text === "" ? turn.files[0]?.name : turn.text}
+            </span>
+            {turn.at !== undefined && (
+              <span className="pv-talk-questions__at ui-tabular">
+                {formatDate(turn.at, locale)}
+              </span>
+            )}
+          </MenuItem>
+        ))}
+      </MenuContent>
+    </Menu>
+  );
+}
+
+interface Upload extends SentFile {
+  readonly id: string;
+  readonly progress: number;
+}
+
+const uploadMs = 120;
+
+function useUploads() {
+  const [uploads, setUploads] = useState<readonly Upload[]>([]);
+  const isUploading = uploads.some((file) => file.progress < 100);
+  useEffect(() => {
+    if (!isUploading) return undefined;
+    const timer = window.setInterval(
+      () =>
+        setUploads((all) =>
+          all.map((file) => ({
+            ...file,
+            progress: Math.min(100, file.progress + 9),
+          })),
+        ),
+      uploadMs,
+    );
+    return () => window.clearInterval(timer);
+  }, [isUploading]);
+  return {
+    uploads,
+    isUploading,
+    add: (files: readonly File[]) =>
+      setUploads((all) => [
+        ...all,
+        ...files.map(({ name, size }) => ({
+          id: newId(),
+          name,
+          bytes: size,
+          progress: 0,
+        })),
+      ]),
+    remove: (id: string) =>
+      setUploads((all) => all.filter((file) => file.id !== id)),
+    clear: () => setUploads([]),
+  };
+}
+
+const roomLimit = 200_000;
+const perTurn = 480;
+const perDay = 1100;
+const perFile = 9000;
+const forInstructions = 6000;
+
+function Room({ chat }: { readonly chat: Chat | undefined }) {
+  const { room } = useTexts(chatTexts);
+  const turns = chat?.turns ?? [];
+  const files = turns.reduce(
+    (sum, turn) => sum + (turn.from === "user" ? turn.files.length : 0),
+    0,
+  );
+  const parts = [
+    [
+      room.conversation,
+      turns.length * perTurn + (chat?.earlierDays ?? 0) * perDay,
+    ],
+    [room.files, files * perFile],
+    [room.instructions, forInstructions],
+  ] as const;
+  const used = parts.reduce((sum, [, amount]) => sum + amount, 0);
+  return (
+    <ContextMeter
+      used={used}
+      limit={roomLimit}
+      parts={parts.filter(([, amount]) => amount > 0)}
+      note={used / roomLimit > 0.6 ? room.low : undefined}
+    />
+  );
+}
+
+interface WriterProps {
+  readonly chat: Chat | undefined;
+  readonly field: RefObject<HTMLTextAreaElement | null>;
+  readonly onSend: (text: string, files: readonly SentFile[]) => void;
+  readonly onStop: () => void;
+}
+
+function Writer({ chat, field, onSend, onStop }: WriterProps) {
+  const t = useTexts(chatTexts);
+  const [text, setText] = useState("");
+  const [model, setModel] = useState("standard");
+  const picker = useRef<HTMLInputElement>(null);
+  const { uploads, isUploading, add, remove, clear } = useUploads();
+  return (
+    <Composer
+      ref={field}
+      value={text}
+      onValueChange={setText}
+      onSend={(words) => {
+        onSend(
+          words,
+          uploads.map(({ name, bytes }) => ({ name, bytes })),
+        );
+        setText("");
+        clear();
+      }}
+      working={isRunning(chat?.turns.at(-1))}
+      onStop={onStop}
+      sendable={!isUploading && (text.trim() !== "" || uploads.length > 0)}
+      onFiles={add}
+      attachments={
+        <AttachmentList>
+          {uploads.map(({ id, name, bytes, progress }) => (
+            <Attachment
+              key={id}
+              size="compact"
+              name={name}
+              bytes={bytes}
+              progress={progress < 100 ? progress : undefined}
+              onRemove={() => remove(id)}
+            />
+          ))}
+        </AttachmentList>
+      }
+      tools={
+        <>
+          <IconButton
+            label={t.attach}
+            tone="plain"
+            size="small"
+            tooltipSide="top"
+            onClick={() => picker.current?.click()}
+          >
+            <Icon icon={Paperclip} />
+          </IconButton>
+          <input
+            ref={picker}
+            type="file"
+            multiple
+            hidden
+            onChange={(event) => {
+              add([...(event.currentTarget.files ?? [])]);
+              event.currentTarget.value = "";
+              field.current?.focus();
+            }}
+          />
+          <ModelPicker
+            models={t.models.map(([value, label, note]) => ({
+              value,
+              label,
+              note,
+            }))}
+            model={model}
+            onModelChange={setModel}
+          />
+          <Room chat={chat} />
+        </>
+      }
+    />
+  );
+}
+
+function Start({ onSend }: { readonly onSend: (prompt: string) => void }) {
+  const t = useTexts(chatTexts);
+  return (
+    <div className="pv-talk-start">
+      <h2 className="pv-talk-start__greeting">{t.greeting}</h2>
+      <p className="pv-talk-start__note">{t.greetingNote}</p>
+      <SuggestionList layout="grid" onSend={onSend}>
+        {t.starters.map(([icon, prompt]) => (
+          <Suggestion key={prompt} icon={starterIcons[icon]}>
+            {prompt}
+          </Suggestion>
+        ))}
+      </SuggestionList>
+    </div>
+  );
+}
+
+interface TurnItemProps {
+  readonly chat: string;
+  readonly turn: Turn;
+  readonly isLast: boolean;
+  readonly agent: ChatAgent;
+  readonly onRetried: () => void;
+}
+
+const TurnItem = memo(function TurnItem({
+  chat,
+  turn,
+  isLast,
+  agent,
+  onRetried,
+}: TurnItemProps) {
+  const t = useTexts(chatTexts);
+  const toast = useToast();
+  const goBack = () => {
+    const undo = agent.returnTo(chat, turn.id);
+    const id = toast.add({
+      description: t.returned,
+      actionProps: {
+        children: t.undo,
+        onClick: () => {
+          toast.close(id);
+          undo();
+        },
+      },
+    });
+  };
+  return (
+    <ChatThreadItem message={turn.id} startsTurn={turn.from === "user"}>
+      {turn.from === "user" ? (
+        <Message from="user">
+          {turn.files.length > 0 && (
+            <AttachmentList>
+              {turn.files.map((file) => (
+                <Attachment key={file.name} size="compact" {...file} />
+              ))}
+            </AttachmentList>
+          )}
+          {turn.text !== "" && <MessageContent>{turn.text}</MessageContent>}
+        </Message>
+      ) : turn.from === "agent" ? (
+        <ChatAnswer
+          chat={chat}
+          turn={turn}
+          isLast={isLast}
+          agent={agent}
+          onRetried={onRetried}
+        />
+      ) : turn.from === "date" ? (
+        <Marker line>
+          <DayLabel at={turn.at} size="small" />
+        </Marker>
+      ) : (
+        <Checkpoint name={turn.name} onReturn={isLast ? undefined : goBack} />
+      )}
+    </ChatThreadItem>
+  );
+});
+
+const isDone = (turn: Turn | undefined): turn is AgentTurn =>
+  turn?.from === "agent" && turn.phase === "finished" && !isWaiting(turn);
+
+function Chats() {
+  const t = useTexts(chatTexts);
+  const [chats, agent] = useChatAgent();
+  const [current, setCurrent] = useState(() => chats[0]?.id ?? newId());
+  const thread = useRef<ChatThreadActions>(null);
+  const field = useRef<HTMLTextAreaElement>(null);
+  const chat = chats.find((each) => each.id === current);
+  const last = chat?.turns.at(-1);
+  const next = isDone(last) ? last.script.next : undefined;
+
+  // Where there is a keyboard on the screen it would come up and cover the answer.
+  const focusField = useCallback(() => {
+    if (window.matchMedia("(hover: hover)").matches) field.current?.focus();
+  }, []);
+  const send = (text: string, files?: readonly SentFile[]) =>
+    agent.send(current, text, files);
+  const sendSuggestion = (prompt: string) => {
+    send(prompt);
+    focusField();
+  };
+  const create = () => {
+    if (chat !== undefined) setCurrent(newId());
+    requestAnimationFrame(focusField);
+  };
+  return (
+    <>
+      <ChatList
+        chats={chats}
+        current={current}
+        onOpen={setCurrent}
+        onCreate={create}
+      />
+      <main className="pv-sheet pv-talk">
+        <header className="pv-talk__head">
+          <h1 className="pv-talk__title">{chat?.title ?? t.create}</h1>
+          <QuestionMenu
+            key={current}
+            turns={chat?.turns ?? []}
+            thread={thread}
+          />
+          <IconButton
+            label={t.create}
+            tone="plain"
+            tooltipAlign="end"
+            onClick={create}
+          >
+            <Icon icon={SquarePen} size={20} />
+          </IconButton>
+        </header>
+        <ChatThread
+          key={current}
+          actionsRef={thread}
+          writing={isRunning(last)}
+          onLoadEarlier={
+            chat !== undefined && chat.earlierDays > 0
+              ? () => agent.loadEarlier(chat.id)
+              : undefined
+          }
+          loadingEarlier={chat?.loading}
+          foot={
+            <Writer
+              chat={chat}
+              field={field}
+              onSend={send}
+              onStop={() => agent.stop(current)}
+            />
+          }
+        >
+          {chat === undefined ? (
+            <Start onSend={sendSuggestion} />
+          ) : (
+            chat.turns.map((turn) => (
+              <TurnItem
+                key={turn.id}
+                chat={chat.id}
+                turn={turn}
+                isLast={turn === last}
+                agent={agent}
+                onRetried={focusField}
+              />
+            ))
+          )}
+          {next !== undefined && last !== undefined && (
+            <ChatThreadItem key={`${last.id}-next`} message={`${last.id}-next`}>
+              <SuggestionList className="pv-talk-next" onSend={sendSuggestion}>
+                {next.map((prompt) => (
+                  <Suggestion key={prompt}>{prompt}</Suggestion>
+                ))}
+              </SuggestionList>
+            </ChatThreadItem>
+          )}
+        </ChatThread>
+      </main>
+    </>
+  );
+}
+
+// The sidebar and the sheet of the frame, for a conversation in the place of the parts.
+export default function ChatPage() {
+  return (
+    <ToastProvider>
+      <Chats />
+    </ToastProvider>
+  );
+}

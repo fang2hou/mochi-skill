@@ -1,0 +1,7 @@
+.pv-suggestion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 100%;
+  max-width: 640px;
+}

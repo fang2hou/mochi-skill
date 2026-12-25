@@ -1,3 +1,5 @@
+import { type ByLanguage, textIn } from "./locale";
+
 export interface QuestionOption {
   readonly value: string;
   readonly label: string;
@@ -27,6 +29,21 @@ export interface Answer {
 
 // By the id of the question. One that was skipped is missing.
 export type Answers = Readonly<Record<string, Answer>>;
+
+const places: ByLanguage<(at: number, questions: number) => string> = {
+  ja: (at, questions) => `${questions}問中${at}問目`,
+  zh: (at, questions) => `第 ${at} 题，共 ${questions} 题`,
+  "zh-Hant": (at, questions) => `第 ${at} 題，共 ${questions} 題`,
+  ko: (at, questions) => `${questions}개 중 ${at}번째`,
+  en: (at, questions) => `Question ${at} of ${questions}`,
+};
+
+// `at` counts from 1.
+export const placeText = (
+  at: number,
+  questions: number,
+  locale: string,
+): string => textIn(places, locale)(at, questions);
 
 export const otherValue = "other";
 

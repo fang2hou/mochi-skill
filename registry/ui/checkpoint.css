@@ -1,35 +1,12 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-  .ui-checkpoint {
-    display: flex;
-    align-items: center;
-    gap: var(--space-5);
-    width: 100%;
-    min-width: 0;
+  .ui-marker.ui-checkpoint {
     min-height: 28px;
     color: var(--color-text-2);
-    font-size: var(--text-xs);
-    line-height: 18px;
   }
 
-  .ui-checkpoint::before,
-  .ui-checkpoint::after {
-    content: "";
-    flex: 1 1 16px;
-    min-width: 16px;
-    border-top: 1px solid var(--color-border);
-  }
-
-  .ui-checkpoint__name {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    min-width: 0;
-  }
-
-  .ui-checkpoint__name > .ui-icon {
-    flex: none;
+  .ui-checkpoint .ui-marker__leading {
     color: var(--color-text-3);
   }
 }

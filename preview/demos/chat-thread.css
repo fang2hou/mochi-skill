@@ -1,0 +1,17 @@
+.pv-chat-thread-frame {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 680px;
+  height: 520px;
+  overflow: clip;
+  border: 1px solid var(--color-border);
+  border-radius: var(--surface-radius-section);
+  corner-shape: squircle;
+}
+
+.pv-chat-thread-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--group-gap);
+}
