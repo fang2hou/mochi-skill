@@ -1,6 +1,6 @@
 # icon
 
-Every Lucide icon, at one of four sizes with a stroke that fits.
+Every Lucide icon, at one of five sizes with a stroke that fits.
 
 Not for: an icon on a tinted tile; there is none in this design.
 

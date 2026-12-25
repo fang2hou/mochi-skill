@@ -22,7 +22,7 @@ Never edit `tokens.css`. Write a sheet of the project's own, such as `src/theme.
 ```
 
 - The names stay; only values change. The names are in `tokens.css`.
-- A role is a family: `--color-accent` (text and solid fills), `-pressed`, `-tint` (ground), `-line` (outline of what is selected). Change the members together, and check that text on them keeps a contrast of 4.5.
+- A role is a family: `--color-accent` (text and solid fills), `-pressed`, `-tint` and `-fill` (grounds, the second for what is pressed), `-line` (outline). Change the members together, and check that text on them keeps a contrast of 4.5.
 - A button's radius is `--radius-tool` (10), times `--squircle-extent`. Change the plain number, not the product, and keep the group radius 4 larger.
 
 ## One place
@@ -48,14 +48,13 @@ A plain rule needs no `!important`. Do not aim at the inner classes of a part (`
 3. A new tone or size is a new rule and a new member of the type, beside the old ones:
 
    ```tsx
-   export type ButtonTone = "primary" | /* … */ "ai" | "gold";
+   export type ButtonTone = "primary" | /* … */ "ai" | "success-tint";
    ```
 
    ```css
-   .ui-button--gold {
-     background: var(--color-accent-tint);
-     border-color: var(--color-accent-line);
-     color: var(--color-accent);
+   .ui-button--success-tint {
+     background: var(--color-success-tint);
+     color: var(--color-success);
    }
    ```
 

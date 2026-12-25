@@ -37,7 +37,7 @@ The props, the command and a sample of each part are in `references/parts/<name>
 
 - One `primary` button in a view. Everything else is quieter.
 - Colours, radii, shadows, sizes and durations are tokens. A value written by hand is a mistake, or a missing token to name in your answer.
-- Never a dot, slash or bar between things that stand side by side (`10分 · 佐藤`). Use a second colour, a badge, a column or space.
+- Never a dot, slash or bar between things that stand side by side (`10分 · 佐藤`). Use `Facts`, a badge, a column or space.
 - Everything that scrolls is a `ScrollArea`.
 - Nothing jumps: a label that changes keeps its width, and work shows inside the button that started it.
 - Text is written in the language of the product, not of this conversation; `lang` is set on `<html>`.

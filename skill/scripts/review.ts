@@ -203,12 +203,7 @@ function reviewCss(css: string, report: Report): void {
           "the properties by name; all moves the layout too",
         );
       if (property === "content" && /^["']\s*[·・•|/]\s*["']$/.test(value))
-        report(
-          at,
-          "separator",
-          text,
-          "space, a second colour, a column or a chip",
-        );
+        report(at, "separator", text, "space, a second colour or a column");
     }
   }
   for (const match of css.matchAll(/::-webkit-scrollbar[\w-]*/g))
@@ -245,7 +240,7 @@ const utilities: readonly (readonly [string, RegExp, string])[] = [
 const styleColour =
   /\b(?:color|background(?:Color|Image)?|border(?:Top|Right|Bottom|Left)?(?:Color)?|boxShadow|outline(?:Color)?|fill|stroke)\s*:\s*(["'`])([^"'`\n]*)\1/g;
 
-const separatorAdvice = "space, a second colour or weight, a column or a chip";
+const separatorAdvice = "Facts or Tallies, a badge, a column or space";
 
 function reviewCode(code: string, report: Report): void {
   for (const match of code.matchAll(styleColour))

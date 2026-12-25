@@ -6,7 +6,7 @@ export const partNotes: Readonly<Record<string, PartNote>> = {
     not: "work the user waits for (`feedback`), an on and off state (`toggle`).",
   },
   icon: {
-    use: "Every Lucide icon, at one of four sizes with a stroke that fits.",
+    use: "Every Lucide icon, at one of five sizes with a stroke that fits.",
     not: "an icon on a tinted tile; there is none in this design.",
   },
   "ui-text": {
