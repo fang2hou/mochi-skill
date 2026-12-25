@@ -1,0 +1,175 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-button.ui-feedback-button {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .ui-feedback-button__face {
+    display: inline-flex;
+    grid-area: 1 / 1;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    transition:
+      opacity var(--fade-out),
+      scale var(--fade-out);
+  }
+
+  .ui-feedback-button__face[data-face="content"] {
+    pointer-events: none;
+  }
+
+  .ui-feedback-button[data-feedback="done"]
+    .ui-feedback-button__face[data-face="content"],
+  .ui-feedback-button:not([data-feedback="done"])
+    .ui-feedback-button__face[data-face="done"] {
+    opacity: 0;
+    scale: 0.92;
+  }
+
+  .ui-feedback-button[data-feedback="done"]
+    .ui-feedback-button__face[data-face="done"] {
+    transition:
+      opacity var(--fade-in),
+      scale var(--fade-in);
+  }
+
+  .ui-feedback-button__lead {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .ui-feedback-button__lead > * {
+    grid-area: 1 / 1;
+    transition:
+      opacity var(--fade-out),
+      scale var(--fade-out);
+  }
+
+  .ui-feedback-button[data-feedback="working"]
+    .ui-feedback-button__lead
+    > :not(.ui-spinner) {
+    opacity: 0;
+    scale: 0.8;
+  }
+
+  .ui-feedback-button[data-feedback="working"] .ui-feedback-button__label {
+    mask-image: linear-gradient(90deg, #000 30%, #0008 50%, #000 70%);
+    mask-size: 300% 100%;
+    animation: ui-label-shimmer 1600ms var(--ease-in-out) infinite;
+  }
+
+  @keyframes ui-label-shimmer {
+    from {
+      mask-position: 100% 0;
+    }
+
+    to {
+      mask-position: 0 0;
+    }
+  }
+
+  .ui-button.ui-feedback-button:not([data-feedback="idle"]) {
+    cursor: default;
+  }
+
+  .ui-button.ui-feedback-button[data-feedback="done"] {
+    border-color: var(--color-success);
+    background: var(--color-success);
+    color: var(--color-surface);
+    animation: ui-success-glow 360ms var(--ease) 340ms both;
+    transition-duration: var(--duration-press);
+    transition-timing-function: var(--ease);
+  }
+
+  .ui-button.ui-feedback-button[data-feedback="done"]::before {
+    opacity: 0;
+  }
+
+  @keyframes ui-success-glow {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0
+        color-mix(in srgb, var(--color-success) 0%, transparent);
+    }
+
+    50% {
+      box-shadow: 0 0 10px 3px
+        color-mix(in srgb, var(--color-success) 35%, transparent);
+    }
+  }
+
+  .ui-spinner {
+    animation:
+      ui-spinner-turn 900ms linear infinite,
+      ui-spinner-in var(--fade-in);
+  }
+
+  @keyframes ui-spinner-turn {
+    to {
+      rotate: 1turn;
+    }
+  }
+
+  @keyframes ui-spinner-in {
+    from {
+      opacity: 0;
+      scale: 0.8;
+    }
+  }
+
+  .ui-drawn-check path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: ui-draw-check 260ms linear 80ms forwards;
+  }
+
+  @keyframes ui-draw-check {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .ui-thinking {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-1);
+  }
+
+  .ui-thinking__dots {
+    display: inline-flex;
+    align-items: center;
+    align-self: center;
+    gap: 3px;
+    height: 1em;
+  }
+
+  .ui-thinking__dots > span {
+    width: 4px;
+    height: 4px;
+    border-radius: var(--radius-full);
+    background: currentColor;
+    opacity: 0.4;
+    animation: ui-thinking-dot 900ms step-end infinite;
+  }
+
+  .ui-thinking__dots > span:nth-child(2) {
+    animation-delay: 300ms;
+  }
+
+  .ui-thinking__dots > span:nth-child(3) {
+    animation-delay: 600ms;
+  }
+
+  @keyframes ui-thinking-dot {
+    0% {
+      opacity: 1;
+    }
+
+    33.333% {
+      opacity: 0.4;
+    }
+  }
+}

@@ -1,0 +1,11 @@
+.pv-meter-width {
+  display: flex;
+  width: 320px;
+}
+
+.pv-meter-scene {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 360px;
+}

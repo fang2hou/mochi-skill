@@ -1,0 +1,117 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-calendar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    box-sizing: border-box;
+    width: 268px;
+    padding: var(--space-4);
+  }
+
+  .ui-calendar__head,
+  .ui-calendar__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ui-calendar__head > .ui-icon-button,
+  .ui-calendar__foot > .ui-button {
+    border-radius: var(--radius-button-tiny);
+  }
+
+  .ui-calendar__title {
+    font-size: var(--text-md);
+    line-height: 22px;
+  }
+
+  .ui-calendar__weekdays,
+  .ui-calendar__days {
+    display: grid;
+    grid-template-columns: repeat(7, 36px);
+  }
+
+  .ui-calendar__weekdays {
+    height: 24px;
+  }
+
+  /* Six weeks for every month, so nothing below moves from one month to the next. */
+  .ui-calendar__days {
+    grid-template-rows: repeat(6, 32px);
+    row-gap: var(--space-1);
+  }
+
+  .ui-calendar__days[data-direction="back"] {
+    --calendar-shift: -12px;
+    animation: ui-calendar-in var(--duration-screen) var(--ease-out);
+  }
+
+  .ui-calendar__days[data-direction="forward"] {
+    --calendar-shift: 12px;
+    animation: ui-calendar-in var(--duration-screen) var(--ease-out);
+  }
+
+  @keyframes ui-calendar-in {
+    from {
+      opacity: 0;
+      translate: var(--calendar-shift) 0;
+    }
+  }
+
+  .ui-calendar__weekday {
+    display: grid;
+    place-items: center;
+    color: var(--color-text-2);
+    font-size: var(--text-xs);
+    line-height: 18px;
+    font-weight: 700;
+  }
+
+  .ui-calendar__day {
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-button);
+    corner-shape: squircle;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--text-sm);
+    line-height: 20px;
+    cursor: pointer;
+  }
+
+  .ui-calendar__weekday[data-red],
+  .ui-calendar__day[data-red] {
+    color: var(--color-danger);
+  }
+
+  .ui-calendar__day:hover {
+    background: var(--color-row-hover);
+  }
+
+  .ui-calendar__day[aria-current="date"] {
+    background: var(--color-sunken);
+  }
+
+  .ui-calendar__day[aria-pressed="true"] {
+    background: var(--color-accent);
+    color: var(--color-surface);
+    font-weight: 700;
+  }
+
+  .ui-calendar__day:disabled {
+    background: none;
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .ui-calendar__day:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+  }
+}

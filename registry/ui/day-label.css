@@ -1,0 +1,35 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-day-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    white-space: nowrap;
+  }
+
+  .ui-weekday-badge {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--radius-button-tiny);
+    corner-shape: squircle;
+    background: var(--color-tag);
+    color: var(--color-text-2);
+    font-size: var(--text-2xs);
+    line-height: 16px;
+    font-weight: 700;
+  }
+
+  .ui-weekday-badge--small {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Three letters differ in width; one width for all keeps what follows in its column. */
+  .ui-weekday-badge[data-language="en"] {
+    width: 34px;
+  }
+}

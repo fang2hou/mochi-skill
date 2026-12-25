@@ -1,0 +1,25 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-stable-text {
+    display: inline-grid;
+    justify-items: start;
+  }
+
+  .ui-stable-text[data-align="center"] {
+    justify-items: center;
+  }
+
+  .ui-stable-text[data-align="end"] {
+    justify-items: end;
+  }
+
+  .ui-stable-text__item {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+  }
+
+  .ui-stable-text__item:not([data-current]) {
+    visibility: hidden;
+  }
+}

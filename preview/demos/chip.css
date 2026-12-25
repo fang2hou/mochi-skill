@@ -1,0 +1,26 @@
+.pv-chip-sunken {
+  padding: var(--space-4);
+  border-radius: var(--surface-radius-control);
+  corner-shape: squircle;
+  background: var(--color-sunken);
+}
+
+.pv-chip-title {
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  gap: var(--space-5);
+  height: 36px;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-button);
+  corner-shape: squircle;
+  background: none;
+  font-size: var(--text-xl);
+  cursor: pointer;
+  transition: background-color var(--fade-out);
+}
+
+.pv-chip-title:hover {
+  background: var(--color-row-hover);
+}
