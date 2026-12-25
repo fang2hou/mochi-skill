@@ -1,16 +1,15 @@
-import { ArrowRight, Save } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Suspense, useEffect, useRef, useState } from "react";
-import { brand, installCommand } from "../../tooling/brand";
-import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
+import { installCommand } from "../../tooling/brand";
 import { Icon } from "../../registry/ui/icon";
 import { ScrollArea } from "../../registry/ui/scroll-area";
-import { SegmentedControl } from "../../registry/ui/segmented-control";
 import { CodeBlock } from "./code-block";
 import { CopyCommand } from "./copy-command";
 import { DemoBoundary } from "./demo-boundary";
 import { demos, groupNames, groups, type Demo } from "./demos";
 import { useLanguage, useTexts } from "./language";
-import { Mark } from "./mark";
+import { Mark, Wordmark } from "./mark";
+import { OpeningFeatures } from "./opening-features";
 import { OpeningScene } from "./opening-scene";
 import { openingTexts } from "./texts";
 import "./opening-page.css";
@@ -39,76 +38,6 @@ const commands = [installCommand("all"), installCommand("dialog")].join("\n");
 
 const entry = `import "./ui/tokens.css";
 import "./ui/base.css";`;
-
-const wait = (ms: number) =>
-  new Promise<void>((resolve) => {
-    window.setTimeout(resolve, ms);
-  });
-
-function Feel() {
-  const t = useTexts(openingTexts);
-  const [range, setRange] = useState<"day" | "week" | "month">("week");
-  const saving = useFeedback();
-  return (
-    <div className="pv-feel">
-      <figure>
-        <div className="pv-feel__stage">
-          <div className="pv-feel__outer">
-            <div className="pv-feel__inner" />
-          </div>
-        </div>
-        <figcaption>
-          <h3>{t.corners}</h3>
-          <p>{t.cornersNote}</p>
-        </figcaption>
-      </figure>
-      <figure>
-        <div className="pv-feel__stage">
-          <SegmentedControl
-            label={t.range}
-            options={[
-              { value: "day", label: t.day },
-              { value: "week", label: t.week },
-              { value: "month", label: t.month },
-            ]}
-            value={range}
-            onValueChange={setRange}
-          />
-        </div>
-        <figcaption>
-          <h3>{t.motion}</h3>
-          <p>{t.motionNote}</p>
-        </figcaption>
-      </figure>
-      <figure>
-        <div className="pv-feel__stage">
-          <FeedbackButton
-            tone="primary"
-            feedback={saving.state}
-            leading={<Icon icon={Save} size={16} />}
-            onClick={() => void saving.run(() => wait(1000))}
-          >
-            {t.save}
-          </FeedbackButton>
-        </div>
-        <figcaption>
-          <h3>{t.still}</h3>
-          <p>{t.stillNote}</p>
-        </figcaption>
-      </figure>
-      <figure>
-        <div className="pv-feel__stage pv-feel__colours">
-          <i data-colour="ink" />
-          <i data-colour="gold" />
-        </div>
-        <figcaption>
-          <h3>{t.colours}</h3>
-          <p>{t.coloursNote}</p>
-        </figcaption>
-      </figure>
-    </div>
-  );
-}
 
 function Start() {
   const t = useTexts(openingTexts);
@@ -186,18 +115,18 @@ export function OpeningPage() {
     <ScrollArea className="pv-main">
       <div className="pv-opening">
         <header className="pv-hero">
-          <Mark size={88} />
+          <h1 className="pv-hero__name">
+            <Mark />
+            <Wordmark />
+          </h1>
           <div className="pv-hero__text">
-            <h1>{brand.name}</h1>
-            <p>{t.what}</p>
+            <p className="pv-hero__line">{t.line}</p>
+            <p>{t.ground}</p>
           </div>
-          <div className="pv-hero__take">
-            <CopyCommand item="all" />
-            <p>{t.yours}</p>
-          </div>
+          <CopyCommand command={installCommand("all")} />
         </header>
+        <OpeningFeatures />
         <OpeningScene />
-        <Feel />
         <section className="pv-opening__section">
           <h2>{t.start}</h2>
           <Start />

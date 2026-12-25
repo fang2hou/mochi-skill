@@ -1,7 +1,7 @@
-import { mark, markSize } from "../../tooling/brand";
+import { brand, mark, markSize, wordmark } from "../../tooling/brand";
 
 interface MarkProps {
-  readonly size: number;
+  readonly size?: number;
 }
 
 export function Mark({ size }: MarkProps) {
@@ -13,9 +13,32 @@ export function Mark({ size }: MarkProps) {
       viewBox={`0 0 ${markSize} ${markSize}`}
       aria-hidden
     >
-      {mark.map(({ token, path }) => (
-        <path key={token} d={path} style={{ fill: `var(${token})` }} />
+      {mark.map(({ token, path, line }) => (
+        <path
+          key={token}
+          d={path}
+          strokeWidth={line}
+          strokeLinecap="round"
+          style={
+            line === undefined
+              ? { fill: `var(${token})` }
+              : { fill: "none", stroke: `var(${token})` }
+          }
+        />
       ))}
+    </svg>
+  );
+}
+
+export function Wordmark() {
+  return (
+    <svg
+      className="pv-wordmark"
+      viewBox={`0 0 ${wordmark.width} ${wordmark.height}`}
+      role="img"
+      aria-label={brand.name}
+    >
+      <path d={wordmark.path} />
     </svg>
   );
 }

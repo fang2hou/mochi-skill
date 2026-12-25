@@ -8,6 +8,7 @@ import {
   CollapsibleTrigger,
 } from "../../registry/ui/collapsible";
 import { Icon } from "../../registry/ui/icon";
+import { ScrollArea } from "../../registry/ui/scroll-area";
 import type { UiLanguage } from "../../registry/ui/ui-text";
 import { CodeBlock } from "./code-block";
 import { useLanguage, useTexts, type Texts } from "./language";
@@ -122,6 +123,15 @@ export function DemoRow({
         {children}
       </div>
     </div>
+  );
+}
+
+// Keeps the width its content needs and scrolls sideways where the page is narrower.
+export function Wide({ children }: { readonly children: ReactNode }) {
+  return (
+    <ScrollArea horizontal className="pv-wide">
+      <div className="pv-wide__content">{children}</div>
+    </ScrollArea>
   );
 }
 

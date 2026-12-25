@@ -247,3 +247,70 @@
 .pv-motion[data-moved] .pv-motion__track i {
   left: calc(100% - 32px);
 }
+
+@media (width < 900px) {
+  .pv-swatches {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+
+  .pv-type__texts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pv-type {
+    min-width: 760px;
+  }
+
+  .pv-motion__controls {
+    flex-wrap: wrap;
+  }
+
+  .pv-motion__durations {
+    max-width: 100%;
+  }
+
+  /* As wide as its labels: the box around it scrolls. */
+  .pv-motion__controls .ui-segmented {
+    max-width: none;
+    --segment-track: 40px;
+  }
+
+  .pv-motion__controls .ui-button {
+    height: 40px;
+  }
+}
+
+@media (width < 600px) {
+  .pv-type__texts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pv-spaces {
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    grid-auto-rows: 32px;
+  }
+
+  .pv-corners,
+  .pv-shadows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pv-motion__row {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: var(--space-3) var(--space-6);
+  }
+
+  .pv-motion__row svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .pv-motion__track {
+    grid-column: 1 / -1;
+  }
+
+  .pv-motion__controls .ui-button {
+    width: 100%;
+  }
+}

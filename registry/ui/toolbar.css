@@ -3,6 +3,7 @@
 @layer components {
   .ui-toolbar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     min-width: 0;
     border: var(--control-inset) solid transparent;
@@ -26,6 +27,7 @@
   .ui-toolbar[data-orientation="vertical"] > .ui-toolbar__group {
     flex-direction: column;
     align-items: stretch;
+    flex-wrap: nowrap;
   }
 
   .ui-toolbar[data-orientation="vertical"] {

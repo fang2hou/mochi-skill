@@ -18,6 +18,7 @@ import type { UiLanguage } from "../../registry/ui/ui-text";
 import { contrast, grade, luminance, over, parseColour } from "./colour";
 import {
   Code,
+  Wide,
   DemoCompare,
   DemoDo,
   DemoDont,
@@ -238,45 +239,47 @@ function Type({ tokens }: TokensProps) {
   const t = useTexts(tokenTexts);
   return (
     <DemoSection title={t.type} note={t.typeNote}>
-      <Table fixed className="pv-type">
-        <colgroup>
-          <col style={{ width: 136 }} />
-        </colgroup>
-        <TableHeader>
-          <TableRow>
-            <TableHead>{t.size}</TableHead>
-            {uiLanguages.map(([language, name]) => (
-              <TableHead key={language}>
-                <span lang={language}>{name}</span>
-                <span className="pv-type__font">
-                  {firstFont(tokens.get(typeSamples[language].font))}
-                </span>
-              </TableHead>
-            ))}
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {withPrefix(tokens, "--text-").map(([name, value]) => (
-            <TableRow key={name}>
-              <TableHead scope="row">
-                <span className="pv-token">
-                  <Code>{name.replace("--", "")}</Code>
-                  <span className="pv-token__value">{value}</span>
-                </span>
-              </TableHead>
-              {uiLanguages.map(([language]) => (
-                <TableCell
-                  key={language}
-                  lang={language}
-                  style={{ fontSize: `var(${name})` }}
-                >
-                  {typeSamples[language].words}
-                </TableCell>
+      <Wide>
+        <Table fixed className="pv-type">
+          <colgroup>
+            <col style={{ width: 136 }} />
+          </colgroup>
+          <TableHeader>
+            <TableRow>
+              <TableHead>{t.size}</TableHead>
+              {uiLanguages.map(([language, name]) => (
+                <TableHead key={language}>
+                  <span lang={language}>{name}</span>
+                  <span className="pv-type__font">
+                    {firstFont(tokens.get(typeSamples[language].font))}
+                  </span>
+                </TableHead>
               ))}
             </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+          </TableHeader>
+          <TableBody>
+            {withPrefix(tokens, "--text-").map(([name, value]) => (
+              <TableRow key={name}>
+                <TableHead scope="row">
+                  <span className="pv-token">
+                    <Code>{name.replace("--", "")}</Code>
+                    <span className="pv-token__value">{value}</span>
+                  </span>
+                </TableHead>
+                {uiLanguages.map(([language]) => (
+                  <TableCell
+                    key={language}
+                    lang={language}
+                    style={{ fontSize: `var(${name})` }}
+                  >
+                    {typeSamples[language].words}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </Wide>
       <div className="pv-type__texts">
         {uiLanguages.map(([language]) => (
           <p key={language} lang={language}>
@@ -398,37 +401,39 @@ function NestedSizes() {
       props={["control-inset", "control-gap"]}
       note={t.nestedNote}
     >
-      <Table fixed>
-        <colgroup>
-          <col style={{ width: "40%" }} />
-        </colgroup>
-        <TableHeader>
-          <TableRow>
-            <TableHead>{t.around}</TableHead>
-            <TableHead numeric>{t.height}</TableHead>
-            <TableHead numeric>{t.inset}</TableHead>
-            <TableHead numeric>{t.inner}</TableHead>
-            <TableHead numeric>{t.icon}</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {nestedSizes.map(([around, size, ...measures]) => (
-            <TableRow key={`${around} ${size}`}>
-              <TableHead scope="row">
-                <span className="pv-token">
-                  {t[around]}
-                  {size === undefined ? null : <Code>{size}</Code>}
-                </span>
-              </TableHead>
-              {[0, 1, 2, 3].map((column) => (
-                <TableCell key={column} numeric>
-                  {measures[column]}
-                </TableCell>
-              ))}
+      <Wide>
+        <Table fixed>
+          <colgroup>
+            <col style={{ width: "40%" }} />
+          </colgroup>
+          <TableHeader>
+            <TableRow>
+              <TableHead>{t.around}</TableHead>
+              <TableHead numeric>{t.height}</TableHead>
+              <TableHead numeric>{t.inset}</TableHead>
+              <TableHead numeric>{t.inner}</TableHead>
+              <TableHead numeric>{t.icon}</TableHead>
             </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+          </TableHeader>
+          <TableBody>
+            {nestedSizes.map(([around, size, ...measures]) => (
+              <TableRow key={`${around} ${size}`}>
+                <TableHead scope="row">
+                  <span className="pv-token">
+                    {t[around]}
+                    {size === undefined ? null : <Code>{size}</Code>}
+                  </span>
+                </TableHead>
+                {[0, 1, 2, 3].map((column) => (
+                  <TableCell key={column} numeric>
+                    {measures[column]}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </Wide>
     </DemoSection>
   );
 }
@@ -476,16 +481,18 @@ function Motion({ tokens }: TokensProps) {
   return (
     <DemoSection title={t.motion} note={t.motionNote}>
       <div className="pv-motion__controls">
-        <SegmentedControl
-          label={t.duration}
-          options={withPrefix(tokens, "--duration-").map(([name, value]) => ({
-            value: name,
-            label: name.replace("--duration-", ""),
-            count: Number.parseInt(value, 10),
-          }))}
-          value={duration}
-          onValueChange={setDuration}
-        />
+        <ScrollArea horizontal className="pv-wide pv-motion__durations">
+          <SegmentedControl
+            label={t.duration}
+            options={withPrefix(tokens, "--duration-").map(([name, value]) => ({
+              value: name,
+              label: name.replace("--duration-", ""),
+              count: Number.parseInt(value, 10),
+            }))}
+            value={duration}
+            onValueChange={setDuration}
+          />
+        </ScrollArea>
         <Button
           tone="primary"
           leading={<Icon icon={Play} size={16} />}

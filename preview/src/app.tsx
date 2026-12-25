@@ -1,4 +1,10 @@
-import { Blocks, Gauge, Palette, type LucideIcon } from "lucide-react";
+import {
+  Blocks,
+  Gauge,
+  Palette,
+  SlidersHorizontal,
+  type LucideIcon,
+} from "lucide-react";
 import {
   useEffect,
   useLayoutEffect,
@@ -6,8 +12,13 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { brand } from "../../tooling/brand";
+import { IconButton } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "../../registry/ui/popover";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SearchField } from "../../registry/ui/search-field";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
@@ -19,7 +30,7 @@ import {
   useLanguage,
   useTexts,
 } from "./language";
-import { Mark } from "./mark";
+import { Mark, Wordmark } from "./mark";
 import { OpeningPage } from "./opening-page";
 import { PartPage, type PartView } from "./part-page";
 import { setSpeed, useSpeed } from "./speed";
@@ -181,26 +192,88 @@ function Navigation({ route, current }: NavigationProps) {
   );
 }
 
-function Head() {
+const speeds = [
+  { value: "1", label: "1x" },
+  { value: "0.25", label: "0.25x" },
+] as const;
+
+const languageOptions = languages.map((each) => ({
+  value: each,
+  label: languageNames[each],
+}));
+
+function Settings() {
+  const t = useTexts(frameTexts);
+  const language = useLanguage();
+  const speed = useSpeed();
+  return (
+    <Popover>
+      <PopoverTrigger
+        render={
+          <IconButton
+            className="pv-head__settings"
+            label={t.settings}
+            tone="plain"
+          >
+            <Icon icon={SlidersHorizontal} size={20} />
+          </IconButton>
+        }
+      />
+      <PopoverContent padded align="end" className="pv-settings">
+        <div className="pv-settings__row">
+          <span className="ui-label">{t.language}</span>
+          <SegmentedControl
+            label={t.language}
+            size="large"
+            fill
+            options={languageOptions}
+            value={language}
+            onValueChange={setLanguage}
+          />
+        </div>
+        <div className="pv-settings__row">
+          <span className="ui-label">{t.speed}</span>
+          <SegmentedControl
+            label={t.speed}
+            size="large"
+            fill
+            options={speeds}
+            value={speed}
+            onValueChange={setSpeed}
+          />
+        </div>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
+interface HeadProps {
+  // The button that opens the navigation where the page is too narrow for it.
+  readonly navigation?: ReactNode;
+}
+
+function Head({ navigation }: HeadProps) {
   const t = useTexts(frameTexts);
   const language = useLanguage();
   const speed = useSpeed();
   return (
     <header className="pv-head">
-      <a className="pv-brand" href="#/">
-        <Mark size={28} />
-        <span>{brand.name}</span>
-      </a>
+      <div className="pv-head__start">
+        {navigation === undefined ? null : (
+          <div className="pv-head__navigation">{navigation}</div>
+        )}
+        <a className="pv-brand" href="#/">
+          <Mark size={28} />
+          <Wordmark />
+        </a>
+      </div>
       <div className="pv-head__tools">
         <div className="pv-head__speed" title={t.speed}>
           <Icon icon={Gauge} size={16} />
           <SegmentedControl
             label={t.speed}
             size="compact"
-            options={[
-              { value: "1", label: "1x" },
-              { value: "0.25", label: "0.25x" },
-            ]}
+            options={speeds}
             value={speed}
             onValueChange={setSpeed}
           />
@@ -208,14 +281,12 @@ function Head() {
         <SegmentedControl
           label={t.language}
           size="compact"
-          options={languages.map((each) => ({
-            value: each,
-            label: languageNames[each],
-          }))}
+          options={languageOptions}
           value={language}
           onValueChange={setLanguage}
         />
       </div>
+      <Settings />
     </header>
   );
 }

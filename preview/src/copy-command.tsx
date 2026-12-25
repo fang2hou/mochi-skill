@@ -1,5 +1,4 @@
 import { Copy } from "lucide-react";
-import { installCommand } from "../../tooling/brand";
 import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import { Icon } from "../../registry/ui/icon";
 import { useTexts } from "./language";
@@ -28,11 +27,10 @@ export function CopyButton({ text }: CopyButtonProps) {
 }
 
 interface CopyCommandProps {
-  readonly item: string;
+  readonly command: string;
 }
 
-export function CopyCommand({ item }: CopyCommandProps) {
-  const command = installCommand(item);
+export function CopyCommand({ command }: CopyCommandProps) {
   return (
     <div className="pv-command">
       <code className="pv-command__text">{command}</code>
