@@ -1,4 +1,4 @@
-import type { UiLanguage } from "./ui-text";
+import { hasOwnWords, languageOf, localeOf } from "./locale";
 
 export interface Month {
   readonly year: number;
@@ -13,27 +13,70 @@ export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
 const isoPattern = /^(\d{4})-(\d{2})-(\d{2})$/;
 
-const weekStarts: Readonly<Record<UiLanguage, Weekday>> = {
-  ja: 0,
-  zh: 1,
-  ko: 0,
-  en: 0,
-};
-
-// The days a printed calendar of the language sets in red.
-const redWeekdays: Readonly<Record<UiLanguage, readonly number[]>> = {
-  ja: [0],
-  zh: [0, 6],
-  ko: [0],
-  en: [],
-};
-
-export function weekStartOf(language: UiLanguage): Weekday {
-  return weekStarts[language];
+interface WeekInfo {
+  // 1 is Monday and 7 is Sunday, as `Intl` counts them.
+  readonly firstDay: number;
+  readonly weekend: readonly number[];
 }
 
-export function isRedWeekday(weekday: number, language: UiLanguage): boolean {
-  return redWeekdays[language].includes(weekday);
+interface LocaleWithWeek extends Pick<Intl.Locale, "maximize"> {
+  readonly getWeekInfo?: () => WeekInfo;
+  readonly weekInfo?: WeekInfo;
+}
+
+const sundayStarts =
+  "AG AS BD BR BS BT BW BZ CA CO DM DO ET GT GU HK HN ID IL IN IS JM JP KE KH KR LA MH MM MO MT MX MZ NI NP PA PE PH PK PR PT PY SA SG SV TH TT TW UM US VE VI WS YE ZA ZW";
+const saturdayStarts = "AF BH DJ DZ EG IQ IR JO KW LY OM QA SD SY";
+const fridayWeekends = "BH DZ EG IL IQ JO KW LY OM QA SA SD SY YE";
+
+const lists = (regions: string, region: string) =>
+  regions.split(" ").includes(region);
+
+function firstDayIn(region: string): number {
+  if (region === "MV") return 5;
+  if (lists(saturdayStarts, region)) return 6;
+  return lists(sundayStarts, region) ? 7 : 1;
+}
+
+function weekendIn(region: string): readonly number[] {
+  if (region === "AF") return [4, 5];
+  if (region === "IR") return [5];
+  if (region === "IN" || region === "UG") return [7];
+  return lists(fridayWeekends, region) ? [5, 6] : [6, 7];
+}
+
+const weeks = new Map<string, WeekInfo>();
+
+// The weeks of the CLDR data, for a browser whose `Intl` does not tell them.
+export function weekOfRegion(region: string): WeekInfo {
+  return { firstDay: firstDayIn(region), weekend: weekendIn(region) };
+}
+
+function weekOf(tag: string): WeekInfo {
+  const known = weeks.get(tag);
+  if (known !== undefined) return known;
+  const locale: LocaleWithWeek = new Intl.Locale(localeOf(tag));
+  const region = locale.maximize().region ?? "";
+  // Browsers disagree on mainland China; its printed calendars start on Monday.
+  const week =
+    (region === "CN"
+      ? undefined
+      : (locale.getWeekInfo?.() ?? locale.weekInfo)) ?? weekOfRegion(region);
+  weeks.set(tag, week);
+  return week;
+}
+
+export function weekStartOf(locale: string): Weekday {
+  return (weekOf(locale).firstDay % 7) as Weekday;
+}
+
+// The days a printed calendar of the locale sets in red: the days off, but Sunday alone in
+// Japanese and Korean and none in English.
+export function isRedWeekday(weekday: number, locale: string): boolean {
+  const language = languageOf(locale);
+  if (language === "ja" || language === "ko") return weekday === 0;
+  if (language === "en" && hasOwnWords(locale)) return false;
+  return weekOf(locale).weekend.includes(weekday === 0 ? 7 : weekday);
 }
 
 export function isoDate(year: number, month: number, day: number): string {
@@ -100,14 +143,15 @@ export function movedDay(
   key: string,
   from: Day,
   weekStart: Weekday,
+  rightToLeft = false,
 ): Day | undefined {
   const inWeek =
     (new Date(from.year, from.month, from.day).getDay() - weekStart + 7) % 7;
   switch (key) {
     case "ArrowLeft":
-      return plusDays(from, -1);
+      return plusDays(from, rightToLeft ? 1 : -1);
     case "ArrowRight":
-      return plusDays(from, 1);
+      return plusDays(from, rightToLeft ? -1 : 1);
     case "ArrowUp":
       return plusDays(from, -7);
     case "ArrowDown":

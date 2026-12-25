@@ -1,9 +1,12 @@
 import { expect, test } from "bun:test";
 import {
   blanksBefore,
+  isRedWeekday,
   monthsBetween,
   movedDay,
   parseIso,
+  weekOfRegion,
+  weekStartOf,
 } from "./calendar-days";
 
 const day = (year: number, month: number, date: number) => ({
@@ -31,6 +34,33 @@ test("finds the ends of the week by its first day", () => {
   expect(movedDay("Home", sunday, 0)).toEqual(sunday);
   expect(movedDay("Home", sunday, 1)).toEqual(day(2026, 11, 21));
   expect(movedDay("End", sunday, 0)).toEqual(day(2027, 0, 2));
+});
+
+test("mirrors the arrow keys from right to left", () => {
+  expect(movedDay("ArrowLeft", day(2026, 11, 31), 6, true)).toEqual(
+    day(2027, 0, 1),
+  );
+});
+
+test("starts the week as the region does", () => {
+  const starts = ["ja", "zh", "ko", "en", "en-GB", "de", "pt-BR", "ar-EG"];
+  expect(starts.map(weekStartOf)).toEqual([0, 1, 0, 0, 1, 1, 0, 6]);
+  expect(weekOfRegion("GB").firstDay).toBe(1);
+  expect(weekOfRegion("BR").firstDay).toBe(7);
+  expect(weekOfRegion("EG")).toEqual({ firstDay: 6, weekend: [5, 6] });
+});
+
+test("sets the days off in red", () => {
+  const red = (locale: string) =>
+    [0, 1, 2, 3, 4, 5, 6].filter((weekday) => isRedWeekday(weekday, locale));
+  expect(["ja", "zh", "ko", "en-GB", "fr", "ar-EG"].map(red)).toEqual([
+    [0],
+    [0, 6],
+    [0],
+    [],
+    [0, 6],
+    [5, 6],
+  ]);
 });
 
 test("reads only complete dates", () => {

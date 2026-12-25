@@ -6,12 +6,13 @@ A start and an end within a day.
 bunx shadcn@latest add fang2hou/mochi-skill/time-range-picker
 ```
 
-Files: `time-range-picker.tsx`, `time-range-picker.css`. Comes with: `part`, `scroll-area`, `time-format`, `time-slots`, `ui-text`.
+Files: `time-range-picker.tsx`, `time-range-picker.css`. Comes with: `locale`, `part`, `scroll-area`, `time-format`, `time-slots`, `ui-text`.
 
 ## Components
 
-- `TimeRangePicker`: `range: TimeRange`, `unset?: boolean`, `onChange: (range: TimeRange) => void`, `startLabel?: string`, `endLabel?: string`; plus the props of `<div>`
+- `TimeRangePicker`: `range: TimeRange`, `unset?: boolean`, `onChange: (range: TimeRange) => void`, `startLabel?: string`, `endLabel?: string`, `locale?: string`; plus the props of `<div>`
   - `unset`: The range only says where the columns open; nothing is selected yet.
+  - `locale`: For a part in another language than the page; without it the language of the page holds.
 
 ## Types
 

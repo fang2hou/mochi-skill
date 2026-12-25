@@ -8,6 +8,10 @@
     white-space: nowrap;
   }
 
+  .ui-day-label__date {
+    unicode-bidi: plaintext;
+  }
+
   .ui-weekday-badge {
     display: inline-grid;
     place-items: center;
@@ -28,8 +32,12 @@
     height: 18px;
   }
 
-  /* Three letters differ in width; one width for all keeps what follows in its column. */
-  .ui-weekday-badge[data-language="en"] {
+  /* Letters differ in width; one width for all days keeps what follows in its column. */
+  .ui-weekday-badge:not([data-letters="1"]) {
     width: 34px;
+  }
+
+  .ui-weekday-badge[data-letters="2"] {
+    width: 26px;
   }
 }

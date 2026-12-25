@@ -1,6 +1,6 @@
 # ui-text
 
-The language of the texts the parts bring (Japanese, Chinese, Korean, English): `UiTextProvider`, or `<html lang>` alone.
+The language of the texts the parts bring (Japanese, Chinese, Korean, English; any other reads English) and the locale of the dates: `UiTextProvider`, or `<html lang>` alone.
 
 Not for: the texts of the app itself.
 
@@ -8,17 +8,14 @@ Not for: the texts of the app itself.
 bunx shadcn@latest add fang2hou/mochi-skill/ui-text
 ```
 
-Files: `ui-text.tsx`.
+Files: `ui-text.tsx`. Comes with: `locale`.
 
 ## Components
 
-- `UiTextProvider`: `language: UiLanguage`, `children: ReactNode`
+- `UiTextProvider`: `language: string`, `children: ReactNode`
+  - `language`: Any language tag, such as "ja", "en-GB" or "zh-TW".
 
-Also exports: `languageOf(tag: string): UiLanguage`, `useUiLanguage(): UiLanguage`, `mergeUiText<Key extends string>( text: UiText<Key>, replaced: UiTextReplaced<NoInfer<Key>>, ): UiText<Key>`, `useUiText<Key extends string>( texts: UiTexts<Key>, replaced?: UiTextReplaced<NoInfer<Key>>, ): UiText<Key>`.
-
-## Types
-
-- `UiLanguage`: `"ja" | "zh" | "ko" | "en"`
+Also exports: `useUiLocale(given?: string): string`, `useUiLanguage(): UiLanguage`, `mergeUiText<Key extends string>( text: UiText<Key>, replaced: UiTextReplaced<NoInfer<Key>>, ): UiText<Key>`, `useUiText<Key extends string>( texts: UiTexts<Key>, replaced?: UiTextReplaced<NoInfer<Key>>, locale?: string, ): UiText<Key>`.
 
 ## Sample
 

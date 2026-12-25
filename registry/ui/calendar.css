@@ -25,6 +25,12 @@
   .ui-calendar__title {
     font-size: var(--text-md);
     line-height: 22px;
+    white-space: nowrap;
+    unicode-bidi: plaintext;
+  }
+
+  .ui-calendar__head > .ui-icon-button:dir(rtl) .ui-icon {
+    scale: -1 1;
   }
 
   .ui-calendar__weekdays,
@@ -52,6 +58,14 @@
   .ui-calendar__days[data-direction="forward"] {
     --calendar-shift: 12px;
     animation: ui-calendar-in var(--duration-screen) var(--ease-out);
+  }
+
+  .ui-calendar__days[data-direction="back"]:dir(rtl) {
+    --calendar-shift: 12px;
+  }
+
+  .ui-calendar__days[data-direction="forward"]:dir(rtl) {
+    --calendar-shift: -12px;
   }
 
   @keyframes ui-calendar-in {

@@ -23,6 +23,7 @@ type Styled<Props> = Readonly<Omit<Props, "className">> & {
 const texts: UiTexts<"close"> = {
   ja: { close: "閉じる" },
   zh: { close: "关闭" },
+  "zh-Hant": { close: "關閉" },
   ko: { close: "닫기" },
   en: { close: "Close" },
 };

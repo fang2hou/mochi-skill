@@ -23,6 +23,15 @@
     width: 148px;
   }
 
+  /* The units of other languages, such as "1 Std. 30 Min.", need more room. */
+  .ui-time-range[data-long-units] {
+    width: 264px;
+  }
+
+  .ui-time-range[data-long-units] > .ui-time-column--end {
+    width: 180px;
+  }
+
   .ui-time-column__name {
     display: flex;
     flex: none;
@@ -90,6 +99,7 @@
   }
 
   .ui-time-column__detail {
+    unicode-bidi: plaintext;
     color: var(--color-text-3);
     font-size: var(--text-xs);
     line-height: 18px;

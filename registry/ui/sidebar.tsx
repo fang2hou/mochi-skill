@@ -37,6 +37,7 @@ import "./sidebar.css";
 const texts: UiTexts<"navigation" | "open"> = {
   ja: { navigation: "ナビゲーション", open: "ナビゲーションを開く" },
   zh: { navigation: "导航", open: "打开导航" },
+  "zh-Hant": { navigation: "導覽", open: "開啟導覽選單" },
   ko: { navigation: "탐색", open: "탐색 메뉴 열기" },
   en: { navigation: "Navigation", open: "Open navigation" },
 };
