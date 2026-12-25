@@ -3,6 +3,17 @@
   color-scheme: light dark;
 }
 
+/* The old picture of the page fades over the living one, which is pressed and scrolled all the while. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(root),
+::view-transition-old(root) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+
 #root {
   height: 100%;
 }
