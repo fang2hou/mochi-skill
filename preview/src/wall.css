@@ -191,16 +191,12 @@
   text-align: end;
 }
 
-.pv-event__day,
-.pv-event__people {
+.pv-event__day {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-5);
   color: var(--color-text);
-}
-
-.pv-event__day {
-  justify-content: space-between;
 }
 
 .pv-piece .pv-event__title {
@@ -209,7 +205,20 @@
 }
 
 .pv-event__people {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  color: var(--color-text);
   font-size: var(--text-sm);
+}
+
+.pv-event__you {
+  transition: opacity var(--fade-in);
+}
+
+/* Its room stays, so nothing moves with the answer. */
+.pv-event__you[aria-hidden="true"] {
+  opacity: 0;
 }
 
 .pv-wall-people {
@@ -224,7 +233,7 @@
 
 .pv-wall-people li {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-5);
   min-height: 32px;

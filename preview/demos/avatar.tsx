@@ -23,8 +23,9 @@ const texts = defineTexts({
   ja: {
     sizes: "サイズ",
     sizesNote: "角の丸みは高さに合わせて変わり、同じ高さのボタンとそろいます。",
+    names: "名前ごとの表示",
     tonesImage: "色調と画像",
-    tonesNote: "画像を読み込めないときは、名前の頭文字が残ります。",
+    tonesNote: "画像を読み込めないときは、名前が残ります。",
     failed: "読み込めない画像",
     scene: "会議の参加者",
     sceneNote: "並べるときは少し間を空け、重ねません。",
@@ -40,8 +41,9 @@ const texts = defineTexts({
   zh: {
     sizes: "尺寸",
     sizesNote: "圆角随高度变化，与同高的按钮一致。",
+    names: "不同的姓名",
     tonesImage: "色调与图片",
-    tonesNote: "图片加载失败时，留下姓名的首字。",
+    tonesNote: "图片加载失败时，会显示姓名。",
     failed: "加载失败",
     scene: "会议参会人",
     sceneNote: "并排时留一点间隙，互不重叠。",
@@ -58,8 +60,9 @@ const texts = defineTexts({
     sizes: "Sizes",
     sizesNote:
       "The corner follows the height, as on a button of the same size.",
+    names: "Names",
     tonesImage: "Tone and image",
-    tonesNote: "If the image does not load, the initial remains.",
+    tonesNote: "If the image does not load, the initials remain.",
     failed: "Image that fails",
     scene: "Guests of a meeting",
     sceneNote: "Side by side they keep a small gap and never overlap.",
@@ -81,6 +84,13 @@ const sizes: readonly (readonly [AvatarSize, string])[] = [
   ["compact", "28"],
   ["tiny", "24"],
 ];
+const names = [
+  "佐々木 健",
+  "林 晓雯",
+  "김 민수",
+  "Emma Clark",
+  "アレクサンドラ",
+] as const;
 const tones: readonly AvatarTone[] = [
   "neutral",
   "accent",
@@ -105,6 +115,11 @@ export default function AvatarDemo() {
             <Avatar size={size} name={t.takahashi} src={portrait} />
           </DemoRow>
         ))}
+        <DemoRow label={t.names}>
+          {names.map((name) => (
+            <Avatar key={name} name={name} />
+          ))}
+        </DemoRow>
       </DemoSection>
       <DemoSection title={t.tonesImage} note={t.tonesNote}>
         <DemoRow name="tone">

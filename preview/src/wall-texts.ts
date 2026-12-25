@@ -224,7 +224,7 @@ export const wallTexts = defineTexts({
     yes: "参加",
     maybe: "待定",
     no: "不参加",
-    you: "你",
+    you: "自己",
 
     files: "最近的文档",
     names: [

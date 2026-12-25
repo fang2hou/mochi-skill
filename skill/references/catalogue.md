@@ -44,7 +44,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 ## Display
 
-- `avatar`: A person, as a picture or initials; several in an `AvatarGroup`.
+- `avatar`: A person, as a picture, a short name or initials; several in an `AvatarGroup`.
 - `badge`: The state of a thing in one word, filled. Not for: a property, a topic or a person (`chip`), anything to press (`button`).
 - `chip`: A property, a topic or a small fact beside others. Not for: a state (`badge`), a filter to press (`toggle`).
 - `error-bar`: What failed in this place, and the way on. Not for: advice or a state (`notice`), an error of one field (`field`).

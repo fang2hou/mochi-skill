@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Avatar } from "../../registry/ui/avatar";
 import { Badge } from "../../registry/ui/badge";
 import { Button } from "../../registry/ui/button";
 import { DayLabel } from "../../registry/ui/day-label";
@@ -140,7 +139,6 @@ function WaitingList({ rows }: RowsProps) {
     <ul className="pv-skeleton-list">
       {rows.map((row) => (
         <li key={row.title}>
-          <Skeleton width={36} height={36} radius="button" />
           <span className="pv-skeleton-text">
             <Skeleton width={180} height={12} line={22} />
             <Skeleton width={56} height={10} line={18} />
@@ -160,7 +158,6 @@ function LoadedList({ rows }: RowsProps) {
     <ul className="pv-skeleton-list ui-data-in">
       {rows.map((row, index) => (
         <li key={row.title}>
-          <Avatar name={row.owner} />
           <span className="pv-skeleton-text">
             <strong>{row.title}</strong>
             <span className="pv-skeleton-owner">{row.owner}</span>

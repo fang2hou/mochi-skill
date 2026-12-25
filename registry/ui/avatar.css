@@ -97,9 +97,50 @@
     line-height: 1;
   }
 
+  .ui-avatar--tag {
+    width: auto;
+    padding-inline: var(--space-3);
+  }
+
+  .ui-avatar--tag.ui-avatar--tiny {
+    min-width: 24px;
+    padding-inline: var(--space-2);
+  }
+
+  .ui-avatar--tag.ui-avatar--compact {
+    min-width: 28px;
+  }
+
+  .ui-avatar--tag.ui-avatar--small {
+    min-width: 32px;
+    padding-inline: var(--space-4);
+    font-size: var(--text-xs);
+  }
+
+  .ui-avatar--tag.ui-avatar--regular {
+    min-width: 36px;
+    padding-inline: var(--space-5);
+    font-size: var(--text-sm);
+  }
+
+  .ui-avatar--tag.ui-avatar--large {
+    min-width: 48px;
+    padding-inline: var(--space-6);
+    font-size: var(--text-xl);
+  }
+
+  /* Four characters and a little for rounding; a longer name ends in an ellipsis. */
+  .ui-avatar--tag > .ui-avatar__fallback {
+    max-width: 4.25em;
+    overflow: hidden;
+    line-height: 1.5;
+    text-overflow: ellipsis;
+  }
+
   .ui-avatar-group {
     display: inline-flex;
-    flex: none;
-    gap: var(--space-1);
+    flex-wrap: wrap;
+    gap: var(--group-gap);
+    min-width: 0;
   }
 }

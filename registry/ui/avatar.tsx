@@ -1,8 +1,8 @@
 "use client";
 
 import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
-import type { ComponentProps } from "react";
-import { initialsOf } from "./avatar-initials";
+import { useState, type ComponentProps } from "react";
+import { needsTag, shortNameOf } from "./avatar-initials";
 import { classes } from "./part";
 import "./avatar.css";
 
@@ -27,6 +27,11 @@ export function Avatar({
   children,
   ...rest
 }: AvatarProps) {
+  const [failed, setFailed] = useState(false);
+  const written = typeof children === "string";
+  const text = written ? children : shortNameOf(name ?? "");
+  const pictured = !written && src !== undefined && !failed;
+  const tag = (written || children == null) && needsTag(text);
   return (
     <BaseAvatar.Root
       role={name === undefined ? undefined : "img"}
@@ -36,14 +41,28 @@ export function Avatar({
         "ui-avatar",
         `ui-avatar--${size}`,
         `ui-avatar--${tone}`,
+        tag && !pictured && "ui-avatar--tag",
         className,
       )}
     >
-      {children ?? (
-        <>
-          {src !== undefined && <AvatarImage src={src} alt="" />}
-          <AvatarFallback>{initialsOf(name ?? "")}</AvatarFallback>
-        </>
+      {written ? (
+        <AvatarFallback>{text}</AvatarFallback>
+      ) : (
+        (children ?? (
+          <>
+            {src !== undefined && (
+              <AvatarImage
+                src={src}
+                alt=""
+                onLoadingStatusChange={(status) =>
+                  setFailed(status === "error")
+                }
+              />
+            )}
+            {/* A name would be cut in the square that waits for its picture. */}
+            {tag && pictured ? null : <AvatarFallback>{text}</AvatarFallback>}
+          </>
+        ))
       )}
     </BaseAvatar.Root>
   );

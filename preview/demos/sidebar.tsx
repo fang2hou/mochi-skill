@@ -2,6 +2,7 @@ import {
   Archive,
   BookOpen,
   CalendarDays,
+  CircleUserRound,
   FileText,
   Inbox,
   type LucideIcon,
@@ -11,7 +12,6 @@ import {
   Users,
 } from "lucide-react";
 import { useState } from "react";
-import { Avatar } from "../../registry/ui/avatar";
 import { Icon } from "../../registry/ui/icon";
 import {
   Sidebar,
@@ -211,7 +211,7 @@ function Places({ place, onPlace }: PlacesProps) {
       </SidebarContent>
       <SidebarFooter>
         <div className="pv-sidebar-account">
-          <Avatar name={t.person} size="small" />
+          <Icon icon={CircleUserRound} size={20} />
           {t.person}
         </div>
       </SidebarFooter>
