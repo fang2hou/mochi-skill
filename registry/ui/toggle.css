@@ -8,7 +8,7 @@
     position: relative;
     display: inline-flex;
     flex: none;
-    align-items: center;
+    align-items: baseline;
     justify-content: center;
     gap: var(--space-3);
     height: var(--toggle-height);
@@ -22,17 +22,21 @@
     color: var(--color-text);
     font: inherit;
     font-size: var(--text-md);
-    line-height: 22px;
+    /* As high as the toggle, so that the letters stand in its middle and a count on their baseline. */
+    line-height: var(--toggle-height);
     font-weight: 500;
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
   }
 
+  .ui-toggle > svg {
+    align-self: center;
+  }
+
   .ui-toggle--small {
     --toggle-height: 32px;
     font-size: var(--text-sm);
-    line-height: 20px;
   }
 
   .ui-toggle--compact {
@@ -40,7 +44,6 @@
     padding: 0 var(--space-5);
     border-radius: var(--radius-button-compact);
     font-size: var(--text-xs);
-    line-height: 18px;
   }
 
   .ui-toggle--tiny {
@@ -48,7 +51,6 @@
     padding: 0 var(--space-4);
     border-radius: var(--radius-button-tiny);
     font-size: var(--text-xs);
-    line-height: 18px;
   }
 
   .ui-toggle--icon {

@@ -54,7 +54,9 @@ export function StatTile({
         ) : (
           <>
             <strong className="ui-stat-tile__value">{value}</strong>
-            {unit}
+            {unit !== undefined && (
+              <span className="ui-stat-tile__unit">{unit}</span>
+            )}
           </>
         )}
       </dd>

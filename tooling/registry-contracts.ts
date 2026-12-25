@@ -37,7 +37,7 @@ interface Rule {
   readonly body: string;
 }
 
-function rulesOf(sheet: string): readonly Rule[] {
+export function rulesOf(sheet: string): readonly Rule[] {
   const css = sheet.replace(/\/\*[\s\S]*?\*\//g, "");
   const rules: Rule[] = [];
   const open: { readonly selector: string; readonly from: number }[] = [];
@@ -62,6 +62,10 @@ function rulesOf(sheet: string): readonly Rule[] {
 // A finger leaves `:hover` behind on what it has tapped.
 const hoversAnywhere = ({ selector, around }: Rule) =>
   selector.includes(":hover") && !around.includes("@media (hover: hover)");
+
+// Ink and shade fade at the same time, so an ink that changes with them passes through a third colour.
+const changesInk = ({ selector, body }: Rule) =>
+  /:hover|:active|\[data-held/.test(selector) && /--press-ink\s*:/.test(body);
 
 // How far from the name of a class the others of the same element are looked for.
 const nearby = 120;
@@ -141,6 +145,10 @@ export function contractProblems(
         if (hoversAnywhere(rule))
           problems.push(
             `${name}: "${rule.selector}" must stand in @media (hover: hover)`,
+          );
+        if (changesInk(rule))
+          problems.push(
+            `${name}: "${rule.selector}" must leave --press-ink to the tone`,
           );
         const line = lineProblem(rule, code);
         if (line !== undefined)

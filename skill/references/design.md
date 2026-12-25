@@ -26,6 +26,11 @@ A control inside another one, such as a button in a field, keeps the same room a
 - Right: `color: var(--color-text-2);`; `background: var(--color-accent); color: var(--color-on-solid);`
 - Wrong: `color: #666;`, `text-gray-500`; `color: var(--color-surface);`
 
+Text of different sizes in one line stands on one baseline: a figure and its unit, a label and its count, a title and its note. Only what is not text, such as an icon, a badge, an avatar or a button, is centred beside it.
+
+- Right: `align-items: baseline` on the row, `align-self: center` on its icon.
+- Wrong: `align-items: center` around `<strong>128</strong> 件`, which lets the small 件 float at half the height of the figure.
+
 ## Icons and gaps
 
 **5. An icon goes through `Icon`**, 14 or 16 beside text, 20 in a title, 12 only in a control of 20 px. It is never put on a tinted tile, and an emoji is not an icon.
@@ -85,7 +90,7 @@ Content that is exchanged in one place is part of this: the old fades out while 
 - Right: `<Exchange value={count} inTurn>{count}</Exchange>`
 - Wrong: `{view === "month" ? <Months /> : <Teams />}` alone, where one frame shows the months and the next the teams.
 
-A pressed control gives way as one body: plate, line, icon and letters shrink together by about 3 px, whatever its size, and spring back, while the focus ring, the neighbours and an open menu stand still. A control of your own takes `pressClass` from `press` and leaves `scale` and `transition` to it.
+A pressed control gives way as one body: plate, line, icon and letters shrink together by about 3 px, whatever its size, and spring back, while the focus ring, the neighbours and an open menu stand still. A control of your own takes `pressClass` from `press` and leaves `scale` and `transition` to it. Its shade goes one way, from rest over hover to pressed: the tone sets `--press-ink`, the states only raise `--press-shade`.
 
 - Right: ``<button className={`my-tile ${pressClass}`}>``
 - Wrong: `:active { transform: scale(0.95); }`, which redraws the letters at every step and takes more from a wide control than from a small one; a plate that moves under a label that stands still.

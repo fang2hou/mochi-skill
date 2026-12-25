@@ -91,7 +91,8 @@
 
     display: grid;
     grid-template-columns: 18px auto minmax(0, 1fr);
-    align-items: center;
+    align-content: center;
+    align-items: baseline;
     gap: var(--space-4);
     width: fit-content;
     max-width: calc(100% + 12px);
@@ -123,6 +124,7 @@
 
   .ui-source-list__number {
     display: grid;
+    align-self: center;
     place-items: center;
     height: 18px;
     border-radius: var(--radius-button-tiny);

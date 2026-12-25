@@ -4,6 +4,10 @@
   .ui-button,
   .ui-icon-button {
     --press-edge: 1px;
+    /* How far the ground goes towards `--press-ink`, which stays the same in every state: hover is a part of the way
+       to pressed. */
+    --button-hover: 6%;
+    --button-pressed: 14%;
 
     position: relative;
     display: inline-flex;
@@ -26,34 +30,13 @@
   @media (hover: hover) {
     .ui-button:hover:not(:disabled, [data-disabled]),
     .ui-icon-button:hover:not(:disabled, [data-disabled]) {
-      --press-shade: 6%;
+      --press-shade: var(--button-hover);
     }
   }
 
   .ui-button:active:not(:disabled, [data-disabled]),
   .ui-icon-button:active:not(:disabled, [data-disabled]) {
-    --press-shade: 14%;
-  }
-
-  .ui-button:is(
-      .ui-button--danger,
-      .ui-button--warning,
-      .ui-button--ai
-    ):active:not(:disabled, [data-disabled]),
-  .ui-icon-button:is(
-      .ui-icon-button--danger,
-      .ui-icon-button--success
-    ):active:not(:disabled, [data-disabled]) {
-    --press-ink: var(--color-text-strong);
-    --press-shade: 24%;
-  }
-
-  :is(.ui-button--primary, .ui-icon-button--primary):active:not(
-      :disabled,
-      [data-disabled]
-    ) {
-    --press-ink: var(--color-accent-pressed);
-    --press-shade: 100%;
+    --press-shade: var(--button-pressed);
   }
 
   .ui-button:is(:disabled, [data-disabled]),
@@ -96,6 +79,9 @@
   }
 
   .ui-button--primary {
+    --press-ink: var(--color-accent-pressed);
+    --button-hover: 50%;
+    --button-pressed: 100%;
     background: var(--color-accent);
     color: var(--color-on-solid);
   }
@@ -122,6 +108,9 @@
   }
 
   .ui-button--danger {
+    --press-ink: var(--color-text-strong);
+    --button-hover: 12%;
+    --button-pressed: 24%;
     background: var(--color-danger);
     color: var(--color-on-solid);
   }
@@ -138,6 +127,9 @@
   }
 
   .ui-button--warning {
+    --press-ink: var(--color-text-strong);
+    --button-hover: 12%;
+    --button-pressed: 24%;
     background: var(--color-warning);
     color: var(--color-on-solid);
   }
@@ -154,6 +146,9 @@
   }
 
   .ui-button--ai {
+    --press-ink: var(--color-text-strong);
+    --button-hover: 12%;
+    --button-pressed: 24%;
     background: var(--color-ai);
     color: var(--color-on-solid);
   }
@@ -180,6 +175,9 @@
   }
 
   .ui-icon-button--primary {
+    --press-ink: var(--color-accent-pressed);
+    --button-hover: 50%;
+    --button-pressed: 100%;
     background: var(--color-accent);
     color: var(--color-on-solid);
   }
@@ -206,16 +204,25 @@
   }
 
   .ui-icon-button--danger {
+    --press-ink: var(--color-text-strong);
+    --button-hover: 12%;
+    --button-pressed: 24%;
     background: var(--color-danger);
     color: var(--color-on-solid);
   }
 
   .ui-icon-button--success {
+    --press-ink: var(--color-text-strong);
+    --button-hover: 12%;
+    --button-pressed: 24%;
     background: var(--color-success);
     color: var(--color-on-solid);
   }
 
   .ui-icon-button:is([aria-pressed="true"], [data-pressed]) {
+    --press-ink: currentColor;
+    --button-hover: 6%;
+    --button-pressed: 14%;
     background: var(--color-accent-fill);
     color: var(--color-on-accent-fill);
   }
