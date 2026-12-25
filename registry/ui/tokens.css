@@ -148,6 +148,17 @@
     /* A control inside another one: the least room to the edge around it, the same above, below and at the end, and the gap to the control beside it. */
     --control-inset: 4px;
     --control-gap: 4px;
+    /* Between the buttons of one group, as in a toolbar; two groups stand at least twice as far apart. */
+    --group-gap: 6px;
     --glass-blur: 24px;
+
+    /* The light that leaves the edge of a control once its check is drawn. */
+    --glow-color: color-mix(
+      in srgb,
+      var(--color-success) 48%,
+      var(--color-success-fill)
+    );
+    --glow-spread: 10px;
+    --glow-duration: 760ms;
   }
 }

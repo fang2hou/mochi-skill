@@ -8,6 +8,7 @@ import {
   useState,
 } from "react";
 import { Button, type ButtonProps } from "./button";
+import { confirmGlow } from "./confirm-glow";
 import { classes } from "./part";
 import { useUiText } from "./ui-text";
 import "./feedback.css";
@@ -15,6 +16,7 @@ import "./feedback.css";
 export type Feedback = "idle" | "working" | "done";
 
 const doneHoldMs = 1600;
+const checkDrawnMs = 340;
 
 export function useFeedback(): {
   readonly state: Feedback;
@@ -136,6 +138,16 @@ export function FeedbackButton({
     en: { working: "Working", done: "Done" },
   });
   const busy = feedback !== "idle";
+  const pressed = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (feedback === "working") return;
+    if (feedback === "done" && pressed.current !== null)
+      confirmGlow(pressed.current, {
+        after: checkDrawnMs,
+        holds: '[data-feedback="done"]',
+      });
+    pressed.current = null;
+  }, [feedback]);
   return (
     <Button
       {...rest}
@@ -150,8 +162,12 @@ export function FeedbackButton({
             : rest["aria-label"]
       }
       onClick={(event) => {
-        if (busy) event.preventDefault();
-        else onClick?.(event);
+        if (busy) {
+          event.preventDefault();
+          return;
+        }
+        pressed.current = event.currentTarget;
+        onClick?.(event);
       }}
     >
       <span

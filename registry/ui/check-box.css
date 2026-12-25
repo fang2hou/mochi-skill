@@ -2,6 +2,8 @@
 
 @layer components {
   .ui-check-box {
+    --glow-color: var(--color-accent-fill);
+    --glow-spread: 6px;
     position: relative;
     display: grid;
     flex: none;

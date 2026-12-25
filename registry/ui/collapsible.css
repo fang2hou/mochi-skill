@@ -84,7 +84,46 @@
     opacity: 0;
   }
 
+  /* The box itself is what grows, never lower than its two corners, so they are the same in every frame. What it is
+     higher than the room it has, a negative margin takes back; it is not yet seen, or no longer, while it lies over
+     what follows. */
+  .ui-collapsible__panel[data-framed] {
+    --panel-least: round(up, var(--surface-radius-control) * 2, 1px);
+    --panel-gap: var(--space-4);
+    --panel-half: calc(var(--duration-screen) / 2);
+    min-height: var(--panel-least);
+    margin-block: var(--panel-gap) 0;
+    overflow: clip;
+    border-radius: var(--surface-radius-control);
+    corner-shape: squircle;
+    background: var(--color-subtle);
+    transition:
+      height var(--duration-screen) var(--ease-in-out),
+      margin-block var(--panel-half) var(--ease),
+      opacity calc(var(--panel-half) * 1.5) var(--ease)
+        calc(var(--panel-half) / 2);
+  }
+
+  .ui-collapsible__panel[data-framed]:is(
+      [data-starting-style],
+      [data-ending-style]
+    ) {
+    height: var(--panel-least);
+    margin-block: 0 calc(var(--panel-least) * -1);
+  }
+
+  .ui-collapsible__panel[data-framed][data-ending-style] {
+    transition:
+      height var(--duration-screen) var(--ease-in-out),
+      margin-block var(--panel-half) var(--ease-in) var(--panel-half),
+      opacity calc(var(--panel-half) * 1.4) var(--ease);
+  }
+
   .ui-collapsible__content {
     padding-block: var(--space-2);
+  }
+
+  .ui-collapsible__panel[data-framed] > .ui-collapsible__content {
+    padding: var(--space-6) var(--space-7);
   }
 }

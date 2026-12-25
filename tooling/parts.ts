@@ -166,7 +166,7 @@ const id = toast.add({
     not: "a state (`badge`), columns that line up from row to row (`list`, `table`), the figures a page is about (`stat-tile`).",
   },
   feedback: {
-    use: "A button whose work takes time: the spinner and the drawn check appear inside it (`FeedbackButton`, `useFeedback`).",
+    use: "A button whose work takes time: the spinner and the drawn check appear inside it, and its edge glows once (`FeedbackButton`, `useFeedback`).",
     sample: `const saving = useFeedback();
 
 <FeedbackButton
@@ -256,8 +256,12 @@ const id = toast.add({
   "lazy-code": {
     use: "A heavy part loaded on hover or in idle time, without a flash.",
   },
+  "confirm-glow": {
+    use: "One soft light from the edge of a control of your own, once its check is drawn: call `confirmGlow(control, { after })` in the handler of the press. `--glow-color`, `--glow-spread` and `--glow-duration` set it.",
+    not: "`feedback`, `check-box` and `toast`, which do it already; a value that changed by itself, a first render, an error, decoration.",
+  },
   "steady-corners": {
-    use: "Corners that keep their radius while a box is animated by Motion.",
+    use: "Corners that keep their radius while a box is animated by Motion. The box is never lower than twice its radius.",
   },
   "selection-thumb": {
     use: "The ground that slides to the selected item in a control of your own.",

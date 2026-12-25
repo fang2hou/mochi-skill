@@ -432,6 +432,19 @@
   min-width: 0;
 }
 
+.pv-section__code {
+  --panel-gap: 0px;
+}
+
+/* The gap of the section opens with the panel. */
+.pv-section__code:is([data-starting-style], [data-ending-style]) {
+  margin-top: calc(var(--space-10) * -1);
+}
+
+.pv-section__code > .ui-collapsible__content {
+  padding: 0;
+}
+
 .pv-codeblock {
   position: relative;
   max-height: 420px;

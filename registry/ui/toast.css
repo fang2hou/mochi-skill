@@ -85,12 +85,15 @@
   }
 
   .ui-toast__mark {
+    display: grid;
     flex: none;
     margin-block: 7px;
+    border-radius: var(--radius-full);
     color: var(--color-text-3);
   }
 
   .ui-toast[data-type="success"] .ui-toast__mark {
+    --glow-spread: 6px;
     color: var(--color-success);
   }
 

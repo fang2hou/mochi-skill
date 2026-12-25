@@ -73,7 +73,7 @@ export function DemoSection({
       </header>
       <div className="pv-section__body">{children}</div>
       {code === undefined ? null : (
-        <CollapsiblePanel>
+        <CollapsiblePanel framed className="pv-section__code">
           <CodeBlock code={code[language]} />
         </CollapsiblePanel>
       )}

@@ -12,6 +12,7 @@ import {
   useRef,
 } from "react";
 import { Button, IconButton } from "./button";
+import { confirmGlow } from "./confirm-glow";
 import { Icon } from "./icon";
 import { type PortalContainer, usePortalContainer } from "./portal-host";
 import "./toast.css";
@@ -53,6 +54,22 @@ const markOf = (type: string | undefined) =>
     ? marks[type as keyof typeof marks]
     : undefined;
 
+const arrivedMs = 240;
+
+// The browser knows whether the user has just done something; a toast that comes by itself does not glow.
+function SuccessMark() {
+  const place = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (place.current !== null && navigator.userActivation?.isActive)
+      confirmGlow(place.current, { after: arrivedMs });
+  }, []);
+  return (
+    <span ref={place} className="ui-toast__mark">
+      <Icon icon={CircleCheck} />
+    </span>
+  );
+}
+
 function Toasts({ closeLabel }: { readonly closeLabel: string | undefined }) {
   const { toasts } = useToast();
   const text = useUiText(texts, { close: closeLabel });
@@ -61,7 +78,9 @@ function Toasts({ closeLabel }: { readonly closeLabel: string | undefined }) {
     return (
       <BaseToast.Root key={toast.id} toast={toast} className="ui-toast">
         <BaseToast.Content className="ui-toast__content">
-          {mark === undefined ? null : (
+          {mark === undefined ? null : mark === CircleCheck ? (
+            <SuccessMark />
+          ) : (
             <Icon icon={mark} className="ui-toast__mark" />
           )}
           <div className="ui-toast__text">

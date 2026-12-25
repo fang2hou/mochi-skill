@@ -1,6 +1,6 @@
 # steady-corners
 
-Corners that keep their radius while a box is animated by Motion.
+Corners that keep their radius while a box is animated by Motion. The box is never lower than twice its radius.
 
 ```sh
 bunx shadcn@latest add fang2hou/mochi-skill/steady-corners

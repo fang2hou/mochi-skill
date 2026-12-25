@@ -2,7 +2,13 @@
 
 import { Toolbar as Primitive } from "@base-ui/react/toolbar";
 import type { LucideIcon } from "lucide-react";
-import type { ComponentProps, ReactNode } from "react";
+import {
+  type ComponentProps,
+  type ReactNode,
+  useCallback,
+  useLayoutEffect,
+  useRef,
+} from "react";
 import { IconButton } from "./button";
 import { Icon } from "./icon";
 import { classes } from "./part";
@@ -13,10 +19,56 @@ type Part<T extends React.ElementType> = Omit<
   "className"
 > & { readonly className?: string };
 
+// A separator parts two groups in one row; where the row breaks beside it, it has nothing to part.
+function hideAtBreaks(toolbar: HTMLElement) {
+  const separators = toolbar.querySelectorAll<HTMLElement>(
+    ":scope > .ui-toolbar__separator",
+  );
+  for (const separator of separators) delete separator.dataset["break"];
+  if (getComputedStyle(toolbar).flexDirection !== "row") return;
+  for (const separator of separators) {
+    const { top, bottom } = separator.getBoundingClientRect();
+    const before = separator.previousElementSibling?.getBoundingClientRect();
+    const after = separator.nextElementSibling?.getBoundingClientRect();
+    if (before !== undefined && before.bottom <= top)
+      separator.dataset["break"] = "before";
+    else if (after !== undefined && after.top >= bottom)
+      separator.dataset["break"] = "after";
+  }
+}
+
 // One stop for the Tab key; the arrow keys move between its parts.
-export function Toolbar({ className, ...rest }: Part<typeof Primitive.Root>) {
+export function Toolbar({
+  ref,
+  className,
+  ...rest
+}: Part<typeof Primitive.Root>) {
+  const toolbar = useRef<HTMLDivElement>(null);
+  const attach = useCallback(
+    (element: HTMLDivElement | null) => {
+      toolbar.current = element;
+      if (typeof ref === "function") return ref(element);
+      if (ref) ref.current = element;
+      return undefined;
+    },
+    [ref],
+  );
+  useLayoutEffect(() => {
+    if (toolbar.current !== null) hideAtBreaks(toolbar.current);
+  });
+  useLayoutEffect(() => {
+    const element = toolbar.current;
+    if (element === null) return undefined;
+    const observer = new ResizeObserver(() => hideAtBreaks(element));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
   return (
-    <Primitive.Root className={classes("ui-toolbar", className)} {...rest} />
+    <Primitive.Root
+      ref={attach}
+      className={classes("ui-toolbar", className)}
+      {...rest}
+    />
   );
 }
 

@@ -8,7 +8,7 @@ Not for: a setting that takes effect at once (`switch`).
 bunx shadcn@latest add fang2hou/mochi-skill/check-box
 ```
 
-Files: `check-box.tsx`, `check-box.css`. Comes with: `part`. npm: `@base-ui/react@^1.10.0`.
+Files: `check-box.tsx`, `check-box.css`. Comes with: `confirm-glow`, `part`. npm: `@base-ui/react@^1.10.0`.
 
 ## Components
 

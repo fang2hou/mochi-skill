@@ -6,6 +6,7 @@
     flex-wrap: wrap;
     align-items: center;
     min-width: 0;
+    max-width: 100%;
     border: var(--control-inset) solid transparent;
     border-radius: var(--radius-button-group);
     corner-shape: squircle;
@@ -14,7 +15,11 @@
 
   .ui-toolbar,
   .ui-toolbar__group {
-    gap: var(--control-gap);
+    gap: var(--group-gap);
+  }
+
+  .ui-toolbar__group + .ui-toolbar__group {
+    margin-inline-start: var(--group-gap);
   }
 
   .ui-toolbar__group {
@@ -37,14 +42,31 @@
   .ui-toolbar__separator {
     flex: none;
     height: 20px;
-    margin: 0 2px;
+    margin: 0 var(--space-2);
     border-inline-start: 1px solid var(--color-border-strong);
+  }
+
+  .ui-toolbar[data-orientation="vertical"]
+    > .ui-toolbar__group
+    + .ui-toolbar__group {
+    margin: var(--group-gap) 0 0;
+  }
+
+  .ui-toolbar__separator[data-break] {
+    visibility: hidden;
+  }
+
+  /* At the start of a row it leaves no room either, so the rows begin in one line. */
+  .ui-toolbar__separator[data-break="before"] {
+    width: 0;
+    margin-inline: 0 calc(var(--group-gap) * -1);
+    border: 0;
   }
 
   .ui-toolbar[data-orientation="vertical"] > .ui-toolbar__separator {
     width: 20px;
     height: 0;
-    margin: 2px auto;
+    margin: var(--space-2) auto;
     border-inline-start: 0;
     border-block-start: 1px solid var(--color-border-strong);
   }

@@ -75,6 +75,9 @@ The registry check enforces the ones it can; the others hold all the same.
   | Switch `regular`, thumb   | 24     | 2     | 20            |      |
   | Switch `small`, thumb     | 20     | 2     | 16            |      |
 
+- Buttons of one group in a toolbar or another row of tools stand `--group-gap` apart, two groups at least twice as far.
+- A confirming press ends in a drawn check and one glow from the edge (`confirmGlow`), on the user's own action only.
+- A box that opens grows itself, at a constant radius, and is never lower than twice that radius; no plain panel clips a rounded box.
 - Hover and selected backgrounds keep a gap from edges, dividers and each other. Buttons hug icon and label with equal side padding; buttons of one level are equally wide.
 - No layout shift: a label that changes keeps its width (`StableText`), work and success show inside the button (`FeedbackButton`, a green button with a drawn check).
 - Never the browser scrollbar (`ScrollArea`); its fades exist from the first frame. Dialog backdrops are frosted page colour.

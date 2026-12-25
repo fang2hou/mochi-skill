@@ -8,7 +8,7 @@ Not for: the success of the button just pressed (`feedback`), an error in a form
 bunx shadcn@latest add fang2hou/mochi-skill/toast
 ```
 
-Files: `toast.tsx`, `toast.css`. Comes with: `button`, `icon`, `part`, `portal-host`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `toast.tsx`, `toast.css`. Comes with: `button`, `confirm-glow`, `icon`, `part`, `portal-host`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
 
 ## Components
 

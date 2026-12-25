@@ -7,9 +7,10 @@
     inset-inline: 24px;
     z-index: var(--layer-raised);
     display: none;
-    grid-auto-flow: column;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-4);
+    justify-content: center;
+    gap: var(--space-5);
     width: fit-content;
     max-width: calc(100vw - 48px);
     margin-inline: auto;
@@ -22,7 +23,7 @@
   }
 
   .ui-floating-bar[data-open] {
-    display: grid;
+    display: flex;
     opacity: 1;
     translate: none;
     transition:
