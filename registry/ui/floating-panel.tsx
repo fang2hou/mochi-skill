@@ -101,7 +101,7 @@ export function FloatingPanel({
       <PopoverContent
         ref={popup}
         id={id}
-        role={role}
+        role={role ?? "dialog"}
         aria-label={label}
         className={classes("ui-floating-panel", className)}
         container={container ?? hostOf(anchor.current)}
