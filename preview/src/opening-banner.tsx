@@ -1,0 +1,39 @@
+import { useEffect, useRef } from "react";
+import { installCommand } from "../../tooling/brand";
+import { CopyCommand } from "./copy-command";
+import { useTexts } from "./language";
+import { Wordmark } from "./mark";
+import { paintMochi } from "./mochi-painter";
+import { openingTexts } from "./texts";
+import "./opening-banner.css";
+
+export function OpeningBanner() {
+  const t = useTexts(openingTexts);
+  const ground = useRef<HTMLDivElement>(null);
+  const mochi = useRef<HTMLDivElement>(null);
+  useEffect(
+    () =>
+      ground.current === null || mochi.current === null
+        ? undefined
+        : paintMochi(ground.current, mochi.current),
+    [],
+  );
+  return (
+    <header className="pv-banner">
+      <div ref={ground} className="pv-banner__ground" aria-hidden />
+      <div className="pv-banner__content">
+        <div className="pv-banner__title">
+          <h1>
+            <Wordmark alone />
+          </h1>
+          <p>{t.line}</p>
+        </div>
+        <div ref={mochi} className="pv-banner__mochi" aria-hidden />
+        <div className="pv-banner__start">
+          <p>{t.ground}</p>
+          <CopyCommand command={installCommand("all")} />
+        </div>
+      </div>
+    </header>
+  );
+}

@@ -2,52 +2,10 @@
   display: flex;
   flex-direction: column;
   gap: 56px;
-  max-width: 1120px;
+  max-width: 1136px;
   margin: 0 auto;
-  padding: 48px var(--space-16) 96px;
+  padding: var(--space-16) var(--space-16) 96px;
   container-type: inline-size;
-}
-
-.pv-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: var(--space-12) var(--space-16);
-  margin-bottom: -16px;
-}
-
-.pv-hero__name {
-  display: flex;
-  grid-column: 1 / -1;
-  align-items: end;
-  gap: 2.4cqi;
-  margin: 0;
-}
-
-.pv-hero__name .pv-mark {
-  width: min(17cqi, 176px);
-  height: auto;
-}
-
-.pv-hero__name .pv-wordmark {
-  width: min(52cqi, 520px);
-  margin-bottom: 1.4cqi;
-}
-
-.pv-hero__text p {
-  margin: var(--space-3) 0 0;
-  color: var(--color-text-2);
-  font-size: var(--text-lg);
-  line-height: 24px;
-}
-
-.pv-hero__text .pv-hero__line {
-  margin: 0;
-  color: var(--color-text-strong);
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 38px;
-  text-wrap: balance;
 }
 
 .pv-start h3 {
@@ -98,20 +56,21 @@
 
 .pv-tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--space-10);
 }
 
 .pv-tile {
+  position: relative;
+  grid-column: span var(--of-three);
+  min-width: 0;
   display: flex;
   flex-direction: column;
   border-radius: var(--surface-radius-section);
   corner-shape: squircle;
-  color: var(--color-text);
-  text-decoration: none;
 }
 
-.pv-tile:focus-visible {
+.pv-tile:has(> :focus-visible) {
   outline: 2px solid var(--color-accent);
   outline-offset: 4px;
 }
@@ -151,17 +110,9 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-12);
-  width: 172%;
   padding: var(--space-16);
   zoom: 0.58;
-  mask-image:
-    linear-gradient(#000 200px, transparent 280px),
-    linear-gradient(
-      to right,
-      #000 calc(100% - 96px),
-      transparent calc(100% - 16px)
-    );
-  mask-composite: intersect;
+  mask-image: linear-gradient(#000 200px, transparent 280px);
 }
 
 .pv-tile__zoom :is(.pv-section__head, .pv-row__label) {
@@ -173,12 +124,33 @@
   border: 0;
 }
 
+/* A sample that is wider at home fits itself into the tile. */
+.pv-tile__zoom :is(.pv-row, .pv-row__items),
+.pv-tile__zoom .pv-row__items > :is(*, * > :not(button)) {
+  max-width: 100%;
+}
+
+.pv-tile__zoom
+  :is(.pv-desk:not(:has(.pv-empty-state)), .pv-page-window, .pv-header-frame) {
+  zoom: 0.74;
+}
+
 .pv-tile__name {
   display: flex;
   align-items: baseline;
   gap: var(--space-4);
   padding: var(--space-4) var(--space-3) 0;
+  outline: none;
+  color: var(--color-text);
   font-size: var(--text-md);
+  text-decoration: none;
+}
+
+/* The whole tile answers. */
+.pv-tile__name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
 .pv-tile__name strong {
@@ -200,45 +172,57 @@
     translate var(--fade-out);
 }
 
-.pv-tile:is(:hover, :focus-visible) .pv-tile__name .ui-icon {
+.pv-tile:is(:hover, :has(> :focus-visible)) .pv-tile__name .ui-icon {
   opacity: 1;
   translate: 0;
 }
 
-@container (width < 760px) {
-  .pv-hero {
-    grid-template-columns: minmax(0, 1fr);
+@container (width < 820px) {
+  .pv-tile {
+    grid-column: span var(--of-two);
+  }
+}
+
+@container (width < 480px) {
+  .pv-tiles {
+    gap: var(--space-8) var(--space-6);
   }
 
+  .pv-tile__stage {
+    height: 132px;
+  }
+
+  .pv-tile__zoom {
+    padding: var(--space-12);
+    zoom: 0.46;
+  }
+
+  .pv-tile__name {
+    flex-wrap: wrap;
+    gap: 0;
+    line-height: 20px;
+  }
+
+  .pv-tile__name :is(strong, code) {
+    flex: 1 0 100%;
+  }
+
+  .pv-tile__name .ui-icon {
+    display: none;
+  }
+}
+
+@container (width < 760px) {
   .pv-start li {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6);
   }
 }
 
-@container (width < 480px) {
-  .pv-hero {
-    gap: var(--space-10);
-  }
-
-  .pv-hero__name .pv-mark {
-    width: 24cqi;
-  }
-
-  .pv-hero__name .pv-wordmark {
-    width: 72cqi;
-  }
-
-  .pv-hero__text .pv-hero__line {
-    font-size: var(--text-4xl);
-    line-height: 34px;
-  }
-}
-
 @media (width < 900px) {
   .pv-opening {
     gap: 40px;
-    padding: var(--space-16) max(var(--space-2), env(safe-area-inset-right))
+    padding: var(--space-16) max(var(--space-10), env(safe-area-inset-right))
       calc(var(--space-16) * 2 + env(safe-area-inset-bottom))
       max(var(--space-10), env(safe-area-inset-left));
   }

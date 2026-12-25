@@ -79,13 +79,9 @@ function colourOf(token: string): string {
 }
 
 function favicon(): string {
-  const pieces = mark.map(({ token, path, line }) => {
-    const paint =
-      line === undefined
-        ? `fill="${colourOf(token)}"`
-        : `fill="none" stroke="${colourOf(token)}" stroke-width="${line}" stroke-linecap="round"`;
-    return `<path d="${path}" ${paint}/>`;
-  });
+  const pieces = mark.map(
+    ({ token, path }) => `<path d="${path}" fill="${colourOf(token)}"/>`,
+  );
   const drawing = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${markSize} ${markSize}">${pieces.join("")}</svg>`;
   return `data:image/svg+xml,${encodeURIComponent(drawing)}`;
 }
