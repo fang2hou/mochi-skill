@@ -1,11 +1,13 @@
 import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { componentsJson, themeImports } from "../../tooling/agent-setup";
 import { installCommand } from "../../tooling/brand";
 import { Exchange } from "../../registry/ui/exchange";
 import { Icon } from "../../registry/ui/icon";
 import { useLazyCode } from "../../registry/ui/lazy-code";
 import { pressClass } from "../../registry/ui/press";
 import { ScrollArea } from "../../registry/ui/scroll-area";
+import { AgentSetup } from "./agent-setup";
 import { CodeBlock } from "./code-block";
 import { DemoBoundary } from "./demo-boundary";
 import { demos, groupNames, groups, type Demo } from "./demos";
@@ -18,30 +20,7 @@ import { fullRows } from "./row-sums";
 import { openingTexts } from "./texts";
 import "./opening-page.css";
 
-const settings = `{
-  "$schema": "https://ui.shadcn.com/schema.json",
-  "style": "new-york",
-  "rsc": false,
-  "tsx": true,
-  "tailwind": {
-    "config": "",
-    "css": "",
-    "baseColor": "neutral",
-    "cssVariables": true
-  },
-  "aliases": {
-    "components": "src/ui",
-    "ui": "src/ui",
-    "lib": "src/ui",
-    "hooks": "src/ui",
-    "utils": "src/ui/utils"
-  }
-}`;
-
 const commands = [installCommand("all"), installCommand("dialog")].join("\n");
-
-const entry = `import "./ui/tokens.css";
-import "./ui/base.css";`;
 
 const sides = `:root {
   color-scheme: light dark;
@@ -56,7 +35,7 @@ function Start() {
           <h3>{t.folder}</h3>
           <p>{t.folderNote}</p>
         </div>
-        <CodeBlock code={settings} />
+        <CodeBlock code={componentsJson} />
       </li>
       <li>
         <div>
@@ -70,7 +49,7 @@ function Start() {
           <h3>{t.theme}</h3>
           <p>{t.themeNote}</p>
         </div>
-        <CodeBlock code={entry} />
+        <CodeBlock code={themeImports} />
       </li>
       <li>
         <div>
@@ -169,6 +148,7 @@ export function OpeningPage() {
     <ScrollArea className="pv-main pv-main--opening">
       <OpeningBanner />
       <div className="pv-opening">
+        <AgentSetup />
         <OpeningWall key={language} />
         <section className="pv-opening__section">
           <h2>{t.start}</h2>

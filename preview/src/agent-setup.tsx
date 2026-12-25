@@ -1,0 +1,174 @@
+import { Copy } from "lucide-react";
+import { type ReactNode, useState } from "react";
+import { type AgentId, agentIds, agents } from "../../tooling/agent-setup";
+import { Button } from "../../registry/ui/button";
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "../../registry/ui/card";
+import {
+  Dialog,
+  DialogClose,
+  DialogCloseButton,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "../../registry/ui/dialog";
+import { Exchange } from "../../registry/ui/exchange";
+import {
+  FeedbackButton,
+  type FeedbackButtonProps,
+  useFeedback,
+} from "../../registry/ui/feedback";
+import { Icon } from "../../registry/ui/icon";
+import { ScrollArea } from "../../registry/ui/scroll-area";
+import { SegmentedControl } from "../../registry/ui/segmented-control";
+import { agentPrompt } from "./agent-prompt";
+import { agentSetupTexts } from "./agent-setup-texts";
+import { CopyCommand } from "./copy-command";
+import { useTexts } from "./language";
+import { frameTexts } from "./texts";
+import "./agent-setup.css";
+
+const agentOptions = agentIds.map((id) => ({
+  value: id,
+  label: agents[id].name,
+}));
+
+function CopyPromptButton({
+  tone,
+  children,
+}: Pick<FeedbackButtonProps, "tone" | "children">) {
+  const frame = useTexts(frameTexts);
+  const prompt = useTexts(agentPrompt);
+  const { state, run } = useFeedback();
+  return (
+    <FeedbackButton
+      tone={tone}
+      feedback={state}
+      workingLabel={frame.copying}
+      doneLabel={frame.copied}
+      leading={<Icon icon={Copy} />}
+      onClick={() => void run(() => navigator.clipboard.writeText(prompt))}
+    >
+      {children}
+    </FeedbackButton>
+  );
+}
+
+function PromptDialog() {
+  const t = useTexts(agentSetupTexts);
+  const frame = useTexts(frameTexts);
+  const pieces = useTexts(agentPrompt).split(/^```\w*\n?/m);
+  return (
+    <Dialog>
+      <DialogTrigger render={<Button tone="secondary" />}>
+        {t.read}
+      </DialogTrigger>
+      <DialogContent className="pv-prompt">
+        <DialogHeader>
+          <DialogTitle>{t.promptTitle}</DialogTitle>
+          <DialogCloseButton />
+        </DialogHeader>
+        <ScrollArea className="pv-prompt__scroll">
+          {pieces.map((piece, index) =>
+            index % 2 === 0 ? (
+              <p key={index}>{piece.trimEnd()}</p>
+            ) : (
+              <pre key={index}>
+                <code>{piece.trimEnd()}</code>
+              </pre>
+            ),
+          )}
+        </ScrollArea>
+        <DialogFooter>
+          <DialogClose render={<Button tone="ghost" />}>{t.close}</DialogClose>
+          <CopyPromptButton tone="secondary">{frame.copy}</CopyPromptButton>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+interface WayProps {
+  readonly title: string;
+  readonly text: string;
+  readonly agent: AgentId;
+  readonly command: string;
+  readonly note: ReactNode;
+  readonly request: string;
+}
+
+function Way({ title, text, agent, command, note, request }: WayProps) {
+  const t = useTexts(agentSetupTexts);
+  return (
+    <Card outlined className="pv-way">
+      <CardHeader>
+        <CardTitle render={<h3 />}>{title}</CardTitle>
+        <CardDescription>{text}</CardDescription>
+      </CardHeader>
+      <div className="pv-way__step">
+        <h4>{t.command}</h4>
+        <Exchange value={agent} inTurn>
+          <CopyCommand command={command} />
+          <p>{note}</p>
+        </Exchange>
+      </div>
+      <div className="pv-way__step pv-way__step--ask">
+        <h4>{t.ask}</h4>
+        <CopyCommand command={request} />
+      </div>
+    </Card>
+  );
+}
+
+export function AgentSetup() {
+  const t = useTexts(agentSetupTexts);
+  const [agent, setAgent] = useState<AgentId>("claude");
+  return (
+    <section className="pv-opening__section pv-agents">
+      <div className="pv-agents__lead">
+        <h2>{t.title}</h2>
+        <p>{t.lead}</p>
+        <div className="pv-agents__actions">
+          <CopyPromptButton tone="primary">{t.copy}</CopyPromptButton>
+          <PromptDialog />
+        </div>
+      </div>
+      <div className="pv-agents__choice">
+        <div>
+          <h3>{t.byHand}</h3>
+          <p>{t.byHandNote}</p>
+        </div>
+        <SegmentedControl
+          label={t.agent}
+          options={agentOptions}
+          value={agent}
+          onValueChange={setAgent}
+        />
+      </div>
+      <div className="pv-agents__ways">
+        <Way
+          title={t.skill}
+          text={t.skillText}
+          agent={agent}
+          command={agents[agent].skill}
+          note={t.skillNote(agent)}
+          request={t.skillRequest}
+        />
+        <Way
+          title="MCP"
+          text={t.mcpText}
+          agent={agent}
+          command={agents[agent].mcp}
+          note={t.mcpNote(agent)}
+          request={t.mcpRequest}
+        />
+      </div>
+    </section>
+  );
+}

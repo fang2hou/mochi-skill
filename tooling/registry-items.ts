@@ -1,4 +1,5 @@
 import { brand } from "./brand";
+import { partNotes } from "./parts";
 import { type PlexFont, plexFonts } from "./plex-fonts";
 import { importsOf, resolveSibling } from "./registry-contracts";
 
@@ -128,6 +129,12 @@ export function demoMetaOf(source: string): DemoMeta | undefined {
     : { title: { ja, zh, en }, group, order };
 }
 
+// Tools for agents search the name and the description, so each part says there what it is for.
+function purposeOf(name: string) {
+  const use = partNotes[name]?.use;
+  return use === undefined ? {} : { description: use.replaceAll("`", "") };
+}
+
 export function buildItems(input: RegistryInput): readonly RegistryItem[] {
   const names = new Set(input.files.keys());
   const codeFiles = [...names].filter(isCode).sort();
@@ -167,6 +174,7 @@ export function buildItems(input: RegistryInput): readonly RegistryItem[] {
       name,
       type: "registry:ui",
       title: demo?.title.en ?? name,
+      ...purposeOf(name),
       ...(demo === undefined ? {} : { categories: [demo.group] }),
       dependencies: [...packages]
         .filter((each) => !providedByTheProject.has(each))
@@ -194,7 +202,9 @@ export function buildItems(input: RegistryInput): readonly RegistryItem[] {
         name,
         type: "registry:ui",
         title: known?.title ?? demo?.title.en ?? name,
-        ...(known === undefined ? {} : { description: known.description }),
+        ...(known === undefined
+          ? purposeOf(name)
+          : { description: known.description }),
         ...(demo === undefined ? {} : { categories: [demo.group] }),
         ...(sheet === "fonts.css"
           ? { docs: fontDocs(input.fontFiles) }

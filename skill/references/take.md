@@ -61,6 +61,15 @@ bunx shadcn@latest list fang2hou/mochi-skill              # what there is
 - "Something went wrong" while many files are read: run the command again.
 - `…/dialog#<full commit SHA>` takes a fixed state.
 
+## Find parts through MCP
+
+The shadcn MCP server works with this registry as it is; `components.json` needs no entry. If the agent has the server, pass `fang2hou/mochi-skill` as the registry:
+
+- `search_items_in_registries` with `registries: ["fang2hou/mochi-skill"]` finds a part by its name or purpose.
+- `view_items_in_registries` and `get_add_command_for_items` take `fang2hou/mochi-skill/dialog`.
+
+It shows neither props nor samples; those are in `references/parts/<name>.md`.
+
 ## Fonts
 
 Take only the languages the product shows. Without them the system font of the language is used.
