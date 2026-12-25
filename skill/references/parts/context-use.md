@@ -8,4 +8,4 @@ bunx shadcn@latest add fang2hou/mochi-skill/context-use
 
 Files: `context-use.ts`. Comes with: `locale`.
 
-Also exports: `shareOfContext`, `contextLevelOf(share: number): ContextLevel`, `formatAmount`.
+Also exports: `shareOfContext`, `contextLevelOf(share: number): ContextLevel`, `formatAmount`, `usedText`.

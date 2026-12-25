@@ -24,7 +24,8 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     grounds: "どの面の上でも",
-    groundsNote: "文字は自分の色のまま、暖かい光だけがゆっくり通り過ぎます。",
+    groundsNote:
+      "墨色や白の文字には金色の、色のついた文字には同じ色合いの明るい光が、ゆっくり通り過ぎます。",
     thinking: "考えています",
     reading: "資料を読んでいます",
     writing: "返信を書いています",
@@ -47,7 +48,8 @@ const texts = defineTexts({
   },
   zh: {
     grounds: "在任何底色上",
-    groundsNote: "文字保持自己的颜色，只有一道暖光缓缓经过。",
+    groundsNote:
+      "墨色和白色的文字上经过的是金色的光，彩色文字上则是同一色调的浅光。",
     thinking: "正在思考",
     reading: "正在阅读资料",
     writing: "正在撰写回复",
@@ -70,7 +72,7 @@ const texts = defineTexts({
   en: {
     grounds: "On every ground",
     groundsNote:
-      "The words keep their own colour; only a warm light passes slowly over them.",
+      "A gold light passes slowly over ink, grey and white; coloured words take a lighter tone of their own hue.",
     thinking: "Thinking",
     reading: "Reading the files",
     writing: "Writing the reply",

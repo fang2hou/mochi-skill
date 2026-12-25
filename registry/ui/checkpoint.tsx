@@ -4,7 +4,7 @@ import { Bookmark } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { Button } from "./button";
 import { Facts } from "./facts";
-import { Icon } from "./icon";
+import { Marker } from "./marker";
 import { classes } from "./part";
 import { useUiText } from "./ui-text";
 import "./checkpoint.css";
@@ -41,26 +41,27 @@ export function Checkpoint({
     { return: returnLabel },
   );
   return (
-    <div
+    <Marker
+      line
+      icon={Bookmark}
       role="group"
       aria-label={name}
       {...rest}
       className={classes("ui-checkpoint", className)}
+      action={
+        onReturn !== undefined && (
+          <Button
+            tone="quiet"
+            size="compact"
+            aria-label={`${text.return} ${name}`}
+            onClick={onReturn}
+          >
+            {text.return}
+          </Button>
+        )
+      }
     >
-      <span className="ui-checkpoint__name">
-        <Icon icon={Bookmark} size={14} />
-        <Facts items={at === undefined ? [name] : [name, at]} />
-      </span>
-      {onReturn !== undefined && (
-        <Button
-          tone="quiet"
-          size="compact"
-          aria-label={`${text.return} ${name}`}
-          onClick={onReturn}
-        >
-          {text.return}
-        </Button>
-      )}
-    </div>
+      <Facts items={at === undefined ? [name] : [name, at]} />
+    </Marker>
   );
 }

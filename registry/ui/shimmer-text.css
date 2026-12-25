@@ -8,50 +8,67 @@
 }
 
 @layer components {
-  /* Set `--shimmer-color`, `--shimmer-duration` and `--shimmer-spread` on it or on anything around it. */
   .ui-shimmer-text {
-    --shimmer-half: var(--shimmer-spread, calc(1.6em + 16px));
-    --shimmer-light: var(--shimmer-color, var(--color-shimmer));
-    --shimmer-faint: color-mix(
-      in oklab,
-      currentColor,
-      var(--shimmer-light) calc(var(--shimmer-glow) * 0.15)
-    );
-    --shimmer-half-lit: color-mix(
-      in oklab,
-      currentColor,
-      var(--shimmer-light) calc(var(--shimmer-glow) * 0.5)
-    );
-    --shimmer-bright: color-mix(
-      in oklab,
-      currentColor,
-      var(--shimmer-light) calc(var(--shimmer-glow) * 0.85)
-    );
     display: inline-block;
     max-width: 100%;
-    background: linear-gradient(
-        100deg,
-        currentColor calc(50% - var(--shimmer-half)),
-        var(--shimmer-faint) calc(50% - var(--shimmer-half) * 0.75),
-        var(--shimmer-half-lit) calc(50% - var(--shimmer-half) * 0.5),
-        var(--shimmer-bright) calc(50% - var(--shimmer-half) * 0.25),
-        color-mix(
-            in oklab,
-            currentColor,
-            var(--shimmer-light) var(--shimmer-glow)
-          )
-          50%,
-        var(--shimmer-bright) calc(50% + var(--shimmer-half) * 0.25),
-        var(--shimmer-half-lit) calc(50% + var(--shimmer-half) * 0.5),
-        var(--shimmer-faint) calc(50% + var(--shimmer-half) * 0.75),
-        currentColor calc(50% + var(--shimmer-half))
-      )
-      150% 0 / 200% 100%;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: ui-shimmer-text-sweep var(--shimmer-duration, 2600ms) linear
-      infinite paused;
-    transition: --shimmer-glow var(--duration-screen) var(--ease);
+  }
+
+  /* Set `--shimmer-color`, `--shimmer-duration` and `--shimmer-spread` on it or on anything around it. */
+  @supports (color: oklch(from currentColor l c h)) {
+    .ui-shimmer-text {
+      --shimmer-half: var(--shimmer-spread, calc(1.6em + 16px));
+      /* Gold over coloured letters would turn grey: they take a lighter tone of their own hue, which is there only
+         where the text has a hue. Ink, grey and white take the gold. */
+      --shimmer-tone: oklch(
+        from currentColor calc(l + (1 - l) * 0.7) c h / calc((c - 0.06) * 50)
+      );
+      --shimmer-light: var(
+        --shimmer-color,
+        oklch(
+          from
+            color-mix(in oklab, var(--shimmer-tone) 98%, var(--color-shimmer)) l
+            c h / 1
+        )
+      );
+      --shimmer-faint: color-mix(
+        in oklab,
+        currentColor,
+        var(--shimmer-light) calc(var(--shimmer-glow) * 0.15)
+      );
+      --shimmer-half-lit: color-mix(
+        in oklab,
+        currentColor,
+        var(--shimmer-light) calc(var(--shimmer-glow) * 0.5)
+      );
+      --shimmer-bright: color-mix(
+        in oklab,
+        currentColor,
+        var(--shimmer-light) calc(var(--shimmer-glow) * 0.85)
+      );
+      background: linear-gradient(
+          100deg,
+          currentColor calc(50% - var(--shimmer-half)),
+          var(--shimmer-faint) calc(50% - var(--shimmer-half) * 0.75),
+          var(--shimmer-half-lit) calc(50% - var(--shimmer-half) * 0.5),
+          var(--shimmer-bright) calc(50% - var(--shimmer-half) * 0.25),
+          color-mix(
+              in oklab,
+              currentColor,
+              var(--shimmer-light) var(--shimmer-glow)
+            )
+            50%,
+          var(--shimmer-bright) calc(50% + var(--shimmer-half) * 0.25),
+          var(--shimmer-half-lit) calc(50% + var(--shimmer-half) * 0.5),
+          var(--shimmer-faint) calc(50% + var(--shimmer-half) * 0.75),
+          currentColor calc(50% + var(--shimmer-half))
+        )
+        150% 0 / 200% 100%;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: ui-shimmer-text-sweep var(--shimmer-duration, 2600ms) linear
+        infinite paused;
+      transition: --shimmer-glow var(--duration-screen) var(--ease);
+    }
   }
 
   .ui-shimmer-text[data-active] {

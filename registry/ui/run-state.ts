@@ -27,6 +27,20 @@ const underWay: ByLanguage<(step: number) => string> = {
   en: (step) => `Working on step ${step}`,
 };
 
+const doneOf: ByLanguage<(done: number, steps: number) => string> = {
+  ja: (done, steps) => `${steps}件中${done}件完了`,
+  zh: (done, steps) => `已完成 ${done} 步，共 ${steps} 步`,
+  "zh-Hant": (done, steps) => `已完成 ${done} 步，共 ${steps} 步`,
+  ko: (done, steps) => `${steps}단계 중 ${done}단계 완료`,
+  en: (done, steps) => `${done} of ${steps} done`,
+};
+
+export const doneOfText = (
+  done: number,
+  steps: number,
+  locale: string,
+): string => textIn(doneOf, locale)(done, steps);
+
 export const underWayText = (step: number, locale: string): string =>
   textIn(underWay, locale)(step);
 

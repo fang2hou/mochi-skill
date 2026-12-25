@@ -11,8 +11,9 @@ import { Icon } from "./icon";
 import { classes } from "./part";
 import { pressClass } from "./press";
 import { ProgressBar } from "./progress-bar";
+import { doneOfText } from "./run-state";
 import { type RunStep, RunStepList } from "./run-steps";
-import { useUiText } from "./ui-text";
+import { useUiLocale, useUiText } from "./ui-text";
 import "./plan.css";
 
 export interface PlanProps extends Omit<
@@ -37,6 +38,7 @@ export function Plan({
   className,
   ...rest
 }: PlanProps) {
+  const locale = useUiLocale();
   const text = useUiText(
     {
       ja: { title: "進め方", progress: "完了した手順" },
@@ -66,7 +68,7 @@ export function Plan({
         >
           <span className="ui-plan__title">{text.title}</span>{" "}
           <span className="ui-plan__count ui-tabular">
-            {done} / {steps.length}
+            {doneOfText(done, steps.length, locale)}
           </span>
           <span className="ui-plan__chevron">
             <Icon icon={ChevronDown} />

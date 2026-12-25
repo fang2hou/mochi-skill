@@ -24,6 +24,7 @@ import {
   answerWords,
   emptyAnswer,
   isAnswered,
+  placeText,
   otherValue,
   type Place,
   placeAfter,
@@ -33,7 +34,7 @@ import {
 } from "./questionnaire-state";
 import { Radio, RadioGroup } from "./radio-group";
 import { Textarea } from "./textarea";
-import { useUiText } from "./ui-text";
+import { useUiLocale, useUiText } from "./ui-text";
 import "./questionnaire.css";
 
 export type { Answer, Answers, Question } from "./questionnaire-state";
@@ -169,6 +170,7 @@ export function Questionnaire({
   className,
   ...rest
 }: QuestionnaireProps) {
+  const locale = useUiLocale();
   const text = useUiText(
     {
       ja: {
@@ -329,7 +331,7 @@ export function Questionnaire({
               </p>
               {question !== undefined && !alone && (
                 <span className="ui-questionnaire__count ui-tabular">
-                  {at + 1} / {questions.length}
+                  {placeText(at + 1, questions.length, locale)}
                 </span>
               )}
             </div>
