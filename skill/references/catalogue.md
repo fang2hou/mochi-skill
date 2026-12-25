@@ -5,7 +5,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 ## Basics
 
 - `button`: Anything a press sets off; `IconButton` where the icon alone is understood, with its name as `label`. Not for: work the user waits for (`feedback`), an on and off state (`toggle`).
-- `icon`: Every Lucide icon, at one of four sizes with a stroke that fits. Not for: an icon on a tinted tile; there is none in this design.
+- `icon`: Every Lucide icon, at one of five sizes with a stroke that fits. Not for: an icon on a tinted tile; there is none in this design.
 - `ui-text`: The language of the texts the parts bring (Japanese, Chinese, Korean, English): `UiTextProvider`, or `<html lang>` alone. Not for: the texts of the app itself.
 
 ## Inputs

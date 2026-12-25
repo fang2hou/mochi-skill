@@ -19,6 +19,8 @@ Each rule can be answered with yes or no. **P** marks what `scripts/review.ts` f
 - Right: a bar with `padding: 4px; border-radius: var(--radius-button-group)` around regular buttons.
 - Wrong: the same radius outside and inside.
 
+A control inside another one, such as a button in a field, keeps the same room above, below and at the end: at least `--control-inset` (4 px), and `--control-gap` to its neighbour. The parts do it; put such a button into `leading` or `trailing` instead of placing it by hand.
+
 **4. Only tokens paint (P).** No colour, shadow or font size is written by hand.
 
 - Right: `color: var(--color-text-2);`
@@ -26,7 +28,7 @@ Each rule can be answered with yes or no. **P** marks what `scripts/review.ts` f
 
 ## Icons and gaps
 
-**5. An icon goes through `Icon`**, 14 or 16 beside text, 20 in a title. It is never put on a tinted tile, and an emoji is not an icon.
+**5. An icon goes through `Icon`**, 14 or 16 beside text, 20 in a title, 12 only in a control of 20 px. It is never put on a tinted tile, and an emoji is not an icon.
 
 - Right: `<Icon icon={Bell} />`
 - Wrong: `<span className="icon-tile"><Bell /></span>`
@@ -53,14 +55,14 @@ Each rule can be answered with yes or no. **P** marks what `scripts/review.ts` f
 - Right: 保存 `primary`, the others `ghost`, `quiet` or `plain`.
 - Wrong: a `primary` button in each card of a page.
 
-**10. Gold is light only (P in part).** `--color-accent-tint` and `--color-accent-line` are the ground and the line behind what is selected. Text, icons and solid fills are ink, `--color-accent`.
+**10. Gold is light only (P in part).** `--color-accent-tint`, `--color-accent-fill` and `--color-accent-line` are the ground and the line behind what is selected or pressed, not the look of a button at rest. Text, icons and solid fills are ink, `--color-accent`.
 
 - Right: `background: var(--color-accent-tint); color: var(--color-accent);`
 - Wrong: `color: var(--color-accent-line);`
 
-**11. Nothing stands between things side by side (P in part).** No `·`, `・`, `/` or `|` as a mark between two facts. Show the relation by form: a second colour or weight, a badge, a column of its own, or space. A `・` inside a name or a loan-word (レオナルド・ダ・ヴィンチ) is spelling and stays, and so does the slash of a ratio (3 / 10).
+**11. Nothing stands between things side by side (P in part).** No `·`, `・`, `/` or `|` as a mark between two facts. Show the relation by form: `Facts` (the first bold, the others lighter) or `Tallies` from `facts`, a badge, a column of its own, or space. A `・` inside a name or a loan-word (レオナルド・ダ・ヴィンチ) is spelling and stays, and so does the slash of a ratio (3 / 10).
 
-- Right: `<span>佐藤</span> <span className="muted">10分</span>` with a gap.
+- Right: `<Facts items={["佐藤", "10分"]} />`
 - Wrong: `10分 · 佐藤`
 
 **12. What can be pressed looks like a button or a row with a hover ground; what cannot, does not.** A state is a filled `Badge`.

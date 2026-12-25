@@ -64,7 +64,7 @@ Stop  src/pages/settings.tsx:41  rule 20
       The close button has no name. → <IconButton label="閉じる" tone="plain">
 
 Fix   src/pages/settings.tsx:18, :52  rule 11
-      "10分 · 佐藤" joins two facts with a dot. → two spans with a gap, the second in --color-text-3
+      "10分 · 佐藤" joins two facts with a dot. → <Facts items={["佐藤", "10分"]} />
 
 Fix   src/pages/settings.css:7  rule 1
       A pill. → border-radius: var(--radius-button); corner-shape: squircle
