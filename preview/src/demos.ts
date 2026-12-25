@@ -1,16 +1,14 @@
-import type { ComponentType } from "react";
+import { lazy, type ComponentType, type LazyExoticComponent } from "react";
+import {
+  demos as entries,
+  items,
+  repository,
+  type DemoEntry,
+  type ItemEntry,
+} from "virtual:preview-index";
+import type { DemoGroup } from "./groups";
 
-export const groups = [
-  "基础",
-  "输入",
-  "浮层",
-  "展示",
-  "布局",
-  "时间",
-  "动效",
-] as const;
-
-export type DemoGroup = (typeof groups)[number];
+export { groups, type DemoGroup } from "./groups";
 
 export interface DemoMeta {
   readonly title: string;
@@ -18,27 +16,25 @@ export interface DemoMeta {
   readonly order: number;
 }
 
-export interface Demo extends DemoMeta {
-  readonly name: string;
-  readonly Component: ComponentType;
+export interface Demo extends DemoEntry {
+  readonly Component: LazyExoticComponent<ComponentType>;
+  readonly item: ItemEntry | undefined;
 }
 
-interface DemoModule {
-  readonly meta: DemoMeta;
-  readonly default: ComponentType;
-}
+const loaders = import.meta.glob<{ readonly default: ComponentType }>(
+  "../demos/*.tsx",
+);
 
-const modules = import.meta.glob<DemoModule>("../demos/*.tsx", { eager: true });
+const missing = () =>
+  Promise.reject(new Error("The demo file has no default export"));
 
-export const demos: readonly Demo[] = Object.entries(modules)
-  .map(([path, module]) => ({
-    name: path.replace(/^.*\/|\.tsx$/g, ""),
-    ...module.meta,
-    Component: module.default,
-  }))
-  .sort(
-    (a, b) =>
-      groups.indexOf(a.group) - groups.indexOf(b.group) ||
-      a.order - b.order ||
-      a.name.localeCompare(b.name),
-  );
+export const demos: readonly Demo[] = entries.map((entry) => ({
+  ...entry,
+  Component: lazy(loaders[`../demos/${entry.name}.tsx`] ?? missing),
+  item: items.find((item) => item.name === entry.name),
+}));
+
+export const itemCount = items.length;
+
+export const installCommand = (item: string) =>
+  `bunx shadcn@latest add ${repository}/${item}`;

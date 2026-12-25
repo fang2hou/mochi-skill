@@ -13,6 +13,11 @@ run = "bun --bun vite --config preview/vite.config.ts"
 description = "Build the preview for production"
 run = "bun --bun vite build --config preview/vite.config.ts"
 
+[tasks.serve]
+description = "Build the preview and serve the static result: PORT=5199 mise run serve"
+depends = ["build"]
+run = "bun --bun vite preview --config preview/vite.config.ts"
+
 [tasks.registry]
 description = "Write registry.json from the files in registry/ui"
 run = "bun tooling/registry.ts"
@@ -23,7 +28,7 @@ depends = ["check:*"]
 
 [tasks."check:lint"]
 hide = true
-run = "bun lint --ignore-pattern 'registry/source/**'"
+run = "bun lint"
 
 [tasks."check:format"]
 hide = true
@@ -39,4 +44,4 @@ run = "bun test"
 
 [tasks."check:registry"]
 hide = true
-run = "bun tooling/registry.ts --contracts"
+run = "bun tooling/registry.ts --check"

@@ -23,6 +23,7 @@ export interface RegistryItem {
 export interface DemoMeta {
   readonly title: string;
   readonly group: string;
+  readonly order: number;
 }
 
 export interface RegistryInput {
@@ -87,9 +88,10 @@ export function demoMetaOf(source: string): DemoMeta | undefined {
     new RegExp(`${name}:\\s*["'\`]([^"'\`]+)["'\`]`).exec(literal ?? "")?.[1];
   const title = field("title");
   const group = field("group");
+  const order = Number(/order:\s*(-?[\d.]+)/.exec(literal ?? "")?.[1] ?? 0);
   return title === undefined || group === undefined
     ? undefined
-    : { title, group };
+    : { title, group, order };
 }
 
 export function buildItems(input: RegistryInput): readonly RegistryItem[] {
