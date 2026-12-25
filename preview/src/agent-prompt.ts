@@ -70,7 +70,7 @@ shadcn の MCP サーバーが、mochi の部品一覧を GitHub から直接読
 
 最後に、作成または変更したファイル、手を付けなかったもの、私がすることをまとめてください。mochi で画面を作るときは、先にスキルを読んでください。`,
 
-  zh: `请在这个项目里装好 mochi，再把你使用它所需的技能和 MCP 一并配好。
+  zh: `请在这个项目里装好 mochi，再把你使用它所需的 Skill 和 MCP 一并配好。
 
 mochi 是一套基于 Base UI 和纯 CSS 的 React 19 组件，通过 shadcn CLI 把源码直接放进项目。
 仓库：${repositoryAddress}
@@ -98,7 +98,7 @@ ${block(firstPart)}
 ${block(themeImports, "ts")}
 把 <html> 的 lang 设成产品界面所用的语言。
 
-4. 安装技能
+4. 安装 Skill
 如果项目里已经有 mochi-skill，这条命令会直接替换它，请先问我。按你自己是哪个智能体，选一条执行：
 - ${claude.name}：${claude.skill}
 - ${codex.name}：${codex.skill}
@@ -120,7 +120,7 @@ shadcn 的 MCP 服务器会直接从 GitHub 读取 mochi 的组件清单，不�
 - 类型检查和构建都能通过。
 - MCP 服务器可能要等你重启、我批准之后才能用。告诉我该怎么操作；可用之后，用它在 ${brand.repository} 这个注册表里搜索 dialog。
 
-最后请列出新建和修改了哪些文件、哪些地方没有动，以及还需要我做什么。以后用 mochi 做界面之前，先读一遍这个技能。`,
+最后请列出新建和修改了哪些文件、哪些地方没有动，以及还需要我做什么。以后用 mochi 做界面之前，先读一遍这个 Skill。`,
 
   en: `Set up mochi in this project and get yourself ready to work with it.
 

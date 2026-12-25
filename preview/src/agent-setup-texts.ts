@@ -43,7 +43,7 @@ export const agentSetupTexts = defineTexts({
   },
   zh: {
     title: "让智能体帮你装好",
-    lead: "复制提示词，发给你的智能体就行。安装 mochi、配置技能和 MCP、检查结果，都由它来完成。",
+    lead: "复制提示词，发给你的智能体就行。安装 mochi、配置 Skill 和 MCP、检查结果，都由它来完成。",
     copy: "复制提示词，交给智能体",
     read: "查看提示词",
     promptTitle: "交给智能体的提示词",
@@ -53,7 +53,7 @@ export const agentSetupTexts = defineTexts({
     agent: "你用的智能体",
     command: "命令",
     ask: "可以这样说",
-    skill: "技能",
+    skill: "Skill",
     skillText:
       "教智能体用好 mochi：该选哪个组件、怎么修改、要遵守哪些设计规则。新做页面、改页面、检查页面都用得上。",
     skillNote: (agent) => `安装到 ${skillFolders[agent]}。`,

@@ -377,7 +377,7 @@ export const wallTexts = defineTexts({
       { name: "何嘉树", team: "策划部" },
     ],
 
-    skill: "给智能体的技能",
+    skill: "给智能体的 Skill",
     request: "用 mochi 做一个设置页面",
     done: [
       "已添加开关等 3 个组件",
