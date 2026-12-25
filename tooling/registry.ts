@@ -1,4 +1,5 @@
 import { Glob } from "bun";
+import { rmSync } from "node:fs";
 import { join } from "node:path";
 import { contractProblems } from "./registry-contracts";
 import {
@@ -7,6 +8,7 @@ import {
   registryJson,
   type DemoMeta,
 } from "./registry-items";
+import { skillPages, strayPages } from "./skill";
 
 const root = join(import.meta.dir, "..");
 const mode = process.argv[2];
@@ -22,7 +24,9 @@ const files = await sources("registry/ui", "*");
 const problems = [...contractProblems(files)];
 
 const demos = new Map<string, DemoMeta>();
+const demoSources = new Map<string, string>();
 for (const [file, source] of await sources("preview/demos", "*.tsx")) {
+  demoSources.set(file.replace(/\.tsx$/, ""), source);
   const meta = demoMetaOf(source);
   if (meta === undefined)
     problems.push(`preview/demos/${file}: meta needs a title and a group`);
@@ -37,33 +41,57 @@ const manifest = (await Bun.file(join(root, "package.json")).json()) as {
   readonly dependencies: Readonly<Record<string, string>>;
   readonly devDependencies: Readonly<Record<string, string>>;
 };
-const formatter = Bun.spawn(
-  ["bun", "fmt", "--stdin-filepath", "registry.json"],
-  { cwd: root, stdin: "pipe", stdout: "pipe" },
-);
-await formatter.stdin.write(
-  registryJson(
-    buildItems({
-      files,
-      demos,
-      versions: { ...manifest.devDependencies, ...manifest.dependencies },
-      fontFiles: fontFiles.sort(),
-    }),
+const items = buildItems({
+  files,
+  demos,
+  versions: { ...manifest.devDependencies, ...manifest.dependencies },
+  fontFiles: fontFiles.sort(),
+});
+const skill = skillPages({ items, files, demos: demoSources });
+problems.push(...skill.problems);
+
+async function formatted(path: string, text: string) {
+  const formatter = Bun.spawn(["bun", "fmt", "--stdin-filepath", path], {
+    cwd: root,
+    stdin: "pipe",
+    stdout: "pipe",
+  });
+  await formatter.stdin.write(text);
+  await formatter.stdin.end();
+  return new Response(formatter.stdout).text();
+}
+
+const outputs = await Promise.all(
+  [["registry.json", registryJson(items)] as const, ...skill.pages].map(
+    async ([path, text]) => [path, await formatted(path, text)] as const,
   ),
 );
-await formatter.stdin.end();
-const written = await new Response(formatter.stdout).text();
-const target = Bun.file(join(root, "registry.json"));
+const strays = strayPages(root, skill.pages);
 
-if (mode === "--check" && (await target.text().catch(() => "")) !== written)
-  problems.push("registry.json is stale: run `mise run registry`");
+if (mode === "--check") {
+  const stale = [...strays];
+  for (const [path, text] of outputs)
+    if (
+      (await Bun.file(join(root, path))
+        .text()
+        .catch(() => "")) !== text
+    )
+      stale.push(path);
+  if (stale.length > 0)
+    problems.push(`${stale.join(", ")}: stale, run \`mise run registry\``);
+}
 
 for (const problem of problems) console.error(problem);
 if (problems.length > 0) process.exit(1);
 
-if (mode === undefined) await Bun.write(target, written);
+if (mode === undefined) {
+  for (const path of strays) rmSync(join(root, path));
+  await Promise.all(
+    outputs.map(([path, text]) => Bun.write(join(root, path), text)),
+  );
+}
 console.log(
   mode === undefined
-    ? `registry.json: written from ${files.size} files`
+    ? `registry.json and ${skill.pages.size} pages of the skill: written from ${files.size} files`
     : `registry/ui: ${files.size} files keep the contracts`,
 );

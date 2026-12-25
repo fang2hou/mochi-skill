@@ -25,11 +25,15 @@ depends = ["build"]
 run = "bun --bun vite preview --config preview/vite.config.ts"
 
 [tasks.registry]
-description = "Write registry.json from the files in registry/ui"
+description = "Write registry.json and the catalogue of the skill from the files"
 run = "bun tooling/registry.ts"
 
+[tasks.review]
+description = "Look for breaches of the design in a folder: mise run review preview"
+run = "bun skill/scripts/review.ts"
+
 [tasks.check]
-description = "Lint, format check, type check, tests and registry check, side by side"
+description = "Lint, format check, type check, tests, registry check and design check, side by side"
 depends = ["check:*"]
 
 [tasks."check:lint"]
@@ -51,3 +55,7 @@ run = "bun test"
 [tasks."check:registry"]
 hide = true
 run = "bun tooling/registry.ts --check"
+
+[tasks."check:design"]
+hide = true
+run = "bun skill/scripts/review.ts registry/ui"

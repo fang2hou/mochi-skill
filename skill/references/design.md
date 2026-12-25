@@ -1,0 +1,113 @@
+# Design
+
+Each rule can be answered with yes or no. **P** marks what `scripts/review.ts` finds; the rest needs eyes.
+
+## Form
+
+**1. A button's radius follows its height only (P).** 32 to 36 px: `--radius-button`. 28 px: `--radius-button-compact`. Smaller: `--radius-button-tiny`. Never a pill.
+
+- Right: `border-radius: var(--radius-button); corner-shape: squircle;`
+- Wrong: `border-radius: 999px;`
+
+**2. Every corner is a squircle (P).** The scaled radii (`--radius-button…`, `--surface-radius-…`) stand with `corner-shape: squircle` in the same rule; alone they are far too round.
+
+- Right: `border-radius: var(--surface-radius-card); corner-shape: squircle;`
+- Wrong: `border-radius: 12px;`
+
+**3. Nested edges run parallel.** The outer radius is the inner radius plus the gap: a frame 4 px around buttons of 10 has 14, `--radius-button-group`.
+
+- Right: a bar with `padding: 4px; border-radius: var(--radius-button-group)` around regular buttons.
+- Wrong: the same radius outside and inside.
+
+**4. Only tokens paint (P).** No colour, shadow or font size is written by hand.
+
+- Right: `color: var(--color-text-2);`
+- Wrong: `color: #666;`, `text-gray-500`
+
+## Icons and gaps
+
+**5. An icon goes through `Icon`**, 14 or 16 beside text, 20 in a title. It is never put on a tinted tile, and an emoji is not an icon.
+
+- Right: `<Icon icon={Bell} />`
+- Wrong: `<span className="icon-tile"><Bell /></span>`
+
+**6. A button holds icon and label as one group in the middle, with the same padding on both sides.** The icon goes into `leading` or `trailing`. An icon alone is an `IconButton`: a square, with a `label`.
+
+- Right: `<Button tone="ghost" leading={<Icon icon={Plus} />}>追加</Button>`
+- Wrong: an icon at the left edge and the label in the middle; `<Button tone="plain"><X /></Button>`
+
+**7. A ground of hover or selection keeps a gap** of at least 4 px from the edge of its container and from lines, and 2 px from its neighbours.
+
+- Right: rows with a radius inside a panel with `padding: var(--space-2)`.
+- Wrong: a hovered row that touches the border of the card.
+
+**8. Buttons of one level have one size and one width**, as in the foot of a dialog.
+
+- Right: キャンセル and 削除 of equal width.
+- Wrong: a small キャンセル beside a wide 削除する.
+
+## Emphasis
+
+**9. One emphasis in a view.** At most one `primary` button (or `danger`, in the dialog that asks) in a page or an open dialog. Colour of a role says something about the thing, never "look here".
+
+- Right: 保存 `primary`, the others `ghost`, `quiet` or `plain`.
+- Wrong: a `primary` button in each card of a page.
+
+**10. Gold is light only (P in part).** `--color-accent-tint` and `--color-accent-line` are the ground and the line behind what is selected. Text, icons and solid fills are ink, `--color-accent`.
+
+- Right: `background: var(--color-accent-tint); color: var(--color-accent);`
+- Wrong: `color: var(--color-accent-line);`
+
+**11. Nothing stands between things side by side (P in part).** No `·`, `・`, `/` or `|` as a mark between two facts. Show the relation by form: a second colour or weight, a badge, a column of its own, or space. A `・` inside a name or a loan-word (レオナルド・ダ・ヴィンチ) is spelling and stays, and so does the slash of a ratio (3 / 10).
+
+- Right: `<span>佐藤</span> <span className="muted">10分</span>` with a gap.
+- Wrong: `10分 · 佐藤`
+
+**12. What can be pressed looks like a button or a row with a hover ground; what cannot, does not.** A state is a filled `Badge`.
+
+- Right: `<Badge tone="success">完了</Badge>`
+- Wrong: a word in link colour that opens a dialog; a `Badge` with `onClick`.
+
+## Motion
+
+**13. Everything that appears, goes or changes state fades or moves, both ways**, with the durations and curves of the tokens. The parts do it already.
+
+- Right: `transition: background-color var(--fade-out);`
+- Wrong: `{open && <div className="panel" />}` with no way out; `transition: all 0.3s` (P)
+
+**14. A thing moves along one axis**: from the side of its trigger, or along the row or column it belongs to. Not diagonally, and not growing on both axes while it moves.
+
+- Right: a menu below its button comes down by a few pixels; a selection slides sideways.
+- Wrong: a panel that flies in from the corner while it scales from 0.
+
+**15. Corners keep their radius while a box grows**, and `prefers-reduced-motion` is respected. `base.css` does the second for CSS; motion in script has to ask.
+
+- Right: `useSteadyCorners` on a box that Motion lays out; a box that grows by `height`.
+- Wrong: `transform: scale()` on a box to make it larger, which stretches its corners.
+
+**16. Nothing around a change moves.** A label that changes keeps the width of its longest form (`StableText`), figures that count have `ui-tabular`, work and success show inside the button (`FeedbackButton`), and content on its way has a `Skeleton` of its final size.
+
+- Right: `<StableText current={label} variants={["録音", "録音を停止"]} />`
+- Wrong: `{saving ? "保存しています…" : "保存"}` in a plain `Button`.
+
+## Behaviour
+
+**17. What scrolls is a `ScrollArea` (P)**, so that its fades are there from the first frame and the bar never takes room.
+
+- Right: `<ScrollArea>…</ScrollArea>`
+- Wrong: `overflow-y: auto`
+
+**18. Everything works by keyboard, and the focus shows (P in part).** Own controls have `:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }`.
+
+- Right: `<Button onClick={…}>`, or `render` when it has to be a link.
+- Wrong: `<div onClick={…}>`; `outline: none` alone.
+
+**19. A key pressed while an input method composes does nothing (P in part).** Own handlers of Enter or Escape ask `isComposing(event)` first; `onEnter` of `Input` and `onSubmit` of `Textarea` do it already.
+
+- Right: `<Input onEnter={send} />`
+- Wrong: `if (event.key === "Enter") send();`
+
+**20. Every control has a name** in the language of the product: a `FieldLabel`, or `label` or `aria-label` where no text is seen. A placeholder is an example, not a name.
+
+- Right: `<IconButton label="閉じる"><Icon icon={X} /></IconButton>`
+- Wrong: `<Input placeholder="メールアドレス" />` with nothing else.

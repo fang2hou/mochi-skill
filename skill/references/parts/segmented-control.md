@@ -1,0 +1,35 @@
+# segmented-control
+
+One of 2 to 4 short options, all in sight: a view, a mode, a period.
+
+Not for: whole panels of content (`tabs`), several at once (`toggle-group`).
+
+```sh
+bunx shadcn@latest add fang2hou/mochi-skill/segmented-control
+```
+
+Files: `segmented-control.tsx`. Comes with: `icon`, `segmented`, `selection-thumb`, `skeleton`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+
+## Components
+
+- `SegmentedControl`: `label: string`, `options: readonly SegmentedOption<Value>[]`, `value: Value | undefined`, `onValueChange: (value: Value) => void`, `size?: SegmentedSize`, `fill?: boolean`, `iconOnly?: boolean`, `disabled?: boolean`, `className?: string`
+  - `fill`: Takes the whole width instead of what the labels need.
+
+## Types
+
+- `SegmentedOption`: `{ value: Value; label: string; icon?: LucideIcon; count?: number | "loading"; disabled?: boolean }`
+- `SegmentedSize`: `"large" | "regular" | "compact"`
+
+## Sample
+
+```tsx
+import { SegmentedControl } from "./segmented-control";
+
+<SegmentedControl
+  label="期間"
+  size={size}
+  options={periods}
+  value={period}
+  onValueChange={setPeriod}
+/>;
+```
