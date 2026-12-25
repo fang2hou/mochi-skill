@@ -1,0 +1,78 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-choice {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    color: var(--color-text);
+    font-size: var(--text-md);
+    line-height: 22px;
+    cursor: pointer;
+    transition:
+      background-color var(--fade-out),
+      box-shadow var(--fade-out);
+  }
+
+  .ui-choice--end {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    gap: var(--space-8);
+  }
+
+  .ui-choice:has([data-disabled]) {
+    cursor: default;
+  }
+
+  .ui-choice:has([data-disabled]) .ui-choice__text {
+    opacity: 0.55;
+  }
+
+  .ui-choice__control {
+    display: flex;
+    flex: none;
+    align-items: center;
+    height: 22px;
+  }
+
+  .ui-choice__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ui-choice__label {
+    font-weight: 500;
+  }
+
+  .ui-choice__description {
+    color: var(--color-text-2);
+    font-size: var(--text-xs);
+    line-height: 18px;
+  }
+
+  .ui-choice--card {
+    padding: var(--space-6) var(--space-7);
+    border-radius: var(--surface-radius-control);
+    corner-shape: squircle;
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--color-border);
+  }
+
+  .ui-choice--card:hover:not(:has([data-disabled])) {
+    background: var(--color-row-hover);
+  }
+
+  .ui-choice--card:has([data-checked]) {
+    background: var(--color-accent-tint);
+    box-shadow: inset 0 0 0 1.5px var(--color-accent);
+  }
+
+  .ui-choice--card:has([data-checked]):hover:not(:has([data-disabled])) {
+    background: color-mix(
+      in srgb,
+      var(--color-accent) 4%,
+      var(--color-accent-tint)
+    );
+  }
+}

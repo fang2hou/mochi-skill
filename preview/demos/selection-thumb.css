@@ -1,0 +1,32 @@
+.pv-thumb-nav {
+  position: relative;
+  display: flex;
+  align-self: flex-start;
+  padding: var(--space-2);
+  border-radius: var(--radius-button-group);
+  corner-shape: squircle;
+  background: var(--color-sunken);
+}
+
+.pv-thumb-nav__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 32px;
+  padding: 0 var(--space-7);
+  border: 0;
+  background: none;
+  color: var(--color-text-2);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.pv-thumb-nav__item:hover,
+.pv-thumb-nav__item[data-selected] {
+  color: var(--color-text);
+}
+
+.pv-thumb-clear {
+  align-self: flex-start;
+}

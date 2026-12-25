@@ -1,0 +1,84 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-textarea {
+    --textarea-line: 22px;
+    --scroll-fade-top: 20px;
+    --scroll-fade-bottom: 20px;
+
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    height: auto;
+    padding: 0;
+    border-radius: var(--surface-radius-control);
+  }
+
+  .ui-textarea:has(
+    .ui-textarea__input:is([data-invalid], [aria-invalid="true"])
+  ) {
+    box-shadow: inset 0 0 0 1.5px var(--color-danger);
+  }
+
+  .ui-textarea:has(.ui-textarea__input[readonly]) {
+    --scroll-fade-color: var(--color-subtle);
+    background: var(--color-subtle);
+  }
+
+  .ui-textarea:has(.ui-textarea__input:disabled) {
+    --field-line: var(--color-border);
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  /* The frame lies over the fades, so they never cover its line. */
+  .ui-textarea__scroll {
+    margin: 1.5px;
+    max-height: calc(var(--textarea-max-rows) * var(--textarea-line) + 15px);
+    border-radius: calc(12.5px * var(--squircle-extent));
+    corner-shape: squircle;
+    overflow: hidden;
+  }
+
+  /* Keeps the line with the caret clear of the fades. */
+  .ui-textarea__scroll > .ui-scroll-area__viewport {
+    scroll-padding-block: 24px;
+  }
+
+  .ui-textarea__scroll:not([data-scrollable]) {
+    --scroll-track-inset: -14px;
+  }
+
+  .ui-textarea__input {
+    display: block;
+    field-sizing: content;
+    width: 100%;
+    min-height: calc(var(--textarea-min-rows) * var(--textarea-line) + 15px);
+    margin: 0;
+    padding: 7.5px 10.5px;
+    border: 0;
+    overflow: hidden;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    line-height: var(--textarea-line);
+    resize: none;
+    outline: none;
+  }
+
+  .ui-textarea__input::placeholder {
+    color: var(--color-text-3);
+    opacity: 1;
+  }
+
+  .ui-textarea__foot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-4);
+    padding: 0 var(--space-3) var(--space-3) var(--space-6);
+    color: var(--color-text-2);
+    font-size: var(--text-xs);
+    line-height: 18px;
+  }
+}

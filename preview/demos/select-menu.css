@@ -1,0 +1,20 @@
+.pv-select-menu {
+  width: 220px;
+}
+
+.pv-select-menu-plan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.pv-select-menu-plan > span {
+  display: flex;
+  flex-direction: column;
+}
+
+.pv-select-menu-plan > span > span {
+  color: var(--color-text-2);
+  font-size: var(--text-sm);
+}

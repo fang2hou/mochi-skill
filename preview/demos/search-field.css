@@ -1,0 +1,15 @@
+.pv-search {
+  width: 260px;
+}
+
+.pv-search-scene {
+  width: 360px;
+}
+
+.pv-search-scene > ul {
+  height: 200px;
+  margin: var(--space-4) 0 0;
+  padding: 0 var(--space-6);
+  line-height: 32px;
+  list-style: none;
+}

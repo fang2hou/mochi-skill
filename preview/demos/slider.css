@@ -1,0 +1,12 @@
+.pv-slider-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 360px;
+}
+
+.pv-slider-text {
+  height: 80px;
+  margin: 0;
+  line-height: 1.5;
+}

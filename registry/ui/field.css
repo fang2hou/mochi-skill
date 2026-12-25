@@ -1,0 +1,105 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .ui-field__label,
+  .ui-fieldset__legend {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: 0;
+    color: var(--color-text-2);
+    font-size: var(--text-xs);
+    line-height: 18px;
+    font-weight: 700;
+  }
+
+  .ui-field__label {
+    align-self: flex-start;
+    max-width: 100%;
+  }
+
+  .ui-field__note {
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-text-3);
+    font-weight: 500;
+  }
+
+  .ui-field__message {
+    display: grid;
+    min-height: 18px;
+  }
+
+  .ui-field__message > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  .ui-field__description,
+  .ui-field__error {
+    margin: 0;
+    font-size: var(--text-xs);
+    line-height: 18px;
+    transition: opacity var(--fade-in);
+  }
+
+  .ui-field__description {
+    color: var(--color-text-2);
+  }
+
+  .ui-field__error {
+    color: var(--color-danger);
+    font-weight: 700;
+  }
+
+  .ui-field__error > ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-field__error:is([data-starting-style], [data-ending-style]),
+  .ui-field__message:has(
+      > .ui-field__error:not(
+          [data-starting-style],
+          [data-ending-style],
+          .ui-field__error--leaving
+        )
+    )
+    > .ui-field__description {
+    opacity: 0;
+  }
+
+  .ui-field__error--leaving {
+    animation: ui-field-error-leave var(--fade-out) forwards;
+  }
+
+  .ui-fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .ui-fieldset__legend {
+    color: var(--color-text);
+    font-size: var(--text-md);
+    line-height: 22px;
+  }
+}
+
+@keyframes ui-field-error-leave {
+  to {
+    opacity: 0;
+  }
+}

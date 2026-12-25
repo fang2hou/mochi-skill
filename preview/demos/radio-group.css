@@ -1,0 +1,8 @@
+.pv-radio-row {
+  flex-direction: row;
+  gap: var(--space-10);
+}
+
+.pv-radio-cards {
+  width: 420px;
+}

@@ -1,0 +1,58 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-number-field {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ui-number-field > .ui-field-box:has(.ui-number-field__steps) {
+    padding-inline-end: calc((var(--field-height) - 24px) / 2);
+  }
+
+  .ui-number-field__unit {
+    display: flex;
+    align-items: center;
+  }
+
+  .ui-number-field__steps {
+    display: flex;
+    gap: var(--space-1);
+    margin-inline-start: var(--space-2);
+  }
+
+  .ui-number-field__step {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-button-tiny);
+    corner-shape: squircle;
+    background: var(--color-subtle);
+    color: var(--color-text-2);
+    cursor: pointer;
+    transition-property: background-color, color, opacity, scale;
+  }
+
+  .ui-number-field__step:hover:not([data-disabled]) {
+    background: var(--color-tag);
+    color: var(--color-text);
+  }
+
+  .ui-number-field__step:active:not([data-disabled]) {
+    background: var(--color-tag-hover);
+    scale: 0.94;
+  }
+
+  .ui-number-field__step[data-disabled] {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .ui-number-field[data-disabled] .ui-number-field__step {
+    opacity: 1;
+  }
+}

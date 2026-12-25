@@ -1,0 +1,110 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-segmented {
+    --segment-height: 28px;
+    --segment-radius: var(--radius-button);
+
+    position: relative;
+    display: inline-grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    flex: none;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    padding: var(--space-2);
+    border-radius: var(--radius-button-group);
+    corner-shape: squircle;
+    background: var(--color-sunken);
+    font-size: var(--text-md);
+    line-height: 22px;
+    /* The thumb still slides to its place after the window became narrower. */
+    overflow-x: clip;
+  }
+
+  .ui-segmented--fill {
+    display: grid;
+    width: auto;
+  }
+
+  .ui-segmented--large {
+    --segment-height: 32px;
+  }
+
+  .ui-segmented--compact {
+    --segment-radius: var(--radius-button-compact);
+    padding: var(--space-1);
+    border-radius: var(--radius-button);
+    font-size: var(--text-xs);
+    line-height: 18px;
+  }
+
+  .ui-segmented__item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    height: var(--segment-height);
+    margin: 0;
+    padding: 0 var(--space-6);
+    border: 0;
+    border-radius: var(--segment-radius);
+    corner-shape: squircle;
+    background: none;
+    color: var(--color-text-2);
+    font: inherit;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .ui-segmented--fill .ui-segmented__item {
+    padding: 0 var(--space-3);
+  }
+
+  .ui-segmented__item:hover:not([data-disabled]) {
+    color: var(--color-text);
+  }
+
+  .ui-segmented__item:is([data-checked], [data-active], [data-selected]) {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  .ui-segmented__item[data-disabled] {
+    cursor: default;
+  }
+
+  .ui-segmented__item[data-disabled]:not([data-checked], [data-active]) {
+    opacity: 0.55;
+  }
+
+  .ui-segmented__item:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
+  /* Holds the width of the bold label, so a selection moves nothing. */
+  .ui-segmented__label[data-text]::after {
+    content: attr(data-text) / "";
+    display: block;
+    height: 0;
+    overflow: hidden;
+    font-weight: 700;
+    visibility: hidden;
+  }
+
+  .ui-segmented__item .ui-skeleton {
+    --skeleton-base: var(--color-tag-hover);
+  }
+
+  .ui-segmented__count {
+    color: var(--color-text-2);
+    font-size: var(--text-xs);
+    line-height: 18px;
+    font-weight: 500;
+  }
+}
