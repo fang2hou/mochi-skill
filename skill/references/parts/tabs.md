@@ -8,7 +8,7 @@ Not for: a value (`segmented-control`), the pages of an app (links).
 bunx shadcn@latest add fang2hou/mochi-skill/tabs
 ```
 
-Files: `tabs.tsx`, `tabs.css`. Comes with: `option-list`, `part`, `segmented`, `selection-thumb`. npm: `@base-ui/react@^1.10.0`.
+Files: `tabs.tsx`, `tabs.css`. Comes with: `exchange`, `exchange-layers`, `option-list`, `part`, `segmented`, `selection-thumb`. npm: `@base-ui/react@^1.10.0`.
 
 ## Components
 

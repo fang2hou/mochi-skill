@@ -1,7 +1,17 @@
 "use client";
 
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
-import type { ComponentProps } from "react";
+import { useRender } from "@base-ui/react/use-render";
+import {
+  type ComponentProps,
+  createContext,
+  type RefObject,
+  use,
+  useLayoutEffect,
+  useRef,
+} from "react";
+import { layerClass } from "./exchange";
+import { type LayerStage, layerStage } from "./exchange-layers";
 import { plainText } from "./option-list";
 import { classes } from "./part";
 import { segmentClass, segmentedClass, type SegmentedSize } from "./segmented";
@@ -9,6 +19,10 @@ import { SelectionThumb } from "./selection-thumb";
 import "./tabs.css";
 
 type Styled<Props> = Omit<Props, "className"> & { readonly className?: string };
+
+const StageContext = createContext<RefObject<LayerStage | null> | undefined>(
+  undefined,
+);
 
 export interface TabsProps<Value extends string> extends Styled<
   Omit<
@@ -26,14 +40,24 @@ export function Tabs<Value extends string>({
   onValueChange,
   ...rest
 }: TabsProps<Value>) {
+  const stage = useRef<LayerStage>(null);
+  useLayoutEffect(
+    () => () => {
+      stage.current?.stop();
+      stage.current = null;
+    },
+    [],
+  );
   return (
-    <BaseTabs.Root
-      className={classes("ui-tabs", className)}
-      onValueChange={(next: Value | null) => {
-        if (next !== null) onValueChange?.(next);
-      }}
-      {...rest}
-    />
+    <StageContext value={stage}>
+      <BaseTabs.Root
+        className={classes("ui-tabs", className)}
+        onValueChange={(next: Value | null) => {
+          if (next !== null) onValueChange?.(next);
+        }}
+        {...rest}
+      />
+    </StageContext>
   );
 }
 
@@ -92,10 +116,39 @@ export function TabsTab({ className, children, ...rest }: TabsTabProps) {
 
 export type TabsPanelProps = Styled<ComponentProps<typeof BaseTabs.Panel>>;
 
-export function TabsPanel({ className, ...rest }: TabsPanelProps) {
+interface PanelLayerProps extends useRender.ComponentProps<"div"> {
+  readonly shown: boolean;
+}
+
+// The effects of a panel run before those of the tabs around it, so the first one makes the stage.
+function PanelLayer({ shown, render, ref, ...rest }: PanelLayerProps) {
+  const stage = use(StageContext);
+  const panel = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (!shown || panel.current === null || stage === undefined) return;
+    stage.current ??= layerStage();
+    stage.current.show(panel.current);
+  }, [shown, stage]);
+  return useRender({
+    defaultTagName: "div",
+    render,
+    ref: ref === undefined ? panel : [ref, panel],
+    props: rest,
+  });
+}
+
+// The panel that goes fades out over the one that comes.
+export function TabsPanel({ className, render, ...rest }: TabsPanelProps) {
   return (
     <BaseTabs.Panel
-      className={classes("ui-tabs__panel", className)}
+      className={classes("ui-tabs__panel", layerClass, className)}
+      render={(props, { hidden, transitionStatus }) => (
+        <PanelLayer
+          {...props}
+          render={render as useRender.RenderProp | undefined}
+          shown={!hidden && transitionStatus !== "ending"}
+        />
+      )}
       {...rest}
     />
   );

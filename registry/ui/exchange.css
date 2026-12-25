@@ -1,0 +1,59 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-exchange {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    isolation: isolate;
+  }
+
+  .ui-exchange__layer {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    transition: opacity var(--duration-screen) var(--ease-in-out);
+  }
+
+  /* Chrome drops a group that only `isolation` asks for while its layers fade, and would add them to the ground. */
+  .ui-exchange[data-exchanging] {
+    opacity: 0.999;
+  }
+
+  /* Two halves add up to a whole, so what is the same in both layers stands still. */
+  .ui-exchange[data-exchanging] > .ui-exchange__layer {
+    mix-blend-mode: plus-lighter;
+  }
+
+  .ui-exchange__layer:is([data-away], [data-ending-style]) {
+    position: absolute;
+    top: var(--layer-top, 0);
+    left: var(--layer-left, 0);
+    width: var(--layer-width, 100%);
+    height: var(--layer-height, auto);
+    pointer-events: none;
+  }
+
+  .ui-exchange__layer:is(
+    [data-away],
+    [data-late],
+    [data-starting-style],
+    [data-ending-style]
+  ) {
+    opacity: 0;
+  }
+
+  @starting-style {
+    .ui-exchange__layer[data-added] {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-exchange__layer {
+      transition-duration: var(--duration-fade-out);
+    }
+  }
+}

@@ -14,6 +14,7 @@ import { Button } from "./button";
 import { CheckBox, CheckBoxGroup } from "./check-box";
 import { Choice } from "./choice";
 import { sendsMessage } from "./composer-keys";
+import { Exchange } from "./exchange";
 import { DrawnCheck } from "./feedback";
 import { Icon } from "./icon";
 import { Input } from "./input";
@@ -33,6 +34,7 @@ import {
   without,
 } from "./questionnaire-state";
 import { Radio, RadioGroup } from "./radio-group";
+import { StableText } from "./stable-text";
 import { Textarea } from "./textarea";
 import { useUiLocale, useUiText } from "./ui-text";
 import "./questionnaire.css";
@@ -250,12 +252,13 @@ export function Questionnaire({
   const [place, setPlace] = useState<Place>({ at: 0, fromSummary: false });
   const [forward, setForward] = useState(true);
   const [sent, setSent] = useState(false);
-  const titleId = useId();
-  const title = useRef<HTMLParagraphElement>(null);
+  const id = useId();
   const result = useRef<HTMLParagraphElement>(null);
   const moved = useRef(false);
   const content = useGrowing();
   const { at } = place;
+  // The page that goes is still there for a moment, so each has a title of its own.
+  const titleId = `${id}-${at}`;
   const alone = questions.length === 1;
   const question = questions[at];
   const answer =
@@ -268,8 +271,8 @@ export function Questionnaire({
   useEffect(() => {
     if (!moved.current) return;
     moved.current = false;
-    (sent ? result : title).current?.focus();
-  }, [at, sent]);
+    (sent ? result.current : document.getElementById(titleId))?.focus();
+  }, [titleId, sent]);
 
   const go = (next: Place, ahead: boolean) => {
     moved.current = true;
@@ -306,6 +309,13 @@ export function Questionnaire({
     next();
   };
 
+  const onward =
+    alone || question === undefined
+      ? text.submit
+      : place.fromSummary || at === questions.length - 1
+        ? text.confirm
+        : text.next;
+
   return (
     <section
       aria-labelledby={titleId}
@@ -314,129 +324,135 @@ export function Questionnaire({
     >
       <div className="ui-questionnaire__stage">
         <div ref={content} className="ui-questionnaire__content">
-          <div
-            key={at}
-            className="ui-questionnaire__page"
-            data-forward={forward || undefined}
-            onKeyDown={nextOnEnter}
-          >
-            <div className="ui-questionnaire__head">
-              <p
-                id={titleId}
-                ref={title}
-                tabIndex={-1}
-                className="ui-questionnaire__title"
-              >
-                {question?.question ?? (sent ? text.answers : text.summary)}
-              </p>
-              {question !== undefined && !alone && (
-                <span className="ui-questionnaire__count ui-tabular">
-                  {placeText(at + 1, questions.length, locale)}
-                </span>
+          <Exchange value={at} glides={false}>
+            <div
+              className="ui-questionnaire__page"
+              data-forward={forward || undefined}
+              onKeyDown={nextOnEnter}
+            >
+              <div className="ui-questionnaire__head">
+                <p
+                  id={titleId}
+                  tabIndex={-1}
+                  className="ui-questionnaire__title"
+                >
+                  {question?.question ?? (sent ? text.answers : text.summary)}
+                </p>
+                {question !== undefined && !alone && (
+                  <span className="ui-questionnaire__count ui-tabular">
+                    {placeText(at + 1, questions.length, locale)}
+                  </span>
+                )}
+              </div>
+              {question === undefined ? (
+                <ul className="ui-questionnaire__summary">
+                  {questions.map((each, index) => {
+                    const given = answers[each.id];
+                    return (
+                      <li key={each.id}>
+                        <span className="ui-questionnaire__asked">
+                          {each.question}
+                        </span>
+                        <span
+                          className="ui-questionnaire__given"
+                          data-skipped={given === undefined || undefined}
+                        >
+                          {given === undefined
+                            ? text.skipped
+                            : answerWords(each, given).map((words) => (
+                                <span key={words}>{words}</span>
+                              ))}
+                        </span>
+                        <Button
+                          tone="quiet"
+                          size="compact"
+                          aria-label={`${text.edit} ${each.question}`}
+                          className="ui-questionnaire__edit"
+                          inert={sent}
+                          onClick={() =>
+                            go({ at: index, fromSummary: true }, false)
+                          }
+                        >
+                          {text.edit}
+                        </Button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <>
+                  {(question.note !== undefined ||
+                    question.kind === "multiple") && (
+                    <p className="ui-questionnaire__note">
+                      {question.note ?? text.several}
+                    </p>
+                  )}
+                  <Ask
+                    question={question}
+                    answer={answer}
+                    labelledBy={titleId}
+                    otherLabel={text.other}
+                    onAnswer={(given) =>
+                      setAnswers({ ...answers, [question.id]: given })
+                    }
+                    onNext={next}
+                  />
+                </>
               )}
             </div>
-            {question === undefined ? (
-              <ul className="ui-questionnaire__summary">
-                {questions.map((each, index) => {
-                  const given = answers[each.id];
-                  return (
-                    <li key={each.id}>
-                      <span className="ui-questionnaire__asked">
-                        {each.question}
-                      </span>
-                      <span
-                        className="ui-questionnaire__given"
-                        data-skipped={given === undefined || undefined}
-                      >
-                        {given === undefined
-                          ? text.skipped
-                          : answerWords(each, given).map((words) => (
-                              <span key={words}>{words}</span>
-                            ))}
-                      </span>
-                      <Button
-                        tone="quiet"
-                        size="compact"
-                        aria-label={`${text.edit} ${each.question}`}
-                        className="ui-questionnaire__edit"
-                        inert={sent}
-                        onClick={() =>
-                          go({ at: index, fromSummary: true }, false)
-                        }
-                      >
-                        {text.edit}
-                      </Button>
-                    </li>
-                  );
-                })}
-              </ul>
-            ) : (
-              <>
-                {(question.note !== undefined ||
-                  question.kind === "multiple") && (
-                  <p className="ui-questionnaire__note">
-                    {question.note ?? text.several}
-                  </p>
-                )}
-                <Ask
-                  question={question}
-                  answer={answer}
-                  labelledBy={titleId}
-                  otherLabel={text.other}
-                  onAnswer={(given) =>
-                    setAnswers({ ...answers, [question.id]: given })
-                  }
-                  onNext={next}
-                />
-              </>
-            )}
-          </div>
+          </Exchange>
         </div>
       </div>
-      {sent ? (
-        <p ref={result} tabIndex={-1} className="ui-questionnaire__sent">
-          <DrawnCheck size={16} />
-          {text.sent}
-        </p>
-      ) : (
-        <div className="ui-questionnaire__foot">
-          <Button
-            tone="plain"
-            leading={<Icon icon={ArrowLeft} />}
-            className="ui-questionnaire__back"
-            data-hidden={at === 0 || undefined}
-            inert={at === 0}
-            onClick={() => go(placeBefore(place, questions.length), false)}
-          >
-            {text.back}
-          </Button>
-          <div className="ui-questionnaire__onward">
-            {question?.optional === true && (
-              <Button tone="quiet" onClick={skip}>
-                {text.skip}
-              </Button>
-            )}
-            {question === undefined ? (
-              <Button tone="primary" onClick={() => submit(answers)}>
-                {text.submit}
-              </Button>
-            ) : (
+      <Exchange value={sent} className="ui-questionnaire__end">
+        {sent ? (
+          <p ref={result} tabIndex={-1} className="ui-questionnaire__sent">
+            <DrawnCheck size={16} />
+            {text.sent}
+          </p>
+        ) : (
+          <div className="ui-questionnaire__foot">
+            <Button
+              tone="plain"
+              leading={<Icon icon={ArrowLeft} />}
+              className="ui-questionnaire__back"
+              data-hidden={at === 0 || undefined}
+              inert={at === 0}
+              onClick={() => go(placeBefore(place, questions.length), false)}
+            >
+              {text.back}
+            </Button>
+            <div className="ui-questionnaire__onward">
+              {questions.some(({ optional }) => optional === true) && (
+                <Button
+                  tone="quiet"
+                  className="ui-questionnaire__skip"
+                  data-hidden={question?.optional !== true || undefined}
+                  inert={question?.optional !== true}
+                  onClick={skip}
+                >
+                  {text.skip}
+                </Button>
+              )}
               <Button
                 tone="primary"
-                disabled={!answered}
+                disabled={question !== undefined && !answered}
                 focusableWhenDisabled
-                onClick={next}
+                onClick={question === undefined ? () => submit(answers) : next}
               >
-                {alone
-                  ? text.submit
-                  : place.fromSummary || at === questions.length - 1
-                    ? text.confirm
-                    : text.next}
+                <StableText
+                  align="center"
+                  current={onward}
+                  variants={
+                    alone
+                      ? [text.submit]
+                      : [text.next, text.confirm, text.submit]
+                  }
+                />
               </Button>
-            )}
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </Exchange>
     </section>
   );
 }

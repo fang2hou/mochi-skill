@@ -5,6 +5,7 @@ import { Avatar, AvatarGroup } from "../../registry/ui/avatar";
 import { DayLabel } from "../../registry/ui/day-label";
 import { Icon } from "../../registry/ui/icon";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
+import { StableText } from "../../registry/ui/stable-text";
 import { CopyCommand } from "./copy-command";
 import { useTexts } from "./language";
 import { Piece } from "./wall";
@@ -33,7 +34,11 @@ export function EventPiece() {
       </div>
       <h2 className="pv-event__title">{t.event}</h2>
       <div className="pv-event__people">
-        <span className="ui-tabular">{t.going(others + (going ? 1 : 0))}</span>
+        <StableText
+          className="ui-tabular"
+          current={t.going(others + (going ? 1 : 0))}
+          variants={[t.going(others), t.going(others + 1)]}
+        />
         <AvatarGroup>
           {t.people.slice(1, 4).map(({ name }) => (
             <Avatar key={name} name={name} size="small" />

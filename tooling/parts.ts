@@ -153,8 +153,12 @@ const id = toast.add({
     not: "progress (`progress-bar`).",
   },
   skeleton: {
-    use: "The shape of content on its way, at its final size.",
-    not: "a press being worked on (`feedback`).",
+    use: "Loading: one bar in the place of one word, picture or button on its way, at its final size.",
+    not: "a whole text, list, table, card or chart (`skeleton-shape`), a press being worked on (`feedback`).",
+  },
+  "skeleton-shape": {
+    use: "Loading: the shape of a text, rows of a list, a table, a card or a chart, as high as the real one, in a `SkeletonGroup` that is announced once. `Exchange` brings it and takes it away.",
+    not: "a single value (`skeleton`), a press being worked on (`feedback`), work without a shape (`spinner`).",
   },
   kbd: { use: "A key or a shortcut in a text or at the end of a row." },
   separator: {
@@ -278,6 +282,10 @@ const id = toast.add({
   },
   "date-picker": { use: "A date in a form." },
   "time-range-picker": { use: "A start and an end within a day." },
+  exchange: {
+    use: "Content that is exchanged in one place: it fades over, the room glides to the new height, and what takes time shows its `skeleton`, neither too early nor too briefly.",
+    not: "panels under tabs (`tabs`; they have it), a label among a known few (`stable-text`), text that is being written.",
+  },
   presence: {
     use: "Fading and moving out of an element the parts do not cover.",
     not: "overlays; each brings its motion.",

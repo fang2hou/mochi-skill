@@ -79,6 +79,11 @@ Gold has two strengths in the dark. Small things shine and have dark letters: `-
 - Right: `transition: background-color var(--fade-out);`
 - Wrong: `{open && <div className="panel" />}` with no way out; `transition: all 0.3s` (P)
 
+Content that is exchanged in one place is part of this: the old fades out while the new fades in over it, and the room glides to the new height. `Exchange` does it, and `TabsPanel` has it. A press on the way goes on from what is seen.
+
+- Right: `<Exchange value={view}>{view === "month" ? <Months /> : <Teams />}</Exchange>`
+- Wrong: `{view === "month" ? <Months /> : <Teams />}` alone, where one frame shows the months and the next the teams.
+
 A pressed control gives way as one body: plate, line, icon and letters shrink together by about 3 px, whatever its size, and spring back, while the focus ring, the neighbours and an open menu stand still. A control of your own takes `pressClass` from `press` and leaves `scale` and `transition` to it.
 
 - Right: ``<button className={`my-tile ${pressClass}`}>``
@@ -109,14 +114,19 @@ A ground that slides from one item to another changes nothing in the letters it 
 - Right: `<FeedbackButton feedback={saving.state} onClick={() => void saving.run(save)}>保存</FeedbackButton>`
 - Wrong: `useEffect(() => confirmGlow(ref.current), [saved])`; a `box-shadow` that pulses.
 
+**18. What takes time shows its shape.** Never an empty area, and never a lone spinner in place of a whole page. `Exchange` with `loading` and `skeleton` keeps the timing: what is there within 120 ms shows no skeleton, and one that has come stays for at least 300 ms. The shapes of `skeleton-shape` are as high as the real parts, so nothing jumps when the content comes; a `SkeletonGroup` around them is announced once.
+
+- Right: `<Exchange value="members" loading={!members} skeleton={<SkeletonGroup><SkeletonShape shape="row" /></SkeletonGroup>}>…</Exchange>`
+- Wrong: `<Suspense fallback={null}>`; `{members ? <Members /> : <Spinner />}` as the whole page.
+
 ## Behaviour
 
-**18. What scrolls is a `ScrollArea` (P)**, so that its fades are there from the first frame and the bar never takes room.
+**19. What scrolls is a `ScrollArea` (P)**, so that its fades are there from the first frame and the bar never takes room.
 
 - Right: `<ScrollArea>…</ScrollArea>`
 - Wrong: `overflow-y: auto`
 
-**19. Everything works by keyboard, and the focus shows (P in part).** Own controls have `:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }`.
+**20. Everything works by keyboard, and the focus shows (P in part).** Own controls have `:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }`.
 
 - Right: `<Button onClick={…}>`, or `render` when it has to be a link.
 - Wrong: `<div onClick={…}>`; `outline: none` alone.
@@ -126,19 +136,19 @@ A finger is not a pointer that hovers: after a tap `:hover` stays on what was ta
 - Right: `@media (hover: hover) { .my-row:hover { background: var(--color-row-hover); } }`
 - Wrong: `.my-row:hover { … }` alone; an invisible area that lies over the next button.
 
-**20. A key pressed while an input method composes does nothing (P in part).** Own handlers of Enter or Escape ask `isComposing(event)` first; `onEnter` of `Input` and `onSubmit` of `Textarea` do it already.
+**21. A key pressed while an input method composes does nothing (P in part).** Own handlers of Enter or Escape ask `isComposing(event)` first; `onEnter` of `Input` and `onSubmit` of `Textarea` do it already.
 
 - Right: `<Input onEnter={send} />`
 - Wrong: `if (event.key === "Enter") send();`
 
-**21. Every control has a name** in the language of the product: a `FieldLabel`, or `label` or `aria-label` where no text is seen. A placeholder is an example, not a name.
+**22. Every control has a name** in the language of the product: a `FieldLabel`, or `label` or `aria-label` where no text is seen. A placeholder is an example, not a name.
 
 - Right: `<IconButton label="閉じる"><Icon icon={X} /></IconButton>`
 - Wrong: `<Input placeholder="メールアドレス" />` with nothing else.
 
 ## People
 
-**22. A person is never one character of a longer name.** `Avatar` works it out from the full name, which stays its accessible name.
+**23. A person is never one character of a longer name.** `Avatar` works it out from the full name, which stays its accessible name.
 
 - Chinese, Japanese, Korean: a tag with the family name (佐藤 美咲 → 佐藤), or the whole name when the family name is one character or no space marks it (林 晓雯 → 林晓雯).
 - Latin: the initials in a square (Emma Clark → EC).

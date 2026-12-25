@@ -17,9 +17,13 @@
   .ui-stable-text__item {
     grid-area: 1 / 1;
     white-space: nowrap;
+    transition:
+      opacity var(--fade-in),
+      visibility var(--fade-in);
   }
 
   .ui-stable-text__item:not([data-current]) {
     visibility: hidden;
+    opacity: 0;
   }
 }

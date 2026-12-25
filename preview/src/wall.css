@@ -285,10 +285,9 @@
 }
 
 .pv-figures__bars {
-  display: grid;
-  grid-auto-columns: minmax(0, 1fr);
-  grid-auto-flow: column;
-  gap: var(--space-4);
+  --gap: var(--space-4);
+  --wide: calc((100% + var(--gap)) / var(--bars) - var(--gap));
+  position: relative;
   height: 132px;
   margin: 0;
   padding: 0;
@@ -298,38 +297,48 @@
   list-style: none;
 }
 
-.pv-figures__bars[data-changed] {
-  animation: pv-figures-in var(--fade-in);
-}
-
-@keyframes pv-figures-in {
-  from {
-    opacity: 0;
-  }
-}
-
 .pv-figures__bars li {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--at) * (100% + var(--gap)) / var(--bars));
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
   gap: var(--space-2);
+  width: var(--wide);
+  text-align: center;
   white-space: nowrap;
+  transition:
+    left var(--duration-screen) var(--ease-in-out),
+    width var(--duration-screen) var(--ease-in-out),
+    opacity var(--duration-screen) var(--ease-in-out);
+}
+
+.pv-figures__bars [data-extra] {
+  opacity: 0;
+  transition-duration:
+    var(--duration-screen), var(--duration-screen), var(--duration-pop-out);
 }
 
 .pv-figures__bars i {
-  width: 100%;
+  height: var(--tall);
   border-radius: var(--radius-button-tiny);
   corner-shape: squircle;
   background: var(--color-border-strong);
+  transition:
+    height var(--duration-screen) var(--ease-in-out),
+    background-color var(--duration-screen) var(--ease-in-out);
+}
+
+.pv-figures__bars strong {
+  color: var(--color-text-strong);
+}
+
+/* The words that go stay in the middle of the bar, which changes its width. */
+.pv-figures__bars .ui-exchange__layer {
+  width: 100%;
 }
 
 .pv-figures__bars [data-main] {
-  color: var(--color-text-strong);
-  font-weight: 700;
-}
-
-.pv-figures__bars [data-main] i {
   background: var(--color-accent);
 }
 
@@ -436,4 +445,9 @@
   flex: none;
   margin-top: 2px;
   color: light-dark(var(--color-hit), var(--color-accent-fill));
+}
+
+.pv-approval__state {
+  width: 50%;
+  text-align: end;
 }

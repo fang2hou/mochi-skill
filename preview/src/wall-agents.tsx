@@ -7,6 +7,7 @@ import { Button, IconButton } from "../../registry/ui/button";
 import { CheckBox, CheckBoxGroup } from "../../registry/ui/check-box";
 import { Choice } from "../../registry/ui/choice";
 import { Composer } from "../../registry/ui/composer";
+import { Exchange } from "../../registry/ui/exchange";
 import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import {
   Field,
@@ -356,9 +357,11 @@ export function ApprovalPiece() {
     <Piece name="approval" label={t.approval} tone="cream">
       <div className="pv-piece__head">
         <h2>{t.approval}</h2>
-        <Badge size="row" tone={approvalTones[state]}>
-          {t.approvalState[state]}
-        </Badge>
+        <Exchange value={state} className="pv-approval__state">
+          <Badge size="row" tone={approvalTones[state]}>
+            {t.approvalState[state]}
+          </Badge>
+        </Exchange>
       </div>
       <Approval
         request={t.ask}

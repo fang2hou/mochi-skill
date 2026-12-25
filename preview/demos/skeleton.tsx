@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Badge } from "../../registry/ui/badge";
 import { Button } from "../../registry/ui/button";
 import { DayLabel } from "../../registry/ui/day-label";
+import { Exchange } from "../../registry/ui/exchange";
 import { Skeleton } from "../../registry/ui/skeleton";
 import { StableText } from "../../registry/ui/stable-text";
 import {
@@ -126,8 +127,20 @@ export default function SkeletonDemo() {
           </Button>
         </DemoRow>
         <div className="pv-skeleton-stage">
-          {(loading || overlaid) && <WaitingList rows={rows} />}
-          {(!loading || overlaid) && <LoadedList rows={rows} />}
+          {overlaid ? (
+            <>
+              <WaitingList rows={rows} />
+              <LoadedList rows={rows} />
+            </>
+          ) : (
+            <Exchange
+              value="list"
+              loading={loading}
+              skeleton={<WaitingList rows={rows} />}
+            >
+              <LoadedList rows={rows} />
+            </Exchange>
+          )}
         </div>
       </DemoSection>
     </>
@@ -155,7 +168,7 @@ function LoadedList({ rows }: RowsProps) {
   const t = useTexts(texts);
 
   return (
-    <ul className="pv-skeleton-list ui-data-in">
+    <ul className="pv-skeleton-list">
       {rows.map((row, index) => (
         <li key={row.title}>
           <span className="pv-skeleton-text">
