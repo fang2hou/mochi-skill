@@ -6,6 +6,7 @@
   },
   "include": [
     "tooling",
+    "skill/scripts",
     "preview/vite.config.ts",
     "preview/preview-index.ts",
     "preview/src/**/*.test.ts",

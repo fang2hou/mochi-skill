@@ -4,14 +4,15 @@ mochi: React 19 components on Base UI (`@base-ui/react`) with plain CSS, distrib
 
 ## Commands
 
-| Command             | What it does                                                                                |
-| ------------------- | ------------------------------------------------------------------------------------------- |
-| `mise run install`  | Install dependencies and turn on the pre-push hook                                          |
-| `mise run dev`      | The preview with hot reload; `PORT=…` chooses the port                                      |
-| `mise run serve`    | Build the preview and serve the static result                                               |
-| `mise run check`    | `bun lint`, `bun fmt --check`, `bun check`, `bun test` and the registry check, side by side |
-| `mise run fonts`    | Write the Chinese and Korean font sheets and copy their files into the preview              |
-| `mise run registry` | Write `registry.json` from the files                                                        |
+| Command                    | What it does                                                                                                  |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `mise run install`         | Install dependencies and turn on the pre-push hook                                                            |
+| `mise run dev`             | The preview with hot reload; `PORT=…` chooses the port                                                        |
+| `mise run serve`           | Build the preview and serve the static result                                                                 |
+| `mise run check`           | `bun lint`, `bun fmt --check`, `bun check`, `bun test`, the registry check and the design check, side by side |
+| `mise run fonts`           | Write the Chinese and Korean font sheets and copy their files into the preview                                |
+| `mise run registry`        | Write `registry.json` and the catalogue of the skill from the files                                           |
+| `mise run review <folder>` | Look for breaches of the design in source                                                                     |
 
 Bun only, with mise for commands. No pnpm, npm, eslint, prettier, oxlint or biome. No GitHub workflow, no tags, no releases. A tool's defaults stand; an override needs a one-sentence reason in the pull request.
 
@@ -21,7 +22,8 @@ Bun only, with mise for commands. No pnpm, npm, eslint, prettier, oxlint or biom
 - `preview/`: the Vite app. `preview/demos/<name>.tsx` is one demo per component; `preview/src` is the frame.
 - `tooling/`: the registry generator and its contract check.
 - `fonts-zh.css` and `fonts-ko.css` are written by `mise run fonts` from the official packages, with their files copied into the preview. Never edit them by hand; the metrics are in `tooling/plex-fonts.ts`.
-- `registry.json`: generated and checked in. Never edit it by hand.
+- `skill/`: the library as an Agent Skill. `references/catalogue.md` and `references/parts/` are generated; the other pages and `scripts/review.ts` are written by hand.
+- `registry.json`: generated and checked in, like the catalogue. Never edit or merge them by hand; run `mise run registry`.
 
 ## Contracts
 
@@ -88,8 +90,9 @@ The registry check enforces the ones it can; the others hold all the same.
 1. Write `registry/ui/<name>.tsx` and `<name>.css` under the contracts above. Import what you need from the neighbours by name.
 2. Write `preview/demos/<name>.tsx`; it appears in the preview by itself.
 3. Look at it in the preview: at rest, hover, pressed, focus, open, disabled, and the motion in both directions.
-4. `mise run registry`, then `mise run check`.
-5. A new npm package goes into `package.json`; the generator takes its version from there.
+4. Write its purpose, and what it is not for, in `tooling/parts.ts`; a part with a demo needs it.
+5. `mise run registry`, then `mise run check`.
+6. A new npm package goes into `package.json`; the generator takes its version from there.
 
 ## Working rules
 

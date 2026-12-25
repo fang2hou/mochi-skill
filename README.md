@@ -5,6 +5,7 @@ A component library and design system of its own: React 19 components on [Base U
 What it is for is the feel: squircle corners that stay parallel, optical icon sizes, motion that never snaps, no layout shift, calm warm surfaces.
 
 - Preview of every part: `mise run dev` (or `PORT=5199 mise run serve` for the static build), in Chinese, with 总览 and the tokens.
+- For agents: the skill in [skill/](skill/SKILL.md) picks, installs, changes and reviews. `bunx skills add fang2hou/mochi-skill` puts it into a project.
 - Rules for working on the library: [AGENTS.md](AGENTS.md).
 
 ## Install
@@ -106,5 +107,6 @@ Ink and gold. Emphasis is sepia ink: the main button, a selection and a link are
 mise run install    # dependencies and the git hook
 mise run dev        # the preview, PORT=… to choose the port
 mise run check      # lint, format, types, tests, registry; the pre-push hook runs it
-mise run registry   # write registry.json again after adding or removing files or imports
+mise run registry   # write registry.json and the catalogue of the skill again after a change in registry/ui or preview/demos
+mise run review preview   # look for breaches of the design in a folder
 ```

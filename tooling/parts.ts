@@ -1,0 +1,291 @@
+import type { PartNote } from "./catalogue";
+
+export const groupNames: Readonly<Record<string, string>> = {
+  基础: "Basics",
+  输入: "Input",
+  浮层: "Overlays",
+  展示: "Display",
+  布局: "Layout",
+  时间: "Time",
+  动效: "Motion",
+  helper: "Helpers",
+};
+
+export const partNotes: Readonly<Record<string, PartNote>> = {
+  button: {
+    use: "Anything a press sets off; `IconButton` where the icon alone is understood, with its name as `label`.",
+    not: "work the user waits for (`feedback`), an on and off state (`toggle`).",
+  },
+  icon: {
+    use: "Every Lucide icon, at one of four sizes with a stroke that fits.",
+    not: "an icon on a tinted tile; there is none in this design.",
+  },
+  "ui-text": {
+    use: "The language of the texts the parts bring (Japanese, Chinese, Korean, English): `UiTextProvider`, or `<html lang>` alone.",
+    not: "the texts of the app itself.",
+  },
+  input: {
+    use: "One line of text.",
+    not: "a search (`search-field`), a number (`number-field`), a title edited in its place (`inline-field`).",
+  },
+  textarea: { use: "Several lines; it grows with its content." },
+  field: {
+    use: "A label, a description and an error around one control; `Fieldset` around several.",
+    not: "a control that has its label beside it (`check-box`, `radio-group`, `switch`).",
+  },
+  "inline-field": {
+    use: "Text that is read first and edited in its own place: a title, a name.",
+    not: "a form (`input` in a `field`).",
+  },
+  "search-field": {
+    use: "A text that filters or searches, with a clear button.",
+  },
+  "number-field": {
+    use: "A number with steps and a unit.",
+    not: "a number that is only a name, such as a postal code (`input`); a rough amount (`slider`).",
+  },
+  select: {
+    use: "One or several of about 5 to 20 known options, composed by hand.",
+    not: "2 to 4 short options (`segmented-control`), options one has to search (`combobox`), commands (`menu`).",
+  },
+  "select-menu": {
+    use: "The same as `select` from an array of options, with columns of figures to compare.",
+    not: "options with a layout of their own (`select`).",
+  },
+  combobox: {
+    use: "An option out of many, found by typing; several of them as chips.",
+    not: "fewer than about 10 options (`select`).",
+  },
+  "check-box": {
+    use: "Something agreed to or picked out of a list, taking effect with the form.",
+    not: "a setting that takes effect at once (`switch`).",
+  },
+  "radio-group": {
+    use: "One of 2 to 5 options that need a sentence each.",
+    not: "options of one word (`segmented-control`).",
+  },
+  switch: {
+    use: "A setting that is on or off and takes effect at once.",
+    not: "a choice confirmed with a button (`check-box`).",
+  },
+  slider: {
+    use: "A rough amount or a range on a scale.",
+    not: "an exact number (`number-field`).",
+  },
+  "segmented-control": {
+    use: "One of 2 to 4 short options, all in sight: a view, a mode, a period.",
+    not: "whole panels of content (`tabs`), several at once (`toggle-group`).",
+  },
+  tabs: {
+    use: "Panels of one subject of which one is shown.",
+    not: "a value (`segmented-control`), the pages of an app (links).",
+  },
+  toggle: {
+    use: "One button that stays pressed: a filter, a pin.",
+    not: "a setting in a form (`switch`).",
+  },
+  "toggle-group": {
+    use: "Several toggles that belong together, one or more pressed.",
+    not: "exactly one of a few (`segmented-control`).",
+  },
+  dialog: {
+    use: "A short task that has to be finished or left before going on.",
+    not: "a question of yes or no (`alert-dialog`), a detail beside its trigger (`popover`), a long form (a page).",
+  },
+  "alert-dialog": {
+    use: "A question before something that cannot be undone; `ConfirmDialog` is the usual form.",
+    not: "news (`toast`), anything that can be undone (do it, and offer the undo in a `toast`).",
+  },
+  popover: {
+    use: "A small panel at its trigger: filters, details, two or three fields.",
+    not: "a list of commands (`menu`), a hint (`tooltip`).",
+  },
+  "floating-panel": {
+    use: "A popover the app opens itself, at an element or a place in a text.",
+    not: "a panel with a trigger of its own (`popover`).",
+  },
+  tooltip: {
+    use: "The name or the shortcut of a control, on hover and focus.",
+    not: "anything the user must read, a link or a button (`popover`); `IconButton` has its tooltip already.",
+  },
+  menu: {
+    use: "Commands on one thing, behind a button.",
+    not: "a value in a form (`select`), one or two commands there is room for (`button`).",
+  },
+  "context-menu": {
+    use: "The same commands on a right click.",
+    not: "the only way to a command; put it into a `menu` too.",
+  },
+  "preview-card": {
+    use: "A look at what lies behind a link, on hover.",
+    not: "anything one has to press or cannot find elsewhere (`popover`).",
+  },
+  toast: {
+    use: "News of something that happened elsewhere or can be undone.",
+    not: "the success of the button just pressed (`feedback`), an error in a form (`field`), a lasting state (`notice`).",
+    sample: `// ToastProvider stands once around the app.
+const toast = useToast();
+
+const id = toast.add({
+  type: "success",
+  title: "議事録を削除しました",
+  actionProps: { children: "元に戻す", onClick: () => toast.close(id) },
+});`,
+  },
+  drawer: {
+    use: "A detail or a list from the edge, with the page still in mind; the sheet from below on a phone.",
+    not: "a question (`alert-dialog`), a short task (`dialog`).",
+  },
+  "portal-host": {
+    use: "Overlays in another window or frame, such as Picture-in-Picture.",
+    not: "an ordinary page; nothing is needed there.",
+  },
+  badge: {
+    use: "The state of a thing in one word, filled.",
+    not: "a property, a topic or a person (`chip`), anything to press (`button`).",
+  },
+  chip: {
+    use: "A property, a topic or a small fact beside others.",
+    not: "a state (`badge`), a filter to press (`toggle`).",
+  },
+  "stable-text": {
+    use: "A text that changes in place among a known few, at the width of the longest.",
+    not: "a free text; a changing number takes the class `ui-tabular`.",
+  },
+  avatar: {
+    use: "A person, as a picture or initials; several in an `AvatarGroup`.",
+  },
+  "progress-bar": {
+    use: "How far a piece of work is.",
+    not: "a share of a limit (`meter`), work without a known end (`feedback`: `Spinner`).",
+  },
+  meter: {
+    use: "A measured share of a limit: storage, a quota.",
+    not: "progress (`progress-bar`).",
+  },
+  skeleton: {
+    use: "The shape of content on its way, at its final size.",
+    not: "a press being worked on (`feedback`).",
+  },
+  kbd: { use: "A key or a shortcut in a text or at the end of a row." },
+  separator: {
+    use: "A line between groups that space alone does not part.",
+    not: "a mark between two words or facts (space, colour, a `chip`), a line between a header and its page.",
+  },
+  feedback: {
+    use: "A button whose work takes time: the spinner and the drawn check appear inside it (`FeedbackButton`, `useFeedback`).",
+    sample: `const saving = useFeedback();
+
+<FeedbackButton
+  tone="primary"
+  feedback={saving.state}
+  onClick={() => void saving.run(save)}
+>
+  保存
+</FeedbackButton>;`,
+    not: "work the page does by itself (`skeleton`, `progress-bar`).",
+  },
+  "error-bar": {
+    use: "What failed in this place, and the way on.",
+    not: "advice or a state (`notice`), an error of one field (`field`).",
+  },
+  surface: {
+    use: "A painted area with the right corners, for a frame of your own.",
+    not: "ordinary content (`card`).",
+  },
+  card: {
+    use: "One subject on the page with a title, content and actions.",
+    not: "a card inside a card (`surface` or space), each row of a list (`list`).",
+  },
+  "scroll-area": {
+    use: "Everything that scrolls, with its fades and its own bar.",
+    not: "the body of a dialog, a menu or a select; they scroll by themselves.",
+  },
+  "button-pair": {
+    use: "Two actions of one level whose place may get narrow.",
+    not: "the two buttons at the foot of a dialog (`DialogFooter`).",
+  },
+  collapsible: {
+    use: "One part that opens and closes.",
+    not: "several of a kind (`accordion`).",
+  },
+  accordion: {
+    use: "Several parts of a kind, each under its heading.",
+    not: "content most people need; show it.",
+  },
+  toolbar: {
+    use: "Tools for one thing in a row, walked with the arrow keys.",
+    not: "the actions of a page (`page-header`).",
+  },
+  table: {
+    use: "Records compared column by column.",
+    not: "rows that open something (`list`).",
+  },
+  list: {
+    use: "Rows that open something, with a state and actions of their own.",
+    not: "figures to compare (`table`).",
+  },
+  page: {
+    use: "The frame of a screen that fills the window, in columns; `EntryPage` for a single card.",
+  },
+  "page-header": {
+    use: "The bar over a screen: where one is, its name, its actions.",
+  },
+  notice: {
+    use: "A lasting word about the page or the section it stands in.",
+    not: "news (`toast`), a failure with a way on (`error-bar`).",
+  },
+  "stat-tile": {
+    use: "A figure with its name; one of a group may be the main one.",
+    not: "a figure inside a sentence or a row.",
+  },
+  "empty-state": {
+    use: "The place of a list with nothing in it, and the first step.",
+    not: "loading (`skeleton`), a failure (`error-bar`).",
+  },
+  "floating-bar": { use: "Actions on a selection, floating over the content." },
+  pane: {
+    use: "A border around a part of a screen: an error in it leaves the rest working.",
+  },
+  "day-label": { use: "A date in words with its weekday." },
+  "elapsed-time": { use: "A running clock since a moment." },
+  calendar: {
+    use: "A month open on the page.",
+    not: "a date in a form (`date-picker`).",
+  },
+  "date-picker": { use: "A date in a form." },
+  "time-range-picker": { use: "A start and an end within a day." },
+  presence: {
+    use: "Fading and moving out of an element the parts do not cover.",
+    not: "overlays; each brings its motion.",
+  },
+  caret: { use: "The drawn text cursor in an editor of your own." },
+  "lazy-code": {
+    use: "A heavy part loaded on hover or in idle time, without a flash.",
+  },
+  "steady-corners": {
+    use: "Corners that keep their radius while a box is animated by Motion.",
+  },
+  "selection-thumb": {
+    use: "The ground that slides to the selected item in a control of your own.",
+    not: "`tabs` and `segmented-control`; they have it.",
+  },
+  choice: {
+    use: "The label, the description and the card around a check box, radio or switch.",
+  },
+  glide: { use: "The springs of something that moves along one axis." },
+  "minutes-since": {
+    use: "The whole minutes since a moment, kept up to date.",
+  },
+  "time-format": {
+    use: "Clock times, durations and dates in the four languages.",
+  },
+  "use-auto-height": {
+    use: "The height of a text box that follows its content.",
+  },
+  "use-now": { use: "The current time, for everything that counts." },
+  "is-composing": {
+    use: "Whether a key press belongs to an input method; ask it before Enter or Escape does anything.",
+  },
+  "error-reports": { use: "Where the errors a `pane` caught are sent." },
+};

@@ -1,0 +1,103 @@
+# Catalogue
+
+Generated from the library; do not edit. One line per part: what it is for, and what it is not for. The props, the command and a sample of a part are in `parts/<name>.md`.
+
+## Basics
+
+- `button`: Anything a press sets off; `IconButton` where the icon alone is understood, with its name as `label`. Not for: work the user waits for (`feedback`), an on and off state (`toggle`).
+- `icon`: Every Lucide icon, at one of four sizes with a stroke that fits. Not for: an icon on a tinted tile; there is none in this design.
+- `ui-text`: The language of the texts the parts bring (Japanese, Chinese, Korean, English): `UiTextProvider`, or `<html lang>` alone. Not for: the texts of the app itself.
+
+## Input
+
+- `check-box`: Something agreed to or picked out of a list, taking effect with the form. Not for: a setting that takes effect at once (`switch`).
+- `combobox`: An option out of many, found by typing; several of them as chips. Not for: fewer than about 10 options (`select`).
+- `field`: A label, a description and an error around one control; `Fieldset` around several. Not for: a control that has its label beside it (`check-box`, `radio-group`, `switch`).
+- `inline-field`: Text that is read first and edited in its own place: a title, a name. Not for: a form (`input` in a `field`).
+- `input`: One line of text. Not for: a search (`search-field`), a number (`number-field`), a title edited in its place (`inline-field`).
+- `number-field`: A number with steps and a unit. Not for: a number that is only a name, such as a postal code (`input`); a rough amount (`slider`).
+- `radio-group`: One of 2 to 5 options that need a sentence each. Not for: options of one word (`segmented-control`).
+- `search-field`: A text that filters or searches, with a clear button.
+- `segmented-control`: One of 2 to 4 short options, all in sight: a view, a mode, a period. Not for: whole panels of content (`tabs`), several at once (`toggle-group`).
+- `select`: One or several of about 5 to 20 known options, composed by hand. Not for: 2 to 4 short options (`segmented-control`), options one has to search (`combobox`), commands (`menu`).
+- `select-menu`: The same as `select` from an array of options, with columns of figures to compare. Not for: options with a layout of their own (`select`).
+- `slider`: A rough amount or a range on a scale. Not for: an exact number (`number-field`).
+- `switch`: A setting that is on or off and takes effect at once. Not for: a choice confirmed with a button (`check-box`).
+- `tabs`: Panels of one subject of which one is shown. Not for: a value (`segmented-control`), the pages of an app (links).
+- `textarea`: Several lines; it grows with its content.
+- `toggle`: One button that stays pressed: a filter, a pin. Not for: a setting in a form (`switch`).
+- `toggle-group`: Several toggles that belong together, one or more pressed. Not for: exactly one of a few (`segmented-control`).
+
+## Overlays
+
+- `alert-dialog`: A question before something that cannot be undone; `ConfirmDialog` is the usual form. Not for: news (`toast`), anything that can be undone (do it, and offer the undo in a `toast`).
+- `context-menu`: The same commands on a right click. Not for: the only way to a command; put it into a `menu` too.
+- `dialog`: A short task that has to be finished or left before going on. Not for: a question of yes or no (`alert-dialog`), a detail beside its trigger (`popover`), a long form (a page).
+- `drawer`: A detail or a list from the edge, with the page still in mind; the sheet from below on a phone. Not for: a question (`alert-dialog`), a short task (`dialog`).
+- `floating-panel`: A popover the app opens itself, at an element or a place in a text. Not for: a panel with a trigger of its own (`popover`).
+- `menu`: Commands on one thing, behind a button. Not for: a value in a form (`select`), one or two commands there is room for (`button`).
+- `popover`: A small panel at its trigger: filters, details, two or three fields. Not for: a list of commands (`menu`), a hint (`tooltip`).
+- `portal-host`: Overlays in another window or frame, such as Picture-in-Picture. Not for: an ordinary page; nothing is needed there.
+- `preview-card`: A look at what lies behind a link, on hover. Not for: anything one has to press or cannot find elsewhere (`popover`).
+- `toast`: News of something that happened elsewhere or can be undone. Not for: the success of the button just pressed (`feedback`), an error in a form (`field`), a lasting state (`notice`).
+- `tooltip`: The name or the shortcut of a control, on hover and focus. Not for: anything the user must read, a link or a button (`popover`); `IconButton` has its tooltip already.
+
+## Display
+
+- `avatar`: A person, as a picture or initials; several in an `AvatarGroup`.
+- `badge`: The state of a thing in one word, filled. Not for: a property, a topic or a person (`chip`), anything to press (`button`).
+- `chip`: A property, a topic or a small fact beside others. Not for: a state (`badge`), a filter to press (`toggle`).
+- `error-bar`: What failed in this place, and the way on. Not for: advice or a state (`notice`), an error of one field (`field`).
+- `feedback`: A button whose work takes time: the spinner and the drawn check appear inside it (`FeedbackButton`, `useFeedback`). Not for: work the page does by itself (`skeleton`, `progress-bar`).
+- `kbd`: A key or a shortcut in a text or at the end of a row.
+- `meter`: A measured share of a limit: storage, a quota. Not for: progress (`progress-bar`).
+- `progress-bar`: How far a piece of work is. Not for: a share of a limit (`meter`), work without a known end (`feedback`: `Spinner`).
+- `separator`: A line between groups that space alone does not part. Not for: a mark between two words or facts (space, colour, a `chip`), a line between a header and its page.
+- `skeleton`: The shape of content on its way, at its final size. Not for: a press being worked on (`feedback`).
+- `stable-text`: A text that changes in place among a known few, at the width of the longest. Not for: a free text; a changing number takes the class `ui-tabular`.
+
+## Layout
+
+- `accordion`: Several parts of a kind, each under its heading. Not for: content most people need; show it.
+- `button-pair`: Two actions of one level whose place may get narrow. Not for: the two buttons at the foot of a dialog (`DialogFooter`).
+- `card`: One subject on the page with a title, content and actions. Not for: a card inside a card (`surface` or space), each row of a list (`list`).
+- `collapsible`: One part that opens and closes. Not for: several of a kind (`accordion`).
+- `empty-state`: The place of a list with nothing in it, and the first step. Not for: loading (`skeleton`), a failure (`error-bar`).
+- `floating-bar`: Actions on a selection, floating over the content.
+- `list`: Rows that open something, with a state and actions of their own. Not for: figures to compare (`table`).
+- `notice`: A lasting word about the page or the section it stands in. Not for: news (`toast`), a failure with a way on (`error-bar`).
+- `page`: The frame of a screen that fills the window, in columns; `EntryPage` for a single card.
+- `page-header`: The bar over a screen: where one is, its name, its actions.
+- `pane`: A border around a part of a screen: an error in it leaves the rest working.
+- `scroll-area`: Everything that scrolls, with its fades and its own bar. Not for: the body of a dialog, a menu or a select; they scroll by themselves.
+- `stat-tile`: A figure with its name; one of a group may be the main one. Not for: a figure inside a sentence or a row.
+- `surface`: A painted area with the right corners, for a frame of your own. Not for: ordinary content (`card`).
+- `table`: Records compared column by column. Not for: rows that open something (`list`).
+- `toolbar`: Tools for one thing in a row, walked with the arrow keys. Not for: the actions of a page (`page-header`).
+
+## Time
+
+- `calendar`: A month open on the page. Not for: a date in a form (`date-picker`).
+- `date-picker`: A date in a form.
+- `day-label`: A date in words with its weekday.
+- `elapsed-time`: A running clock since a moment.
+- `time-range-picker`: A start and an end within a day.
+
+## Motion
+
+- `caret`: The drawn text cursor in an editor of your own.
+- `lazy-code`: A heavy part loaded on hover or in idle time, without a flash.
+- `presence`: Fading and moving out of an element the parts do not cover. Not for: overlays; each brings its motion.
+- `selection-thumb`: The ground that slides to the selected item in a control of your own. Not for: `tabs` and `segmented-control`; they have it.
+- `steady-corners`: Corners that keep their radius while a box is animated by Motion.
+
+## Helpers
+
+- `choice`: The label, the description and the card around a check box, radio or switch.
+- `error-reports`: Where the errors a `pane` caught are sent.
+- `glide`: The springs of something that moves along one axis.
+- `is-composing`: Whether a key press belongs to an input method; ask it before Enter or Escape does anything.
+- `minutes-since`: The whole minutes since a moment, kept up to date.
+- `time-format`: Clock times, durations and dates in the four languages.
+- `use-auto-height`: The height of a text box that follows its content.
+- `use-now`: The current time, for everything that counts.

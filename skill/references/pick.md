@@ -1,0 +1,59 @@
+# Pick
+
+Start from what the person has to do, not from a part. [The catalogue](catalogue.md) has one line for each part, with what it is not for; the tables here settle the choices that are often made wrongly.
+
+## By need
+
+| Somebody has to…                       | Take                                          | Not                             |
+| -------------------------------------- | --------------------------------------------- | ------------------------------- |
+| choose one of 2 to 4 words             | `segmented-control`                           | `select`, `tabs`                |
+| choose one of 2 to 5 sentences         | `radio-group` with `Choice`                   | `segmented-control`             |
+| choose one of 5 to 20                  | `select`, or `select-menu` from an array      | `<select>`, `menu`              |
+| find one of many                       | `combobox`                                    | `select`                        |
+| turn a setting on, at once             | `switch` in a `Choice` with `controlAtEnd`    | `check-box`                     |
+| agree, or pick several, then send      | `check-box` in a `Choice`                     | `switch`                        |
+| keep a filter pressed                  | `toggle`, `toggle-group`                      | `chip`, `badge`                 |
+| run a command out of several           | `menu`, and `context-menu` for the same       | `select`                        |
+| finish something short before going on | `dialog`                                      | `popover`                       |
+| confirm what cannot be undone          | `ConfirmDialog` from `alert-dialog`           | `window.confirm`, `dialog`      |
+| see or set a detail beside its trigger | `popover`                                     | `dialog`, `tooltip`             |
+| know the name of an icon button        | nothing: `IconButton` shows its `label`       | `title`, `tooltip` around it    |
+| know that the button worked            | `FeedbackButton` from `feedback`              | `toast`                         |
+| know what happened elsewhere, or undo  | `toast`                                       | `alert-dialog`                  |
+| know a lasting state of the page       | `notice`                                      | `toast`                         |
+| know what failed here, and go on       | `error-bar`; in a field, `FieldMessage error` | `toast`                         |
+| wait for content                       | `skeleton` in the final size                  | a spinner in an empty page      |
+| see the state of a thing               | `badge`                                       | coloured text, a coloured dot   |
+| see its properties                     | `chip`, or a column                           | words joined by `·`             |
+| open one of several records            | `list`                                        | `table` with a link in each row |
+| compare records by columns             | `table`                                       | `list`                          |
+
+## Frames of pages
+
+- **A screen of an app**: `Page` holds a `PageHeader` (`PageTitle`, `PageHeaderNav`, `PageHeaderActions`) and a `PageBody` with `columns`. Each column scrolls by itself: a `ScrollArea` around a `PageColumn` of `Card`s.
+- **Settings**: one column, one `Card` for each subject. In a card, a `Field` for each value, and a `Choice` with `controlAtEnd` for each `Switch`. Settings that take effect at once have no save button; the others share one `FeedbackButton` at the end of their card. Put it into a row of its own at the right; the buttons of a `CardFooter` share the whole width, which suits a small card.
+- **Fields under each other** have no part: a `div` with `display: flex; flex-direction: column; gap: var(--space-8)`.
+- **Sign-in, not found, broken**: `EntryPage` with one `Card size="large"`.
+- **A list with its detail**: two columns, a `list` and a `Card`; on a narrow window the detail is a `drawer`.
+
+```tsx
+<Page>
+  <PageHeader>
+    <PageTitle icon={Settings} title="設定" />
+  </PageHeader>
+  <PageBody columns="minmax(0, 640px)" style={{ justifyContent: "center" }}>
+    <ScrollArea>
+      <PageColumn>
+        <Card>…</Card>
+      </PageColumn>
+    </ScrollArea>
+  </PageBody>
+</Page>
+```
+
+## What not to use
+
+- The browser's own `<select>`, date inputs, `alert`, `confirm`, `title` tooltips and scrollbars. A part covers each.
+- Another library of components or icons beside mochi. Icons are Lucide, through `Icon`.
+- A card in a card, a dialog over a dialog, a tooltip with something to press.
+- Helpers (`part`, `field-box`, `option-list`, `segmented`, …). They come with the parts that need them.
