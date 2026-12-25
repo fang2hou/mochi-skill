@@ -30,8 +30,8 @@ import { Field, FieldLabel, FieldMessage } from "./field";
 import { Input } from "./input";
 
 <Field>
-  <FieldLabel note="任意">表示名</FieldLabel>
-  <Input placeholder="例：田中" />
+  <FieldLabel note="Optional">Display name</FieldLabel>
+  <Input placeholder="For example, Maya" />
   <FieldMessage />
 </Field>;
 ```

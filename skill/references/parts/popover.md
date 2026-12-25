@@ -46,17 +46,17 @@ import {
       <Button tone="secondary" leading={<Icon icon={SlidersHorizontal} />} />
     }
   >
-    表示の設定
+    View settings
   </PopoverTrigger>
   <PopoverContent padded align="start">
-    <PopoverTitle>表示の設定</PopoverTitle>
-    <PopoverDescription>一覧に出す会議の期間を選びます。</PopoverDescription>
+    <PopoverTitle>View settings</PopoverTitle>
+    <PopoverDescription>Choose how far back the list goes.</PopoverDescription>
     <label>
-      <span>さかのぼる日数</span>
+      <span>Days back</span>
       <input inputMode="numeric" defaultValue="30" />
     </label>
     <PopoverClose render={<Button tone="primary" size="small" />}>
-      適用する
+      Apply
     </PopoverClose>
   </PopoverContent>
 </Popover>;

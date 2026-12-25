@@ -8,7 +8,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `icon`: Every Lucide icon, at one of four sizes with a stroke that fits. Not for: an icon on a tinted tile; there is none in this design.
 - `ui-text`: The language of the texts the parts bring (Japanese, Chinese, Korean, English): `UiTextProvider`, or `<html lang>` alone. Not for: the texts of the app itself.
 
-## Input
+## Inputs
 
 - `check-box`: Something agreed to or picked out of a list, taking effect with the form. Not for: a setting that takes effect at once (`switch`).
 - `combobox`: An option out of many, found by typing; several of them as chips. Not for: fewer than about 10 options (`select`).
@@ -48,6 +48,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `badge`: The state of a thing in one word, filled. Not for: a property, a topic or a person (`chip`), anything to press (`button`).
 - `chip`: A property, a topic or a small fact beside others. Not for: a state (`badge`), a filter to press (`toggle`).
 - `error-bar`: What failed in this place, and the way on. Not for: advice or a state (`notice`), an error of one field (`field`).
+- `facts`: Facts or figures side by side in one line, told apart by space and weight (`Facts`, `Tallies`). Not for: a state (`badge`), columns that line up from row to row (`list`, `table`), the figures a page is about (`stat-tile`).
 - `feedback`: A button whose work takes time: the spinner and the drawn check appear inside it (`FeedbackButton`, `useFeedback`). Not for: work the page does by itself (`skeleton`, `progress-bar`).
 - `kbd`: A key or a shortcut in a text or at the end of a row.
 - `meter`: A measured share of a limit: storage, a quota. Not for: progress (`progress-bar`).

@@ -27,7 +27,7 @@ import {
 } from "./collapsible";
 
 <Collapsible disabled>
-  <CollapsibleTrigger trailing="0件">その他</CollapsibleTrigger>
-  <CollapsiblePanel>項目はありません</CollapsiblePanel>
+  <CollapsibleTrigger trailing="0">Other</CollapsibleTrigger>
+  <CollapsiblePanel>Nothing here</CollapsiblePanel>
 </Collapsible>;
 ```

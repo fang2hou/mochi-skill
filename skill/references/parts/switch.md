@@ -20,5 +20,5 @@ Files: `switch.tsx`, `switch.css`. Comes with: `part`. npm: `@base-ui/react@^1.1
 ```tsx
 import { Switch } from "./switch";
 
-<Switch label="通知" />;
+<Switch label="Notifications" />;
 ```

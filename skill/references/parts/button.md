@@ -29,6 +29,6 @@ import { Button } from "./button";
 import { Icon } from "./icon";
 
 <Button tone="ai" leading={<Icon icon={Sparkles} size={16} />}>
-  要約を整える
+  Refine summary
 </Button>;
 ```

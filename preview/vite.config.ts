@@ -1,12 +1,13 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
-import { previewIndex } from "./preview-index";
+import { demoFolder, previewIndex } from "./preview-index";
+import { sampleCode } from "./sample-code";
 
 const port = Number(process.env["PORT"] ?? 5173);
 
 export default defineConfig({
   root: import.meta.dirname,
-  plugins: [react(), previewIndex()],
+  plugins: [sampleCode(demoFolder), react(), previewIndex()],
   server: { port, strictPort: true, fs: { allow: [".."] } },
   preview: { port, strictPort: true },
 });

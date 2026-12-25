@@ -22,10 +22,10 @@ Files: `radio-group.tsx`, `radio-group.css`. Comes with: `part`. npm: `@base-ui/
 import { Choice } from "./choice";
 import { Radio, RadioGroup } from "./radio-group";
 
-<RadioGroup defaultValue="all" aria-label="通知の範囲">
-  <Choice control={<Radio value="all" />}>すべての更新</Choice>
-  <Choice control={<Radio value="mention" />}>自分宛てのものだけ</Choice>
-  <Choice control={<Radio value="none" />}>受け取らない</Choice>
-  <Choice control={<Radio value="digest" disabled />}>1日1回まとめて</Choice>
+<RadioGroup defaultValue="all" aria-label="Which notifications">
+  <Choice control={<Radio value="all" />}>Every update</Choice>
+  <Choice control={<Radio value="mention" />}>Only those for me</Choice>
+  <Choice control={<Radio value="none" />}>None</Choice>
+  <Choice control={<Radio value="digest" disabled />}>One digest a day</Choice>
 </RadioGroup>;
 ```

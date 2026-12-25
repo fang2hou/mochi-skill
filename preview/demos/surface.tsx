@@ -3,10 +3,35 @@ import {
   type SurfaceRadius,
   type SurfaceTone,
 } from "../../registry/ui/surface";
-import { type DemoMeta, DemoSection } from "../src/demo";
+import { type DemoMeta, DemoSection, defineTexts, useTexts } from "../src/demo";
 import "./surface.css";
 
-export const meta: DemoMeta = { title: "表面", group: "布局", order: 1 };
+export const meta: DemoMeta = {
+  title: { ja: "サーフェス", zh: "表面", en: "Surface" },
+  group: "layout",
+  order: 1,
+};
+
+const texts = defineTexts({
+  ja: {
+    tones: "色調",
+    tonesNote: "中のスクロール領域の端も、同じ色に溶け込みます。",
+    outline: "枠線",
+    radius: "角の丸み",
+  },
+  zh: {
+    tones: "色调",
+    tonesNote: "里面的滚动区域，边缘也会淡入同一个颜色。",
+    outline: "描边",
+    radius: "圆角",
+  },
+  en: {
+    tones: "Tones",
+    tonesNote: "A scroll area inside fades into the same colour.",
+    outline: "Outline",
+    radius: "Corners",
+  },
+});
 
 const tones: readonly SurfaceTone[] = [
   "surface",
@@ -27,9 +52,11 @@ const radii: readonly SurfaceRadius[] = [
 ];
 
 export default function SurfaceDemo() {
+  const t = useTexts(texts);
+
   return (
     <>
-      <DemoSection title="色调" note="tone；里面的 ScrollArea 会淡入同一个颜色">
+      <DemoSection title={t.tones} props={["tone"]} note={t.tonesNote}>
         <div className="pv-surface-grid">
           {tones.map((tone) => (
             <Surface
@@ -43,7 +70,7 @@ export default function SurfaceDemo() {
           ))}
         </div>
       </DemoSection>
-      <DemoSection title="描边" note="outlined">
+      <DemoSection title={t.outline} props={["outlined"]}>
         <div className="pv-surface-grid">
           {tones.map((tone) => (
             <Surface
@@ -58,7 +85,7 @@ export default function SurfaceDemo() {
           ))}
         </div>
       </DemoSection>
-      <DemoSection title="圆角" note="radius">
+      <DemoSection title={t.radius} props={["radius"]}>
         <div className="pv-surface-grid">
           {radii.map((radius) => (
             <Surface

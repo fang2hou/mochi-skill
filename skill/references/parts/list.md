@@ -35,15 +35,33 @@ Also exports: `listLeaveMs`.
 ## Sample
 
 ```tsx
+import { Button } from "./button";
 import { List, ListItem, ListRow, ListText } from "./list";
 
-<List>
-  {people.map(([name, team]) => (
-    <ListItem key={name}>
-      <ListRow selected={person === name} onClick={() => setPerson(name)}>
-        <ListText title={name} description={team} />
-      </ListRow>
-    </ListItem>
-  ))}
+<List divided>
+  <ListItem>
+    <ListRow render={<div />}>
+      <ListText
+        title="Weekly report"
+        description="Arrives every Monday morning"
+      />
+      <Button tone="ghost" size="small">
+        Change
+      </Button>
+    </ListRow>
+  </ListItem>
+  <ListItem>
+    <ListRow render={<div />}>
+      <ListText title="Language" description="English" />
+      <Button tone="ghost" size="small">
+        Change
+      </Button>
+    </ListRow>
+  </ListItem>
+  <ListItem>
+    <ListRow render={<a href="#list" />}>
+      <ListText title="Terms of use" description="The whole row is a link" />
+    </ListRow>
+  </ListItem>
 </List>;
 ```

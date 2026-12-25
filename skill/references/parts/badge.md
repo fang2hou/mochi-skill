@@ -26,6 +26,6 @@ import { Badge } from "./badge";
 import { Icon } from "./icon";
 
 <Badge tone="success" size="row" leading={<Icon icon={Check} size={14} />}>
-  保存済み
+  Saved
 </Badge>;
 ```

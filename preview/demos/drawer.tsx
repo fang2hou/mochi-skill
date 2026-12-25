@@ -20,32 +20,135 @@ import {
   MenuContent,
   MenuTrigger,
 } from "../../registry/ui/menu";
-import { DemoRow, DemoSection, type DemoMeta } from "../src/demo";
+import {
+  DemoRow,
+  DemoSection,
+  type DemoMeta,
+  defineTexts,
+  useTexts,
+} from "../src/demo";
 import "./drawer.css";
 
-export const meta: DemoMeta = { title: "抽屉", group: "浮层", order: 10 };
+export const meta: DemoMeta = {
+  title: { ja: "ドロワー", zh: "抽屉", en: "Drawer" },
+  group: "overlays",
+  order: 10,
+};
 
-const sides: readonly (readonly [DrawerSide, string])[] = [
-  ["right", "右から"],
-  ["left", "左から"],
-  ["bottom", "下から"],
-  ["top", "上から"],
-];
+const texts = defineTexts({
+  ja: {
+    sides: "出てくる向き",
+    sidesNote: "縁に向かって引き戻すと閉じます。",
+    right: "右から",
+    left: "左から",
+    bottom: "下から",
+    top: "上から",
+    notices: "通知",
+    noNotices: "新しい通知はありません。届いたらここに表示されます。",
+    close: "閉じる",
+    openSettings: "設定を開く",
+    scene: "絞り込みと共有",
+    sceneNote: "横からは項目の多い画面を、下からは短い操作を出します。",
+    filter: "絞り込み",
+    filterText: "一覧に表示する会議を期間と参加者で絞り込みます。",
+    period: "期間",
+    week: "この1週間",
+    month: "この1か月",
+    all: "すべての期間",
+    guests: "参加者",
+    sato: "佐藤",
+    suzuki: "鈴木",
+    takahashi: "高橋",
+    tanaka: "田中",
+    reset: "リセット",
+    apply: "適用する",
+    share: "共有",
+    shareMinutes: "議事録を共有",
+    shareText: "リンクを知っている参加者だけが閲覧できます。",
+    cancel: "キャンセル",
+    copyLink: "リンクをコピー",
+  },
+  zh: {
+    sides: "方向",
+    sidesNote: "拖回边缘即可关闭。",
+    right: "从右侧",
+    left: "从左侧",
+    bottom: "从底部",
+    top: "从顶部",
+    notices: "通知",
+    noNotices: "没有新通知。收到后会显示在这里。",
+    close: "关闭",
+    openSettings: "打开设置",
+    scene: "筛选与分享",
+    sceneNote: "内容多的从侧边打开，简短的操作从底部打开。",
+    filter: "筛选",
+    filterText: "按时间范围和参会人筛选列表中的会议。",
+    period: "时间范围",
+    week: "最近一周",
+    month: "最近一个月",
+    all: "全部时间",
+    guests: "参会人",
+    sato: "林晓雯",
+    suzuki: "陈宇",
+    takahashi: "赵一帆",
+    tanaka: "王思远",
+    reset: "重置",
+    apply: "应用",
+    share: "分享",
+    shareMinutes: "分享会议纪要",
+    shareText: "只有拿到链接的参会人才能查看。",
+    cancel: "取消",
+    copyLink: "复制链接",
+  },
+  en: {
+    sides: "Side",
+    sidesNote: "Drag it back to its edge to close it.",
+    right: "From the right",
+    left: "From the left",
+    bottom: "From the bottom",
+    top: "From the top",
+    notices: "Notifications",
+    noNotices: "Nothing new. Notifications will show up here.",
+    close: "Close",
+    openSettings: "Open settings",
+    scene: "Filtering and sharing",
+    sceneNote:
+      "From the side for a longer form, from the bottom for a short action.",
+    filter: "Filter",
+    filterText: "Choose which meetings to list, by period and guest.",
+    period: "Period",
+    week: "Past week",
+    month: "Past month",
+    all: "All time",
+    guests: "Guests",
+    sato: "Maya",
+    suzuki: "Owen",
+    takahashi: "Ines",
+    tanaka: "Theo",
+    reset: "Reset",
+    apply: "Apply",
+    share: "Share",
+    shareMinutes: "Share the minutes",
+    shareText: "Only guests with the link can read them.",
+    cancel: "Cancel",
+    copyLink: "Copy link",
+  },
+});
 
 type Period = "week" | "month" | "all";
 
-const periods: readonly { readonly value: Period; readonly label: string }[] = [
-  { value: "week", label: "この1週間" },
-  { value: "month", label: "この1か月" },
-  { value: "all", label: "すべての期間" },
-];
-
-const members = ["佐藤", "鈴木", "高橋", "田中"] as const;
-
 function FilterDrawer() {
+  const t = useTexts(texts);
+  const periods: readonly { readonly value: Period; readonly label: string }[] =
+    [
+      { value: "week", label: t.week },
+      { value: "month", label: t.month },
+      { value: "all", label: t.all },
+    ];
+  const members = [t.sato, t.suzuki, t.takahashi, t.tanaka] as const;
   const [open, setOpen] = useState(false);
   const [period, setPeriod] = useState<Period>("month");
-  const [chosen, setChosen] = useState<readonly string[]>(["佐藤"]);
+  const [chosen, setChosen] = useState<readonly string[]>([t.sato]);
   const toggle = (name: string) =>
     setChosen((now) =>
       now.includes(name) ? now.filter((each) => each !== name) : [...now, name],
@@ -57,26 +160,24 @@ function FilterDrawer() {
           <Button tone="secondary" leading={<Icon icon={ListFilter} />} />
         }
       >
-        絞り込み
+        {t.filter}
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>絞り込み</DrawerTitle>
-          <DrawerDescription>
-            一覧に表示する会議を期間と参加者で絞り込みます。
-          </DrawerDescription>
+          <DrawerTitle>{t.filter}</DrawerTitle>
+          <DrawerDescription>{t.filterText}</DrawerDescription>
           <DrawerClose />
         </DrawerHeader>
         <DrawerBody className="pv-drawer-fields">
           <div className="pv-drawer-field">
-            <span className="ui-label">期間</span>
+            <span className="ui-label">{t.period}</span>
             <Menu>
               <MenuTrigger render={<Button tone="secondary" />}>
                 {periods.find((each) => each.value === period)?.label}
               </MenuTrigger>
               <MenuContent align="start">
                 <MenuChoices
-                  label="期間"
+                  label={t.period}
                   value={period}
                   options={periods}
                   onChange={setPeriod}
@@ -85,7 +186,7 @@ function FilterDrawer() {
             </Menu>
           </div>
           <div className="pv-drawer-field">
-            <span className="ui-label">参加者</span>
+            <span className="ui-label">{t.guests}</span>
             <div className="pv-drawer-members">
               {members.map((name) => (
                 <Button
@@ -103,10 +204,10 @@ function FilterDrawer() {
         </DrawerBody>
         <DrawerFooter>
           <Button tone="ghost" onClick={() => setChosen([])}>
-            リセット
+            {t.reset}
           </Button>
           <Button tone="primary" onClick={() => setOpen(false)}>
-            適用する
+            {t.apply}
           </Button>
         </DrawerFooter>
       </DrawerContent>
@@ -115,9 +216,16 @@ function FilterDrawer() {
 }
 
 export default function DrawerDemo() {
+  const t = useTexts(texts);
+  const sides: readonly (readonly [DrawerSide, string])[] = [
+    ["right", t.right],
+    ["left", t.left],
+    ["bottom", t.bottom],
+    ["top", t.top],
+  ];
   return (
     <>
-      <DemoSection title="方向" note="side · 可以拖回边缘关闭">
+      <DemoSection title={t.sides} props={["side"]} note={t.sidesNote}>
         <DemoRow>
           {sides.map(([side, label]) => (
             <Drawer key={side} side={side}>
@@ -126,17 +234,15 @@ export default function DrawerDemo() {
               </DrawerTrigger>
               <DrawerContent>
                 <DrawerHeader>
-                  <DrawerTitle>通知</DrawerTitle>
-                  <DrawerDescription>
-                    新しい通知はありません。届いたらここに表示されます。
-                  </DrawerDescription>
+                  <DrawerTitle>{t.notices}</DrawerTitle>
+                  <DrawerDescription>{t.noNotices}</DrawerDescription>
                   <DrawerClose />
                 </DrawerHeader>
                 <DrawerFooter>
                   <DrawerClose render={<Button tone="ghost" />}>
-                    閉じる
+                    {t.close}
                   </DrawerClose>
-                  <Button tone="primary">設定を開く</Button>
+                  <Button tone="primary">{t.openSettings}</Button>
                 </DrawerFooter>
               </DrawerContent>
             </Drawer>
@@ -144,32 +250,27 @@ export default function DrawerDemo() {
         </DemoRow>
       </DemoSection>
 
-      <DemoSection
-        title="场景"
-        note="侧边筛选面板，里面还有菜单；底部的分享面板"
-      >
+      <DemoSection title={t.scene} note={t.sceneNote}>
         <DemoRow>
           <FilterDrawer />
           <Drawer side="bottom">
             <DrawerTrigger
               render={<Button tone="ghost" leading={<Icon icon={Share2} />} />}
             >
-              共有
+              {t.share}
             </DrawerTrigger>
             <DrawerContent>
               <DrawerHeader>
-                <DrawerTitle>議事録を共有</DrawerTitle>
-                <DrawerDescription>
-                  リンクを知っている参加者だけが閲覧できます。
-                </DrawerDescription>
+                <DrawerTitle>{t.shareMinutes}</DrawerTitle>
+                <DrawerDescription>{t.shareText}</DrawerDescription>
                 <DrawerClose />
               </DrawerHeader>
               <DrawerFooter>
                 <DrawerClose render={<Button tone="ghost" />}>
-                  キャンセル
+                  {t.cancel}
                 </DrawerClose>
                 <Button tone="primary" leading={<Icon icon={Link} />}>
-                  リンクをコピー
+                  {t.copyLink}
                 </Button>
               </DrawerFooter>
             </DrawerContent>

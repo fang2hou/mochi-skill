@@ -1,16 +1,5 @@
 import type { PartNote } from "./catalogue";
 
-export const groupNames: Readonly<Record<string, string>> = {
-  基础: "Basics",
-  输入: "Input",
-  浮层: "Overlays",
-  展示: "Display",
-  布局: "Layout",
-  时间: "Time",
-  动效: "Motion",
-  helper: "Helpers",
-};
-
 export const partNotes: Readonly<Record<string, PartNote>> = {
   button: {
     use: "Anything a press sets off; `IconButton` where the icon alone is understood, with its name as `label`.",
@@ -171,6 +160,10 @@ const id = toast.add({
   separator: {
     use: "A line between groups that space alone does not part.",
     not: "a mark between two words or facts (space, colour, a `chip`), a line between a header and its page.",
+  },
+  facts: {
+    use: "Facts or figures side by side in one line, told apart by space and weight (`Facts`, `Tallies`).",
+    not: "a state (`badge`), columns that line up from row to row (`list`, `table`), the figures a page is about (`stat-tile`).",
   },
   feedback: {
     use: "A button whose work takes time: the spinner and the drawn check appear inside it (`FeedbackButton`, `useFeedback`).",

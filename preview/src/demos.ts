@@ -2,16 +2,16 @@ import { lazy, type ComponentType, type LazyExoticComponent } from "react";
 import {
   demos as entries,
   items,
-  repository,
   type DemoEntry,
   type ItemEntry,
 } from "virtual:preview-index";
 import type { DemoGroup } from "./groups";
+import type { Texts } from "./language";
 
-export { groups, type DemoGroup } from "./groups";
+export { groupNames, groups, type DemoGroup } from "./groups";
 
 export interface DemoMeta {
-  readonly title: string;
+  readonly title: Texts<string>;
   readonly group: DemoGroup;
   readonly order: number;
 }
@@ -34,7 +34,17 @@ export const demos: readonly Demo[] = entries.map((entry) => ({
   item: items.find((item) => item.name === entry.name),
 }));
 
-export const itemCount = items.length;
+const plain = (text: string) => text.toLowerCase().replaceAll(/[\s-]/g, "");
 
-export const installCommand = (item: string) =>
-  `bunx shadcn@latest add ${repository}/${item}`;
+// By the name in any of the languages or in the code; names that begin with the word come first.
+export function findDemos(word: string): readonly Demo[] {
+  const needle = plain(word);
+  if (needle === "") return demos;
+  const names = (demo: Demo) =>
+    [demo.name, ...Object.values(demo.title)].map(plain);
+  const rank = (demo: Demo) =>
+    names(demo).some((name) => name.startsWith(needle)) ? 0 : 1;
+  return demos
+    .filter((demo) => names(demo).some((name) => name.includes(needle)))
+    .sort((a, b) => rank(a) - rank(b));
+}

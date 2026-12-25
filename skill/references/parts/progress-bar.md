@@ -25,5 +25,5 @@ Files: `progress-bar.tsx`, `progress-bar.css`. Comes with: `part`. npm: `@base-u
 ```tsx
 import { ProgressBar } from "./progress-bar";
 
-<ProgressBar value={(index + 1) * 18} tone={tone} label="取り込みの進捗" />;
+<ProgressBar value={(index + 1) * 18} tone={tone} label="Import progress" />;
 ```

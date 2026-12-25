@@ -29,20 +29,20 @@ import { Notice } from "./notice";
 
 <Notice
   tone="warning"
-  title="オフラインです"
+  title="You are offline"
   icon={WifiOff}
   style={{ width }}
   actions={
     <>
       <Button tone="ghost" size="compact">
-        閉じる
+        Close
       </Button>
       <Button tone="ghost" size="compact">
-        再接続
+        Reconnect
       </Button>
     </>
   }
 >
-  接続が戻ると、変更を自動で保存します。
+  Your changes are saved as soon as you are back.
 </Notice>;
 ```

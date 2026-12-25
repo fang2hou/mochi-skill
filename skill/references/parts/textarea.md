@@ -20,5 +20,5 @@ Files: `textarea.tsx`, `textarea.css`. Comes with: `field-box`, `is-composing`, 
 ```tsx
 import { Textarea } from "./textarea";
 
-<Textarea aria-label="メモ" placeholder="気づいたことを書き留める" />;
+<Textarea aria-label="Notes" placeholder="Write down what you notice" />;
 ```

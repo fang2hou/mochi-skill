@@ -47,20 +47,20 @@ import {
 import { Icon } from "./icon";
 
 <ContextMenu>
-  <ContextMenuTrigger>ここを右クリック</ContextMenuTrigger>
+  <ContextMenuTrigger>Right-click here</ContextMenuTrigger>
   <ContextMenuContent>
     <ContextMenuItem>
       <Icon icon={Copy} />
-      コピー
+      Copy
       <ContextMenuShortcut>⌘C</ContextMenuShortcut>
     </ContextMenuItem>
     <ContextMenuItem>
       <Icon icon={Link} />
-      リンクをコピー
+      Copy link
     </ContextMenuItem>
     <ContextMenuItem disabled>
       <Icon icon={Pencil} />
-      編集
+      Edit
     </ContextMenuItem>
   </ContextMenuContent>
 </ContextMenu>;

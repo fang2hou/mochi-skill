@@ -14,9 +14,94 @@ import {
 } from "../../registry/ui/alert-dialog";
 import { Button } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
-import { DemoRow, DemoSection, type DemoMeta } from "../src/demo";
+import {
+  DemoRow,
+  DemoSection,
+  type DemoMeta,
+  defineTexts,
+  useTexts,
+} from "../src/demo";
 
-export const meta: DemoMeta = { title: "确认对话框", group: "浮层", order: 2 };
+export const meta: DemoMeta = {
+  title: { ja: "確認ダイアログ", zh: "确认对话框", en: "Alert dialog" },
+  group: "overlays",
+  order: 2,
+};
+
+const texts = defineTexts({
+  ja: {
+    confirm: "確認を一行で",
+    confirmNote:
+      "フォーカスは初めにキャンセルに置かれ、背景をクリックしても閉じません。",
+    end: "会議を終了",
+    endTitle: "会議を終了しますか？",
+    endText: "録音を止めて、議事録の作成を始めます。",
+    endIt: "終了する",
+    remove: "会議を削除",
+    removeTitle: "この会議を削除しますか？",
+    removeText: "議事録と録音も削除され、元に戻せません。",
+    removeIt: "削除する",
+    overwrite: "上書きして保存",
+    overwriteTitle: "ほかの人の変更を上書きしますか？",
+    overwriteText: "3分前に、別の参加者がこのメモを書き換えています。",
+    overwriteIt: "上書きする",
+    parts: "部品を組み合わせる",
+    partsNote: "AlertDialog の各部品で、自由に組み立てられます。",
+    discard: "下書きを破棄",
+    discardTitle: "下書きを破棄しますか？",
+    discardText: "書きかけのメモは保存されていません。",
+    backToEdit: "編集に戻る",
+    discardIt: "破棄する",
+  },
+  zh: {
+    confirm: "一行即可的确认",
+    confirmNote: "焦点先落在取消上，点击背景不会关闭。",
+    end: "结束会议",
+    endTitle: "要结束会议吗？",
+    endText: "将停止录音，并开始整理会议纪要。",
+    endIt: "结束",
+    remove: "删除会议",
+    removeTitle: "要删除这次会议吗？",
+    removeText: "会议纪要和录音也会一并删除，无法恢复。",
+    removeIt: "删除",
+    overwrite: "覆盖并保存",
+    overwriteTitle: "要覆盖别人的更改吗？",
+    overwriteText: "3 分钟前，另一位参会人改过这份备忘。",
+    overwriteIt: "覆盖",
+    parts: "自由组合",
+    partsNote: "用 AlertDialog 的各个部件自行搭配。",
+    discard: "放弃草稿",
+    discardTitle: "要放弃草稿吗？",
+    discardText: "写到一半的备忘还没有保存。",
+    backToEdit: "继续编辑",
+    discardIt: "放弃",
+  },
+  en: {
+    confirm: "A confirmation in one line",
+    confirmNote:
+      "The focus starts on Cancel, and a click on the backdrop does not close it.",
+    end: "End meeting",
+    endTitle: "End the meeting?",
+    endText: "The recording stops and the minutes are written.",
+    endIt: "End",
+    remove: "Delete meeting",
+    removeTitle: "Delete this meeting?",
+    removeText:
+      "The minutes and the recording go with it. This cannot be undone.",
+    removeIt: "Delete",
+    overwrite: "Save over it",
+    overwriteTitle: "Overwrite someone else’s changes?",
+    overwriteText: "Another guest changed this note three minutes ago.",
+    overwriteIt: "Overwrite",
+    parts: "Built from its parts",
+    partsNote: "Put the parts of AlertDialog together as you need.",
+    discard: "Discard draft",
+    discardTitle: "Discard the draft?",
+    discardText: "The note you began has not been saved.",
+    backToEdit: "Keep editing",
+    discardIt: "Discard",
+  },
+});
 
 function Confirm({
   tone,
@@ -25,6 +110,8 @@ function Confirm({
   readonly tone: "primary" | "danger" | "warning";
   readonly locks?: boolean;
 }) {
+  const t = useTexts(texts);
+
   const [open, setOpen] = useState(false);
   const [running, setRunning] = useState(false);
   useEffect(() => {
@@ -37,24 +124,24 @@ function Confirm({
   }, [running]);
   const copy = {
     primary: {
-      trigger: "会議を終了",
-      title: "会議を終了しますか？",
-      body: "録音を止めて、議事録の作成を始めます。",
-      confirm: "終了する",
+      trigger: t.end,
+      title: t.endTitle,
+      body: t.endText,
+      confirm: t.endIt,
       icon: LogOut,
     },
     danger: {
-      trigger: "会議を削除",
-      title: "この会議を削除しますか？",
-      body: "議事録と録音も削除され、元に戻せません。",
-      confirm: "削除する",
+      trigger: t.remove,
+      title: t.removeTitle,
+      body: t.removeText,
+      confirm: t.removeIt,
       icon: Trash2,
     },
     warning: {
-      trigger: "上書きして保存",
-      title: "ほかの人の変更を上書きしますか？",
-      body: "3 分前に、別の参加者がこのメモを書き換えています。",
-      confirm: "上書きする",
+      trigger: t.overwrite,
+      title: t.overwriteTitle,
+      body: t.overwriteText,
+      confirm: t.overwriteIt,
       icon: undefined,
     },
   }[tone];
@@ -82,43 +169,44 @@ function Confirm({
 }
 
 export default function AlertDialogDemo() {
+  const t = useTexts(texts);
+
   return (
     <>
       <DemoSection
-        title="ConfirmDialog"
-        note="一行即可的确认；焦点先落在取消上，点击背景不会关闭"
+        title={t.confirm}
+        props={["ConfirmDialog"]}
+        note={t.confirmNote}
       >
-        <DemoRow label="色调">
+        <DemoRow name="tone">
           <Confirm tone="primary" />
           <Confirm tone="danger" />
           <Confirm tone="warning" />
         </DemoRow>
-        <DemoRow label="执行中锁定">
+        <DemoRow name="locked">
           <Confirm tone="danger" locks />
         </DemoRow>
       </DemoSection>
-      <DemoSection title="自由组合" note="AlertDialog 的各个部件">
+      <DemoSection title={t.parts} note={t.partsNote}>
         <DemoRow>
           <AlertDialog>
             <AlertDialogTrigger render={<Button tone="secondary" />}>
-              下書きを破棄
+              {t.discard}
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
                 <AlertDialogIcon tone="danger">
                   <Icon icon={Trash2} size={20} />
                 </AlertDialogIcon>
-                <AlertDialogTitle>下書きを破棄しますか？</AlertDialogTitle>
-                <AlertDialogDescription>
-                  書きかけのメモは保存されていません。
-                </AlertDialogDescription>
+                <AlertDialogTitle>{t.discardTitle}</AlertDialogTitle>
+                <AlertDialogDescription>{t.discardText}</AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogClose render={<Button tone="ghost" />}>
-                  編集に戻る
+                  {t.backToEdit}
                 </AlertDialogClose>
                 <AlertDialogClose render={<Button tone="danger" />}>
-                  破棄する
+                  {t.discardIt}
                 </AlertDialogClose>
               </AlertDialogFooter>
             </AlertDialogContent>

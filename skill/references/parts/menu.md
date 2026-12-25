@@ -48,16 +48,16 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from "./menu";
   <MenuTrigger
     render={<Button tone="primary" leading={<Icon icon={Plus} />} />}
   >
-    新規作成
+    New
   </MenuTrigger>
   <MenuContent align="start">
     <MenuItem>
       <Icon icon={FileText} />
-      空のノート
+      Blank note
     </MenuItem>
     <MenuItem>
       <Icon icon={FileDown} />
-      ファイルから読み込む
+      Import from a file
     </MenuItem>
   </MenuContent>
 </Menu>;

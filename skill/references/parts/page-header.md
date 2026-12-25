@@ -27,10 +27,10 @@ import { Button } from "./button";
 import { PageHeader, PageHeaderNav, PageTitle } from "./page-header";
 
 <PageHeader>
-  <PageTitle icon={BookOpen} title="ナレッジ" />
-  <PageHeaderNav aria-label="画面の切り替え">
+  <PageTitle icon={BookOpen} title="Knowledge" />
+  <PageHeaderNav aria-label="Switch the page">
     <Button tone="quiet" size="small">
-      すべて
+      All
     </Button>
   </PageHeaderNav>
   <Actions />

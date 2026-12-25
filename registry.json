@@ -102,8 +102,8 @@
     {
       "name": "accordion",
       "type": "registry:ui",
-      "title": "手风琴",
-      "categories": ["布局"],
+      "title": "Accordion",
+      "categories": ["layout"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/icon",
@@ -126,8 +126,8 @@
     {
       "name": "alert-dialog",
       "type": "registry:ui",
-      "title": "确认对话框",
-      "categories": ["浮层"],
+      "title": "Alert dialog",
+      "categories": ["overlays"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/button",
@@ -149,8 +149,8 @@
     {
       "name": "avatar",
       "type": "registry:ui",
-      "title": "头像",
-      "categories": ["展示"],
+      "title": "Avatar",
+      "categories": ["display"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/avatar-initials",
@@ -187,8 +187,8 @@
     {
       "name": "badge",
       "type": "registry:ui",
-      "title": "徽标",
-      "categories": ["展示"],
+      "title": "Badge",
+      "categories": ["display"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -210,8 +210,8 @@
     {
       "name": "button",
       "type": "registry:ui",
-      "title": "按钮",
-      "categories": ["基础"],
+      "title": "Button",
+      "categories": ["basics"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -233,8 +233,8 @@
     {
       "name": "button-pair",
       "type": "registry:ui",
-      "title": "按钮对",
-      "categories": ["布局"],
+      "title": "Button pair",
+      "categories": ["layout"],
       "dependencies": ["lucide-react@^1.91.0", "motion@^14.14.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/button",
@@ -273,8 +273,8 @@
     {
       "name": "calendar",
       "type": "registry:ui",
-      "title": "月历",
-      "categories": ["时间"],
+      "title": "Calendar",
+      "categories": ["time"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/button",
@@ -318,8 +318,8 @@
     {
       "name": "card",
       "type": "registry:ui",
-      "title": "卡片",
-      "categories": ["布局"],
+      "title": "Card",
+      "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -342,8 +342,8 @@
     {
       "name": "caret",
       "type": "registry:ui",
-      "title": "文字光标",
-      "categories": ["动效"],
+      "title": "Caret",
+      "categories": ["motion"],
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi-skill/theme"],
       "files": [
@@ -362,8 +362,8 @@
     {
       "name": "check-box",
       "type": "registry:ui",
-      "title": "复选框",
-      "categories": ["输入"],
+      "title": "Checkbox",
+      "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -385,8 +385,8 @@
     {
       "name": "chip",
       "type": "registry:ui",
-      "title": "标签",
-      "categories": ["展示"],
+      "title": "Chip",
+      "categories": ["display"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -430,8 +430,8 @@
     {
       "name": "collapsible",
       "type": "registry:ui",
-      "title": "折叠",
-      "categories": ["布局"],
+      "title": "Collapsible",
+      "categories": ["layout"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/icon",
@@ -454,8 +454,8 @@
     {
       "name": "combobox",
       "type": "registry:ui",
-      "title": "组合框",
-      "categories": ["输入"],
+      "title": "Combobox",
+      "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/field-box",
@@ -482,8 +482,8 @@
     {
       "name": "context-menu",
       "type": "registry:ui",
-      "title": "右键菜单",
-      "categories": ["浮层"],
+      "title": "Context menu",
+      "categories": ["overlays"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/floating-placement",
@@ -504,8 +504,8 @@
     {
       "name": "date-picker",
       "type": "registry:ui",
-      "title": "日期选择",
-      "categories": ["时间"],
+      "title": "Date picker",
+      "categories": ["time"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/calendar",
@@ -533,8 +533,8 @@
     {
       "name": "day-label",
       "type": "registry:ui",
-      "title": "日期标签",
-      "categories": ["时间"],
+      "title": "Day label",
+      "categories": ["time"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/calendar-days",
@@ -559,8 +559,8 @@
     {
       "name": "dialog",
       "type": "registry:ui",
-      "title": "对话框",
-      "categories": ["浮层"],
+      "title": "Dialog",
+      "categories": ["overlays"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/button",
@@ -586,8 +586,8 @@
     {
       "name": "drawer",
       "type": "registry:ui",
-      "title": "抽屉",
-      "categories": ["浮层"],
+      "title": "Drawer",
+      "categories": ["overlays"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/button",
@@ -613,8 +613,8 @@
     {
       "name": "elapsed-time",
       "type": "registry:ui",
-      "title": "计时",
-      "categories": ["时间"],
+      "title": "Elapsed time",
+      "categories": ["time"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -632,8 +632,8 @@
     {
       "name": "empty-state",
       "type": "registry:ui",
-      "title": "空状态",
-      "categories": ["布局"],
+      "title": "Empty state",
+      "categories": ["layout"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/icon",
@@ -656,8 +656,8 @@
     {
       "name": "error-bar",
       "type": "registry:ui",
-      "title": "错误条",
-      "categories": ["展示"],
+      "title": "Error bar",
+      "categories": ["display"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/badge",
@@ -695,7 +695,8 @@
     {
       "name": "facts",
       "type": "registry:ui",
-      "title": "facts",
+      "title": "Facts",
+      "categories": ["display"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -717,8 +718,8 @@
     {
       "name": "feedback",
       "type": "registry:ui",
-      "title": "操作反馈",
-      "categories": ["展示"],
+      "title": "Feedback",
+      "categories": ["display"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/button",
@@ -742,8 +743,8 @@
     {
       "name": "field",
       "type": "registry:ui",
-      "title": "表单项",
-      "categories": ["输入"],
+      "title": "Field",
+      "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -788,8 +789,8 @@
     {
       "name": "floating-bar",
       "type": "registry:ui",
-      "title": "悬浮栏",
-      "categories": ["布局"],
+      "title": "Floating bar",
+      "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -811,8 +812,8 @@
     {
       "name": "floating-panel",
       "type": "registry:ui",
-      "title": "浮动面板",
-      "categories": ["浮层"],
+      "title": "Floating panel",
+      "categories": ["overlays"],
       "dependencies": ["@floating-ui/dom@^1.8.1"],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -916,8 +917,8 @@
     {
       "name": "icon",
       "type": "registry:ui",
-      "title": "图标",
-      "categories": ["基础"],
+      "title": "Icon",
+      "categories": ["basics"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": ["fang2hou/mochi-skill/theme"],
       "files": [
@@ -936,8 +937,8 @@
     {
       "name": "inline-field",
       "type": "registry:ui",
-      "title": "就地编辑",
-      "categories": ["输入"],
+      "title": "Inline field",
+      "categories": ["inputs"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/is-composing",
@@ -960,8 +961,8 @@
     {
       "name": "input",
       "type": "registry:ui",
-      "title": "输入框",
-      "categories": ["输入"],
+      "title": "Input",
+      "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/field-box",
@@ -994,8 +995,8 @@
     {
       "name": "kbd",
       "type": "registry:ui",
-      "title": "按键",
-      "categories": ["展示"],
+      "title": "Keyboard key",
+      "categories": ["display"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -1017,8 +1018,8 @@
     {
       "name": "lazy-code",
       "type": "registry:ui",
-      "title": "按需加载",
-      "categories": ["动效"],
+      "title": "Lazy code",
+      "categories": ["motion"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/error-reports",
@@ -1035,8 +1036,8 @@
     {
       "name": "list",
       "type": "registry:ui",
-      "title": "列表",
-      "categories": ["布局"],
+      "title": "List",
+      "categories": ["layout"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/icon",
@@ -1059,8 +1060,8 @@
     {
       "name": "menu",
       "type": "registry:ui",
-      "title": "菜单",
-      "categories": ["浮层"],
+      "title": "Menu",
+      "categories": ["overlays"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/floating-placement",
@@ -1086,8 +1087,8 @@
     {
       "name": "meter",
       "type": "registry:ui",
-      "title": "用量条",
-      "categories": ["展示"],
+      "title": "Meter",
+      "categories": ["display"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -1129,8 +1130,8 @@
     {
       "name": "notice",
       "type": "registry:ui",
-      "title": "提示栏",
-      "categories": ["布局"],
+      "title": "Notice",
+      "categories": ["layout"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/icon",
@@ -1154,8 +1155,8 @@
     {
       "name": "number-field",
       "type": "registry:ui",
-      "title": "数字输入",
-      "categories": ["输入"],
+      "title": "Number field",
+      "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/field-box",
@@ -1205,8 +1206,8 @@
     {
       "name": "page",
       "type": "registry:ui",
-      "title": "页面",
-      "categories": ["布局"],
+      "title": "Page",
+      "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -1228,8 +1229,8 @@
     {
       "name": "page-header",
       "type": "registry:ui",
-      "title": "页面标题栏",
-      "categories": ["布局"],
+      "title": "Page header",
+      "categories": ["layout"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/button",
@@ -1256,8 +1257,8 @@
     {
       "name": "pane",
       "type": "registry:ui",
-      "title": "窗格",
-      "categories": ["布局"],
+      "title": "Pane",
+      "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/button",
@@ -1294,8 +1295,8 @@
     {
       "name": "popover",
       "type": "registry:ui",
-      "title": "气泡",
-      "categories": ["浮层"],
+      "title": "Popover",
+      "categories": ["overlays"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/floating-placement",
@@ -1320,8 +1321,8 @@
     {
       "name": "portal-host",
       "type": "registry:ui",
-      "title": "另一个窗口",
-      "categories": ["浮层"],
+      "title": "Portal host",
+      "categories": ["overlays"],
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi-skill/theme"],
       "files": [
@@ -1335,8 +1336,8 @@
     {
       "name": "presence",
       "type": "registry:ui",
-      "title": "出场与退场",
-      "categories": ["动效"],
+      "title": "Presence",
+      "categories": ["motion"],
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi-skill/theme"],
       "files": [
@@ -1355,8 +1356,8 @@
     {
       "name": "preview-card",
       "type": "registry:ui",
-      "title": "预览卡片",
-      "categories": ["浮层"],
+      "title": "Preview card",
+      "categories": ["overlays"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/floating-placement",
@@ -1381,8 +1382,8 @@
     {
       "name": "progress-bar",
       "type": "registry:ui",
-      "title": "进度条",
-      "categories": ["展示"],
+      "title": "Progress bar",
+      "categories": ["display"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -1404,8 +1405,8 @@
     {
       "name": "radio-group",
       "type": "registry:ui",
-      "title": "单选",
-      "categories": ["输入"],
+      "title": "Radio group",
+      "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -1444,8 +1445,8 @@
     {
       "name": "scroll-area",
       "type": "registry:ui",
-      "title": "滚动区域",
-      "categories": ["布局"],
+      "title": "Scroll area",
+      "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -1467,8 +1468,8 @@
     {
       "name": "search-field",
       "type": "registry:ui",
-      "title": "搜索框",
-      "categories": ["输入"],
+      "title": "Search field",
+      "categories": ["inputs"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/field-box",
@@ -1517,8 +1518,8 @@
     {
       "name": "segmented-control",
       "type": "registry:ui",
-      "title": "分段选择",
-      "categories": ["输入"],
+      "title": "Segmented control",
+      "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/icon",
@@ -1538,8 +1539,8 @@
     {
       "name": "select",
       "type": "registry:ui",
-      "title": "选择框",
-      "categories": ["输入"],
+      "title": "Select",
+      "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/field-box",
@@ -1560,8 +1561,8 @@
     {
       "name": "select-menu",
       "type": "registry:ui",
-      "title": "数据选择框",
-      "categories": ["输入"],
+      "title": "Select menu",
+      "categories": ["inputs"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/badge",
@@ -1581,8 +1582,8 @@
     {
       "name": "selection-thumb",
       "type": "registry:ui",
-      "title": "滑动底色",
-      "categories": ["动效"],
+      "title": "Selection thumb",
+      "categories": ["motion"],
       "dependencies": ["motion@^14.14.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/glide",
@@ -1604,8 +1605,8 @@
     {
       "name": "separator",
       "type": "registry:ui",
-      "title": "分隔线",
-      "categories": ["展示"],
+      "title": "Separator",
+      "categories": ["display"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -1641,8 +1642,8 @@
     {
       "name": "skeleton",
       "type": "registry:ui",
-      "title": "骨架",
-      "categories": ["展示"],
+      "title": "Skeleton",
+      "categories": ["display"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -1664,8 +1665,8 @@
     {
       "name": "slider",
       "type": "registry:ui",
-      "title": "滑块",
-      "categories": ["输入"],
+      "title": "Slider",
+      "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -1687,8 +1688,8 @@
     {
       "name": "stable-text",
       "type": "registry:ui",
-      "title": "定宽文字",
-      "categories": ["展示"],
+      "title": "Stable text",
+      "categories": ["display"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -1710,8 +1711,8 @@
     {
       "name": "stat-tile",
       "type": "registry:ui",
-      "title": "数据块",
-      "categories": ["布局"],
+      "title": "Stat tile",
+      "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -1735,8 +1736,8 @@
     {
       "name": "steady-corners",
       "type": "registry:ui",
-      "title": "稳定的圆角",
-      "categories": ["动效"],
+      "title": "Steady corners",
+      "categories": ["motion"],
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi-skill/theme"],
       "files": [
@@ -1750,8 +1751,8 @@
     {
       "name": "surface",
       "type": "registry:ui",
-      "title": "表面",
-      "categories": ["布局"],
+      "title": "Surface",
+      "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -1773,8 +1774,8 @@
     {
       "name": "switch",
       "type": "registry:ui",
-      "title": "开关",
-      "categories": ["输入"],
+      "title": "Switch",
+      "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -1796,8 +1797,8 @@
     {
       "name": "table",
       "type": "registry:ui",
-      "title": "表格",
-      "categories": ["布局"],
+      "title": "Table",
+      "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -1819,8 +1820,8 @@
     {
       "name": "tabs",
       "type": "registry:ui",
-      "title": "标签页",
-      "categories": ["输入"],
+      "title": "Tabs",
+      "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/option-list",
@@ -1845,8 +1846,8 @@
     {
       "name": "textarea",
       "type": "registry:ui",
-      "title": "多行输入",
-      "categories": ["输入"],
+      "title": "Textarea",
+      "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/field-box",
@@ -1906,8 +1907,8 @@
     {
       "name": "time-range-picker",
       "type": "registry:ui",
-      "title": "时间段选择",
-      "categories": ["时间"],
+      "title": "Time range picker",
+      "categories": ["time"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -1947,8 +1948,8 @@
     {
       "name": "toast",
       "type": "registry:ui",
-      "title": "轻提示",
-      "categories": ["浮层"],
+      "title": "Toast",
+      "categories": ["overlays"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/button",
@@ -1974,8 +1975,8 @@
     {
       "name": "toggle",
       "type": "registry:ui",
-      "title": "切换按钮",
-      "categories": ["输入"],
+      "title": "Toggle",
+      "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -1997,8 +1998,8 @@
     {
       "name": "toggle-group",
       "type": "registry:ui",
-      "title": "切换组",
-      "categories": ["输入"],
+      "title": "Toggle group",
+      "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -2020,8 +2021,8 @@
     {
       "name": "toolbar",
       "type": "registry:ui",
-      "title": "工具栏",
-      "categories": ["布局"],
+      "title": "Toolbar",
+      "categories": ["layout"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/button",
@@ -2045,8 +2046,8 @@
     {
       "name": "tooltip",
       "type": "registry:ui",
-      "title": "文字提示",
-      "categories": ["浮层"],
+      "title": "Tooltip",
+      "categories": ["overlays"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/floating-placement",
@@ -2070,8 +2071,8 @@
     {
       "name": "ui-text",
       "type": "registry:ui",
-      "title": "组件文字",
-      "categories": ["基础"],
+      "title": "Component text",
+      "categories": ["basics"],
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi-skill/theme"],
       "files": [

@@ -1,4 +1,7 @@
 import { Component, type ReactNode } from "react";
+import { Notice } from "../../registry/ui/notice";
+import { useTexts } from "./language";
+import { frameTexts } from "./texts";
 
 interface DemoBoundaryProps {
   readonly name: string;
@@ -7,6 +10,21 @@ interface DemoBoundaryProps {
 
 interface DemoBoundaryState {
   readonly message: string | undefined;
+}
+
+function Broken({
+  name,
+  message,
+}: {
+  readonly name: string;
+  readonly message: string;
+}) {
+  const t = useTexts(frameTexts);
+  return (
+    <Notice tone="danger" title={t.broken(`preview/demos/${name}.tsx`)}>
+      {message}
+    </Notice>
+  );
 }
 
 export class DemoBoundary extends Component<
@@ -20,12 +38,11 @@ export class DemoBoundary extends Component<
   }
 
   override render() {
-    if (this.state.message === undefined) return this.props.children;
-    return (
-      <div className="pv-broken" role="alert">
-        <strong>preview/demos/{this.props.name}.tsx 无法显示</strong>
-        <code>{this.state.message}</code>
-      </div>
+    const { message } = this.state;
+    return message === undefined ? (
+      this.props.children
+    ) : (
+      <Broken name={this.props.name} message={message} />
     );
   }
 }

@@ -33,16 +33,16 @@ import { FloatingPanel } from "./floating-panel";
   open={open}
   anchor={trigger}
   onClose={() => setOpen(false)}
-  label="この会議を削除しますか？"
+  label="Delete this meeting?"
 >
-  <strong>この会議を削除しますか？</strong>
-  <span>3 月の定例会議</span>
+  <strong>Delete this meeting?</strong>
+  <span>The March meeting</span>
   <div>
     <Button tone="ghost" size="small" autoFocus onClick={() => setOpen(false)}>
-      キャンセル
+      Cancel
     </Button>
     <Button tone="danger" size="small" onClick={() => setOpen(false)}>
-      削除する
+      Delete
     </Button>
   </div>
 </FloatingPanel>;

@@ -50,20 +50,20 @@ import { Icon } from "./icon";
   <DrawerTrigger
     render={<Button tone="ghost" leading={<Icon icon={Share2} />} />}
   >
-    共有
+    Share
   </DrawerTrigger>
   <DrawerContent>
     <DrawerHeader>
-      <DrawerTitle>議事録を共有</DrawerTitle>
+      <DrawerTitle>Share the minutes</DrawerTitle>
       <DrawerDescription>
-        リンクを知っている参加者だけが閲覧できます。
+        Only guests with the link can read them.
       </DrawerDescription>
       <DrawerClose />
     </DrawerHeader>
     <DrawerFooter>
-      <DrawerClose render={<Button tone="ghost" />}>キャンセル</DrawerClose>
+      <DrawerClose render={<Button tone="ghost" />}>Cancel</DrawerClose>
       <Button tone="primary" leading={<Icon icon={Link} />}>
-        リンクをコピー
+        Copy link
       </Button>
     </DrawerFooter>
   </DrawerContent>

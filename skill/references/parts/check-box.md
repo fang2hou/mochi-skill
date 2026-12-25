@@ -21,5 +21,5 @@ Files: `check-box.tsx`, `check-box.css`. Comes with: `part`. npm: `@base-ui/reac
 ```tsx
 import { CheckBox } from "./check-box";
 
-<CheckBox label="選択する" />;
+<CheckBox label="Select" />;
 ```

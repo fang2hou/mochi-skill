@@ -6,8 +6,10 @@ import {
   partPage,
   type CataloguePart,
 } from "./catalogue";
-import { groupNames, partNotes } from "./parts";
-import { repository, type RegistryItem } from "./registry-items";
+import { groupNames } from "../preview/src/groups";
+import { installCommand } from "./brand";
+import { partNotes } from "./parts";
+import type { RegistryItem } from "./registry-items";
 
 const references = "skill/references";
 
@@ -22,11 +24,14 @@ export function skillPages(input: {
   const { parts, problems } = buildCatalogue({
     ...input,
     notes: partNotes,
-    command: (item) => `bunx shadcn@latest add ${repository}/${item}`,
+    command: installCommand,
   });
   return {
     pages: new Map([
-      [`${references}/catalogue.md`, cataloguePage(parts, groupNames)],
+      [
+        `${references}/catalogue.md`,
+        cataloguePage(parts, { ...groupNames.en, helper: "Helpers" }),
+      ],
       ...parts.map((part: CataloguePart): [string, string] => [
         `${references}/parts/${part.name}.md`,
         partPage(part),

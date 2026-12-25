@@ -38,7 +38,7 @@ import {
 } from "./table";
 
 <Table fixed>
-  <TableCaption>消費税を含みます</TableCaption>
+  <TableCaption>Tax included</TableCaption>
   <Heads />
   <TableBody>
     {months.map(([month, count, minutes, cost], index) => (
@@ -52,7 +52,7 @@ import {
   </TableBody>
   <TableFooter>
     <TableRow>
-      <TableHead scope="row">合計</TableHead>
+      <TableHead scope="row">Total</TableHead>
       <TableCell numeric>131</TableCell>
       <TableCell numeric>5,805</TableCell>
       <TableCell numeric>¥38,650</TableCell>

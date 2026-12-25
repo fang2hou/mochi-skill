@@ -36,7 +36,7 @@ import { Icon } from "./icon";
 import { Tooltip, TooltipProvider } from "./tooltip";
 
 <TooltipProvider>
-  <div role="toolbar" aria-label="書式">
+  <div role="toolbar" aria-label="Formatting">
     {formats.map(([icon, label, shortcut]) => (
       <Tooltip key={label} label={label} shortcut={shortcut}>
         <IconButton label={label} tooltip={false} size="small">

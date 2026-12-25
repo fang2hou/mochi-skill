@@ -25,17 +25,17 @@ import { StatGroup, StatTile } from "./stat-tile";
 
 <StatGroup>
   <StatTile
-    label="作成した文書"
+    label="Documents"
     value={loaded ? "128" : undefined}
-    unit="件"
+    unit="made"
     main
   />
   <StatTile
-    label="編集時間"
-    note="先月比 +12%"
+    label="Editing"
+    note="12% up"
     value={loaded ? "46.5" : undefined}
-    unit="時間"
+    unit="hours"
   />
-  <StatTile label="費用" value={loaded ? "¥12,400＋$38.20" : undefined} long />
+  <StatTile label="Cost" value={loaded ? "¥12,400" : undefined} long />
 </StatGroup>;
 ```

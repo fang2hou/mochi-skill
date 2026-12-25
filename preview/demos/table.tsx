@@ -10,28 +10,84 @@ import {
   TableHeader,
   TableRow,
 } from "../../registry/ui/table";
-import { type DemoMeta, DemoSection } from "../src/demo";
+import { type DemoMeta, DemoSection, defineTexts, useTexts } from "../src/demo";
 import "./desk.css";
 
-export const meta: DemoMeta = { title: "表格", group: "布局", order: 8 };
+export const meta: DemoMeta = {
+  title: { ja: "テーブル", zh: "表格", en: "Table" },
+  group: "layout",
+  order: 8,
+};
 
-const months = [
-  ["10月", "42", "1,860", "¥12,400"],
-  ["11月", "51", "2,240", "¥14,900"],
-  ["12月", "38", "1,705", "¥11,350"],
-] as const;
+const texts = defineTexts({
+  ja: {
+    figures: "数字の表",
+    figuresNote: "桁をそろえて右に寄せ、合計は最後の行に置きます。",
+    loading: "読み込み中",
+    loadingNote: "列の幅は中身で変わらないので、データが届いても動きません。",
+    usage: "月別の利用状況",
+    tax: "消費税を含みます",
+    oct: "10月",
+    nov: "11月",
+    dec: "12月",
+    total: "合計",
+    month: "月",
+    times: "回数",
+    minutes: "時間（分）",
+    cost: "費用",
+  },
+  zh: {
+    figures: "数字",
+    figuresNote: "数字右对齐，逐位对应，合计放在表尾。",
+    loading: "加载中",
+    loadingNote: "列宽不随内容改变，数据到来时不会跳动。",
+    usage: "每月使用情况",
+    tax: "含消费税",
+    oct: "10 月",
+    nov: "11 月",
+    dec: "12 月",
+    total: "合计",
+    month: "月份",
+    times: "次数",
+    minutes: "时长（分钟）",
+    cost: "费用",
+  },
+  en: {
+    figures: "Figures",
+    figuresNote: "Figures line up digit under digit, and the total comes last.",
+    loading: "Loading",
+    loadingNote:
+      "The columns keep their width whatever they hold, so nothing jumps when the data arrives.",
+    usage: "Usage by month",
+    tax: "Tax included",
+    oct: "October",
+    nov: "November",
+    dec: "December",
+    total: "Total",
+    month: "Month",
+    times: "Meetings",
+    minutes: "Minutes",
+    cost: "Cost",
+  },
+});
 
 export default function TableDemo() {
+  const t = useTexts(texts);
+  const months = [
+    [t.oct, "42", "1,860", "¥12,400"],
+    [t.nov, "51", "2,240", "¥14,900"],
+    [t.dec, "38", "1,705", "¥11,350"],
+  ] as const;
   return (
     <>
-      <DemoSection title="数字" note="numeric 右对齐、等宽数字；合计在表尾">
+      <DemoSection title={t.figures} props={["numeric"]} note={t.figuresNote}>
         <div className="pv-desk">
           <Card style={{ width: "min(100%, 620px)" }}>
             <CardHeader>
-              <CardTitle>月別の利用状況</CardTitle>
+              <CardTitle>{t.usage}</CardTitle>
             </CardHeader>
             <Table fixed>
-              <TableCaption>消費税を含みます</TableCaption>
+              <TableCaption>{t.tax}</TableCaption>
               <Heads />
               <TableBody>
                 {months.map(([month, count, minutes, cost], index) => (
@@ -45,7 +101,7 @@ export default function TableDemo() {
               </TableBody>
               <TableFooter>
                 <TableRow>
-                  <TableHead scope="row">合計</TableHead>
+                  <TableHead scope="row">{t.total}</TableHead>
                   <TableCell numeric>131</TableCell>
                   <TableCell numeric>5,805</TableCell>
                   <TableCell numeric>¥38,650</TableCell>
@@ -55,10 +111,7 @@ export default function TableDemo() {
           </Card>
         </div>
       </DemoSection>
-      <DemoSection
-        title="加载中"
-        note="fixed：列宽不随内容改变，数据到来时不会跳动"
-      >
+      <DemoSection title={t.loading} props={["fixed"]} note={t.loadingNote}>
         <div className="pv-desk">
           <Card style={{ width: "min(100%, 620px)" }}>
             <Table fixed aria-busy>
@@ -90,13 +143,15 @@ export default function TableDemo() {
 }
 
 function Heads() {
+  const t = useTexts(texts);
+
   return (
     <TableHeader>
       <TableRow>
-        <TableHead>月</TableHead>
-        <TableHead numeric>回数</TableHead>
-        <TableHead numeric>時間（分）</TableHead>
-        <TableHead numeric>費用</TableHead>
+        <TableHead>{t.month}</TableHead>
+        <TableHead numeric>{t.times}</TableHead>
+        <TableHead numeric>{t.minutes}</TableHead>
+        <TableHead numeric>{t.cost}</TableHead>
       </TableRow>
     </TableHeader>
   );
