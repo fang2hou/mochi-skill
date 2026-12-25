@@ -1,0 +1,195 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-option-positioner {
+    z-index: var(--layer-over-panel);
+    outline: none;
+  }
+
+  .ui-option-popup {
+    --option-popup-min: 160px;
+    --option-popup-max: 420px;
+    --surface-color: var(--color-surface);
+
+    display: flex;
+    flex-direction: column;
+    width: max-content;
+    min-width: min(
+      max(var(--anchor-width), var(--option-popup-min)),
+      var(--available-width)
+    );
+    max-width: min(
+      max(var(--anchor-width), var(--option-popup-max)),
+      var(--available-width)
+    );
+    max-height: min(var(--option-popup-height, 480px), var(--available-height));
+    padding: var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--surface-radius-control);
+    corner-shape: squircle;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-popover);
+    color: var(--color-text);
+    transform-origin: var(--transform-origin);
+    outline: none;
+  }
+
+  .ui-option-scroll {
+    --scroll-fade-top: 28px;
+    --scroll-fade-bottom: 28px;
+    --scroll-track-inset: -14px;
+    flex: 0 1 auto;
+  }
+
+  .ui-option-scroll[data-scrollable] {
+    --scroll-track-inset: -2px;
+  }
+
+  .ui-option-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--menu-gap);
+    outline: none;
+  }
+
+  .ui-option {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-5);
+    min-height: 36px;
+    padding: 0 var(--space-5);
+    scroll-margin-block: 28px;
+    border-radius: var(--radius-button);
+    corner-shape: squircle;
+    font-size: var(--text-sm);
+    line-height: 20px;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+  }
+
+  .ui-option:is([data-highlighted], :hover):not([data-disabled]) {
+    background: var(--color-row-hover);
+  }
+
+  .ui-option[data-selected]:not([data-disabled]) {
+    background: var(--color-accent-tint);
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+
+  .ui-option[data-selected][data-highlighted] {
+    background: color-mix(
+      in srgb,
+      var(--color-accent) 6%,
+      var(--color-accent-tint)
+    );
+  }
+
+  .ui-option[data-disabled] {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .ui-option__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    padding: var(--space-4) 0;
+  }
+
+  .ui-option__line {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  .ui-option__label {
+    min-width: 0;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-option__label[data-text]::after {
+    content: attr(data-text) / "";
+    display: block;
+    height: 0;
+    overflow: hidden;
+    font-weight: 700;
+    visibility: hidden;
+  }
+
+  .ui-option__description {
+    color: var(--color-text-2);
+    font-size: var(--text-xs);
+    line-height: 18px;
+    font-weight: 500;
+  }
+
+  .ui-option__cell {
+    flex: none;
+    width: var(--option-cell-width, 64px);
+    font-weight: 500;
+    text-align: end;
+  }
+
+  .ui-option__check {
+    opacity: 0;
+    scale: 0.8;
+    transition:
+      opacity var(--fade-out),
+      scale var(--fade-out);
+  }
+
+  .ui-option[data-selected] .ui-option__check {
+    opacity: 1;
+    scale: 1;
+  }
+
+  .ui-option-columns {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    height: 32px;
+    padding: 0 var(--space-5) 0 36px;
+    color: var(--color-text-2);
+    font-size: var(--text-xs);
+    line-height: 18px;
+    white-space: nowrap;
+  }
+
+  .ui-option-columns .ui-option__cell {
+    font-weight: 700;
+  }
+
+  .ui-option-columns__unit {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ui-option-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--menu-gap);
+  }
+
+  .ui-option-group__label {
+    padding: var(--space-4) var(--space-5) var(--space-1);
+    color: var(--color-text-2);
+    font-size: var(--text-xs);
+    line-height: 18px;
+    font-weight: 700;
+  }
+
+  .ui-option-separator {
+    flex: none;
+    height: 1px;
+    margin: var(--space-1) var(--space-5);
+    background: var(--color-border);
+  }
+}

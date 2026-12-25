@@ -1,0 +1,12 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-selection-thumb {
+    --thumb-radius: var(--segment-radius, var(--radius-button));
+
+    position: absolute;
+    left: 0;
+    corner-shape: squircle;
+    background: var(--color-surface);
+  }
+}

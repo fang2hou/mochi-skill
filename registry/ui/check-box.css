@@ -1,0 +1,98 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-check-box {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    border-radius: calc(5px * var(--squircle-extent));
+    corner-shape: squircle;
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1.5px var(--color-check-border);
+    color: var(--color-surface);
+    cursor: pointer;
+    outline: none;
+    transition:
+      background-color var(--fade-out),
+      box-shadow var(--fade-out),
+      scale 160ms var(--spring-snappy);
+  }
+
+  .ui-check-box::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+
+  .ui-check-box:hover,
+  .ui-choice:hover .ui-check-box:not([data-checked], [data-indeterminate]) {
+    box-shadow: inset 0 0 0 1.5px var(--color-border-hold);
+  }
+
+  .ui-check-box:active:not([data-disabled], [data-readonly]) {
+    scale: 0.92;
+  }
+
+  .ui-check-box:is([data-checked], [data-indeterminate]) {
+    background: var(--color-accent);
+    box-shadow: inset 0 0 0 1.5px var(--color-accent);
+  }
+
+  .ui-check-box[data-invalid]:not([data-checked], [data-indeterminate]) {
+    box-shadow: inset 0 0 0 1.5px var(--color-danger);
+  }
+
+  .ui-check-box[data-disabled] {
+    background: var(--color-subtle);
+    box-shadow: inset 0 0 0 1.5px var(--color-check-locked);
+    cursor: default;
+  }
+
+  .ui-check-box[data-disabled]:is([data-checked], [data-indeterminate]) {
+    background: var(--color-check-locked);
+  }
+
+  .ui-check-box:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .ui-check-box__mark {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+
+  /* Drawn when it appears, faded when it goes; the dash is a little longer than the line, so no cap stays behind. */
+  .ui-check-box__mark > path {
+    stroke-dasharray: 1.2;
+    stroke-dashoffset: 1.2;
+    opacity: 0;
+    transition:
+      opacity var(--fade-out),
+      stroke-dashoffset 0s var(--duration-fade-out);
+  }
+
+  .ui-check-box[data-checked]:not([data-indeterminate]) .ui-check-box__check,
+  .ui-check-box[data-indeterminate] .ui-check-box__dash {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transition:
+      opacity 60ms var(--ease),
+      stroke-dashoffset 200ms var(--ease-out);
+  }
+
+  .ui-check-box-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+}

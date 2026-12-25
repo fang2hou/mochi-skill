@@ -1,0 +1,23 @@
+.pv-input-field {
+  width: 240px;
+}
+
+.pv-input-link {
+  width: 340px;
+}
+
+.pv-input-scene {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: 360px;
+}
+
+.pv-input-scene__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0 var(--space-6);
+  list-style: none;
+}

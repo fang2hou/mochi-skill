@@ -1,0 +1,95 @@
+"use client";
+
+import { Search, X } from "lucide-react";
+import { useRef, useState } from "react";
+import { Icon } from "./icon";
+import { Input, type InputProps } from "./input";
+import { isComposing } from "./is-composing";
+import { classes } from "./part";
+import { useUiText } from "./ui-text";
+import "./search-field.css";
+
+const texts = {
+  ja: { label: "検索", clear: "検索語を消去" },
+  zh: { label: "搜索", clear: "清除搜索词" },
+  en: { label: "Search", clear: "Clear search" },
+};
+
+export interface SearchFieldProps extends Omit<
+  InputProps,
+  | "type"
+  | "leading"
+  | "trailing"
+  | "value"
+  | "defaultValue"
+  | "onValueChange"
+  | "ref"
+> {
+  readonly label?: string;
+  readonly clearLabel?: string;
+  readonly value?: string;
+  readonly defaultValue?: string;
+  readonly onValueChange?: (value: string) => void;
+}
+
+// Escape empties it first and is left to the dialog or page around it only when there is nothing to empty.
+export function SearchField({
+  label,
+  clearLabel,
+  placeholder,
+  value,
+  defaultValue = "",
+  onValueChange,
+  onKeyDown,
+  size = "large",
+  className,
+  ...rest
+}: SearchFieldProps) {
+  const text = useUiText(texts, { label, clear: clearLabel });
+  const field = useRef<HTMLInputElement>(null);
+  const [own, setOwn] = useState(defaultValue);
+  const current = value ?? own;
+  const change = (next: string) => {
+    setOwn(next);
+    onValueChange?.(next);
+  };
+  const clear = () => {
+    change("");
+    field.current?.focus();
+  };
+  return (
+    <Input
+      ref={field}
+      type="search"
+      role="searchbox"
+      size={size}
+      className={classes("ui-search-field", className)}
+      aria-label={text.label}
+      placeholder={placeholder ?? text.label}
+      value={current}
+      onValueChange={change}
+      onKeyDown={(event) => {
+        onKeyDown?.(event);
+        if (event.key !== "Escape" || event.defaultPrevented) return;
+        if (isComposing(event) || current === "") return;
+        event.preventDefault();
+        event.stopPropagation();
+        change("");
+      }}
+      leading={<Icon icon={Search} size={size === "large" ? 20 : 16} />}
+      trailing={
+        <button
+          type="button"
+          className="ui-search-field__clear ui-hover-fade"
+          aria-label={text.clear}
+          tabIndex={-1}
+          data-shown={current === "" ? undefined : ""}
+          onClick={clear}
+        >
+          <Icon icon={X} size={14} />
+        </button>
+      }
+      {...rest}
+    />
+  );
+}

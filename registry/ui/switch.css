@@ -1,0 +1,82 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-switch {
+    --switch-width: 40px;
+    --switch-height: 24px;
+    --switch-radius: 8px;
+
+    position: relative;
+    display: block;
+    flex: none;
+    width: var(--switch-width);
+    height: var(--switch-height);
+    padding: 2px;
+    border-radius: calc(var(--switch-radius) * var(--squircle-extent));
+    corner-shape: squircle;
+    background: var(--color-border-hold);
+    cursor: pointer;
+    outline: none;
+    transition:
+      background-color var(--duration-screen) var(--ease),
+      opacity var(--fade-out);
+  }
+
+  .ui-switch--small {
+    --switch-width: 32px;
+    --switch-height: 20px;
+    --switch-radius: 6px;
+  }
+
+  .ui-switch:hover:not([data-disabled], [data-checked]) {
+    background: var(--color-text-muted);
+  }
+
+  .ui-switch[data-checked] {
+    background: var(--color-accent);
+  }
+
+  .ui-switch[data-checked]:hover:not([data-disabled]) {
+    background: var(--color-accent-pressed);
+  }
+
+  .ui-switch[data-invalid]:not([data-checked]) {
+    box-shadow: 0 0 0 1.5px var(--color-danger);
+  }
+
+  .ui-switch[data-disabled] {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .ui-switch:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .ui-switch__thumb {
+    --switch-thumb: calc(var(--switch-height) - 4px);
+    --switch-stretch: 0px;
+
+    display: block;
+    width: calc(var(--switch-thumb) + var(--switch-stretch));
+    height: var(--switch-thumb);
+    border-radius: calc((var(--switch-radius) - 2px) * var(--squircle-extent));
+    corner-shape: squircle;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-raised);
+    transition:
+      translate 280ms var(--spring-snappy),
+      width 160ms var(--spring-snappy);
+  }
+
+  .ui-switch:active:not([data-disabled], [data-readonly]) .ui-switch__thumb {
+    --switch-stretch: 4px;
+  }
+
+  .ui-switch__thumb[data-checked] {
+    translate: calc(
+      var(--switch-width) - 4px - var(--switch-thumb) - var(--switch-stretch)
+    );
+  }
+}
