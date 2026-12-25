@@ -25,9 +25,10 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "./drawer";
-import { FollowingPlate, PlateFaces } from "./following-plate";
+import { FollowingPlate } from "./following-plate";
 import { still } from "./glide";
 import { Icon } from "./icon";
+import { plainText } from "./option-list";
 import { classes, type PartProps, usePart } from "./part";
 import { pressClass } from "./press";
 import { ScrollArea } from "./scroll-area";
@@ -340,15 +341,19 @@ export function SidebarItem({
       if (narrow && !elsewhere) setOpen(false);
     },
     children: (
-      <PlateFaces className="ui-sidebar__face">
+      <>
         {icon !== undefined && <Icon icon={icon} />}
-        <span ref={label} className="ui-sidebar__label">
+        <span
+          ref={label}
+          className="ui-sidebar__label ui-bold-room"
+          data-text={plainText(children)}
+        >
           {children}
         </span>
         {trailing !== undefined && (
           <span className="ui-sidebar__trailing ui-tabular">{trailing}</span>
         )}
-      </PlateFaces>
+      </>
     ),
   } as PartProps<"a">);
 }

@@ -108,6 +108,8 @@ export class PlateMotion {
   #chaser = 0;
   #now = 0;
   moving = false;
+  // Of the faster edge, in pixels per second.
+  speed = 0;
 
   constructor(feel: Feel) {
     this.#feel = feel;
@@ -137,6 +139,7 @@ export class PlateMotion {
     this.#bottom.jump(bottom);
     this.#chaser = this.#middle;
     this.moving = false;
+    this.speed = 0;
   }
 
   aim({ top, bottom }: Span, now: number) {
@@ -150,11 +153,18 @@ export class PlateMotion {
     if (!this.moving) return;
     const passed = Math.max(now - this.#now, 0) / 1000;
     this.#now = Math.max(now, this.#now);
+    const before = this.span;
     const top = this.#top.advance(now);
     const bottom = this.#bottom.advance(now);
     const share = Math.exp(-passed / this.#feel.trail);
     this.#chaser = this.#middle + (this.#chaser - this.#middle) * share;
     this.moving = top || bottom || Math.abs(this.#middle - this.#chaser) > 0.05;
     if (!this.moving) this.#chaser = this.#middle;
+    const after = this.span;
+    const way = Math.max(
+      Math.abs(after.top - before.top),
+      Math.abs(after.bottom - before.bottom),
+    );
+    if (passed > 0) this.speed = way / passed;
   }
 }

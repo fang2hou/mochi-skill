@@ -35,6 +35,24 @@ test("each broken contract is named", () => {
   expect(contractProblems(files)).toHaveLength(5);
 });
 
+test("a hover that a finger would leave behind and a control without its touch class are named", () => {
+  const code = 'import "./a.css";\nconst a = `ui-a ${pressClass}`;';
+  const sheet = (rules: string) =>
+    contractProblems(
+      new Map([
+        ["a.tsx", code],
+        ["a.css", `${layerOrder}\n${rules}`],
+      ]),
+    );
+  expect(
+    sheet(
+      "@media (hover: hover) { .ui-a:hover { top: 0; } } .ui-a { cursor: pointer; }",
+    ),
+  ).toEqual([]);
+  expect(sheet(".ui-a:hover { top: 0; }")).toHaveLength(1);
+  expect(sheet(".ui-b { cursor: pointer; }")).toHaveLength(1);
+});
+
 test("only values from React, Motion and Base UI ask for the client directive", () => {
   expect(needsClientDirective('import { useState } from "react";')).toBe(true);
   expect(

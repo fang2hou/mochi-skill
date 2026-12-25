@@ -52,6 +52,9 @@
   }
 
   .ui-option {
+    --touch-block: calc(var(--menu-gap) / -2);
+    --touch-inline: 0px;
+
     position: relative;
     display: flex;
     flex: none;
@@ -70,8 +73,14 @@
     user-select: none;
   }
 
-  .ui-option:is([data-highlighted], :hover):not([data-disabled]) {
+  .ui-option[data-highlighted]:not([data-disabled]) {
     background: var(--color-row-hover);
+  }
+
+  @media (hover: hover) {
+    .ui-option:hover:not([data-disabled]) {
+      background: var(--color-row-hover);
+    }
   }
 
   .ui-option[data-selected]:not([data-disabled]) {
@@ -112,15 +121,6 @@
     min-width: 0;
     text-wrap: pretty;
     overflow-wrap: anywhere;
-  }
-
-  .ui-option__label[data-text]::after {
-    content: attr(data-text) / "";
-    display: block;
-    height: 0;
-    overflow: hidden;
-    font-weight: 700;
-    visibility: hidden;
   }
 
   .ui-option__description {

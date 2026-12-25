@@ -55,7 +55,7 @@ export function Slider<Value extends SliderValue>({
           )}
         </div>
       )}
-      <BaseSlider.Control className="ui-slider__control">
+      <BaseSlider.Control className="ui-slider__control ui-touch">
         <BaseSlider.Track className="ui-slider__track">
           <BaseSlider.Indicator className="ui-slider__fill" />
           {Array.from({ length: thumbs }, (_, index) => (

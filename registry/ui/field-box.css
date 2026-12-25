@@ -52,8 +52,10 @@
     line-height: 18px;
   }
 
-  .ui-field-box:hover {
-    --field-line: var(--color-border-hover);
+  @media (hover: hover) {
+    .ui-field-box:hover {
+      --field-line: var(--color-border-hover);
+    }
   }
 
   .ui-field-box:is(:has(:focus), [data-popup-open]) {
@@ -103,8 +105,15 @@
   }
 
   .ui-field-box__side--end button {
+    --touch-inline: calc(var(--control-gap) / -2 - var(--press-edge, 0px));
+
     height: 100%;
     border-radius: var(--inner-radius);
+  }
+
+  .ui-field-box__side--end button:last-child {
+    --touch-inline: calc(var(--control-gap) / -2 - var(--press-edge, 0px))
+      calc(var(--holder-inset) * -1 - var(--press-edge, 0px));
   }
 
   .ui-field-box__side--end > .ui-icon-button,
@@ -163,8 +172,10 @@
     user-select: none;
   }
 
-  .ui-field-trigger:hover:not([data-disabled], [data-readonly]) {
-    background: var(--color-row-hover);
+  @media (hover: hover) {
+    .ui-field-trigger:hover:not([data-disabled], [data-readonly]) {
+      background: var(--color-row-hover);
+    }
   }
 
   .ui-field-trigger[data-popup-open]:not([data-disabled]) {

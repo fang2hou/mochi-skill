@@ -43,6 +43,13 @@
   }
 
   .ui-segmented__item {
+    --ink-off: var(--color-text-2);
+    --ink-on: light-dark(var(--color-text-2), var(--color-on-thumb));
+    --touch-block: min(var(--control-inset) * -1, (100% - 44px) / 2);
+    --touch-inline: 0px;
+
+    --press-also: color var(--duration-press) var(--ease);
+
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -63,27 +70,45 @@
     user-select: none;
   }
 
+  .ui-selection-thumb + .ui-segmented__item {
+    --touch-inline: calc(var(--control-inset) * -1) 0px;
+  }
+
+  .ui-segmented__item:last-child {
+    --touch-inline: 0px calc(var(--control-inset) * -1);
+  }
+
   .ui-segmented--fill .ui-segmented__item {
     padding: 0 var(--space-3);
   }
 
-  .ui-segmented__item:hover:not(
-      [data-disabled],
-      [data-checked],
-      [data-active],
-      [data-selected]
-    ) {
-    color: var(--color-text);
+  @media (hover: hover) {
+    .ui-segmented__item:hover:not(
+        [data-disabled],
+        [data-checked],
+        [data-active],
+        [data-selected]
+      ) {
+      color: var(--color-text);
+    }
   }
 
-  .ui-segmented__item:is([data-checked], [data-active], [data-selected]) {
+  /* Letters that a thumb passes keep their ink, but in the dark, where they would be light on light. */
+  .ui-segmented__item[data-ground-crosses] {
+    --press-also: color 0s;
+  }
+
+  .ui-segmented__item[data-on-ground] {
+    --segment-quiet-ink: var(--ink-on);
+    color: var(--ink-on);
+  }
+
+  .ui-segmented__item:is([data-checked], [data-active], [data-selected]):not(
+      [data-ground-moves] > *
+    ) {
+    --segment-quiet-ink: var(--ink-on);
     color: var(--color-on-thumb);
     font-weight: 700;
-  }
-
-  .ui-segmented__item:is([data-checked], [data-active], [data-selected])
-    .ui-segmented__count {
-    color: light-dark(var(--color-text-2), var(--color-on-thumb));
   }
 
   .ui-segmented__item[data-disabled] {
@@ -107,16 +132,6 @@
     outline-color: light-dark(var(--color-accent), var(--color-on-thumb));
   }
 
-  /* Holds the width of the bold label, so a selection moves nothing. */
-  .ui-segmented__label[data-text]::after {
-    content: attr(data-text) / "";
-    display: block;
-    height: 0;
-    overflow: hidden;
-    font-weight: 700;
-    visibility: hidden;
-  }
-
   .ui-segmented__item .ui-skeleton {
     --skeleton-base: var(--color-tag-hover);
   }
@@ -130,7 +145,7 @@
   }
 
   .ui-segmented__count {
-    color: var(--color-text-2);
+    color: var(--segment-quiet-ink, var(--color-text-2));
     font-size: var(--text-xs);
     line-height: 18px;
     font-weight: 500;

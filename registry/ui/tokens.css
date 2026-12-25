@@ -233,6 +233,13 @@
     --glow-duration: 760ms;
   }
 
+  /* A browser without the squircle draws circles, which reach the same way into the corner with a smaller radius. */
+  @supports not (corner-shape: squircle) {
+    :root {
+      --squircle-extent: 1.05;
+    }
+  }
+
   /* The colour of text is inherited as it was worked out on the other side. */
   .dark,
   .light {

@@ -40,6 +40,10 @@
     border-bottom: 1px solid var(--color-border);
   }
 
+  :is(.ui-code-block__head, .ui-code-command) > .ui-button {
+    --touch-inline: calc((100% - 44px) / 2);
+  }
+
   .ui-code-block__name {
     overflow: hidden;
     color: var(--color-text-2);

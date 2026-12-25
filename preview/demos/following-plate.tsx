@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FollowingPlate, PlateFaces } from "../../registry/ui/following-plate";
+import { FollowingPlate } from "../../registry/ui/following-plate";
 import { pressClass } from "../../registry/ui/press";
 import { DemoSection, type DemoMeta, defineTexts, useTexts } from "../src/demo";
 import "./following-plate.css";
@@ -59,7 +59,9 @@ function Periods({
           aria-current={index === chosen || undefined}
           onClick={() => onChoose?.(index)}
         >
-          <PlateFaces className="pv-plate-list__face">{name}</PlateFaces>
+          <span className="ui-bold-room" data-text={name}>
+            {name}
+          </span>
         </button>
       ))}
     </div>
@@ -73,7 +75,7 @@ export default function FollowingPlateDemo() {
     <>
       <DemoSection
         title={t.current}
-        props={["aria-current", "PlateFaces"]}
+        props={["aria-current"]}
         note={t.currentNote}
       >
         <Periods chosen={chosen} onChoose={setChosen} />

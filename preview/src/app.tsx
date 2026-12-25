@@ -23,6 +23,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "../../registry/ui/popover";
+import { pressClass } from "../../registry/ui/press";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
 import {
   Sidebar,
@@ -264,7 +265,7 @@ function Head({ navigation }: HeadProps) {
         {navigation === undefined ? null : (
           <div className="pv-head__navigation">{navigation}</div>
         )}
-        <a className="pv-brand" href="#/">
+        <a className={`pv-brand ${pressClass}`} href="#/">
           <Mark size={28} />
           <Wordmark />
         </a>

@@ -7,6 +7,11 @@
     gap: var(--space-4);
   }
 
+  .ui-toggle-group > .ui-toggle {
+    --touch-block: calc(var(--space-4) / -2);
+    --touch-inline: calc(var(--space-4) / -2);
+  }
+
   .ui-toggle-group--joined {
     display: inline-flex;
     max-width: 100%;
@@ -19,17 +24,28 @@
   }
 
   .ui-toggle-group--joined > .ui-toggle {
+    --touch-block: calc(var(--control-inset) * -1);
+    --touch-inline: calc(var(--group-gap) / -2);
+
     --toggle-line: transparent;
     background: none;
   }
 
-  .ui-toggle-group--joined > .ui-toggle:hover:not([data-disabled]) {
-    background: var(--color-control-hover);
+  @media (hover: hover) {
+    .ui-toggle-group--joined > .ui-toggle:hover:not([data-disabled]) {
+      background: var(--color-control-hover);
+    }
   }
 
-  .ui-toggle-group--joined > .ui-toggle[data-pressed],
-  .ui-toggle-group--joined > .ui-toggle[data-pressed]:hover {
+  .ui-toggle-group--joined > .ui-toggle[data-pressed] {
     background: var(--color-accent-fill);
     color: var(--color-on-accent-fill);
+  }
+
+  @media (hover: hover) {
+    .ui-toggle-group--joined > .ui-toggle[data-pressed]:hover {
+      background: var(--color-accent-fill);
+      color: var(--color-on-accent-fill);
+    }
   }
 }

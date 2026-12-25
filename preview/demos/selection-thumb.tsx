@@ -84,7 +84,9 @@ function Navigation({
           onClick={() => onPlace(id)}
         >
           <Icon icon={icon} />
-          {name}
+          <span className="ui-bold-room ui-ground-ink" data-text={name}>
+            {name}
+          </span>
         </button>
       ))}
     </nav>

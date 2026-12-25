@@ -24,8 +24,10 @@
     cursor: pointer;
   }
 
-  .ui-date-trigger:hover {
-    background: var(--color-row-hover);
+  @media (hover: hover) {
+    .ui-date-trigger:hover {
+      background: var(--color-row-hover);
+    }
   }
 
   .ui-date-trigger[data-popup-open] {

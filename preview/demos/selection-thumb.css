@@ -9,6 +9,8 @@
 }
 
 .pv-thumb-nav__item {
+  --ink-off: var(--color-text-2);
+  --ink-on: light-dark(var(--color-text-2), var(--color-on-thumb));
   position: relative;
   display: flex;
   align-items: center;
@@ -22,12 +24,19 @@
   cursor: pointer;
 }
 
-.pv-thumb-nav__item:hover {
-  color: var(--color-text);
+@media (hover: hover) {
+  .pv-thumb-nav__item:hover {
+    color: var(--color-text);
+  }
 }
 
-.pv-thumb-nav__item[data-selected] {
+.pv-thumb-nav__item[data-on-ground] {
+  color: var(--ink-on);
+}
+
+.pv-thumb-nav__item[data-selected]:not([data-ground-moves] > *) {
   color: var(--color-on-thumb);
+  font-weight: 700;
 }
 
 .pv-thumb-clear {

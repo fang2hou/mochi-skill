@@ -45,9 +45,16 @@
   transition: background-color var(--fade-out);
 }
 
-.pv-context-menu-row:is(:hover, [data-popup-open]) {
+.pv-context-menu-row[data-popup-open] {
   background: var(--color-sunken);
   transition: background-color var(--fade-in);
+}
+
+@media (hover: hover) {
+  .pv-context-menu-row:hover {
+    background: var(--color-sunken);
+    transition: background-color var(--fade-in);
+  }
 }
 
 .pv-context-menu-row__title {

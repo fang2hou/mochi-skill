@@ -53,25 +53,18 @@
   .ui-plate-row {
     position: relative;
     user-select: none;
-    -webkit-tap-highlight-color: transparent;
+    --touch-block: calc(var(--menu-gap) / -2);
+    --touch-inline: 0px;
+    --press-also: color var(--duration-press) var(--ease);
   }
 
-  .ui-plate-row__lit {
-    position: absolute;
-    inset: 0;
-    visibility: hidden;
+  /* `data-ground-moves` is on the column while the plate is on its way: until it is there no row is lit. */
+  .ui-plate-row:is(
+      [aria-current]:not([aria-current="false"]),
+      [data-selected]
+    ):not([data-ground-moves] *) {
+    --plate-quiet-ink: currentcolor;
     color: var(--plate-current-ink, var(--color-on-accent-tint));
     font-weight: 700;
-  }
-
-  /* How a row looks at rest. While the plate is on its way, the script clips both faces along its edge. */
-  .ui-plate-row:is([aria-current]:not([aria-current="false"]), [data-selected])
-    > .ui-plate-row__lit {
-    visibility: visible;
-  }
-
-  .ui-plate-row:is([aria-current]:not([aria-current="false"]), [data-selected])
-    > .ui-plate-row__plain {
-    opacity: 0;
   }
 }

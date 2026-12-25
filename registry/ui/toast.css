@@ -3,8 +3,8 @@
 @layer components {
   .ui-toast-stack {
     position: fixed;
-    right: 16px;
-    bottom: 16px;
+    right: max(16px, env(safe-area-inset-right, 0px));
+    bottom: max(16px, env(safe-area-inset-bottom, 0px));
     z-index: var(--layer-panel);
     width: min(360px, calc(100vw - 32px));
   }

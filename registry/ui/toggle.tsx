@@ -50,7 +50,7 @@ export function Toggle<Value extends string>({
       {text === undefined ? (
         children
       ) : (
-        <span className="ui-toggle__label" data-text={text}>
+        <span className="ui-toggle__label ui-bold-room" data-text={text}>
           {text}
         </span>
       )}

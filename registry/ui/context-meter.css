@@ -22,9 +22,16 @@
     transition: background-color var(--fade-out);
   }
 
-  .ui-context-meter:is(:hover, [data-popup-open]) {
+  .ui-context-meter[data-popup-open] {
     background: var(--color-fill-quiet);
     transition-duration: var(--duration-fade-in);
+  }
+
+  @media (hover: hover) {
+    .ui-context-meter:hover {
+      background: var(--color-fill-quiet);
+      transition-duration: var(--duration-fade-in);
+    }
   }
 
   .ui-preview-card__trigger.ui-context-meter[data-level="low"] {
@@ -33,6 +40,10 @@
 
   .ui-preview-card__trigger.ui-context-meter[data-level="full"] {
     color: var(--color-danger);
+  }
+
+  .ui-preview-card__trigger.ui-context-meter:not(.ui-press)::before {
+    content: "";
   }
 
   .ui-context-meter__ring {

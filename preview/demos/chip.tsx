@@ -126,7 +126,7 @@ export default function ChipDemo() {
       <DemoSection title={t.scene} note={t.sceneNote}>
         <button
           type="button"
-          className="pv-chip-title"
+          className="pv-chip-title ui-touch"
           onClick={() => setStep(step + 1)}
         >
           <strong>{t.title}</strong>

@@ -30,9 +30,11 @@
     cursor: pointer;
   }
 
-  .ui-number-field__step:hover:not([data-disabled]) {
-    background: var(--color-tag);
-    color: var(--color-text);
+  @media (hover: hover) {
+    .ui-number-field__step:hover:not([data-disabled]) {
+      background: var(--color-tag);
+      color: var(--color-text);
+    }
   }
 
   .ui-number-field__step:active:not([data-disabled]) {

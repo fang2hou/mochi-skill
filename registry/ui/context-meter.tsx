@@ -71,7 +71,7 @@ export function ContextMeter({
         delay={200}
         render={<button type="button" onClick={() => setOpen(true)} />}
         aria-label={`${text.label} ${percent}`}
-        className={classes("ui-context-meter ui-tabular", className)}
+        className={classes("ui-context-meter ui-tabular ui-touch", className)}
         data-level={level}
       >
         <svg

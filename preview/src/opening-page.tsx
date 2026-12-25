@@ -8,6 +8,7 @@ import {
 } from "react";
 import { installCommand } from "../../tooling/brand";
 import { Icon } from "../../registry/ui/icon";
+import { pressClass } from "../../registry/ui/press";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { CodeBlock } from "./code-block";
 import { DemoBoundary } from "./demo-boundary";
@@ -114,7 +115,7 @@ function Tile({ demo, style }: TileProps) {
     return () => observer.disconnect();
   }, []);
   return (
-    <div ref={tile} className="pv-tile" style={style}>
+    <div ref={tile} className={`pv-tile ${pressClass}`} style={style}>
       <div className="pv-tile__stage" aria-hidden inert>
         <div className="pv-tile__zoom">
           {near ? (

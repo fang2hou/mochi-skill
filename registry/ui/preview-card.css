@@ -13,9 +13,21 @@
     transition: text-decoration-color var(--fade-out);
   }
 
-  .ui-preview-card__trigger:is(:hover, [data-popup-open]) {
+  .ui-preview-card__trigger[data-popup-open] {
     text-decoration-color: currentColor;
     transition: text-decoration-color var(--fade-in);
+  }
+
+  @media (hover: hover) {
+    .ui-preview-card__trigger:hover {
+      text-decoration-color: currentColor;
+      transition: text-decoration-color var(--fade-in);
+    }
+  }
+
+  /* A link may run over two lines, where an area around it would cover other words. */
+  .ui-preview-card__trigger:not(.ui-press)::before {
+    content: none;
   }
 
   .ui-preview-card__trigger:focus-visible {

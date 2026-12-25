@@ -93,16 +93,24 @@
     cursor: pointer;
   }
 
+  .ui-toolbar :is(.ui-toolbar__tool, .ui-toolbar__button) {
+    --touch-block: calc(var(--control-inset) * -1 - var(--press-edge, 0px));
+  }
+
   .ui-toolbar__button:active:not([data-disabled]) {
     --press-shade: 8%;
   }
 
-  .ui-toolbar__button:hover:not([data-disabled]) {
-    background: var(--color-fill);
+  @media (hover: hover) {
+    .ui-toolbar__button:hover:not([data-disabled]) {
+      background: var(--color-fill);
+    }
   }
 
-  .ui-toolbar .ui-toolbar__tool:hover:not([data-disabled]) {
-    color: var(--color-text);
+  @media (hover: hover) {
+    .ui-toolbar .ui-toolbar__tool:hover:not([data-disabled]) {
+      color: var(--color-text);
+    }
   }
 
   .ui-toolbar

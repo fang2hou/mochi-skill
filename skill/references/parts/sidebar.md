@@ -8,7 +8,7 @@ Not for: views of one page (`tabs`), records that open (`list`), commands (`menu
 bunx shadcn@latest add fang2hou/mochi-skill/sidebar
 ```
 
-Files: `sidebar.tsx`, `sidebar.css`. Comes with: `button`, `drawer`, `following-plate`, `glide`, `icon`, `part`, `press`, `scroll-area`, `search-field`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `sidebar.tsx`, `sidebar.css`. Comes with: `button`, `drawer`, `following-plate`, `glide`, `icon`, `option-list`, `part`, `press`, `scroll-area`, `search-field`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

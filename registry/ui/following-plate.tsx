@@ -1,9 +1,9 @@
 "use client";
 
 import { cancelFrame, frame, type FrameData, time } from "motion/react";
-import { type ReactNode, useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { still } from "./glide";
-import { classes } from "./part";
+import { litItem } from "./ground-arrival";
 import {
   hoverFeel,
   PlateMotion,
@@ -26,8 +26,6 @@ const nowhere: Span = { top: 0, bottom: 1 };
 
 interface Row extends Span {
   readonly element: HTMLElement;
-  readonly plain: HTMLElement | null;
-  readonly lit: HTMLElement | null;
 }
 
 function measure(track: HTMLElement): readonly Row[] {
@@ -42,43 +40,9 @@ function measure(track: HTMLElement): readonly Row[] {
         part = part.offsetParent
       )
         top += part.offsetTop;
-      return {
-        element,
-        top,
-        bottom: top + offsetHeight,
-        plain: element.querySelector<HTMLElement>(".ui-plate-row__plain"),
-        lit: element.querySelector<HTMLElement>(".ui-plate-row__lit"),
-      };
+      return { element, top, bottom: top + offsetHeight };
     },
   );
-}
-
-// The letters below the plate are the lit ones, all others the plain ones: each face is cut along the same edge.
-function wipe({ top, bottom, plain, lit }: Row, plate: Span) {
-  const from = Math.max(plate.top - top, 0);
-  const to = Math.min(plate.bottom, bottom) - top;
-  const height = bottom - top;
-  if (lit !== null) {
-    lit.style.visibility = to > from ? "visible" : "hidden";
-    lit.style.clipPath = `inset(${from}px 0 ${height - to}px)`;
-  }
-  if (plain !== null) {
-    plain.style.opacity = "1";
-    plain.style.clipPath =
-      to <= from
-        ? "none"
-        : from < height - to
-          ? `inset(${to}px 0 0)`
-          : `inset(0 0 ${height - from}px)`;
-  }
-}
-
-function clear({ plain, lit }: Row) {
-  for (const face of [plain, lit]) {
-    face?.style.removeProperty("visibility");
-    face?.style.removeProperty("opacity");
-    face?.style.removeProperty("clip-path");
-  }
 }
 
 function paint(element: HTMLElement, plate: PlateMotion) {
@@ -100,19 +64,30 @@ function followRows(
 ) {
   const hover = new PlateMotion(hoverFeel);
   const current = new PlateMotion(selectionFeel);
-  const wiped = new Set<Row>();
   let rows: readonly Row[] = [];
   let hovered: HTMLElement | undefined;
   let selected: HTMLElement | undefined;
+  let lit: HTMLElement | undefined;
   let pointer: number | undefined;
   let wait = 0;
 
   const rowOf = (element: HTMLElement | undefined) =>
     rows.find((row) => row.element === element);
 
-  const clearWipes = () => {
-    wiped.forEach(clear);
-    wiped.clear();
+  // The sheet lights the current row by itself, also where no script runs; this holds it back until the plate is there.
+  const light = () => {
+    const row = rowOf(selected);
+    const { top: start, bottom: end } = current.span;
+    const { moving, speed } = current;
+    lit = litItem(
+      lit,
+      row && { item: row.element, start: row.top, end: row.bottom },
+      { start, end, moving, speed },
+    );
+    track.toggleAttribute(
+      "data-ground-moves",
+      row !== undefined && lit === undefined,
+    );
   };
 
   // The grey plate is gone once the golden one lies over it, and comes out from under it when the pointer moves on.
@@ -129,17 +104,7 @@ function followRows(
     paint(hoverPlate, hover);
     paint(currentPlate, current);
     cover();
-    if (!current.moving) {
-      clearWipes();
-      return;
-    }
-    const plate = current.span;
-    for (const row of rows) {
-      const met = plate.bottom > row.top && plate.top < row.bottom;
-      if (met || row.element === selected) wiped.add(row);
-      else if (wiped.delete(row)) clear(row);
-    }
-    for (const row of wiped) wipe(row, plate);
+    light();
   };
 
   const step = ({ timestamp }: FrameData) => {
@@ -210,7 +175,6 @@ function followRows(
   };
 
   const layOut = () => {
-    clearWipes();
     rows = measure(track);
     const row = rowOf(hovered);
     if (row === undefined) leave();
@@ -282,7 +246,7 @@ function followRows(
     window.clearTimeout(wait);
     cancelFrame(step);
     cancelFrame(look);
-    clearWipes();
+    track.removeAttribute("data-ground-moves");
   };
 }
 
@@ -311,27 +275,6 @@ export function FollowingPlate() {
         aria-hidden
         data-away
       />
-    </>
-  );
-}
-
-export interface PlateFacesProps {
-  // Lays the content out; both faces get it.
-  readonly className?: string;
-  readonly children: ReactNode;
-}
-
-// The content of a row twice, plain and as it looks on the plate, so that weight and ink change along the edge of the
-// plate as it arrives. The second one is for the eye only.
-export function PlateFaces({ className, children }: PlateFacesProps) {
-  return (
-    <>
-      <span className={classes("ui-plate-row__plain", className)}>
-        {children}
-      </span>
-      <span className={classes("ui-plate-row__lit", className)} aria-hidden>
-        {children}
-      </span>
     </>
   );
 }

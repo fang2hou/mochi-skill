@@ -29,16 +29,23 @@
     --holder-radius: var(--radius-button-tiny);
   }
 
-  .ui-switch:hover:not([data-disabled], [data-checked]) {
-    background: light-dark(var(--color-text-muted), var(--color-check-border));
+  @media (hover: hover) {
+    .ui-switch:hover:not([data-disabled], [data-checked]) {
+      background: light-dark(
+        var(--color-text-muted),
+        var(--color-check-border)
+      );
+    }
   }
 
   .ui-switch[data-checked] {
     background: var(--color-switch);
   }
 
-  .ui-switch[data-checked]:hover:not([data-disabled]) {
-    background: var(--color-switch-hover);
+  @media (hover: hover) {
+    .ui-switch[data-checked]:hover:not([data-disabled]) {
+      background: var(--color-switch-hover);
+    }
   }
 
   .ui-switch[data-invalid]:not([data-checked]) {

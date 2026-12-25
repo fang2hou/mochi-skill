@@ -195,6 +195,7 @@
 }
 
 .pv-copy-icon.ui-button {
+  --touch-inline: calc((100% - 44px) / 2);
   width: 28px;
   padding: 0;
 }
@@ -236,8 +237,10 @@
   transition: background-color var(--fade-out);
 }
 
-.pv-install__facts a:hover .pv-code {
-  background: var(--color-tag-hover);
+@media (hover: hover) {
+  .pv-install__facts a:hover .pv-code {
+    background: var(--color-tag-hover);
+  }
 }
 
 .pv-code {
@@ -568,13 +571,6 @@
     border-radius: var(--radius-button);
   }
 
-  /* The room between a segment and the edge around it answers the finger too. */
-  :is(.pv-top__tools, .pv-settings, .pv-wall) .ui-segmented__item::after {
-    content: "";
-    position: absolute;
-    inset: calc(var(--control-inset) * -1) 0;
-  }
-
   .pv-codeblock__copy {
     border-radius: var(--radius-button);
   }
@@ -586,13 +582,6 @@
   .pv-command {
     height: 40px;
     padding-inline-end: var(--space-3);
-  }
-
-  /* The room around the button answers the finger too. */
-  .pv-copy-icon::after {
-    content: "";
-    position: absolute;
-    inset: -7px;
   }
 
   .pv-install__facts a {

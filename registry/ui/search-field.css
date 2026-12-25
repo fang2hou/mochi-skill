@@ -23,9 +23,11 @@
     transform: none;
   }
 
-  .ui-search-field__clear:hover {
-    background: var(--color-tag);
-    color: var(--color-text);
+  @media (hover: hover) {
+    .ui-search-field__clear:hover {
+      background: var(--color-tag);
+      color: var(--color-text);
+    }
   }
 
   .ui-search-field__clear:active {

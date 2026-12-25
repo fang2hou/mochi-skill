@@ -23,9 +23,11 @@
     user-select: none;
   }
 
-  .ui-button:hover:not(:disabled, [data-disabled]),
-  .ui-icon-button:hover:not(:disabled, [data-disabled]) {
-    --press-shade: 6%;
+  @media (hover: hover) {
+    .ui-button:hover:not(:disabled, [data-disabled]),
+    .ui-icon-button:hover:not(:disabled, [data-disabled]) {
+      --press-shade: 6%;
+    }
   }
 
   .ui-button:active:not(:disabled, [data-disabled]),
@@ -227,9 +229,16 @@
     --press-also: z-index 0s var(--duration-fade-out);
   }
 
-  .ui-icon-button[data-tooltip]:is(:hover, :focus-visible) {
+  .ui-icon-button[data-tooltip]:focus-visible {
     z-index: var(--layer-tooltip);
     transition-delay: 0s;
+  }
+
+  @media (hover: hover) {
+    .ui-icon-button[data-tooltip]:hover {
+      z-index: var(--layer-tooltip);
+      transition-delay: 0s;
+    }
   }
 
   /* The panel it has opened may lie over the button itself. */
@@ -288,13 +297,24 @@
       calc(100% + var(--tooltip-reach));
   }
 
-  .ui-icon-button[data-tooltip]:is(:hover, :focus-visible)::after {
+  .ui-icon-button[data-tooltip]:focus-visible::after {
     opacity: 1;
     translate: none;
     transition:
       opacity var(--fade-in) 400ms,
       translate var(--fade-in) 400ms,
       scale var(--duration-release) var(--spring-release);
+  }
+
+  @media (hover: hover) {
+    .ui-icon-button[data-tooltip]:hover::after {
+      opacity: 1;
+      translate: none;
+      transition:
+        opacity var(--fade-in) 400ms,
+        translate var(--fade-in) 400ms,
+        scale var(--duration-release) var(--spring-release);
+    }
   }
 
   .ui-icon-button[data-tooltip]:focus-visible::after {

@@ -6,6 +6,9 @@
   }
 
   .ui-source-mark {
+    --touch-block: calc(var(--group-gap) / -2);
+    --touch-inline: calc(var(--space-1) * -1);
+
     display: inline-grid;
     place-items: center;
     min-width: 18px;
@@ -26,9 +29,16 @@
     cursor: pointer;
   }
 
-  .ui-source-mark:is(:hover, [data-popup-open]) {
+  .ui-source-mark[data-popup-open] {
     background: var(--color-accent-fill);
     color: var(--color-on-accent-fill);
+  }
+
+  @media (hover: hover) {
+    .ui-source-mark:hover {
+      background: var(--color-accent-fill);
+      color: var(--color-on-accent-fill);
+    }
   }
 
   .ui-source-card {
@@ -76,6 +86,9 @@
   }
 
   .ui-source-list__row {
+    --touch-block: calc(var(--menu-gap) / -2);
+    --touch-inline: 0px;
+
     display: grid;
     grid-template-columns: 18px auto minmax(0, 1fr);
     align-items: center;
@@ -93,8 +106,10 @@
     text-decoration: none;
   }
 
-  a.ui-source-list__row:hover {
-    background: var(--color-row-hover);
+  @media (hover: hover) {
+    a.ui-source-list__row:hover {
+      background: var(--color-row-hover);
+    }
   }
 
   a.ui-source-list__row:active {

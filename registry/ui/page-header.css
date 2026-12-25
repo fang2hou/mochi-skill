@@ -97,13 +97,22 @@
       color var(--fade-out);
   }
 
-  .ui-page-title__row:hover .ui-page-title__edit,
   .ui-page-title__tail > .ui-page-title__edit:focus-visible {
     opacity: 1;
     transition:
       opacity var(--fade-in),
       background-color var(--fade-in),
       color var(--fade-in);
+  }
+
+  @media (hover: hover) {
+    .ui-page-title__row:hover .ui-page-title__edit {
+      opacity: 1;
+      transition:
+        opacity var(--fade-in),
+        background-color var(--fade-in),
+        color var(--fade-in);
+    }
   }
 
   @media (hover: none) {

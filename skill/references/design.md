@@ -9,7 +9,7 @@ Each rule can be answered with yes or no. **P** marks what `scripts/review.ts` f
 - Right: `border-radius: var(--radius-button); corner-shape: squircle;`
 - Wrong: `border-radius: 999px;`
 
-**2. Every corner is a squircle (P).** The scaled radii (`--radius-button…`, `--surface-radius-…`) stand with `corner-shape: squircle` in the same rule; alone they are far too round.
+**2. Every corner is a squircle (P).** The scaled radii (`--radius-button…`, `--surface-radius-…`) stand with `corner-shape: squircle` in the same rule; alone they are far too round. `--squircle-extent` is smaller in a browser without squircles, so multiply by it and never by a number.
 
 - Right: `border-radius: var(--surface-radius-card); corner-shape: squircle;`
 - Wrong: `border-radius: 12px;`
@@ -84,6 +84,11 @@ A pressed control gives way as one body: plate, line, icon and letters shrink to
 - Right: ``<button className={`my-tile ${pressClass}`}>``
 - Wrong: `:active { transform: scale(0.95); }`, which redraws the letters at every step and takes more from a wide control than from a small one; a plate that moves under a label that stands still.
 
+A ground that slides from one item to another changes nothing in the letters it passes. The chosen name turns bold once the ground lies under it, the one left is plain at once, and the room for the bold form is kept. `Sidebar`, `SegmentedControl` and `Tabs` do it; a row of your own with `SelectionThumb` writes its bold look for `:not([data-ground-moves] > *)` and gives the name `ui-bold-room` with `data-text`.
+
+- Right: `.my-item[data-selected]:not([data-ground-moves] > *) { font-weight: 700; }`
+- Wrong: `.my-item[data-selected] { font-weight: 700; }`, which is bold before the ground is there.
+
 **14. A thing moves along one axis**: from the side of its trigger, or along the row or column it belongs to. Not diagonally, and not growing on both axes while it moves.
 
 - Right: a menu below its button comes down by a few pixels; a selection slides sideways.
@@ -115,6 +120,11 @@ A pressed control gives way as one body: plate, line, icon and letters shrink to
 
 - Right: `<Button onClick={…}>`, or `render` when it has to be a link.
 - Wrong: `<div onClick={…}>`; `outline: none` alone.
+
+A finger is not a pointer that hovers: after a tap `:hover` stays on what was tapped, so it stands in `@media (hover: hover)`. A control of your own takes `pressClass`, or `ui-touch` where it does not give way; both switch off the grey flash of a tap and give the finger 44 px where there is room. Where controls stand close, `--touch-block` and `--touch-inline` end the area at half the gap.
+
+- Right: `@media (hover: hover) { .my-row:hover { background: var(--color-row-hover); } }`
+- Wrong: `.my-row:hover { … }` alone; an invisible area that lies over the next button.
 
 **20. A key pressed while an input method composes does nothing (P in part).** Own handlers of Enter or Escape ask `isComposing(event)` first; `onEnter` of `Input` and `onSubmit` of `Textarea` do it already.
 

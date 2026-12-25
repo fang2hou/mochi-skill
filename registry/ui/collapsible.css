@@ -21,9 +21,11 @@
     cursor: pointer;
   }
 
-  .ui-collapsible__trigger:hover:not([data-disabled]) {
-    background: var(--color-row-hover);
-    color: var(--color-text);
+  @media (hover: hover) {
+    .ui-collapsible__trigger:hover:not([data-disabled]) {
+      background: var(--color-row-hover);
+      color: var(--color-text);
+    }
   }
 
   .ui-collapsible__trigger:active:not([data-disabled]) {

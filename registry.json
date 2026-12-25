@@ -61,6 +61,7 @@
         "fang2hou/mochi-skill/floating-placement",
         "fang2hou/mochi-skill/following-plate",
         "fang2hou/mochi-skill/glide",
+        "fang2hou/mochi-skill/ground-arrival",
         "fang2hou/mochi-skill/icon",
         "fang2hou/mochi-skill/inline-field",
         "fang2hou/mochi-skill/input",
@@ -1290,7 +1291,7 @@
       "dependencies": ["motion@^14.14.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/glide",
-        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/ground-arrival",
         "fang2hou/mochi-skill/plate-motion",
         "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/theme"
@@ -1376,6 +1377,20 @@
           "path": "registry/ui/glide.ts",
           "type": "registry:ui",
           "target": "@ui/glide.ts"
+        }
+      ]
+    },
+    {
+      "name": "ground-arrival",
+      "type": "registry:ui",
+      "title": "ground-arrival",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi-skill/theme"],
+      "files": [
+        {
+          "path": "registry/ui/ground-arrival.ts",
+          "type": "registry:ui",
+          "target": "@ui/ground-arrival.ts"
         }
       ]
     },
@@ -2384,6 +2399,7 @@
       "dependencies": ["motion@^14.14.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/glide",
+        "fang2hou/mochi-skill/ground-arrival",
         "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/theme"
       ],
@@ -2472,6 +2488,7 @@
         "fang2hou/mochi-skill/following-plate",
         "fang2hou/mochi-skill/glide",
         "fang2hou/mochi-skill/icon",
+        "fang2hou/mochi-skill/option-list",
         "fang2hou/mochi-skill/part",
         "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/scroll-area",

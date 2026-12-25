@@ -31,6 +31,61 @@ export function needsClientDirective(source: string): boolean {
   });
 }
 
+interface Rule {
+  readonly selector: string;
+  readonly around: readonly string[];
+  readonly body: string;
+}
+
+function rulesOf(sheet: string): readonly Rule[] {
+  const css = sheet.replace(/\/\*[\s\S]*?\*\//g, "");
+  const rules: Rule[] = [];
+  const open: { readonly selector: string; readonly from: number }[] = [];
+  let start = 0;
+  for (const { 0: mark, index } of css.matchAll(/[{};]/g)) {
+    if (mark === "{")
+      open.push({ selector: css.slice(start, index).trim(), from: index + 1 });
+    if (mark === "}") {
+      const rule = open.pop();
+      if (rule !== undefined)
+        rules.push({
+          selector: rule.selector,
+          around: open.map(({ selector }) => selector),
+          body: css.slice(rule.from, index),
+        });
+    }
+    start = index + 1;
+  }
+  return rules;
+}
+
+// A finger leaves `:hover` behind on what it has tapped.
+const hoversAnywhere = ({ selector, around }: Rule) =>
+  selector.includes(":hover") && !around.includes("@media (hover: hover)");
+
+// How far from the name of a class the others of the same element are looked for.
+const nearby = 120;
+
+// The sheet of a control and its code together say that the browser's own answer to a finger is off.
+function lacksTouch(rule: Rule, code: readonly string[]): readonly string[] {
+  if (!/cursor:\s*pointer/.test(rule.body)) return [];
+  if (rule.body.includes("-webkit-tap-highlight-color")) return [];
+  const names = rule.selector
+    .split(",")
+    .map((each) => /\.(ui-[\w-]+)[^.\s>+~]*$/.exec(each.trim())?.[1] ?? "");
+  return names.filter(
+    (name) =>
+      name !== "" &&
+      !code.some((source) =>
+        [...source.matchAll(new RegExp(`(?<![\\w-])${name}(?![\\w-])`, "g"))]
+          .map(({ index }) =>
+            source.slice(Math.max(index - nearby, 0), index + nearby),
+          )
+          .some((around) => /pressClass|ui-press|ui-touch/.test(around)),
+      ),
+  );
+}
+
 const isCode = (name: string) => /\.tsx?$/.test(name);
 const isTest = (name: string) => /\.test\.tsx?$/.test(name);
 
@@ -47,11 +102,25 @@ export function contractProblems(
 ): readonly string[] {
   const names = new Set(files.keys());
   const problems: string[] = [];
+  const code = [...files].flatMap(([name, source]) =>
+    isCode(name) ? source : [],
+  );
   for (const [name, source] of files) {
     if (name !== name.toLowerCase() || !/^[a-z0-9.-]+$/.test(name))
       problems.push(`${name}: file names are lower-case with hyphens`);
     if (name.endsWith(".css") && !source.startsWith(layerOrder))
       problems.push(`${name}: the first line must be "${layerOrder}"`);
+    if (name.endsWith(".css"))
+      for (const rule of rulesOf(source)) {
+        if (hoversAnywhere(rule))
+          problems.push(
+            `${name}: "${rule.selector}" must stand in @media (hover: hover)`,
+          );
+        for (const each of lacksTouch(rule, code))
+          problems.push(
+            `${name}: .${each} can be pressed and needs pressClass or "ui-touch" beside it`,
+          );
+      }
     if (!isCode(name)) continue;
     for (const specifier of importsOf(source)) {
       if (specifier.startsWith("../") || specifier.startsWith("/"))

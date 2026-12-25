@@ -36,6 +36,9 @@
   }
 
   .ui-menu__item {
+    --touch-block: calc(var(--menu-gap) / -2);
+    --touch-inline: calc(var(--space-2) * -1);
+
     display: flex;
     align-items: center;
     gap: var(--space-5);

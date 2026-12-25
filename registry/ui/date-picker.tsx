@@ -89,7 +89,11 @@ export function DatePicker({
         lang={givenLocale}
         aria-label={`${label} ${shown}`}
         {...rest}
-        className={classes("ui-date-trigger", "ui-hover-fade", className)}
+        className={classes(
+          "ui-date-trigger",
+          "ui-hover-fade ui-touch",
+          className,
+        )}
       >
         <span
           className="ui-date-trigger__value ui-tabular"
