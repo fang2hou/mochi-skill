@@ -682,11 +682,10 @@ export function SkillPiece() {
     <Piece name="skill" label={t.skill} tone="ink">
       <p className="pv-skill__request">{t.request}</p>
       <ol className="pv-skill__steps">
-        {t.done.map(([name, detail]) => (
-          <li key={name}>
+        {t.done.map((line) => (
+          <li key={line}>
             <Icon icon={Check} size={16} />
-            <strong>{name}</strong>
-            <span>{detail}</span>
+            <span>{line}</span>
           </li>
         ))}
       </ol>
