@@ -2,7 +2,7 @@
 
 @layer components {
   .ui-segmented {
-    --segment-height: 28px;
+    --segment-track: 36px;
     --segment-radius: var(--radius-button);
 
     position: relative;
@@ -10,10 +10,11 @@
     grid-auto-columns: 1fr;
     grid-auto-flow: column;
     flex: none;
-    align-items: center;
+    grid-auto-rows: 100%;
     width: fit-content;
     max-width: 100%;
-    padding: var(--space-2);
+    height: var(--segment-track);
+    border: var(--control-inset) solid transparent;
     border-radius: var(--radius-button-group);
     corner-shape: squircle;
     background: var(--color-sunken);
@@ -21,6 +22,7 @@
     line-height: 22px;
     /* The thumb still slides to its place after the window became narrower. */
     overflow-x: clip;
+    overflow-clip-margin: border-box;
   }
 
   .ui-segmented--fill {
@@ -29,12 +31,12 @@
   }
 
   .ui-segmented--large {
-    --segment-height: 32px;
+    --segment-track: 40px;
   }
 
   .ui-segmented--compact {
-    --segment-radius: var(--radius-button-compact);
-    padding: var(--space-1);
+    --segment-track: 32px;
+    --segment-radius: var(--radius-button-tiny);
     border-radius: var(--radius-button);
     font-size: var(--text-xs);
     line-height: 18px;
@@ -46,7 +48,7 @@
     align-items: center;
     justify-content: center;
     gap: var(--space-3);
-    height: var(--segment-height);
+    height: 100%;
     margin: 0;
     padding: 0 var(--space-6);
     border: 0;

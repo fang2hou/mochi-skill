@@ -188,8 +188,7 @@
 
   .ui-option-separator {
     flex: none;
-    height: 1px;
     margin: var(--space-1) var(--space-5);
-    background: var(--color-border);
+    border-top: 1px solid var(--color-border);
   }
 }

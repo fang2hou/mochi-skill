@@ -10,8 +10,8 @@
   --popover-foreground: var(--color-text);
   --primary: var(--color-accent);
   --primary-foreground: var(--color-surface);
-  --secondary: var(--color-accent-tint);
-  --secondary-foreground: var(--color-accent);
+  --secondary: var(--color-sunken);
+  --secondary-foreground: var(--color-text-strong);
   --muted: var(--color-subtle);
   --muted-foreground: var(--color-text-3);
   --accent: var(--color-row-hover);

@@ -87,15 +87,17 @@ export function SelectionThumb({ group }: SelectionThumbProps) {
         setBox(undefined);
         return;
       }
-      const { offsetLeft, offsetTop, offsetWidth, offsetHeight } = item;
+      const { offsetLeft, offsetTop, offsetWidth } = item;
       // Nothing to measure while the screen lies under another page.
       if (offsetWidth === 0) return;
+      // Not `offsetHeight`, which is rounded and leaves uneven room at a browser zoom.
+      const height = parseFloat(getComputedStyle(item).height);
       setBox((now) =>
         now?.top === offsetTop &&
         now.width === offsetWidth &&
-        now.height === offsetHeight
+        now.height === height
           ? now
-          : { top: offsetTop, width: offsetWidth, height: offsetHeight },
+          : { top: offsetTop, width: offsetWidth, height },
       );
       moveTo(glide, offsetLeft, offsetLeft + offsetWidth, glides);
     };

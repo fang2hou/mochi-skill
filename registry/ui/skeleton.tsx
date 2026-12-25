@@ -25,11 +25,12 @@ export function Skeleton({
   style,
   ...rest
 }: SkeletonProps) {
-  const size: CSSProperties = {
+  // The bar is drawn inside the line: margins around it would collapse between two lines and pull them together.
+  const size = {
     width: typeof width === "number" ? `${width}px` : width,
-    height: `${height}px`,
-    marginBlock: line === undefined ? undefined : `${(line - height) / 2}px`,
-  };
+    height: `${line ?? height}px`,
+    "--skeleton-bar": `${height}px`,
+  } as CSSProperties;
   return (
     <span
       aria-hidden

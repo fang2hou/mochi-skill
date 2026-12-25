@@ -1,4 +1,5 @@
 import type { ComponentProps, MouseEvent, ReactNode } from "react";
+import type { IconSize } from "./icon";
 import { classes } from "./part";
 import "./field-box.css";
 
@@ -8,12 +9,20 @@ export interface FieldBoxProps extends ComponentProps<"span"> {
   readonly size?: FieldSize;
   // An icon, or text such as a currency sign.
   readonly leading?: ReactNode;
-  // A unit, a count or an icon button; a button sits in the corner with an even gap.
+  // A unit, a count or an icon button; buttons take their size from the field.
   readonly trailing?: ReactNode;
 }
 
+// The icon of a button in the field, in proportion to its plate.
+export const fieldIconSize: Record<FieldSize, IconSize> = {
+  large: 16,
+  regular: 16,
+  small: 14,
+  compact: 12,
+};
+
 const fieldBoxClass = (size: FieldSize, className?: string) =>
-  classes("ui-field-box", `ui-field-box--${size}`, className);
+  classes("ui-field-box ui-holder", `ui-field-box--${size}`, className);
 
 export const fieldTriggerClass = (size: FieldSize, className?: string) =>
   fieldBoxClass(size, classes("ui-field-trigger", className));

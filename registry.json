@@ -35,6 +35,7 @@
         "fang2hou/mochi-skill/empty-state",
         "fang2hou/mochi-skill/error-bar",
         "fang2hou/mochi-skill/error-reports",
+        "fang2hou/mochi-skill/facts",
         "fang2hou/mochi-skill/feedback",
         "fang2hou/mochi-skill/field",
         "fang2hou/mochi-skill/field-box",
@@ -692,6 +693,28 @@
       ]
     },
     {
+      "name": "facts",
+      "type": "registry:ui",
+      "title": "facts",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/facts.tsx",
+          "type": "registry:ui",
+          "target": "@ui/facts.tsx"
+        },
+        {
+          "path": "registry/ui/facts.css",
+          "type": "registry:ui",
+          "target": "@ui/facts.css"
+        }
+      ]
+    },
+    {
       "name": "feedback",
       "type": "registry:ui",
       "title": "操作反馈",
@@ -745,6 +768,7 @@
       "title": "field-box",
       "dependencies": [],
       "registryDependencies": [
+        "fang2hou/mochi-skill/icon",
         "fang2hou/mochi-skill/part",
         "fang2hou/mochi-skill/theme"
       ],
@@ -1447,6 +1471,7 @@
       "categories": ["输入"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
+        "fang2hou/mochi-skill/field-box",
         "fang2hou/mochi-skill/icon",
         "fang2hou/mochi-skill/input",
         "fang2hou/mochi-skill/is-composing",

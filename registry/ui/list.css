@@ -14,6 +14,15 @@
     gap: 0;
   }
 
+  /* The room that a compact button has above and below it in a row. */
+  .ui-list {
+    --list-action-inset: 14px;
+  }
+
+  .ui-list[data-size="compact"] {
+    --list-action-inset: 6px;
+  }
+
   .ui-list__item {
     position: relative;
     flex: none;
@@ -39,8 +48,7 @@
     top: -1px;
     right: 16px;
     left: 16px;
-    height: 1px;
-    background: var(--color-border);
+    border-top: 1px solid var(--color-border);
   }
 
   .ui-list > .ui-list__item[data-leaving] {
@@ -131,7 +139,9 @@
     gap: var(--space-6);
     min-width: 0;
     /* A compact button and the gap before it, for each action. */
-    margin-inline-end: calc(var(--list-actions) * 32px);
+    margin-inline-end: calc(
+      var(--list-actions) * 32px + min(var(--list-actions), 1) * 4px
+    );
   }
 
   :is(.ui-list, .ui-list-head)[data-columns] .ui-list__cells {
@@ -158,17 +168,17 @@
   .ui-list__actions {
     position: absolute;
     inset-block: 0;
-    inset-inline-end: var(--space-6);
+    inset-inline-end: var(--list-action-inset);
     display: flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: var(--control-gap);
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--fade-out);
   }
 
   .ui-list[data-divided] .ui-list__actions {
-    inset-inline-end: calc(var(--space-6) + var(--space-2));
+    inset-inline-end: calc(var(--list-action-inset) + var(--space-2));
   }
 
   .ui-list[data-arrow] .ui-list__actions {
@@ -240,7 +250,9 @@
   }
 
   .ui-list-head[data-arrow] > .ui-list__cells {
-    margin-inline-end: calc(var(--list-actions) * 32px + 24px);
+    margin-inline-end: calc(
+      var(--list-actions) * 32px + min(var(--list-actions), 1) * 4px + 24px
+    );
   }
 
   .ui-list-head::after {
@@ -249,8 +261,7 @@
     right: 16px;
     bottom: 0;
     left: 16px;
-    height: 1px;
-    background: var(--color-border);
+    border-top: 1px solid var(--color-border);
   }
 
   .ui-list-label {

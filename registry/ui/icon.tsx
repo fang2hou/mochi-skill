@@ -1,9 +1,10 @@
 import type { LucideIcon } from "lucide-react";
 import "./icon.css";
 
-export type IconSize = 14 | 16 | 20 | 24;
+export type IconSize = 12 | 14 | 16 | 20 | 24;
 
 const strokeBySize: Record<IconSize, number> = {
+  12: 1.5,
   14: 1.5,
   16: 1.5,
   20: 1.75,

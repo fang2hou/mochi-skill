@@ -1,21 +1,14 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-  .ui-combobox:has(.ui-combobox__button) {
-    padding-inline-end: calc((var(--field-height) - 24px) / 2);
-  }
-
   .ui-combobox__button,
   .ui-combobox-chip__remove {
     display: grid;
     flex: none;
     place-items: center;
-    width: 24px;
-    height: 24px;
     margin: 0;
     padding: 0;
     border: 0;
-    border-radius: var(--radius-button-tiny);
     corner-shape: squircle;
     background: none;
     color: var(--color-text-2);
@@ -80,11 +73,16 @@
   .ui-combobox-chip {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-1);
+    --holder-height: 28px;
+    --holder-radius: var(--radius-button-compact);
+    --holder-inset: var(--control-inset);
+    gap: var(--control-gap);
     max-width: 100%;
-    height: 28px;
-    padding: 0 var(--space-2) 0 var(--space-5);
-    border-radius: var(--radius-button-compact);
+    height: var(--holder-height);
+    padding-inline-start: var(--space-5);
+    border: var(--holder-inset) solid transparent;
+    border-inline-start: 0;
+    border-radius: var(--holder-radius);
     corner-shape: squircle;
     background: var(--color-sunken);
     color: var(--color-text);
@@ -112,8 +110,9 @@
   }
 
   .ui-combobox-chip__remove {
-    width: 20px;
-    height: 20px;
+    height: 100%;
+    aspect-ratio: 1;
+    border-radius: var(--inner-radius);
     color: inherit;
     opacity: 0.7;
   }

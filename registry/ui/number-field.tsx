@@ -3,7 +3,7 @@
 import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
 import { Minus, Plus } from "lucide-react";
 import type { ReactNode, Ref } from "react";
-import { FieldBox, type FieldSize } from "./field-box";
+import { FieldBox, fieldIconSize, type FieldSize } from "./field-box";
 import { Icon } from "./icon";
 import { classes } from "./part";
 import { useUiText } from "./ui-text";
@@ -71,16 +71,16 @@ export function NumberField({
                   {steppers && (
                     <span className="ui-number-field__steps">
                       <BaseNumberField.Decrement
-                        className="ui-number-field__step ui-hover-fade"
+                        className="ui-number-field__step ui-field-box__plate ui-hover-fade"
                         aria-label={text.decrease}
                       >
-                        <Icon icon={Minus} size={14} />
+                        <Icon icon={Minus} size={fieldIconSize[size]} />
                       </BaseNumberField.Decrement>
                       <BaseNumberField.Increment
-                        className="ui-number-field__step ui-hover-fade"
+                        className="ui-number-field__step ui-field-box__plate ui-hover-fade"
                         aria-label={text.increase}
                       >
-                        <Icon icon={Plus} size={14} />
+                        <Icon icon={Plus} size={fieldIconSize[size]} />
                       </BaseNumberField.Increment>
                     </span>
                   )}

@@ -18,12 +18,13 @@
     --color-accent: #3e2c18;
     --color-accent-tint: #f6e6c0;
     --color-accent-line: #eccf8d;
+    --color-accent-fill: #f3d07d;
     --color-danger: #9d1137;
     --color-danger-tint: #ffe5e6;
     --color-danger-line: #feb8bd;
     --color-danger-fill: #ffd6d9;
     --color-danger-wash: #fdf1f2;
-    --color-warning: #a55200;
+    --color-warning: #9c4d00;
     --color-warning-tint: #fff0e6;
     --color-warning-fill: #ffe6d6;
     --color-warning-line: #ffcaa8;
@@ -42,12 +43,19 @@
     --color-tag: #edeae2;
     --color-tag-hover: #ddd9cf;
     --color-control-hover: #e0dcd3;
-    --color-check-border: #c8c4b8;
+    --color-check-border: #87806e;
     --color-check-locked: #d6d2c8;
     --color-accent-pressed: #2a1c0b;
     --color-scrollbar: #8c857c66;
     --color-scrollbar-active: #8c857ca6;
     --color-scrollbar-track: #e8e5dd99;
+    --color-hit: #ffe5aa;
+    --color-hit-current: #edc154;
+    --color-code-comment: #696259;
+    --color-code-keyword: #442878;
+    --color-code-string: #236647;
+    --color-code-constant: #005f98;
+    --color-code-name: #003344;
 
     --radius-tag: 6px;
     --radius-tool: 10px;
@@ -136,6 +144,10 @@
     --fade-out: var(--duration-fade-out) var(--ease);
 
     --menu-gap: 2px;
+
+    /* A control inside another one: the least room to the edge around it, the same above, below and at the end, and the gap to the control beside it. */
+    --control-inset: 4px;
+    --control-gap: 4px;
     --glass-blur: 24px;
   }
 }

@@ -16,6 +16,9 @@ const minThumb = 32;
 const trackInset = 6;
 const idleHideMs = 800;
 
+const toDevicePixel = (length: number) =>
+  Math.round(length * devicePixelRatio) / devicePixelRatio;
+
 export interface ScrollAreaProps extends HTMLAttributes<HTMLDivElement> {
   readonly viewportRef?: Ref<HTMLDivElement>;
   readonly viewportClassName?: string;
@@ -81,8 +84,10 @@ export function ScrollArea({
       if (!scrollable) return;
       const track =
         bar.parentElement?.clientHeight ?? clientHeight - trackInset * 2;
-      const size = Math.max(minThumb, (track * clientHeight) / scrollHeight);
-      const offset = ((track - size) * scrollTop) / overflow;
+      const size = toDevicePixel(
+        Math.max(minThumb, (track * clientHeight) / scrollHeight),
+      );
+      const offset = toDevicePixel(((track - size) * scrollTop) / overflow);
       bar.style.height = `${size}px`;
       bar.style.transform = `translateY(${offset}px)`;
     };
@@ -102,8 +107,10 @@ export function ScrollArea({
       if (!scrollable) return;
       const track =
         barX.parentElement?.clientWidth ?? clientWidth - trackInset * 2;
-      const size = Math.max(minThumb, (track * clientWidth) / scrollWidth);
-      const offset = ((track - size) * scrollLeft) / overflow;
+      const size = toDevicePixel(
+        Math.max(minThumb, (track * clientWidth) / scrollWidth),
+      );
+      const offset = toDevicePixel(((track - size) * scrollLeft) / overflow);
       barX.style.width = `${size}px`;
       barX.style.transform = `translateX(${offset}px)`;
     };
