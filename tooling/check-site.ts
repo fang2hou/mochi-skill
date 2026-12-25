@@ -1,0 +1,123 @@
+import { existsSync } from "node:fs";
+import { readdir } from "node:fs/promises";
+import { join } from "node:path";
+import { chromium, type Page, webkit } from "playwright-core";
+import { serveSite } from "./built-site";
+
+// Opens every page of the built preview in every language and names whatever goes wrong there.
+const root = join(import.meta.dir, "..");
+const languages = ["ja", "zh", "en"] as const;
+const tabsPerLanguage = 4;
+const patienceMs = 15_000;
+
+const args = process.argv.slice(2);
+if (args.some((each) => each !== "--webkit")) {
+  console.error("Usage: mise run check:site [--webkit]");
+  process.exit(1);
+}
+
+const parts = (await readdir(join(root, "preview/demos")))
+  .filter((file) => file.endsWith(".tsx"))
+  .map((file) => file.replace(/\.tsx$/, ""));
+const routes = [
+  "",
+  "tokens",
+  "chat",
+  ...parts.flatMap((part) =>
+    existsSync(join(root, `registry/ui/${part}.tsx`))
+      ? [part, `${part}/props`]
+      : [part],
+  ),
+];
+
+const problems = new Set<string>();
+
+function watch(page: Page, report: (problem: string) => void) {
+  page.on("pageerror", (error) => report(error.message));
+  page.on("console", (message) => {
+    if (message.type() === "error") report(message.text());
+  });
+  page.on("requestfailed", (request) =>
+    report(`${request.url()} ${request.failure()?.errorText ?? ""}`),
+  );
+  page.on("response", (response) => {
+    if (response.status() >= 400)
+      report(`${response.url()} ${response.status()}`);
+  });
+}
+
+// The page of the route stands there alone, without a skeleton and without the page before it.
+function isThere(route: string): boolean {
+  const [part = "", view] = route.split("/");
+  const leaves = document.querySelector(
+    ":is(.pv-frame__body, .pv-sheet > *, .pv-part-page__view):is([data-exchanging], :has(> [data-skeleton]))",
+  );
+  if (leaves !== null) return false;
+  const has = (selector: string) => document.querySelector(selector) !== null;
+  if (part === "chat") return has(".ui-chat-thread, [data-broken]");
+  if (part === "") return has(".pv-main--opening");
+  if (part === "tokens") return has(".pv-motion__durations");
+  return (
+    document.querySelector(".pv-top__name")?.textContent === part &&
+    has(
+      view === "props"
+        ? ".pv-part, [data-broken]"
+        : ".pv-section, [data-broken]",
+    )
+  );
+}
+
+const site = serveSite(join(root, "preview/dist"));
+const browser = await (
+  args.includes("--webkit")
+    ? webkit.launch()
+    : chromium.launch({ channel: "chrome" })
+).catch((error: unknown) => {
+  console.error(error);
+  process.exit(1);
+});
+
+async function visit(language: string, own: readonly string[]) {
+  const context = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await context.newPage();
+  let at = own[0] ?? "";
+  const report = (problem: string) =>
+    problems.add(`#/${at} (${language}): ${problem}`);
+  watch(page, report);
+  await page.goto(`${site.address}?lang=${language}#/${at}`);
+  for (const route of own) {
+    at = route;
+    await page.evaluate((next) => {
+      location.hash = `#/${next}`;
+    }, route);
+    try {
+      await page.waitForFunction(isThere, route, { timeout: patienceMs });
+      const broken = page.locator("[data-broken]");
+      if ((await broken.count()) > 0) report(await broken.first().innerText());
+    } catch {
+      report("The page does not appear");
+    }
+  }
+  await context.close();
+}
+
+const start = performance.now();
+await Promise.all(
+  languages.flatMap((language) =>
+    Array.from({ length: tabsPerLanguage }, (_, tab) =>
+      visit(
+        language,
+        routes.filter((_, index) => index % tabsPerLanguage === tab),
+      ),
+    ),
+  ),
+);
+await browser.close();
+await site.stop();
+
+for (const problem of [...problems].sort()) console.error(problem);
+const seconds = Math.round((performance.now() - start) / 1000);
+console.log(
+  `${routes.length * languages.length} pages, ${problems.size} problems, ${seconds} s`,
+);
+process.exit(problems.size === 0 ? 0 : 1);

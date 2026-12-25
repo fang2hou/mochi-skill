@@ -40,6 +40,10 @@
     flex: 0 1 auto;
   }
 
+  .ui-option-scroll > .ui-scroll-area__viewport {
+    overscroll-behavior: contain;
+  }
+
   .ui-option-scroll[data-scrollable] {
     --scroll-track-inset: -2px;
   }

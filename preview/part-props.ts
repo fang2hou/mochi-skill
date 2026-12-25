@@ -228,14 +228,16 @@ export function partsReader(files: ReadonlyMap<string, string>) {
         return [{ name, props: [], also: [elementName(file, value)] }];
       if (
         statement.type !== "ExportNamedDeclaration" ||
-        node.type !== "FunctionDeclaration" ||
+        !/^(Function|Class)Declaration$/.test(node.type) ||
         !/^[A-Z]/.test(name)
       )
         return [];
       const parameter = nodesOf(node["params"])[0];
       const shape = shapeOf(
         file,
-        nodeOf(nodeOf(parameter?.["typeAnnotation"])?.["typeAnnotation"]),
+        node.type === "ClassDeclaration"
+          ? nodesOf(nodeOf(node["superTypeArguments"])?.["params"])[0]
+          : nodeOf(nodeOf(parameter?.["typeAnnotation"])?.["typeAnnotation"]),
       );
       const defaults = new Map(
         nodesOf(parameter?.["properties"]).flatMap((each) => {

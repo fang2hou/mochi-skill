@@ -12,7 +12,7 @@ Files: `scroll-area.tsx`, `scroll-area.css`. Comes with: `part`.
 
 ## Components
 
-- `ScrollArea`: `viewportRef?: Ref<HTMLDivElement>`, `viewportClassName?: string`, `viewportProps?: HTMLAttributes<HTMLDivElement>`, `header?: ReactNode`, `horizontal?: boolean`, `steady?: boolean`, `children: ReactNode`; plus the props of `<div>`
+- `ScrollArea`: `viewportRef?: Ref<HTMLDivElement>`, `viewportClassName?: string`, `viewportProps?: HTMLAttributes<HTMLDivElement>`, `header?: ReactNode`, `horizontal?: boolean`, `children: ReactNode`; plus the props of `<div>`
   - `header`: Lies above the content and outside what scrolls vertically, so a bounce at either end leaves it in place.
 
 ## Sample

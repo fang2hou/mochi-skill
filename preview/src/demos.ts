@@ -8,7 +8,7 @@ import {
 import type { LazyCode } from "../../registry/ui/lazy-code";
 import type { DemoGroup } from "./groups";
 import type { Texts } from "./language";
-import { pageCode } from "./loading";
+import { pageCode } from "./page-code";
 
 export { groupNames, groups, type DemoGroup } from "./groups";
 

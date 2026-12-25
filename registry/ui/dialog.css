@@ -44,6 +44,7 @@
     box-shadow: var(--shadow-compact);
     outline: none;
     overflow-y: auto;
+    overscroll-behavior: contain;
     opacity: 0;
     scale: 0.98;
     transition:

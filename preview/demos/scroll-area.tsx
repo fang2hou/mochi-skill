@@ -29,8 +29,6 @@ const texts = defineTexts({
       "端のぼかしは最初から見えています。中身はスクロールバーの手前で終わります。",
     header: "動かない見出しと横スクロール",
     headerNote: "見出しは縦には動かず、横には中身と一緒に動きます。",
-    steady: "端で弾まない",
-    steadyNote: "中身に、上端に張り付く部分があるときに使います。",
     p1: "本日の打ち合わせでは、来春の公開に向けた全体の進め方を確認しました。",
     p2: "画面の設計は年内に固め、年明けから開発に入ります。",
     p3: "問い合わせの窓口は一本化し、返信は一営業日以内を目安とします。",
@@ -55,7 +53,6 @@ const texts = defineTexts({
     arranging: "日程を調整中",
     active: "進行中",
     preparing: "準備中",
-    record: "打ち合わせの記録",
     name: "案件名",
     updated: "更新日",
     owner: "担当",
@@ -69,8 +66,6 @@ const texts = defineTexts({
     fadesNote: "边缘的淡出从第一帧就在，内容在滚动条之前结束。",
     header: "固定的标题与横向滚动",
     headerNote: "标题在纵向上不动，横向则与内容一起移动。",
-    steady: "不回弹",
-    steadyNote: "内容里有吸附在顶部的部分时使用。",
     p1: "今天的会议确认了明年春季发布的整体推进方式。",
     p2: "界面设计年内定稿，年后开始开发。",
     p3: "统一咨询窗口，力争一个工作日内回复。",
@@ -95,7 +90,6 @@ const texts = defineTexts({
     arranging: "正在协调日程",
     active: "进行中",
     preparing: "准备中",
-    record: "会议记录",
     name: "项目名称",
     updated: "更新日期",
     owner: "负责部门",
@@ -111,8 +105,6 @@ const texts = defineTexts({
     header: "Fixed heading, scrolled sideways",
     headerNote:
       "The heading stays put up and down, and moves sideways with the content.",
-    steady: "No bounce at the ends",
-    steadyNote: "For content with a part of its own that sticks to the top.",
     p1: "Today we went through the whole path to a launch next spring.",
     p2: "The design is settled this year, and development begins in January.",
     p3: "There will be one address for questions, answered within a working day.",
@@ -137,7 +129,6 @@ const texts = defineTexts({
     arranging: "Finding a date",
     active: "Active",
     preparing: "Preparing",
-    record: "Notes from the meeting",
     name: "Project",
     updated: "Updated",
     owner: "Owner",
@@ -233,20 +224,6 @@ export default function ScrollAreaDemo() {
                   </ListItem>
                 ))}
               </List>
-            </ScrollArea>
-          </Card>
-        </div>
-      </DemoSection>
-      <DemoSection title={t.steady} props={["steady"]} note={t.steadyNote}>
-        <div className="pv-desk">
-          <Card className="pv-scroll-card pv-scroll-single">
-            <ScrollArea steady>
-              <h4 className="pv-scroll-sticky">{t.record}</h4>
-              {paragraphs.map((text) => (
-                <p key={text} className="pv-scroll-text">
-                  {text}
-                </p>
-              ))}
             </ScrollArea>
           </Card>
         </div>

@@ -86,6 +86,18 @@ test("a line that the content could cover or carry away is named", () => {
   expect(sheet(".ui-a { overflow: clip; }")).toEqual([]);
 });
 
+test("a box in the page that keeps a finished scroll is named", () => {
+  const sheet = (rules: string) =>
+    contractProblems(new Map([["a.css", `${layerOrder}\n${rules}`]]));
+  expect(
+    sheet(
+      ".ui-a { overscroll-behavior: contain auto; } .ui-a { overscroll-behavior-x: contain; } .ui-dialog { overscroll-behavior: contain; }",
+    ),
+  ).toEqual([]);
+  expect(sheet(".ui-a { overscroll-behavior: contain; }")).toHaveLength(1);
+  expect(sheet(".ui-a { overscroll-behavior-y: none; }")).toHaveLength(1);
+});
+
 test("only values from React, Motion and Base UI ask for the client directive", () => {
   expect(needsClientDirective('import { useState } from "react";')).toBe(true);
   expect(

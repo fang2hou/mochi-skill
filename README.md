@@ -225,7 +225,7 @@ Ink and gold. Emphasis is sepia ink: the main button, a selection and a link are
 mise run install    # dependencies and the git hook
 mise run dev        # the preview, PORT=… to choose the port
 mise run serve      # the preview as it is published, built and served
-mise run check      # lint, format, types, tests, registry; the pre-push hook runs it
+mise run check      # lint, format, types, tests, registry, every page of the built site in Chrome; the pre-push hook runs it
 mise run registry   # write registry.json and the catalogue of the skill again after a change in registry/ui or preview/demos
 mise run review preview   # look for breaches of the design in a folder
 mise run publish    # build the preview of main and put it on the site; --dry-run does all but the push

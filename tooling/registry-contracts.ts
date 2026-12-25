@@ -116,6 +116,19 @@ function lineProblem(rule: Rule, code: readonly string[]): string | undefined {
     : undefined;
 }
 
+// The layers that cover the page. The page behind them stands still.
+const covers =
+  /\.ui-(?:dialog|drawer__body|menu|option-scroll|popover|preview-card)(?![\w-])/;
+
+function holdsScroll({ selector, body }: Rule): boolean {
+  if (selector.startsWith("@") || covers.test(selector)) return false;
+  return [
+    ...body.matchAll(
+      /overscroll-behavior(-y|-block)?:\s*(\S+?)(?:\s+(\S+?))?;/g,
+    ),
+  ].some(([, , first = "", second = first]) => /contain|none/.test(second));
+}
+
 const isCode = (name: string) => /\.tsx?$/.test(name);
 const isTest = (name: string) => /\.test\.tsx?$/.test(name);
 
@@ -149,6 +162,10 @@ export function contractProblems(
         if (changesInk(rule))
           problems.push(
             `${name}: "${rule.selector}" must leave --press-ink to the tone`,
+          );
+        if (holdsScroll(rule))
+          problems.push(
+            `${name}: "${rule.selector}" must hand a finished scroll on to the page`,
           );
         const line = lineProblem(rule, code);
         if (line !== undefined)

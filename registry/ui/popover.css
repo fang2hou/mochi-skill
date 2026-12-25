@@ -23,6 +23,7 @@
     box-shadow: var(--shadow-popover);
     outline: none;
     overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .ui-popover > * {
