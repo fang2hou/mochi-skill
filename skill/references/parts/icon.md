@@ -18,7 +18,7 @@ Files: `icon.tsx`, `icon.css`. npm: `lucide-react@^1.91.0`.
 
 ## Types
 
-- `IconSize`: `14 | 16 | 20 | 24`
+- `IconSize`: `12 | 14 | 16 | 20 | 24`
 
 ## Sample
 
