@@ -183,7 +183,7 @@ const id = toast.add({
     not: "content whose shape is known (`skeleton`), work that can be measured (`progress-bar`), a press on a button (`feedback` brings it).",
   },
   "shimmer-text": {
-    use: "A few words that say what is being worked on, with a soft light passing over them until it is done.",
+    use: "A few words that say what is being worked on, with a soft white light passing over them until it is done. `--shimmer-color` gives it a colour of your own.",
     not: "words that are to be noticed (`badge`, `notice`), text one reads at length.",
   },
   "error-bar": {

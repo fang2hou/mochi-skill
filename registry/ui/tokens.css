@@ -97,7 +97,6 @@
     --color-on-tooltip: light-dark(var(--color-surface), #f4f0e6);
     --color-selection: light-dark(var(--color-accent-line), #d4aa5a);
     --color-on-selection: light-dark(var(--color-text-strong), #24180b);
-    --color-shimmer: light-dark(var(--color-accent-fill), #ffd152);
     --color-skeleton: light-dark(var(--color-sunken), #f8e7d114);
     --color-skeleton-shine: light-dark(var(--color-subtle), #f8e7d126);
 

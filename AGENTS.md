@@ -89,7 +89,7 @@ The registry check enforces the ones it can; the others hold all the same.
 - No layout shift: a label that changes keeps its width (`StableText`), work and success show inside the button (`FeedbackButton`, a green button with a drawn check).
 - Never the browser scrollbar (`ScrollArea`); its fades exist from the first frame. Dialog backdrops are frosted page colour.
 - Every clickable thing looks like a button. Status labels are filled badges.
-- Emphasis is ink, not hue; gold is a light ground only.
+- Emphasis is ink, not hue; gold is a light ground only. The light over words at work (`ShimmerText`) is white: dark letters brighten, light ones rest dimmer and reach white.
 
 **Demos and registry**
 

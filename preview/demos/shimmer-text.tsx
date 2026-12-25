@@ -25,7 +25,7 @@ const texts = defineTexts({
   ja: {
     grounds: "どの面の上でも",
     groundsNote:
-      "墨色や白の文字には金色の、色のついた文字には同じ色合いの明るい光が、ゆっくり通り過ぎます。",
+      "文字の上を、白い光がゆっくり通り過ぎます。濃い文字は光の中で明るくなり、淡い文字は少し落ち着いた色から白く輝きます。",
     thinking: "考えています",
     reading: "資料を読んでいます",
     writing: "返信を書いています",
@@ -49,7 +49,7 @@ const texts = defineTexts({
   zh: {
     grounds: "在任何底色上",
     groundsNote:
-      "墨色和白色的文字上经过的是金色的光，彩色文字上则是同一色调的浅光。",
+      "一道白光缓缓掠过文字。深色的字在光中变亮，浅色的字平时稍暗，光到之处变为纯白。",
     thinking: "正在思考",
     reading: "正在阅读资料",
     writing: "正在撰写回复",
@@ -72,7 +72,7 @@ const texts = defineTexts({
   en: {
     grounds: "On every ground",
     groundsNote:
-      "A gold light passes slowly over ink, grey and white; coloured words take a lighter tone of their own hue.",
+      "White light passes slowly over the words. Dark letters brighten in it; light ones rest a little dimmer and turn fully white.",
     thinking: "Thinking",
     reading: "Reading the files",
     writing: "Writing the reply",
@@ -153,13 +153,13 @@ export default function ShimmerTextDemo() {
             <ShimmerText>{t.checking}</ShimmerText>
           </span>
         </DemoRow>
-        <DemoRow name="--shimmer-color" measure="--color-ai-border">
-          <span className="pv-shimmer-text-violet">
+        <DemoRow name="--shimmer-spread" measure="120px">
+          <span className="pv-shimmer-text-wide">
             <ShimmerText>{t.checking}</ShimmerText>
           </span>
         </DemoRow>
-        <DemoRow name="--shimmer-spread" measure="120px">
-          <span className="pv-shimmer-text-wide">
+        <DemoRow name="--shimmer-color" measure="--color-ai-strong">
+          <span className="pv-shimmer-text-violet">
             <ShimmerText>{t.checking}</ShimmerText>
           </span>
         </DemoRow>
