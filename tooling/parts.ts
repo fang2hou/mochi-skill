@@ -309,7 +309,7 @@ const id = toast.add({
     use: "Corners that keep their radius while a box is animated by Motion. The box is never lower than twice its radius.",
   },
   "selection-thumb": {
-    use: "The ground that slides to the selected item in a control of your own. Until it is there the track has `data-ground-moves`: write the bold look for `[data-selected]:not([data-ground-moves] > *)`, and give the words `ui-ground-ink` with `--ink-off` and `--ink-on` on the item.",
+    use: "The ground that slides to the selected item in a control of your own. Put it first in the track. It carries the items once more in its own ink, so give them `color: var(--ground-ink, var(--color-text-2))` and a radius, `isolation: isolate` to the track, and write the bold look for `[data-selected]:not([data-awaits-ground])`: that is on the item until the ground is there. The copies are hidden from screen readers and from the pointer, but a selector for all items finds them too: ask for the children of the track.",
     not: "`tabs` and `segmented-control`; they have it.",
   },
   "following-plate": {
@@ -317,7 +317,16 @@ const id = toast.add({
     not: "`sidebar`; it has it. A row of segments or tabs (`selection-thumb`).",
   },
   "ground-arrival": {
-    use: "When a ground that slides lies under the chosen item, which turns bold then.",
+    use: "The way of a ground that slides, frame by frame, and when it lies under the chosen item, which turns bold then.",
+  },
+  "ground-window": {
+    use: "Moves a ground of changing length by the browser alone, so that a busy page does not hold it up and its corners keep their shape.",
+  },
+  "ground-copy": {
+    use: "The items of a track once more, in the ink of the ground that slides over them.",
+  },
+  "thumb-course": {
+    use: "The springs of the ground in a row of segments or tabs.",
   },
   "plate-motion": {
     use: "The springs of a plate that can be sent elsewhere at any moment, and the row under the pointer.",

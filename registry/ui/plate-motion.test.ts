@@ -39,3 +39,14 @@ test("a plate sent elsewhere halfway keeps its place and its speed", () => {
   for (let now = 77; plate.moving; now += 16) plate.advance(now);
   expect(plate.span).toEqual({ top: 0, bottom: 32 });
 });
+
+test("the course known ahead is the way the plate takes", () => {
+  const plate = new PlateMotion(hoverFeel);
+  plate.jump({ top: 0, bottom: 32 });
+  plate.aim({ top: 100, bottom: 132 });
+  const course = plate.course();
+  expect(course.at(course.ms)).toEqual({ start: 100, end: 132 });
+  plate.follow(70);
+  expect(plate.span.top).toBeCloseTo(course.at(70).start, 0);
+  expect(plate.span.bottom).toBeCloseTo(course.at(70).end, 0);
+});

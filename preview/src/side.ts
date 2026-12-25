@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { afterPaint } from "./loading";
 
 export const sides = ["system", "light", "dark"] as const;
 
@@ -35,11 +36,25 @@ function remembered(): Side {
 }
 
 let current = remembered();
+let shown = current;
 paintBar(current);
 
 const tell = () => {
   for (const listener of listeners) listener();
 };
+
+// Works out the colours of the whole page anew.
+function show() {
+  shown = current;
+  root.classList.remove("light", "dark");
+  if (shown !== "system") root.classList.add(shown);
+  // Every ink of the page would fade, each frame on a thread that is busy, and be pale until it is done.
+  for (const animation of document.getAnimations())
+    if (animation instanceof CSSTransition && !animation.currentTime)
+      animation.finish();
+  paintBar(shown);
+  tell();
+}
 
 export function setSide(side: Side) {
   if (side === current) return;
@@ -49,10 +64,8 @@ export function setSide(side: Side) {
   } catch {
     // Without storage the choice lasts as long as the page.
   }
-  root.classList.remove("light", "dark");
-  if (side !== "system") root.classList.add(side);
-  paintBar(side);
   tell();
+  afterPaint(show);
 }
 
 systemIsDark.addEventListener("change", tell);
@@ -67,7 +80,7 @@ export function useSide(): Side {
 }
 
 const isDark = () =>
-  current === "dark" || (current === "system" && systemIsDark.matches);
+  shown === "dark" || (shown === "system" && systemIsDark.matches);
 
 export function useIsDark(): boolean {
   return useSyncExternalStore(subscribe, isDark);

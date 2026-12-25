@@ -1,37 +1,35 @@
 import { expect, test } from "bun:test";
-import { litItem, mostlyOn } from "./ground-arrival";
+import { arrivalMs, courseFrames } from "./ground-arrival";
 
-const first = { item: "first", start: 0, end: 32 };
-const third = { item: "third", start: 68, end: 100 };
-const ground = (start: number, speed: number, moving = true) => ({
-  start,
-  end: start + 32,
-  speed,
-  moving,
+const place = { start: 100, end: 132 };
+const evenly = (from: number, to: number, ms: number) => ({
+  ms,
+  at: (now: number) => {
+    const start = from + ((to - from) * now) / ms;
+    return { start, end: start + 32 };
+  },
 });
 
-test("without motion the chosen one is lit from the start", () => {
-  expect(litItem(undefined, first, ground(0, 0, false))).toBe("first");
-  expect(litItem("first", undefined, ground(0, 0, false))).toBeUndefined();
+test("a course is cut into even frames from its first place to its last", () => {
+  const frames = courseFrames(evenly(0, 100, 100));
+  expect(frames).toHaveLength(13);
+  expect(frames[0]).toEqual({ start: 0, end: 32 });
+  expect(frames.at(-1)).toEqual(place);
 });
 
-test("the one left goes plain at once, the chosen one waits for the ground", () => {
-  expect(litItem("first", third, ground(0, 0))).toBeUndefined();
-  expect(litItem(undefined, third, ground(40, 900))).toBeUndefined();
-  expect(litItem(undefined, third, ground(67, 60))).toBe("third");
+test("the chosen item is lit when the ground lies under it, before the end of the way", () => {
+  const settling = {
+    ms: 400,
+    at: (ms: number) => {
+      const start = 100 - 100 * Math.exp(-ms / 40);
+      return { start, end: start + 32 };
+    },
+  };
+  const ms = arrivalMs(settling, place);
+  expect(100 - settling.at(ms).start).toBeLessThanOrEqual(2);
+  expect(ms).toBeLessThan(250);
 });
 
-test("a ground that only passes lights nothing, and one that settles puts nothing out", () => {
-  expect(litItem(undefined, third, ground(68, 900))).toBeUndefined();
-  expect(litItem("third", third, ground(72, 200))).toBe("third");
-});
-
-test("after another choice on the way only the last one is lit", () => {
-  expect(litItem(undefined, first, ground(67, 60))).toBeUndefined();
-  expect(litItem(undefined, first, ground(1, 60))).toBe("first");
-});
-
-test("letters change sides when half of them lie on the ground", () => {
-  expect(mostlyOn({ start: 50, end: 82 }, third)).toBe(false);
-  expect(mostlyOn({ start: 54, end: 86 }, third)).toBe(true);
+test("a ground that only passes lights nothing before it stands", () => {
+  expect(arrivalMs(evenly(0, 200, 100), place)).toBe(100);
 });

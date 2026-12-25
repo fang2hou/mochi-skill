@@ -8,11 +8,14 @@ import "../../registry/ui/fonts-zh.css";
 import "../../registry/ui/fonts-ko.css";
 import "./preview.css";
 import { App } from "./app";
+import { LanguageProvider } from "./language";
 
 const root = document.getElementById("root");
 if (root === null) throw new Error("The page has no #root");
 createRoot(root).render(
   <StrictMode>
-    <App />
+    <LanguageProvider>
+      <App />
+    </LanguageProvider>
   </StrictMode>,
 );

@@ -64,6 +64,8 @@
         "fang2hou/mochi-skill/following-plate",
         "fang2hou/mochi-skill/glide",
         "fang2hou/mochi-skill/ground-arrival",
+        "fang2hou/mochi-skill/ground-copy",
+        "fang2hou/mochi-skill/ground-window",
         "fang2hou/mochi-skill/icon",
         "fang2hou/mochi-skill/inline-field",
         "fang2hou/mochi-skill/input",
@@ -129,6 +131,7 @@
         "fang2hou/mochi-skill/terminal-run",
         "fang2hou/mochi-skill/textarea",
         "fang2hou/mochi-skill/theme",
+        "fang2hou/mochi-skill/thumb-course",
         "fang2hou/mochi-skill/time-format",
         "fang2hou/mochi-skill/time-range-picker",
         "fang2hou/mochi-skill/time-slots",
@@ -1339,7 +1342,7 @@
       "dependencies": ["motion@^14.14.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/glide",
-        "fang2hou/mochi-skill/ground-arrival",
+        "fang2hou/mochi-skill/ground-window",
         "fang2hou/mochi-skill/plate-motion",
         "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/theme"
@@ -1439,6 +1442,37 @@
           "path": "registry/ui/ground-arrival.ts",
           "type": "registry:ui",
           "target": "@ui/ground-arrival.ts"
+        }
+      ]
+    },
+    {
+      "name": "ground-copy",
+      "type": "registry:ui",
+      "title": "ground-copy",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi-skill/theme"],
+      "files": [
+        {
+          "path": "registry/ui/ground-copy.ts",
+          "type": "registry:ui",
+          "target": "@ui/ground-copy.ts"
+        }
+      ]
+    },
+    {
+      "name": "ground-window",
+      "type": "registry:ui",
+      "title": "ground-window",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/ground-arrival",
+        "fang2hou/mochi-skill/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/ground-window.ts",
+          "type": "registry:ui",
+          "target": "@ui/ground-window.ts"
         }
       ]
     },
@@ -1968,7 +2002,10 @@
       "type": "registry:ui",
       "title": "plate-motion",
       "dependencies": ["motion@^14.14.0"],
-      "registryDependencies": ["fang2hou/mochi-skill/theme"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/ground-arrival",
+        "fang2hou/mochi-skill/theme"
+      ],
       "files": [
         {
           "path": "registry/ui/plate-motion.ts",
@@ -2446,12 +2483,15 @@
       "type": "registry:ui",
       "title": "Selection thumb",
       "categories": ["motion"],
-      "dependencies": ["motion@^14.14.0"],
+      "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/glide",
         "fang2hou/mochi-skill/ground-arrival",
+        "fang2hou/mochi-skill/ground-copy",
+        "fang2hou/mochi-skill/ground-window",
         "fang2hou/mochi-skill/press",
-        "fang2hou/mochi-skill/theme"
+        "fang2hou/mochi-skill/theme",
+        "fang2hou/mochi-skill/thumb-course"
       ],
       "files": [
         {
@@ -2968,6 +3008,24 @@
           "path": "registry/ui/base.css",
           "type": "registry:ui",
           "target": "@ui/base.css"
+        }
+      ]
+    },
+    {
+      "name": "thumb-course",
+      "type": "registry:ui",
+      "title": "thumb-course",
+      "dependencies": ["motion@^14.14.0"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/glide",
+        "fang2hou/mochi-skill/ground-arrival",
+        "fang2hou/mochi-skill/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/thumb-course.ts",
+          "type": "registry:ui",
+          "target": "@ui/thumb-course.ts"
         }
       ]
     },

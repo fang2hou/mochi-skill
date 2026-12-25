@@ -1,6 +1,6 @@
 # ground-arrival
 
-When a ground that slides lies under the chosen item, which turns bold then.
+The way of a ground that slides, frame by frame, and when it lies under the chosen item, which turns bold then.
 
 ```sh
 bunx shadcn@latest add fang2hou/mochi-skill/ground-arrival
@@ -8,4 +8,4 @@ bunx shadcn@latest add fang2hou/mochi-skill/ground-arrival
 
 Files: `ground-arrival.ts`.
 
-Also exports: `litItem<Item>( lit: Item | undefined, chosen: (Stretch & { readonly item: Item }) | undefined, ground: Ground, ): Item | undefined`, `mostlyOn`.
+Also exports: `courseFrames({ ms, at }: Course): readonly Stretch[]`, `arrivalMs(course: Course, place: Stretch): number`.

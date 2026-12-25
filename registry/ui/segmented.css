@@ -6,6 +6,7 @@
     --segment-radius: var(--radius-button);
 
     position: relative;
+    isolation: isolate;
     display: inline-grid;
     grid-auto-columns: 1fr;
     grid-auto-flow: column;
@@ -43,8 +44,6 @@
   }
 
   .ui-segmented__item {
-    --ink-off: var(--color-text-2);
-    --ink-on: light-dark(var(--color-text-2), var(--color-on-thumb));
     --touch-block: min(var(--control-inset) * -1, (100% - 44px) / 2);
     --touch-inline: 0px;
 
@@ -62,7 +61,7 @@
     border-radius: var(--segment-radius);
     corner-shape: squircle;
     background: none;
-    color: var(--color-text-2);
+    color: var(--ground-ink, var(--color-text-2));
     font: inherit;
     line-height: calc(var(--segment-track) - 2 * var(--control-inset));
     font-weight: 500;
@@ -73,6 +72,10 @@
 
   .ui-segmented__item > :is(svg, .ui-skeleton) {
     align-self: center;
+  }
+
+  .ui-segmented > .ui-selection-thumb {
+    --thumb-ring: light-dark(var(--color-accent), var(--color-on-thumb));
   }
 
   .ui-selection-thumb + .ui-segmented__item {
@@ -98,21 +101,9 @@
     }
   }
 
-  /* Letters that a thumb passes keep their ink, but in the dark, where they would be light on light. */
-  .ui-segmented__item[data-ground-crosses] {
-    --press-also: color 0s;
-  }
-
-  .ui-segmented__item[data-on-ground] {
-    --segment-quiet-ink: var(--ink-on);
-    color: var(--ink-on);
-  }
-
   .ui-segmented__item:is([data-checked], [data-active], [data-selected]):not(
-      [data-ground-moves] > *
+      [data-awaits-ground]
     ) {
-    --segment-quiet-ink: var(--ink-on);
-    color: var(--color-on-thumb);
     font-weight: 700;
   }
 
@@ -129,28 +120,12 @@
     outline-offset: -2px;
   }
 
-  .ui-segmented__item:is(
-      [data-checked],
-      [data-active],
-      [data-selected]
-    ):focus-visible {
-    outline-color: light-dark(var(--color-accent), var(--color-on-thumb));
-  }
-
   .ui-segmented__item .ui-skeleton {
-    --skeleton-base: var(--color-tag-hover);
-  }
-
-  .ui-segmented__item:is([data-checked], [data-active], [data-selected])
-    .ui-skeleton {
-    --skeleton-base: light-dark(
-      var(--color-tag-hover),
-      color-mix(in srgb, var(--color-on-thumb) 28%, transparent)
-    );
+    --skeleton-base: var(--ground-skeleton, var(--color-tag-hover));
   }
 
   .ui-segmented__count {
-    color: var(--segment-quiet-ink, var(--color-text-2));
+    color: var(--ground-quiet-ink, var(--color-text-2));
     font-size: var(--text-xs);
     line-height: 18px;
     font-weight: 500;

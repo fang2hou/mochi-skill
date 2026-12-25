@@ -1,52 +1,120 @@
 @layer theme, base, components, utilities;
 
 @layer components {
+  /* The room around the items in which the thumb may pass its target, and what is cut off: its boxes are far longer
+     than they look. */
   .ui-selection-thumb {
+    --thumb-room: var(--control-inset);
     --thumb-radius: var(--segment-radius, var(--radius-button));
 
     position: absolute;
-    left: 0;
-    corner-shape: squircle;
+    z-index: 1;
+    inset: calc(var(--thumb-room) * -1);
+    overflow: clip;
+    pointer-events: none;
   }
 
-  .ui-selection-thumb::before {
-    content: "";
+  .ui-selection-thumb__body {
     position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    corner-shape: inherit;
-    background: var(--color-thumb);
+    inset: var(--thumb-room);
+    transform-origin: calc(var(--thumb-left) + var(--thumb-width) / 2)
+      calc(var(--thumb-top) + var(--thumb-height) / 2);
     transition: scale var(--duration-release) var(--spring-release);
   }
 
-  /* The words of an item under the edge of the thumb: `--ink-off` beside it and `--ink-on` upon it. Safari
-     paints an edge beyond the end of a word wrongly without the stops at both ends. */
-  [data-ground-crosses] > .ui-ground-ink {
-    background: linear-gradient(
-        to right,
-        var(--ink-off) 0,
-        var(--ink-off) var(--ground-from),
-        var(--ink-on) var(--ground-from),
-        var(--ink-on) var(--ground-to),
-        var(--ink-off) var(--ground-to),
-        var(--ink-off) 100%
-      )
-      text;
-    color: transparent;
+  .ui-selection-thumb__start,
+  .ui-selection-thumb__end {
+    position: absolute;
+    left: 0;
+    height: var(--thumb-height);
+    border-radius: var(--thumb-radius);
+    corner-shape: squircle;
+    overflow: clip;
   }
 
-  /* The selected item gives way together with the ground it stands on. */
-  :has(
-      > .ui-press:is([data-selected], [data-active], [data-checked]):is(
-          :active,
-          [data-held]
-        )
+  .ui-selection-thumb__start {
+    top: var(--thumb-top);
+  }
+
+  .ui-selection-thumb__end {
+    top: 0;
+    background: var(--color-thumb);
+  }
+
+  .ui-selection-thumb__row {
+    position: absolute;
+    top: calc(var(--thumb-top) * -1);
+    left: 0;
+  }
+
+  /* Letters on the thumb keep their ink, but in the dark, where they would be light on light, and the selected item has
+     the full ink. The items below never take these inks: one that is left would have to fade back to a light one, and
+     would stay dark in the dark as long as the page is busy. Only where no script has laid the thumb, the selected
+     item is the ground itself. */
+  .ui-selection-thumb__row,
+  .ui-selection-thumb:not([data-ready])
+    ~ :is([data-selected], [data-active], [data-checked]) {
+    --ground-ink: light-dark(var(--color-text-2), var(--color-on-thumb));
+    --ground-quiet-ink: light-dark(var(--color-text-2), var(--color-on-thumb));
+    --ground-skeleton: light-dark(
+      var(--color-tag-hover),
+      color-mix(in srgb, var(--color-on-thumb) 28%, transparent)
+    );
+  }
+
+  .ui-selection-thumb__row
+    > :is([data-selected], [data-active], [data-checked]):not(
+      [data-awaits-ground]
+    ),
+  .ui-selection-thumb:not([data-ready])
+    ~ :is([data-selected], [data-active], [data-checked]) {
+    --ground-ink: var(--color-on-thumb);
+  }
+
+  .ui-selection-thumb:not([data-ready]) {
+    display: none;
+  }
+
+  .ui-selection-thumb:not([data-ready])
+    ~ :is([data-selected], [data-active], [data-checked]) {
+    background-color: var(--color-thumb) !important;
+  }
+
+  /* The selected item gives way together with the ground it stands on, so its letters there do not shrink twice. */
+  .ui-selection-thumb:has(
+      ~ .ui-press:is([data-selected], [data-active], [data-checked]):not(
+          [data-awaits-ground]
+        ):is(:active, [data-held])
     )
-    > .ui-selection-thumb::before {
+    .ui-selection-thumb__body {
     transition: scale var(--duration-press) var(--ease-out);
 
     @media (prefers-reduced-motion: no-preference) {
       scale: var(--press-scale);
+      will-change: scale;
     }
+  }
+
+  .ui-selection-thumb__row
+    > :is([data-selected], [data-active], [data-checked]):not(
+      [data-awaits-ground]
+    ) {
+    scale: 1 !important;
+  }
+
+  /* The thumb lies over the ring of the item under it. */
+  .ui-selection-thumb:has(
+      ~ :is([data-selected], [data-active], [data-checked]):focus-visible
+    )::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--thumb-room) + var(--thumb-top));
+    left: calc(var(--thumb-room) + var(--thumb-left));
+    width: var(--thumb-width);
+    height: var(--thumb-height);
+    border-radius: var(--thumb-radius);
+    corner-shape: squircle;
+    outline: 2px solid var(--thumb-ring, transparent);
+    outline-offset: -2px;
   }
 }
