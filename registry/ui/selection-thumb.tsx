@@ -1,42 +1,39 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { still } from "./glide";
-import type { Stretch } from "./ground-arrival";
-import { GroundCopy, type Place } from "./ground-copy";
-import { GroundWindow, isSliding, type Slide, slidMs } from "./ground-window";
+import {
+  type Course,
+  courseFrames,
+  coverOf,
+  type Stretch,
+} from "./ground-arrival";
+import { thumbFeel } from "./plate-motion";
 import { pressScale } from "./press";
-import { thumbCourse } from "./thumb-course";
+import { GroundRide, plainUntilArrival, SlidingGround } from "./sliding-ground";
 import "./selection-thumb.css";
 
-interface Glide {
-  target?: Stretch;
-  slide?: Slide;
-}
-
 // Tracks that stand for each other on different screens share one, so the background glides from screen to screen.
-const shared = new Map<string, Glide>();
+const shared = new Map<string, GroundRide>();
 
-function sharedGlide(name: string): Glide {
-  const glide = shared.get(name) ?? {};
-  shared.set(name, glide);
-  return glide;
+function sharedRide(name: string): GroundRide {
+  const ride = shared.get(name) ?? new GroundRide(thumbFeel);
+  shared.set(name, ride);
+  return ride;
 }
 
 // How a tab, a radio and an item of our own say that they are the selected one.
 const selectedBy = ["data-selected", "data-active", "data-checked"];
 const selectedItem = `:scope > :is(${selectedBy.map((name) => `[${name}]`).join()})`;
 
-// On the selected item until the background lies under it.
-const awaitsGround = "data-awaits-ground";
+interface Place {
+  readonly stretch: Stretch;
+  readonly letters: Stretch;
+  readonly top: number;
+  readonly height: number;
+}
 
 const near = (a: Stretch, b: Stretch) =>
   Math.abs(a.start - b.start) < 0.01 && Math.abs(a.end - b.end) < 0.01;
-
-const stretchOf = ({ left, width }: Place): Stretch => ({
-  start: left,
-  end: left + width,
-});
 
 const lengthOf = (value: string) => Number.parseFloat(value) || 0;
 
@@ -45,76 +42,90 @@ function measure(track: HTMLElement, items: readonly HTMLElement[]) {
   const box = (element: HTMLElement) =>
     Element.prototype.getBoundingClientRect.call(element);
   const style = getComputedStyle(track);
-  const width = lengthOf(style.width);
   const around = box(track);
-  const scale = around.width / width || 1;
+  const scale = around.width / lengthOf(style.width) || 1;
   const left = around.left + lengthOf(style.borderLeftWidth) * scale;
   const top = around.top + lengthOf(style.borderTopWidth) * scale;
   const places = new Map<HTMLElement, Place>();
   for (const item of items) {
     const size = getComputedStyle(item);
-    const own = { width: lengthOf(size.width), height: lengthOf(size.height) };
+    const width = lengthOf(size.width);
+    const height = lengthOf(size.height);
     const seen = box(item);
     if (seen.width === 0) continue;
+    const content = item.ownerDocument.createRange();
+    content.selectNodeContents(item);
+    const letters = content.getBoundingClientRect();
+    const start = (seen.left + seen.width / 2 - left) / scale - width / 2;
     places.set(item, {
-      ...own,
-      left: (seen.left + seen.width / 2 - left) / scale - own.width / 2,
-      top: (seen.top + seen.height / 2 - top) / scale - own.height / 2,
+      stretch: { start, end: start + width },
+      letters: {
+        start: (letters.left - left) / scale,
+        end: (letters.right - left) / scale,
+      },
+      top: (seen.top + seen.height / 2 - top) / scale - height / 2,
+      height,
     });
   }
-  return { width, places };
+  return places;
 }
 
-function slideThumb(track: HTMLElement, thumb: HTMLElement, glide: Glide) {
-  const [body, outer, inner, row] = [
-    ".ui-selection-thumb__body",
-    ".ui-selection-thumb__start",
-    ".ui-selection-thumb__end",
-    ".ui-selection-thumb__row",
-  ].map((part) => thumb.querySelector<HTMLElement>(part));
-  if (!body || !outer || !inner || !row) return undefined;
-  const ground = new GroundWindow([outer, inner, row], "X");
-  const copy = new GroundCopy(row);
-  let width = 0;
+function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
+  const ground = new SlidingGround(thumb, "X", ride, "page");
   let places: ReadonlyMap<HTMLElement, Place> = new Map();
   let chosen: HTMLElement | null = null;
+  let target: Stretch | undefined;
+  let viewWidth = window.innerWidth;
 
-  const light = () => chosen?.removeAttribute(awaitsGround);
-
-  const show = ({ left, top, width: wide, height }: Place) => {
-    const { style } = thumb;
-    style.setProperty("--thumb-left", `${left}px`);
-    style.setProperty("--thumb-top", `${top}px`);
-    style.setProperty("--thumb-width", `${wide}px`);
-    style.setProperty("--thumb-height", `${height}px`);
-    style.setProperty("--press-scale", pressScale(wide, height).toFixed(4));
+  // Each item takes the ink of the ground as far as the ground lies under its letters.
+  const inkAlong = (course: Course) => {
+    const frames = courseFrames(course);
+    return [...places].flatMap(([item, { letters }]) => {
+      const covers = frames.map((at) => coverOf(at, letters));
+      const [first] = covers;
+      if (covers.every((cover) => cover === first)) return [];
+      return item.animate(
+        covers.map((cover) => ({
+          "--ground-cover": `${(cover * 100).toFixed(1)}%`,
+        })),
+        { duration: course.ms },
+      );
+    });
   };
 
-  // The background goes to the selected item: it slides to another one, and goes on when it is on its way already.
-  const place = (another: boolean) => {
+  // Written together with the slide and not by the sheet: Safari paints a frame in the ink of the new rest when the
+  // selected state alone changes it.
+  const inkAtRest = () => {
+    for (const item of places.keys())
+      item.style.setProperty("--ground-cover", item === chosen ? "100%" : "0%");
+  };
+
+  const place = (glides: boolean) => {
     const at = chosen === null ? undefined : places.get(chosen);
     thumb.hidden = at === undefined;
-    if (chosen === null || at === undefined) return;
-    const { target, slide } = glide;
-    const goesOn = isSliding(slide);
-    const to = stretchOf(at);
-    const from = goesOn ? slide.course.at(slidMs(slide)) : target;
-    glide.target = to;
-    show(at);
-    ground.rest(to, width);
-    slide?.stop();
-    glide.slide = undefined;
-    const slides = goesOn || (another && target && !near(target, to));
-    if (from === undefined || !slides || still()) {
-      light();
+    if (chosen === null || at === undefined) {
+      ride.stop();
+      inkAtRest();
       return;
     }
-    if (another) chosen.setAttribute(awaitsGround, "");
-    glide.slide = ground.slide(thumbCourse(from, to), to, {
-      goesOn,
-      onArrival: light,
-    });
-    if (glide.slide === undefined) light();
+    const item = chosen;
+    const { stretch, top, height } = at;
+    const { style } = thumb;
+    style.top = `${top}px`;
+    style.height = `${height}px`;
+    const scale = pressScale(stretch.end - stretch.start, height);
+    style.setProperty("--press-scale", scale.toFixed(4));
+    target = stretch;
+    ground.place(stretch, glides, (course) => [
+      ...inkAlong(course),
+      ...plainUntilArrival(
+        item,
+        [...places.keys()].find((other) => other !== item),
+        stretch,
+        course,
+      ),
+    ]);
+    inkAtRest();
   };
 
   const measureItems = () => {
@@ -126,39 +137,42 @@ function slideThumb(track: HTMLElement, thumb: HTMLElement, glide: Glide) {
     );
     const measured = measure(track, items);
     // Nothing to measure while the screen lies under another page.
-    if (!(measured.width > 0) || measured.places.size === 0) return;
-    ({ width, places } = measured);
-    copy.lay(places);
+    if (measured.size > 0) places = measured;
   };
 
+  // In a window of another width the thumb stands in its new place at once.
   const layOut = () => {
+    const turned = viewWidth !== window.innerWidth;
+    viewWidth = window.innerWidth;
     measureItems();
     const at = chosen === null ? undefined : places.get(chosen);
-    const { target } = glide;
-    if (!at || !target || !near(target, stretchOf(at))) place(false);
-    else show(at);
+    if (!at || !target || !near(target, at.stretch))
+      place(ride.moving && !turned);
   };
 
   const choose = () => {
     const next = track.querySelector<HTMLElement>(selectedItem);
     if (next === chosen) return;
-    light();
+    const appears = thumb.hidden;
     chosen = next;
     measureItems();
-    place(true);
+    place(!appears);
   };
+
+  const press = () =>
+    thumb.toggleAttribute(
+      "data-pressed",
+      !ride.moving && chosen !== null && chosen.hasAttribute("data-held"),
+    );
 
   const resize = new ResizeObserver(layOut);
   const changes = new MutationObserver((records) => {
-    if (
-      records.some(
-        ({ type, target }) => type === "childList" && target === track,
-      )
-    ) {
+    if (records.some(({ type }) => type === "childList")) {
       watch();
       layOut();
-    } else copy.follow(records);
+    }
     choose();
+    press();
   });
   // Both are called before the next paint, so the background never lags a frame behind the label.
   const watch = () => {
@@ -169,24 +183,16 @@ function slideThumb(track: HTMLElement, thumb: HTMLElement, glide: Glide) {
     for (const child of track.children) {
       if (child === thumb || child instanceof HTMLInputElement) continue;
       resize.observe(child);
-      changes.observe(child, {
-        attributes: true,
-        characterData: true,
-        childList: true,
-        subtree: true,
-      });
+      changes.observe(child, { attributeFilter: [...selectedBy, "data-held"] });
     }
   };
 
   watch();
   choose();
-  thumb.setAttribute("data-ready", "");
+  thumb.setAttribute("data-laid", "");
   return () => {
     resize.disconnect();
     changes.disconnect();
-    light();
-    copy.clear();
-    thumb.removeAttribute("data-ready");
   };
 }
 
@@ -196,8 +202,7 @@ export interface SelectionThumbProps {
 }
 
 // The background of the selected item in a row of tabs or segments. Put it first in the track, which is positioned; it
-// finds the selected item by itself. It carries the items once more in its own ink and is a window that moves over
-// them, so ground, letters and icons share one edge.
+// finds the selected item by itself.
 export function SelectionThumb({ group }: SelectionThumbProps) {
   const thumb = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
@@ -206,18 +211,8 @@ export function SelectionThumb({ group }: SelectionThumbProps) {
     return slideThumb(
       track,
       thumb.current,
-      group === undefined ? {} : sharedGlide(group),
+      group === undefined ? new GroundRide(thumbFeel) : sharedRide(group),
     );
   }, [group]);
-  return (
-    <span ref={thumb} className="ui-selection-thumb" aria-hidden inert>
-      <span className="ui-selection-thumb__body">
-        <span className="ui-selection-thumb__start">
-          <span className="ui-selection-thumb__end">
-            <span className="ui-selection-thumb__row" />
-          </span>
-        </span>
-      </span>
-    </span>
-  );
+  return <span ref={thumb} className="ui-selection-thumb" aria-hidden />;
 }

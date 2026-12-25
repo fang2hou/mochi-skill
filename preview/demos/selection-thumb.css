@@ -27,11 +27,11 @@
 
 @media (hover: hover) {
   .pv-thumb-nav__item:hover {
-    color: var(--color-text);
+    --track-ink: var(--color-text);
   }
 }
 
-.pv-thumb-nav__item[data-selected]:not([data-awaits-ground]) {
+.pv-thumb-nav__item[data-selected] {
   font-weight: 700;
 }
 
