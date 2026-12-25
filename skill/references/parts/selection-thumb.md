@@ -8,7 +8,7 @@ Not for: `tabs` and `segmented-control`; they have it.
 bunx shadcn@latest add fang2hou/mochi-skill/selection-thumb
 ```
 
-Files: `selection-thumb.tsx`, `selection-thumb.css`. Comes with: `glide`. npm: `motion@^14.14.0`.
+Files: `selection-thumb.tsx`, `selection-thumb.css`. Comes with: `glide`, `press`. npm: `motion@^14.14.0`.
 
 ## Components
 

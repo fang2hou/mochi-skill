@@ -7,6 +7,9 @@
     --holder-radius: var(--radius-button-compact);
     --holder-inset: 2px;
 
+    --press-also: background-color var(--duration-screen) var(--ease);
+    --press-edge: var(--holder-inset);
+
     position: relative;
     display: block;
     flex: none;
@@ -18,9 +21,6 @@
     background: light-dark(var(--color-check-border), var(--color-border-hold));
     cursor: pointer;
     outline: none;
-    transition:
-      background-color var(--duration-screen) var(--ease),
-      opacity var(--fade-out);
   }
 
   .ui-switch--small {

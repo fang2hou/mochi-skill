@@ -13,6 +13,8 @@
   }
 
   .ui-radio {
+    --press-scale: 0.9;
+    --press-edge: 6px;
     position: relative;
     display: grid;
     flex: none;
@@ -25,15 +27,6 @@
     color: var(--color-on-solid);
     cursor: pointer;
     outline: none;
-    transition:
-      background-color var(--fade-out),
-      box-shadow var(--fade-out);
-  }
-
-  .ui-radio::before {
-    content: "";
-    position: absolute;
-    inset: -6px;
   }
 
   .ui-radio::after {
@@ -62,7 +55,6 @@
   .ui-radio:active:not([data-disabled], [data-readonly]) {
     background: var(--color-fill);
     box-shadow: inset 0 0 0 1.5px var(--color-border-hold);
-    transition-duration: var(--duration-press);
   }
 
   .ui-radio[data-checked]:active:not([data-disabled], [data-readonly]) {
@@ -91,6 +83,6 @@
 
   .ui-radio:focus-visible {
     outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+    outline-offset: calc(2px - var(--press-edge));
   }
 }

@@ -3,6 +3,7 @@
 import { Button as BaseButton } from "@base-ui/react/button";
 import type { ReactNode } from "react";
 import { classes } from "./part";
+import { pressClass } from "./press";
 import "./button.css";
 
 export type ButtonTone =
@@ -44,7 +45,8 @@ export function Button({
   return (
     <BaseButton
       className={classes(
-        "ui-button ui-press",
+        "ui-button",
+        pressClass,
         `ui-button--${tone}`,
         `ui-button--${size}`,
         className,
@@ -90,7 +92,8 @@ export function IconButton({
       data-tooltip-align={tooltipAlign === "end" ? "end" : undefined}
       data-tooltip-side={tooltipSide === "top" ? "top" : undefined}
       className={classes(
-        "ui-icon-button ui-press",
+        "ui-icon-button",
+        pressClass,
         `ui-icon-button--${size}`,
         `ui-icon-button--${tone}`,
         className,

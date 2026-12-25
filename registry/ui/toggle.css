@@ -4,7 +4,6 @@
   .ui-toggle {
     --toggle-height: 36px;
     --toggle-line: transparent;
-    --press-line: var(--toggle-line);
 
     position: relative;
     display: inline-flex;
@@ -19,6 +18,7 @@
     border-radius: var(--radius-button);
     corner-shape: squircle;
     background: none;
+    box-shadow: inset 0 0 0 1px var(--toggle-line);
     color: var(--color-text);
     font: inherit;
     font-size: var(--text-md);
@@ -27,7 +27,6 @@
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
-    transition-property: background-color, color, opacity;
   }
 
   .ui-toggle--small {

@@ -9,6 +9,7 @@ import {
 } from "./collapsible";
 import { Icon } from "./icon";
 import { classes } from "./part";
+import { pressClass } from "./press";
 import { ProgressBar } from "./progress-bar";
 import { type RunStep, RunStepList } from "./run-steps";
 import { useUiText } from "./ui-text";
@@ -59,7 +60,9 @@ export function Plan({
         onOpenChange={onOpenChange}
       >
         <CollapsibleTrigger
-          render={<button type="button" className="ui-plan__head" />}
+          render={
+            <button type="button" className={`ui-plan__head ${pressClass}`} />
+          }
         >
           <span className="ui-plan__title">{text.title}</span>{" "}
           <span className="ui-plan__count ui-tabular">

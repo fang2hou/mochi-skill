@@ -5,6 +5,7 @@ import { CheckboxGroup as BaseCheckboxGroup } from "@base-ui/react/checkbox-grou
 import { type ComponentProps, useRef } from "react";
 import { confirmGlow } from "./confirm-glow";
 import { classes } from "./part";
+import { pressClass } from "./press";
 import "./check-box.css";
 
 export interface CheckBoxProps extends Omit<
@@ -28,7 +29,7 @@ export function CheckBox({
   return (
     <BaseCheckbox.Root
       aria-label={label}
-      className={classes("ui-check-box", className)}
+      className={classes("ui-check-box", pressClass, className)}
       onCheckedChange={(checked, details) => {
         onCheckedChange?.(checked, details);
         const box = mark.current?.parentElement;

@@ -7,6 +7,7 @@ import { Icon, type IconSize } from "./icon";
 import { Input, type InputProps } from "./input";
 import { isComposing } from "./is-composing";
 import { classes } from "./part";
+import { pressClass } from "./press";
 import { useUiText } from "./ui-text";
 import "./search-field.css";
 
@@ -90,7 +91,7 @@ export function SearchField({
       trailing={
         <button
           type="button"
-          className="ui-search-field__clear ui-field-box__plate ui-hover-fade ui-press"
+          className={`ui-search-field__clear ui-field-box__plate ui-hover-fade ${pressClass}`}
           aria-label={text.clear}
           tabIndex={-1}
           data-shown={current === "" ? undefined : ""}

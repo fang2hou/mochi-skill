@@ -30,6 +30,7 @@ import {
 } from "./file-name";
 import { Icon } from "./icon";
 import { classes } from "./part";
+import { pressClass } from "./press";
 import { ProgressBar } from "./progress-bar";
 import { useUiLocale, useUiText } from "./ui-text";
 import "./attachment.css";
@@ -173,7 +174,7 @@ export function Attachment({
       className={classes(
         "ui-attachment",
         `ui-attachment--${size}`,
-        onOpen !== undefined && "ui-attachment--opens",
+        onOpen !== undefined && `ui-attachment--opens ${pressClass}`,
         className,
       )}
       data-state={hasFailed ? "failed" : uploading ? "uploading" : "ready"}

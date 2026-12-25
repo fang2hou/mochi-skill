@@ -8,7 +8,7 @@ Not for: a choice confirmed with a button (`check-box`).
 bunx shadcn@latest add fang2hou/mochi-skill/switch
 ```
 
-Files: `switch.tsx`, `switch.css`. Comes with: `part`. npm: `@base-ui/react@^1.10.0`.
+Files: `switch.tsx`, `switch.css`. Comes with: `part`, `press`. npm: `@base-ui/react@^1.10.0`.
 
 ## Components
 

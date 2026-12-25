@@ -8,7 +8,7 @@ Not for: a value in a form (`select`), one or two commands there is room for (`b
 bunx shadcn@latest add fang2hou/mochi-skill/menu
 ```
 
-Files: `menu.tsx`, `menu.css`. Comes with: `floating-placement`, `icon`, `part`, `portal-host`, `presence`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `menu.tsx`, `menu.css`. Comes with: `floating-placement`, `icon`, `part`, `portal-host`, `presence`, `press`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
 
 ## Components
 

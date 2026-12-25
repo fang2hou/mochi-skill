@@ -12,6 +12,7 @@ import {
 import { IconButton } from "./button";
 import { Icon } from "./icon";
 import { classes } from "./part";
+import { pressClass } from "./press";
 import "./toolbar.css";
 
 type Part<T extends React.ElementType> = Omit<
@@ -146,7 +147,7 @@ export function ToolbarButton({
 }: ToolbarButtonProps) {
   return (
     <Primitive.Button
-      className={classes("ui-toolbar__button ui-press", className)}
+      className={classes("ui-toolbar__button", pressClass, className)}
       {...rest}
     >
       {leading}
@@ -162,7 +163,7 @@ export function ToolbarLink({
 }: Part<typeof Primitive.Link>) {
   return (
     <Primitive.Link
-      className={classes("ui-toolbar__button ui-press", className)}
+      className={classes("ui-toolbar__button", pressClass, className)}
       {...rest}
     />
   );

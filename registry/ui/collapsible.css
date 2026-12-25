@@ -19,22 +19,15 @@
     font-weight: 700;
     text-align: start;
     cursor: pointer;
-    transition:
-      background-color var(--fade-out),
-      color var(--fade-out);
   }
 
   .ui-collapsible__trigger:hover:not([data-disabled]) {
     background: var(--color-row-hover);
     color: var(--color-text);
-    transition:
-      background-color var(--fade-in),
-      color var(--fade-in);
   }
 
   .ui-collapsible__trigger:active:not([data-disabled]) {
     background: var(--color-fill);
-    transition-duration: var(--duration-press);
   }
 
   .ui-collapsible__trigger:focus-visible {

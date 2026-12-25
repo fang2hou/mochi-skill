@@ -8,7 +8,7 @@ Not for: a number that is only a name, such as a postal code (`input`); a rough 
 bunx shadcn@latest add fang2hou/mochi-skill/number-field
 ```
 
-Files: `number-field.tsx`, `number-field.css`. Comes with: `field-box`, `icon`, `part`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `number-field.tsx`, `number-field.css`. Comes with: `field-box`, `icon`, `part`, `press`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
 
 ## Components
 

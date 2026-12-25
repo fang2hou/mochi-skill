@@ -7,6 +7,25 @@
     position: absolute;
     left: 0;
     corner-shape: squircle;
+  }
+
+  .ui-selection-thumb::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    corner-shape: inherit;
     background: var(--color-thumb);
+    transition: scale var(--duration-release) var(--spring-release);
+  }
+
+  /* The selected item gives way together with the ground it stands on. */
+  :has(> .ui-press:is([data-selected], [data-active], [data-checked]):active)
+    > .ui-selection-thumb::before {
+    transition: scale var(--duration-press) var(--ease-out);
+
+    @media (prefers-reduced-motion: no-preference) {
+      scale: var(--press-scale);
+    }
   }
 }

@@ -8,11 +8,13 @@ import {
   type RefObject,
   use,
   useCallback,
+  useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
+import { watchPresses } from "./press";
 
 export type PortalContainer = HTMLElement | ShadowRoot;
 
@@ -48,6 +50,10 @@ export function PortalHost({ container, children }: PortalHostProps) {
     () => ({ container: container ?? undefined, track: ignore }),
     [container],
   );
+  useEffect(() => {
+    const page = container?.ownerDocument;
+    if (page !== undefined && page !== document) watchPresses(page);
+  }, [container]);
   return <HostContext value={host}>{children}</HostContext>;
 }
 

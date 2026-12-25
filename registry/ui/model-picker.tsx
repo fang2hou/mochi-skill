@@ -12,6 +12,7 @@ import {
   MenuTrigger,
 } from "./menu";
 import { classes } from "./part";
+import { pressClass } from "./press";
 import { StableText } from "./stable-text";
 import { useUiText } from "./ui-text";
 import "./model-picker.css";
@@ -60,7 +61,7 @@ function Half<Value extends string>({
   return (
     <Menu>
       <MenuTrigger
-        className="ui-model-picker__half ui-hover-fade"
+        className={`ui-model-picker__half ui-hover-fade ${pressClass}`}
         disabled={disabled}
         aria-label={`${label} ${current ?? ""}`}
       >

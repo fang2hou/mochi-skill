@@ -1,4 +1,5 @@
 import { classes } from "./part";
+import { pressClass } from "./press";
 import "./segmented.css";
 
 export type SegmentedSize = "large" | "regular" | "compact";
@@ -24,4 +25,4 @@ export const segmentedClass = ({
   );
 
 export const segmentClass = (className?: string) =>
-  classes("ui-segmented__item ui-hover-fade", className);
+  classes("ui-segmented__item ui-hover-fade", pressClass, className);

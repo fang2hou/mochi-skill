@@ -57,7 +57,8 @@ The registry check enforces the ones it can; the others hold all the same.
 - Corners: `corner-shape: squircle` with the radius times `--squircle-extent`. A button's radius follows its height only: 32–36 px → 10, 28 → 8, smaller → 6. Never pills. Only thin bars (meter, progress, slider track, scrollbar, drawer handle) have round ends: `--radius-bar`. A container 4 px around buttons uses the group radius (inner + gap), so the edges stay parallel. An expanding part keeps its radius through the animation.
 - Icons are Lucide, matched by visual size through `Icon`. No icon on a tinted tile.
 - Everything fades or moves: hover, press, menus and popovers from the trigger side, opening and closing; a selection slides. `prefers-reduced-motion` is respected.
-- A popup moves along one axis, away from its trigger, and is never scaled (`ui-pop`), so its width and its text stand still. A press moves the plate by one whole pixel on each side and never the icon or label (`ui-press`): no `scale` on `:active`.
+- A popup moves along one axis, away from its trigger, and is never scaled (`ui-pop`), so its width and its text stand still.
+- A pressed control shrinks as one body, plate, line, icon and letters, by about 3 px whatever its size, and springs back. The one rule is `ui-press` in `base.css`: a control takes `pressClass` from `./press`, writes no `scale` on `:active` and no `transition` of its own, and names what else it changes in `--press-also`. The browser moves a picture of the control, so its layer stays while it is held and none is left at rest. The focus ring, the tooltip, the neighbours and what the control has opened stand still. Under reduced motion only the shade changes.
 - Selected text is ink on gold everywhere (`::selection` in `base.css`). A selection we paint ourselves follows `selectionchange` in the frame it changes, never the `select` event.
 - A control inside another one keeps at least `--control-inset` to the edge around it, the same above, below and at the end, and `--control-gap` to its neighbour. The outer one takes `ui-holder` and makes the inset a transparent border, the inner one takes `--inner-radius`; a field gives its buttons their size and `fieldIconSize` their icon. Lines are borders, never a box 1 px high, so they and the insets fall on whole device pixels at every zoom.
 
@@ -82,7 +83,7 @@ The registry check enforces the ones it can; the others hold all the same.
   | Switch `small`, thumb     | 20     | 2     | 16            |      |
 
 - Neighbours of one group, such as buttons in a row of tools, chips, badges and names, stand `--group-gap` apart, two groups at least twice as far.
-- A confirming press ends in a drawn check and one glow from the edge (`confirmGlow`), on the user's own action only.
+- A confirming press ends in a drawn check and one glow from the edge (`confirmGlow`), on the user's own action only. The light is a shadow of the control, on its layer: what covers or scrolls away the control does the same to its light.
 - A box that opens grows itself, at a constant radius, and is never lower than twice that radius; no plain panel clips a rounded box.
 - Hover and selected backgrounds keep a gap from edges, dividers and each other. Buttons hug icon and label with equal side padding; buttons of one level are equally wide.
 - No layout shift: a label that changes keeps its width (`StableText`), work and success show inside the button (`FeedbackButton`, a green button with a drawn check).

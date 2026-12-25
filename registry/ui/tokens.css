@@ -184,6 +184,28 @@
     --layer-tooltip: 40;
 
     --spring-snappy: cubic-bezier(0.2, 0.9, 0.3, 1);
+    /* A control that comes back after a press: it starts softly and passes its size once, by a tenth of the way. */
+    --spring-release: linear(
+      0,
+      0.081,
+      0.264,
+      0.481,
+      0.686,
+      0.853,
+      0.974,
+      1.049,
+      1.086,
+      1.095,
+      1.086,
+      1.068,
+      1.048,
+      1.028,
+      1.013,
+      1.002,
+      0.995,
+      0.996,
+      1
+    );
 
     --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
     --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
@@ -192,6 +214,7 @@
     --duration-fade-in: 150ms;
     --duration-fade-out: 150ms;
     --duration-press: 80ms;
+    --duration-release: 360ms;
     --duration-pop-in: 140ms;
     --duration-pop-out: 100ms;
     --duration-screen: 240ms;

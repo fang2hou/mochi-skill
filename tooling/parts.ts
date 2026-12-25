@@ -290,6 +290,13 @@ const id = toast.add({
     use: "One soft light from the edge of a control of your own, once its check is drawn: call `confirmGlow(control, { after })` in the handler of the press. `--glow-color`, `--glow-spread` and `--glow-duration` set it.",
     not: "`feedback`, `check-box` and `toast`, which do it already; a value that changed by itself, a first render, an error, decoration.",
   },
+  press: {
+    use: "Which class makes a control of your own give way under a press (`pressClass`), and how far (`pressScale`).",
+    not: "`button`, `toggle`, `menu`, `list` and the other parts, which do it already.",
+  },
+  "light-room": {
+    use: "How far the light of `confirm-glow` may shine on each side of a control.",
+  },
   "steady-corners": {
     use: "Corners that keep their radius while a box is animated by Motion. The box is never lower than twice its radius.",
   },

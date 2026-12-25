@@ -62,10 +62,12 @@
   .ui-button.ui-feedback-button[data-feedback="done"] {
     --press-line: var(--color-success);
     --press-shade: 0%;
+    --press-also:
+      background-color var(--duration-press) var(--ease),
+      border-color var(--duration-press) var(--ease),
+      color var(--duration-press) var(--ease);
     background: var(--color-success);
     color: var(--color-on-solid);
-    transition-duration: var(--duration-press);
-    transition-timing-function: var(--ease);
   }
 
   .ui-drawn-check path {

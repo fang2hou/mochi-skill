@@ -2,6 +2,7 @@
 
 import { type ComponentProps, useState } from "react";
 import { classes } from "./part";
+import { pressClass } from "./press";
 import {
   PreviewCard,
   PreviewCardContent,
@@ -75,7 +76,11 @@ export function SourceMark({
             ) : undefined
           }
           aria-label={`${word} ${number} ${title}`}
-          className={classes("ui-source-mark ui-press ui-tabular", className)}
+          className={classes(
+            "ui-source-mark ui-tabular",
+            pressClass,
+            className,
+          )}
         >
           {number}
         </PreviewCardTrigger>
@@ -132,7 +137,7 @@ export function SourceList({
               {href === undefined ? (
                 <span className="ui-source-list__row">{content}</span>
               ) : (
-                <a className="ui-source-list__row" href={href}>
+                <a className={`ui-source-list__row ${pressClass}`} href={href}>
                   {content}
                 </a>
               )}

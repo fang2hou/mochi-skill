@@ -8,7 +8,7 @@ Not for: an ordinary page; nothing is needed there.
 bunx shadcn@latest add fang2hou/mochi-skill/portal-host
 ```
 
-Files: `portal-host.tsx`.
+Files: `portal-host.tsx`. Comes with: `press`.
 
 ## Components
 

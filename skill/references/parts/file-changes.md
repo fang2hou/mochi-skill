@@ -8,7 +8,7 @@ Not for: the files of a folder (`list`), files that go with a message (`attachme
 bunx shadcn@latest add fang2hou/mochi-skill/file-changes
 ```
 
-Files: `file-changes.tsx`, `file-changes.css`. Comes with: `collapsible`, `file-name`, `file-tree`, `icon`, `locale`, `part`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `file-changes.tsx`, `file-changes.css`. Comes with: `collapsible`, `file-name`, `file-tree`, `icon`, `locale`, `part`, `press`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

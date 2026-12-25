@@ -2,6 +2,7 @@ import { BookOpen, CalendarDays, Settings } from "lucide-react";
 import { useState } from "react";
 import { Button } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
+import { pressClass } from "../../registry/ui/press";
 import { SelectionThumb } from "../../registry/ui/selection-thumb";
 import { DemoSection, type DemoMeta, defineTexts, useTexts } from "../src/demo";
 import "./selection-thumb.css";
@@ -77,7 +78,7 @@ function Navigation({
         <button
           key={id}
           type="button"
-          className="pv-thumb-nav__item ui-hover-fade"
+          className={`pv-thumb-nav__item ui-hover-fade ${pressClass}`}
           data-selected={id === place || undefined}
           aria-current={id === place ? "page" : undefined}
           onClick={() => onPlace(id)}

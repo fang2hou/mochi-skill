@@ -64,6 +64,7 @@
         "fang2hou/mochi-skill/is-composing",
         "fang2hou/mochi-skill/kbd",
         "fang2hou/mochi-skill/lazy-code",
+        "fang2hou/mochi-skill/light-room",
         "fang2hou/mochi-skill/list",
         "fang2hou/mochi-skill/locale",
         "fang2hou/mochi-skill/menu",
@@ -83,6 +84,7 @@
         "fang2hou/mochi-skill/popover",
         "fang2hou/mochi-skill/portal-host",
         "fang2hou/mochi-skill/presence",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/preview-card",
         "fang2hou/mochi-skill/progress-bar",
         "fang2hou/mochi-skill/questionnaire",
@@ -142,6 +144,7 @@
       "registryDependencies": [
         "fang2hou/mochi-skill/icon",
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/theme"
       ],
       "files": [
@@ -234,6 +237,7 @@
         "fang2hou/mochi-skill/file-name",
         "fang2hou/mochi-skill/icon",
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/progress-bar",
         "fang2hou/mochi-skill/theme",
         "fang2hou/mochi-skill/ui-text"
@@ -320,6 +324,7 @@
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/theme"
       ],
       "files": [
@@ -386,6 +391,7 @@
         "fang2hou/mochi-skill/calendar-days",
         "fang2hou/mochi-skill/icon",
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/theme",
         "fang2hou/mochi-skill/time-format",
         "fang2hou/mochi-skill/ui-text"
@@ -473,6 +479,7 @@
       "registryDependencies": [
         "fang2hou/mochi-skill/confirm-glow",
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/theme"
       ],
       "files": [
@@ -545,6 +552,7 @@
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/theme"
       ],
       "files": [
@@ -595,6 +603,7 @@
       "registryDependencies": [
         "fang2hou/mochi-skill/icon",
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/theme"
       ],
       "files": [
@@ -622,6 +631,7 @@
         "fang2hou/mochi-skill/option-list",
         "fang2hou/mochi-skill/part",
         "fang2hou/mochi-skill/portal-host",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/theme",
         "fang2hou/mochi-skill/ui-text"
       ],
@@ -688,7 +698,10 @@
       "type": "registry:ui",
       "title": "confirm-glow",
       "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi-skill/theme"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/light-room",
+        "fang2hou/mochi-skill/theme"
+      ],
       "files": [
         {
           "path": "registry/ui/confirm-glow.ts",
@@ -1098,6 +1111,7 @@
         "fang2hou/mochi-skill/icon",
         "fang2hou/mochi-skill/locale",
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/theme",
         "fang2hou/mochi-skill/ui-text"
       ],
@@ -1212,6 +1226,7 @@
         "fang2hou/mochi-skill/glide",
         "fang2hou/mochi-skill/part",
         "fang2hou/mochi-skill/plate-motion",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/theme"
       ],
       "files": [
@@ -1418,6 +1433,20 @@
       ]
     },
     {
+      "name": "light-room",
+      "type": "registry:ui",
+      "title": "light-room",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi-skill/theme"],
+      "files": [
+        {
+          "path": "registry/ui/light-room.ts",
+          "type": "registry:ui",
+          "target": "@ui/light-room.ts"
+        }
+      ]
+    },
+    {
       "name": "list",
       "type": "registry:ui",
       "title": "List",
@@ -1426,6 +1455,7 @@
       "registryDependencies": [
         "fang2hou/mochi-skill/icon",
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/theme"
       ],
       "files": [
@@ -1467,6 +1497,7 @@
         "fang2hou/mochi-skill/part",
         "fang2hou/mochi-skill/portal-host",
         "fang2hou/mochi-skill/presence",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/theme"
       ],
       "files": [
@@ -1564,6 +1595,7 @@
         "fang2hou/mochi-skill/icon",
         "fang2hou/mochi-skill/menu",
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/stable-text",
         "fang2hou/mochi-skill/theme",
         "fang2hou/mochi-skill/ui-text"
@@ -1616,6 +1648,7 @@
         "fang2hou/mochi-skill/field-box",
         "fang2hou/mochi-skill/icon",
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/theme",
         "fang2hou/mochi-skill/ui-text"
       ],
@@ -1756,6 +1789,7 @@
         "fang2hou/mochi-skill/collapsible",
         "fang2hou/mochi-skill/icon",
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/progress-bar",
         "fang2hou/mochi-skill/run-steps",
         "fang2hou/mochi-skill/theme",
@@ -1820,7 +1854,10 @@
       "title": "Portal host",
       "categories": ["overlays"],
       "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi-skill/theme"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/press",
+        "fang2hou/mochi-skill/theme"
+      ],
       "files": [
         {
           "path": "registry/ui/portal-host.tsx",
@@ -1846,6 +1883,20 @@
           "path": "registry/ui/presence.css",
           "type": "registry:ui",
           "target": "@ui/presence.css"
+        }
+      ]
+    },
+    {
+      "name": "press",
+      "type": "registry:ui",
+      "title": "press",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi-skill/theme"],
+      "files": [
+        {
+          "path": "registry/ui/press.ts",
+          "type": "registry:ui",
+          "target": "@ui/press.ts"
         }
       ]
     },
@@ -1954,6 +2005,7 @@
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/theme"
       ],
       "files": [
@@ -2024,6 +2076,7 @@
         "fang2hou/mochi-skill/feedback",
         "fang2hou/mochi-skill/icon",
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/run-state",
         "fang2hou/mochi-skill/spinner",
         "fang2hou/mochi-skill/stable-text",
@@ -2124,6 +2177,7 @@
         "fang2hou/mochi-skill/input",
         "fang2hou/mochi-skill/is-composing",
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/theme",
         "fang2hou/mochi-skill/ui-text"
       ],
@@ -2147,6 +2201,7 @@
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/theme"
       ],
       "files": [
@@ -2234,6 +2289,7 @@
       "dependencies": ["motion@^14.14.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/glide",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/theme"
       ],
       "files": [
@@ -2322,6 +2378,7 @@
         "fang2hou/mochi-skill/glide",
         "fang2hou/mochi-skill/icon",
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/scroll-area",
         "fang2hou/mochi-skill/search-field",
         "fang2hou/mochi-skill/theme",
@@ -2394,6 +2451,7 @@
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/preview-card",
         "fang2hou/mochi-skill/theme",
         "fang2hou/mochi-skill/ui-text"
@@ -2556,6 +2614,7 @@
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/theme"
       ],
       "files": [
@@ -2788,6 +2847,7 @@
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/theme"
       ],
       "files": [
@@ -2864,6 +2924,7 @@
         "fang2hou/mochi-skill/button",
         "fang2hou/mochi-skill/icon",
         "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/press",
         "fang2hou/mochi-skill/theme"
       ],
       "files": [

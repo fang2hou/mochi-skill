@@ -29,6 +29,7 @@ import { FollowingPlate, PlateFaces } from "./following-plate";
 import { still } from "./glide";
 import { Icon } from "./icon";
 import { classes, type PartProps, usePart } from "./part";
+import { pressClass } from "./press";
 import { ScrollArea } from "./scroll-area";
 import { SearchField, type SearchFieldProps } from "./search-field";
 import { type UiTexts, useUiText } from "./ui-text";
@@ -327,7 +328,7 @@ export function SidebarItem({
     if (current && item) reveal(item, !arrived.current);
     arrived.current = true;
   }, [current]);
-  return usePart("a", "ui-sidebar__item ui-plate-row", {
+  return usePart("a", `ui-sidebar__item ui-plate-row ${pressClass}`, {
     href,
     "aria-current": current ? "page" : undefined,
     ...rest,

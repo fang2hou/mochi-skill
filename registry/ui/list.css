@@ -93,13 +93,17 @@
     line-height: 22px;
     text-align: start;
     text-decoration: none;
-    transition: background-color var(--fade-out);
   }
 
   .ui-list[data-size="compact"] > .ui-list__item > .ui-list__row {
     min-height: 40px;
     font-size: var(--text-sm);
     line-height: 20px;
+  }
+
+  /* A plain row whose controls lie in it is not pressed itself. */
+  .ui-list__row:not(a, button) {
+    --press-scale: var(--press-rest) !important;
   }
 
   .ui-list__row:is(a, button) {
@@ -114,12 +118,10 @@
     > .ui-list__row:is(a, button, :has(+ .ui-list__actions)),
   .ui-list__row[aria-busy="true"] {
     background: var(--color-row-hover);
-    transition: background-color var(--fade-in);
   }
 
   .ui-list__item > .ui-list__row:is(a, button):active {
     background: var(--color-fill);
-    transition-duration: var(--duration-press);
   }
 
   .ui-list__row:is(a, button)[aria-busy="true"] {

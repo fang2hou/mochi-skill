@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { FollowingPlate, PlateFaces } from "../../registry/ui/following-plate";
+import { pressClass } from "../../registry/ui/press";
 import { DemoSection, type DemoMeta, defineTexts, useTexts } from "../src/demo";
 import "./following-plate.css";
 
@@ -54,7 +55,7 @@ function Periods({
         <button
           key={name}
           type="button"
-          className="pv-plate-list__row ui-plate-row"
+          className={`pv-plate-list__row ui-plate-row ${pressClass}`}
           aria-current={index === chosen || undefined}
           onClick={() => onChoose?.(index)}
         >

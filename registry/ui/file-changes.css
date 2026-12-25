@@ -54,17 +54,14 @@
 
   button.ui-file-changes__row {
     cursor: pointer;
-    transition: background-color var(--fade-out);
   }
 
   button.ui-file-changes__row:hover {
     background: var(--color-row-hover);
-    transition: background-color var(--fade-in);
   }
 
   button.ui-file-changes__row:active {
     background: var(--color-fill);
-    transition-duration: var(--duration-press);
   }
 
   button.ui-file-changes__row:focus-visible {

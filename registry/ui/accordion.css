@@ -61,12 +61,10 @@
     font-weight: 700;
     text-align: start;
     cursor: pointer;
-    transition: background-color var(--fade-out);
   }
 
   .ui-accordion__trigger:hover:not([data-disabled]) {
     background: var(--color-row-hover);
-    transition: background-color var(--fade-in);
   }
 
   .ui-accordion[data-variant="surfaces"]
@@ -77,7 +75,6 @@
   .ui-accordion[data-variant]
     .ui-accordion__trigger:active:not([data-disabled]) {
     background: var(--color-fill);
-    transition-duration: var(--duration-press);
   }
 
   .ui-accordion__trigger:focus-visible {

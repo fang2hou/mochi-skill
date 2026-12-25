@@ -5,6 +5,7 @@ import { ChevronDown } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { Icon } from "./icon";
 import { classes } from "./part";
+import { pressClass } from "./press";
 import "./collapsible.css";
 
 type Part<T extends React.ElementType> = Omit<
@@ -45,7 +46,7 @@ export function CollapsibleTrigger({
     );
   return (
     <Primitive.Trigger
-      className={classes("ui-collapsible__trigger", className)}
+      className={classes("ui-collapsible__trigger", pressClass, className)}
       {...rest}
     >
       <span className="ui-collapsible__chevron">

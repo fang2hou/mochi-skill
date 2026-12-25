@@ -2,6 +2,7 @@
 
 @layer components {
   .ui-search-field__clear {
+    --press-also: transform var(--fade-out), visibility var(--fade-out);
     display: grid;
     place-items: center;
     margin: 0;
@@ -13,14 +14,13 @@
     cursor: pointer;
     opacity: 0;
     visibility: hidden;
-    scale: 0.8;
-    transition-property: background-color, color, opacity, scale, visibility;
+    transform: scale(0.8);
   }
 
   .ui-search-field__clear[data-shown] {
     opacity: 1;
     visibility: visible;
-    scale: 1;
+    transform: none;
   }
 
   .ui-search-field__clear:hover {

@@ -79,6 +79,11 @@ Gold has two strengths in the dark. Small things shine and have dark letters: `-
 - Right: `transition: background-color var(--fade-out);`
 - Wrong: `{open && <div className="panel" />}` with no way out; `transition: all 0.3s` (P)
 
+A pressed control gives way as one body: plate, line, icon and letters shrink together by about 3 px, whatever its size, and spring back, while the focus ring, the neighbours and an open menu stand still. A control of your own takes `pressClass` from `press` and leaves `scale` and `transition` to it.
+
+- Right: ``<button className={`my-tile ${pressClass}`}>``
+- Wrong: `:active { transform: scale(0.95); }`, which redraws the letters at every step and takes more from a wide control than from a small one; a plate that moves under a label that stands still.
+
 **14. A thing moves along one axis**: from the side of its trigger, or along the row or column it belongs to. Not diagonally, and not growing on both axes while it moves.
 
 - Right: a menu below its button comes down by a few pixels; a selection slides sideways.
@@ -94,7 +99,7 @@ Gold has two strengths in the dark. Small things shine and have dark letters: `-
 - Right: `<StableText current={label} variants={["録音", "録音を停止"]} />`
 - Wrong: `{saving ? "保存しています…" : "保存"}` in a plain `Button`.
 
-**17. A light answers a confirming press, once.** When the user's own press has ended in a drawn check, the edge of the control glows once. `FeedbackButton`, `CheckBox` and a toast of success do it; a control of your own calls `confirmGlow` in the handler of the press. It never plays on first render, for a value set from outside, for an error, or to draw the eye.
+**17. A light answers a confirming press, once.** When the user's own press has ended in a drawn check, the edge of the control glows once. `FeedbackButton`, `CheckBox` and a toast of success do it; a control of your own calls `confirmGlow` in the handler of the press. The light lies on the layer of the control, so a panel over the control covers it too. It never plays on first render, for a value set from outside, for an error, or to draw the eye.
 
 - Right: `<FeedbackButton feedback={saving.state} onClick={() => void saving.run(save)}>保存</FeedbackButton>`
 - Wrong: `useEffect(() => confirmGlow(ref.current), [saved])`; a `box-shadow` that pulses.

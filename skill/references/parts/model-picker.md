@@ -8,7 +8,7 @@ Not for: a choice in a form (`select-menu`).
 bunx shadcn@latest add fang2hou/mochi-skill/model-picker
 ```
 
-Files: `model-picker.tsx`, `model-picker.css`. Comes with: `icon`, `menu`, `part`, `stable-text`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `model-picker.tsx`, `model-picker.css`. Comes with: `icon`, `menu`, `part`, `press`, `stable-text`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

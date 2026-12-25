@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
-/* Registered, so that the line and the shade of a pressed plate fade although they are worked out from the text colour. */
-@property --press-line {
+/* Registered, so that the shade of a pressed control fades although it is worked out from other colours. */
+@property --press-ink {
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;
@@ -151,7 +151,7 @@
     [data-selected],
     [data-pressed]
   ),
-  .ui-hover-fade:hover .ui-hover-fade {
+  .ui-hover-fade:hover .ui-hover-fade:not(.ui-press) {
     transition-duration: var(--duration-fade-in);
     transition-timing-function: var(--ease);
   }
@@ -160,54 +160,86 @@
     transition-duration: var(--duration-press);
   }
 
-  /* A pressed control gives way by one whole pixel on each side, and what stands on it does not move. Its plate is a
-     copy of its own background drawn over it, so the control keeps its own only behind its letters, where the copy
-     covers it; that has to hold against every `background` a tone or a state sets. `--press-line` is a line around
-     the plate, `--press-shade` how much of the text colour lies over it, `--press-filter` darkens a filled one. */
-  .ui-press {
-    isolation: isolate;
-    background-clip: text !important;
-  }
-
+  /* A pressed control shrinks as one body, plate, line, icon and letters, by the few pixels that `press.ts` works out
+     as `--press-scale`, and springs back. The browser draws it once and moves the picture: letters drawn anew at each
+     size would jump from place to place. So the layer stays while the control is held, and is gone at rest.
+     `--press-line` is the colour of its line, `--press-shade` how much of `--press-ink` lies over its ground, and
+     `--press-also` what else of it changes over time; the transitions of a control are all set here. */
   :where(.ui-press) {
-    --press-give: 0px;
+    /* Not quite 1: the browser puts what it scales on whole pixels, so a control between two pixels would jump there
+       when the press begins. */
+    --press-rest: 1.00001;
+    --press-scale: 0.97;
     --press-line: transparent;
+    --press-ink: currentColor;
     --press-shade: 0%;
+    --press-also: visibility 0s;
     position: relative;
   }
 
+  .ui-press.ui-press {
+    isolation: isolate;
+    scale: var(--press-rest);
+    background-image: linear-gradient(
+      color-mix(in srgb, var(--press-ink) var(--press-shade), transparent) 0 0
+    ) !important;
+    transition:
+      scale var(--duration-release) var(--spring-release),
+      background-color var(--fade-out),
+      border-color var(--fade-out),
+      color var(--fade-out),
+      box-shadow var(--fade-out),
+      opacity var(--fade-out),
+      --press-ink var(--fade-out),
+      --press-shade var(--fade-out),
+      var(--press-also);
+  }
+
+  /* As large as the control at rest, also while it is pressed: it takes the pointer at the edge the control has just
+     left, and carries the focus ring, which stands still. */
   .ui-press::before {
     content: "";
     position: absolute;
     z-index: -1;
-    inset: calc(var(--press-give) - var(--press-edge, 0px));
+    inset: calc(var(--press-edge, 0px) * -1);
     border-radius: inherit;
     corner-shape: inherit;
-    background: inherit;
-    background-clip: border-box;
-    box-shadow:
-      inset 0 0 0 var(--press-line-width, 1px) var(--press-line),
-      inset 0 0 0 100vmax
-        color-mix(in srgb, currentColor var(--press-shade), transparent);
-    filter: var(--press-filter, none);
-    pointer-events: none;
-    transition:
-      inset 160ms var(--spring-snappy),
-      filter 160ms var(--ease),
-      --press-line var(--fade-out),
-      --press-shade var(--fade-out);
+    transition: scale var(--duration-release) var(--spring-release);
   }
 
-  .ui-press:active:not(:disabled, [data-disabled]) {
-    --press-give: 1px;
+  .ui-press:focus-visible {
+    outline-color: transparent !important;
   }
 
-  .ui-press:hover::before {
-    transition-duration:
-      160ms, 160ms, var(--duration-fade-in), var(--duration-fade-in);
+  .ui-press:focus-visible::before {
+    outline: 2px solid var(--color-accent);
+    outline-offset: inherit;
   }
 
-  .ui-press:active::before {
+  /* A button on a card that can be pressed itself does not press the card. */
+  .ui-press.ui-press:is(:active, [data-held]):not(
+      :disabled,
+      [data-disabled],
+      :has(.ui-press:active)
+    ) {
     transition-duration: var(--duration-press);
+    transition-timing-function: var(--ease-out);
+
+    @media (prefers-reduced-motion: no-preference) {
+      scale: var(--press-scale);
+      will-change: scale;
+    }
+
+    &::before {
+      transition: scale var(--duration-press) var(--ease-out);
+
+      @media (prefers-reduced-motion: no-preference) {
+        scale: calc(1 / var(--press-scale));
+      }
+    }
+
+    &:focus-visible::before {
+      will-change: scale;
+    }
   }
 }
