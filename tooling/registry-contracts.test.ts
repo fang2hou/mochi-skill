@@ -1,5 +1,10 @@
 import { expect, test } from "bun:test";
-import { contractProblems, importsOf, layerOrder } from "./registry-contracts";
+import {
+  contractProblems,
+  importsOf,
+  layerOrder,
+  needsClientDirective,
+} from "./registry-contracts";
 
 test("imports are found in every form", () => {
   const source = `
@@ -28,4 +33,19 @@ test("each broken contract is named", () => {
     ["b.ts", 'import { x } from "../x";'],
   ]);
   expect(contractProblems(files)).toHaveLength(5);
+});
+
+test("only values from React, Motion and Base UI ask for the client directive", () => {
+  expect(needsClientDirective('import { useState } from "react";')).toBe(true);
+  expect(
+    needsClientDirective('import { type ReactNode, use } from "react";'),
+  ).toBe(true);
+  expect(
+    needsClientDirective('import { Menu } from "@base-ui/react/menu";'),
+  ).toBe(true);
+  expect(needsClientDirective('import type { Ref } from "react";')).toBe(false);
+  expect(needsClientDirective('import { type Ref } from "react";')).toBe(false);
+  expect(
+    needsClientDirective('import type { LucideIcon } from "lucide-react";'),
+  ).toBe(false);
 });
