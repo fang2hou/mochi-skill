@@ -1,0 +1,77 @@
+# Agent guide
+
+React 19 components on Base UI (`@base-ui/react`) with plain CSS, distributed as a shadcn registry from this repository. What makes the library worth having is the feel, so every part must carry it, and a part Base UI offers that is new here must look as if it had always been there.
+
+## Commands
+
+| Command             | What it does                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------------- |
+| `mise run install`  | Install dependencies and turn on the pre-push hook                                          |
+| `mise run dev`      | The preview with hot reload; `PORT=…` chooses the port                                      |
+| `mise run serve`    | Build the preview and serve the static result                                               |
+| `mise run check`    | `bun lint`, `bun fmt --check`, `bun check`, `bun test` and the registry check, side by side |
+| `mise run registry` | Write `registry.json` from the files                                                        |
+
+Bun only, with mise for commands. No pnpm, npm, eslint, prettier, oxlint or biome. No GitHub workflow, no tags, no releases. A tool's defaults stand; an override needs a one-sentence reason in the pull request.
+
+## Layout
+
+- `registry/ui/`: one flat folder with every component, hook and helper, and `tokens.css`, `base.css`, `fonts.css`, `shadcn-bridge.css`.
+- `preview/`: the Vite app. `preview/demos/<name>.tsx` is one demo per component; `preview/src` is the frame.
+- `tooling/`: the registry generator and its contract check.
+- `registry.json`: generated and checked in. Never edit it by hand.
+
+## Contracts
+
+The registry check enforces the ones it can; the others hold all the same.
+
+**Files**
+
+- `<name>.tsx` (or `.ts`) with its styles in `<name>.css` beside it, imported by the component itself: `import "./<name>.css"`. Names are lower-case with hyphens.
+- Imports between files are relative and without extension (`./icon`), and never leave the folder, so the files work wherever a project puts them.
+- A file that imports a value from `react`, `react-dom`, `motion/react` or `@base-ui/react/*` starts with `"use client";`. A file that imports only types does not.
+- A component knows no app, route or domain word.
+
+**CSS**
+
+- Every sheet starts with `@layer theme, base, components, utilities;`, so the order holds whichever sheet loads first. Component rules are in `@layer components`. The names are Tailwind v4's, so its utilities override us; a project without Tailwind overrides with plain rules.
+- Classes are prefixed: `ui-button`, `ui-button--primary`, `ui-button__label`. States come from data attributes, Base UI's where it has them.
+- Colours, radii, sizes, durations and layers only through the tokens in `tokens.css`. Never write a colour value. Token names do not change. A value one component needs alone is a local variable in its own sheet.
+- Shared helpers are in `base.css`: `ui-hover-fade`, `ui-label`, `ui-tabular`, `ui-surface`. Use the class; do not copy the rule.
+
+**API**
+
+- Where Base UI has parts, offer composable parts in the shadcn manner (`Dialog`, `DialogContent`, `DialogTitle`, …) that pass on `className`, `ref`, `render` and the other props. Strict types, `readonly` props.
+- Text a component brings itself comes in Japanese, Simplified Chinese and English through `useUiText({ ja: {…}, zh: {…}, en: {…} }, { key: prop })` from `./ui-text`, each written natively, and each replaceable by a prop.
+- Keyboard, focus return, roles and names as Base UI gives them. IME composition never submits or closes anything (`isComposing`).
+
+**Look**
+
+- Corners: `corner-shape: squircle` with the radius times `--squircle-extent`. A button's radius follows its height only: 32–36 px → 10, 28 → 8, smaller → 6. Never pills. A container 4 px around buttons uses the group radius (inner + gap), so the edges stay parallel. An expanding part keeps its radius through the animation.
+- Icons are Lucide, matched by visual size through `Icon`. No icon on a tinted tile.
+- Everything fades or moves: hover, press, menus and popovers from the trigger side, opening and closing; a selection slides. `prefers-reduced-motion` is respected.
+- Hover and selected backgrounds keep a gap from edges, dividers and each other. Buttons hug icon and label with equal side padding; buttons of one level are equally wide.
+- No layout shift: a label that changes keeps its width (`StableText`), work and success show inside the button (`FeedbackButton`, a green button with a drawn check).
+- Never the browser scrollbar (`ScrollArea`); its fades exist from the first frame. Dialog backdrops are frosted page colour.
+- Every clickable thing looks like a button. Status labels are filled badges.
+- Emphasis is ink, not hue; gold is a light ground only.
+
+**Demos and registry**
+
+- `preview/demos/<name>.tsx` exports `meta = { title, group, order }` and a default component that shows every size, tone and state, and the part in a realistic little scene. Groups: 基础, 输入, 浮层, 展示, 布局, 时间, 动效. Use `DemoSection` and `DemoRow` from `../src/demo`; styles only a demo needs go into `preview/demos/<name>.css` with classes `pv-<name>-…`.
+- The frame of the preview is Chinese. Sample content is natural Japanese product text, without markers that it is made up.
+- `registry.json` is worked out from the files: one item per file in `registry/ui`, its npm packages and its other items from the imports, title and group from the demo's `meta`. A component exports nothing extra for it.
+
+## Adding a component
+
+1. Write `registry/ui/<name>.tsx` and `<name>.css` under the contracts above. Import what you need from the neighbours by name.
+2. Write `preview/demos/<name>.tsx`; it appears in the preview by itself.
+3. Look at it in the preview: at rest, hover, pressed, focus, open, disabled, and the motion in both directions.
+4. `mise run registry`, then `mise run check`.
+5. A new npm package goes into `package.json`; the generator takes its version from there.
+
+## Working rules
+
+- Clean code, few comments (only a why that is not obvious), configuration files without comments. English in code, commits (Conventional Commits) and pull requests.
+- Few small tests, of pure logic only.
+- No company, bank or provider names, no secrets. Never commit renders or screenshots.

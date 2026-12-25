@@ -1,3 +1,108 @@
 # ui-kit
 
-React components on Base UI with one look, distributed as a shadcn registry.
+The look of our products as a component library of its own: React 19 components on [Base UI](https://base-ui.com), plain CSS, distributed the shadcn way. A project runs one command, gets the source files into one folder, and may change them.
+
+What it is for is the feel: squircle corners that stay parallel, optical icon sizes, motion that never snaps, no layout shift, calm warm surfaces.
+
+- Preview of every part: `mise run dev` (or `PORT=5199 mise run serve` for the static build), in Chinese, with 总览 and the tokens.
+- Rules for working on the library: [AGENTS.md](AGENTS.md).
+
+## Install
+
+The repository is private; the shadcn CLI reads it through the GitHub CLI, so `gh auth login` once is all the access it needs.
+
+**1. Tell the CLI where the files go.** `shadcn init` insists on Tailwind, so write `components.json` by hand instead. Plain paths work as aliases, so nothing has to be added to `tsconfig.json` or `package.json`, and Tailwind is not needed:
+
+```json
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "",
+    "baseColor": "neutral",
+    "cssVariables": true
+  },
+  "aliases": {
+    "components": "src/ui",
+    "ui": "src/ui",
+    "lib": "src/ui",
+    "hooks": "src/ui",
+    "utils": "src/ui/utils"
+  }
+}
+```
+
+`aliases.ui` is the folder. Every file of the kit lands there, components, hooks and helpers alike, and they import each other relatively, so the folder can be anywhere.
+
+A project that already uses stock shadcn keeps its own `components.json` and passes the folder instead: `--path src/kit`.
+
+**2. Add parts.**
+
+```sh
+bunx shadcn@latest add fang2hou/ui-kit/all        # everything
+bunx shadcn@latest add fang2hou/ui-kit/dialog     # one part, with what it imports and its npm packages
+bunx shadcn@latest list fang2hou/ui-kit           # what there is
+```
+
+**3. Load the theme once**, before anything else, in the entry file (`src/main.tsx`, or `app/layout.tsx` in Next.js):
+
+```ts
+import "./ui/tokens.css";
+import "./ui/base.css";
+```
+
+Each component imports its own sheet, so there is nothing else to wire.
+
+- **Page height.** `base.css` gives `html` and `body` the full height and no browser scrollbar; panes scroll in a `ScrollArea`. Give the root element its height too: `#root { height: 100%; }`.
+- **Fonts.** `bunx shadcn@latest add fang2hou/ui-kit/fonts` brings `fonts.css` (import it beside the theme) and the licence. The CLI carries text files only, so it prints the three `gh api` commands that fetch the M PLUS 1p files into `public/fonts`.
+- **Language.** Text a component brings itself exists in Japanese, Simplified Chinese and English. It follows `<html lang>`; `UiTextProvider` from `ui-text` sets it explicitly (do that under server rendering), and every text can be replaced by a prop.
+- **Next.js.** Files that use hooks, context or Base UI start with `"use client";`. `Icon` does not, so a server component can pass it a Lucide icon.
+
+### With Tailwind v4
+
+The sheets use Tailwind's layer names (`theme, base, components, utilities`), so utilities override components: `<Button className="w-48" />` works. Import the theme **after** Tailwind's sheet. Some token names are also Tailwind theme names (`--color-accent`, `--color-border`, `--text-sm`, `--ease-out`, …); the later sheet wins, and ours has to: `text-sm` is then 13px, as everywhere in the kit.
+
+### Beside stock shadcn components
+
+```sh
+bunx shadcn@latest add fang2hou/ui-kit/shadcn-bridge --path src/kit
+```
+
+`shadcn-bridge.css` maps their variables (`--background`, `--primary`, `--border`, `--radius`, …) to the tokens. Import it after the project's own global sheet.
+
+## Take updates
+
+```sh
+bunx shadcn@latest add fang2hou/ui-kit/button --diff        # what differs, file by file
+bunx shadcn@latest add fang2hou/ui-kit/button --overwrite   # take it
+```
+
+`--diff` compares the registry with the files in the project and writes nothing; `all` instead of a name covers everything. `--overwrite` replaces whole files, so commit first: `git diff` then shows exactly what came in, and `git checkout -p` puts back the project's own edits. Files that did not change are skipped. `…/button#<commit>` installs a fixed state.
+
+If the CLI answers "Something went wrong" while it reads many files, run the command again; the reads go through the GitHub API one by one.
+
+## Change
+
+The files belong to the project; edit them. Things that are better done without editing:
+
+- **Colours, radii, sizes, durations**: override the tokens in a plain `:root { … }` rule loaded after `tokens.css`. Rules outside the layers win over everything in them.
+- **One component in one place**: `className`, with plain CSS or Tailwind utilities.
+- **Another element**: `render`, as in Base UI (`<Button render={<a href="…" />} />`).
+
+Changes worth having everywhere belong in this repository; the next `--diff` shows them to every project.
+
+## The colours
+
+Ink and gold. Emphasis is sepia ink: the main button, a selection and a link are dark, never a hue. Gold is light only, the tint and the line behind what is selected or pressed, never text or a solid fill. Accent, danger, warning, success and AI stand on one ladder of lightness (ink for text and solid fills, tint and fill for grounds, line for outlines), so a role can change without the contrast changing. The tokens page of the preview shows each colour with its contrast.
+
+## Working on the library
+
+```sh
+mise run install    # dependencies and the git hook
+mise run dev        # the preview, PORT=… to choose the port
+mise run check      # lint, format, types, tests, registry; the pre-push hook runs it
+mise run registry   # write registry.json again after adding or removing files or imports
+```
