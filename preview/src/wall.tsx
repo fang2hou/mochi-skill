@@ -1,14 +1,14 @@
-import {
-  useLayoutEffect,
-  useRef,
-  type CSSProperties,
-  type ReactNode,
-} from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { Card } from "../../registry/ui/card";
 import { evenOut } from "./row-sums";
 import "./wall.css";
 
 const mostAdded = 14;
+
+export const wait = (ms: number) =>
+  new Promise<void>((resolve) => {
+    window.setTimeout(resolve, ms);
+  });
 
 const pixels = (value: string) => Number.parseFloat(value) || 0;
 
@@ -61,12 +61,7 @@ function arrange(wall: HTMLElement, added: Map<Element, number>, all: boolean) {
     );
 }
 
-interface WallProps {
-  readonly style?: CSSProperties;
-  readonly children: ReactNode;
-}
-
-export function Wall({ style, children }: WallProps) {
+export function Wall({ children }: { readonly children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const wall = ref.current;
@@ -83,10 +78,17 @@ export function Wall({ style, children }: WallProps) {
     observer.observe(wall);
     for (const content of wall.querySelectorAll(".pv-piece__content"))
       observer.observe(content);
-    return () => observer.disconnect();
+    let gone = false;
+    void document.fonts.ready.then(() => {
+      if (!gone) arrange(wall, added, true);
+    });
+    return () => {
+      gone = true;
+      observer.disconnect();
+    };
   }, []);
   return (
-    <div ref={ref} className="pv-wall" style={style}>
+    <div ref={ref} className="pv-wall">
       {children}
     </div>
   );
