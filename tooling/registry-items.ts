@@ -1,3 +1,4 @@
+import { type PlexFont, plexFonts } from "./plex-fonts";
 import { importsOf, resolveSibling } from "./registry-contracts";
 
 export const repository = "fang2hou/mochi-skill";
@@ -41,7 +42,17 @@ const sheetItems: Readonly<
   "fonts.css": {
     title: "Fonts",
     description:
-      "M PLUS 1p in three weights with its licence, in public/fonts, and the sheet that declares it.",
+      "M PLUS 1p in three weights with its licence, in public/fonts, and the sheet that declares it. For Japanese and English.",
+  },
+  "fonts-zh.css": {
+    title: "Fonts for Chinese",
+    description:
+      "IBM Plex Sans SC in three weights with its licence, cut into parts so that a page loads what it shows, and the sheet that declares them.",
+  },
+  "fonts-ko.css": {
+    title: "Fonts for Korean",
+    description:
+      "IBM Plex Sans KR in three weights with its licence, cut into parts so that a page loads what it shows, and the sheet that declares them.",
   },
   "shadcn-bridge.css": {
     title: "Bridge for stock shadcn components",
@@ -66,6 +77,18 @@ const fontDocs = (files: readonly string[]) =>
           `gh api repos/${repository}/contents/${fontFolder}/${file} -H "Accept: application/vnd.github.raw" > public/fonts/${file}`,
       ),
   ].join("\n");
+
+// Unpacked rather than installed: the package reports from build servers when its install script runs.
+function plexDocs(font: PlexFont, versions: RegistryInput["versions"]) {
+  const folder = `public/fonts/${font.folder}`;
+  const file = `${font.package.split("/")[1]}-${versions[font.package]}.tgz`;
+  return [
+    `The font files are binary and do not come with this item. Unpack them from the official package into ${folder}:`,
+    `mkdir -p ${folder}`,
+    `curl -fsSL https://registry.npmjs.org/${font.package}/-/${file} | tar -xz -C ${folder} --strip-components=5 package/fonts/split/woff2/hinted`,
+    `find ${folder} -type f ! -name "*-Regular-*" ! -name "*-Medium-*" ! -name "*-Bold-*" ! -name OFL.txt -delete`,
+  ].join("\n");
+}
 
 const isCode = (name: string) =>
   /\.tsx?$/.test(name) && !/\.test\.tsx?$/.test(name);
@@ -155,6 +178,7 @@ export function buildItems(input: RegistryInput): readonly RegistryItem[] {
     .map(([sheet, name]): RegistryItem => {
       const known = sheetItems[sheet];
       const demo = input.demos.get(name);
+      const plex = plexFonts.find((font) => font.sheet === sheet);
       return {
         name,
         type: "registry:ui",
@@ -163,7 +187,9 @@ export function buildItems(input: RegistryInput): readonly RegistryItem[] {
         ...(demo === undefined ? {} : { categories: [demo.group] }),
         ...(sheet === "fonts.css"
           ? { docs: fontDocs(input.fontFiles) }
-          : { registryDependencies: [address("theme")] }),
+          : plex !== undefined
+            ? { docs: plexDocs(plex, input.versions) }
+            : { registryDependencies: [address("theme")] }),
         files:
           sheet === "fonts.css"
             ? [
@@ -176,7 +202,16 @@ export function buildItems(input: RegistryInput): readonly RegistryItem[] {
                     target: `~/public/fonts/${file}`,
                   })),
               ]
-            : [uiFile(sheet)],
+            : plex !== undefined
+              ? [
+                  uiFile(sheet),
+                  {
+                    path: `${fontFolder}/${plex.folder}/OFL.txt`,
+                    type: "registry:file",
+                    target: `~/public/fonts/${plex.folder}/OFL.txt`,
+                  },
+                ]
+              : [uiFile(sheet)],
       };
     });
 

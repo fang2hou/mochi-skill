@@ -13,6 +13,7 @@ export function ErrorBar({ badge, action, children, ...rest }: ErrorBarProps) {
   const text = useUiText({
     ja: { failed: "失敗" },
     zh: { failed: "失败" },
+    ko: { failed: "실패" },
     en: { failed: "Failed" },
   });
   const props = {

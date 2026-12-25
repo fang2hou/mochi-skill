@@ -5,12 +5,18 @@ bun = "1.5.0"
 description = "Install dependencies and turn on the git hooks"
 run = ["bun install", "git config core.hooksPath .githooks"]
 
+[tasks.fonts]
+description = "Write the Chinese and Korean font sheets and bring their files into the preview"
+run = "bun tooling/fonts.ts"
+
 [tasks.dev]
 description = "Run the preview: PORT=5199 mise run dev"
+depends = ["fonts"]
 run = "bun --bun vite --config preview/vite.config.ts"
 
 [tasks.build]
 description = "Build the preview for production"
+depends = ["fonts"]
 run = "bun --bun vite build --config preview/vite.config.ts"
 
 [tasks.serve]

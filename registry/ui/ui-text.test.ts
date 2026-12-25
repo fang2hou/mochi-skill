@@ -1,9 +1,10 @@
 import { expect, test } from "bun:test";
 import { languageOf, mergeUiText } from "./ui-text";
 
-test("a language tag maps to one of the three languages", () => {
+test("a language tag maps to one of the four languages", () => {
   expect(languageOf("ja-JP")).toBe("ja");
   expect(languageOf("zh-Hans-CN")).toBe("zh");
+  expect(languageOf("ko-KR")).toBe("ko");
   expect(languageOf("EN_us")).toBe("en");
 });
 

@@ -82,6 +82,12 @@
     --shadow-raised: 0 1px 2px #2a241d1a;
 
     --font-body: "M PLUS 1p", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+    --font-body-zh:
+      "IBM Plex Sans SC", "PingFang SC", "Microsoft YaHei UI",
+      "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+    --font-body-ko:
+      "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic",
+      "Noto Sans CJK KR", "Noto Sans KR", sans-serif;
 
     /* Sizes used in one place only, such as the large figures, stay with their rule. */
     --text-2xs: 11px;

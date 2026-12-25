@@ -21,14 +21,33 @@
   body {
     background: var(--color-desk);
     color: var(--color-text);
-    font-family: var(--font-body);
     font-size: var(--text-md);
     line-height: 22px;
-    word-break: auto-phrase;
     overflow-wrap: break-word;
     text-wrap: pretty;
     -webkit-font-smoothing: antialiased;
     font-feature-settings: "palt" 0;
+  }
+
+  /* Set where a language begins and inherited from there, so an element with a face of its own keeps it. */
+  body,
+  [lang] {
+    font-family: var(--font-body);
+    line-break: strict;
+    word-break: auto-phrase;
+    text-autospace: no-autospace;
+  }
+
+  body:lang(zh),
+  [lang]:lang(zh) {
+    font-family: var(--font-body-zh);
+    text-autospace: normal;
+  }
+
+  body:lang(ko),
+  [lang]:lang(ko) {
+    font-family: var(--font-body-ko);
+    word-break: keep-all;
   }
 
   button {
@@ -56,6 +75,7 @@
 @layer components {
   .ui-tabular {
     font-variant-numeric: tabular-nums;
+    text-autospace: no-autospace;
   }
 
   .ui-label {

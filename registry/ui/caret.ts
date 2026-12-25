@@ -72,6 +72,8 @@ const mirroredProperties = [
   "padding-bottom",
   "padding-left",
   "word-break",
+  "line-break",
+  "text-autospace",
   "overflow-wrap",
 ] as const;
 

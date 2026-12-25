@@ -13,6 +13,7 @@ import "./page-header.css";
 const texts: UiTexts<"rename" | "name"> = {
   ja: { rename: "名前を変更", name: "名前" },
   zh: { rename: "重命名", name: "名称" },
+  ko: { rename: "이름 변경", name: "이름" },
   en: { rename: "Rename", name: "Name" },
 };
 

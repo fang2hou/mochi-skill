@@ -35,6 +35,7 @@ for await (const name of new Glob("*").scan(join(root, "preview/public/fonts")))
 
 const manifest = (await Bun.file(join(root, "package.json")).json()) as {
   readonly dependencies: Readonly<Record<string, string>>;
+  readonly devDependencies: Readonly<Record<string, string>>;
 };
 const formatter = Bun.spawn(
   ["bun", "fmt", "--stdin-filepath", "registry.json"],
@@ -45,7 +46,7 @@ await formatter.stdin.write(
     buildItems({
       files,
       demos,
-      versions: manifest.dependencies,
+      versions: { ...manifest.devDependencies, ...manifest.dependencies },
       fontFiles: fontFiles.sort(),
     }),
   ),

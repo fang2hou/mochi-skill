@@ -13,7 +13,8 @@ import "./date-picker.css";
 
 const calendarName: Readonly<Record<UiLanguage, (label: string) => string>> = {
   ja: (label) => `${label}のカレンダー`,
-  zh: (label) => `${label}的日历`,
+  zh: (label) => `${label}日历`,
+  ko: (label) => `${label} 달력`,
   en: (label) => `${label} calendar`,
 };
 
@@ -49,6 +50,7 @@ export function DatePicker({
     {
       ja: { placeholder: "日付を選択" },
       zh: { placeholder: "选择日期" },
+      ko: { placeholder: "날짜 선택" },
       en: { placeholder: "Select a date" },
     },
     { placeholder },

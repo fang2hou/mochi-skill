@@ -81,6 +81,12 @@ export function Calendar({
         clear: "クリア",
       },
       zh: { previous: "上个月", next: "下个月", today: "今天", clear: "清除" },
+      ko: {
+        previous: "이전 달",
+        next: "다음 달",
+        today: "오늘",
+        clear: "지우기",
+      },
       en: {
         previous: "Previous month",
         next: "Next month",

@@ -16,6 +16,7 @@ const isoPattern = /^(\d{4})-(\d{2})-(\d{2})$/;
 const weekStarts: Readonly<Record<UiLanguage, Weekday>> = {
   ja: 0,
   zh: 1,
+  ko: 0,
   en: 0,
 };
 
@@ -23,6 +24,7 @@ const weekStarts: Readonly<Record<UiLanguage, Weekday>> = {
 const redWeekdays: Readonly<Record<UiLanguage, readonly number[]>> = {
   ja: [0],
   zh: [0, 6],
+  ko: [0],
   en: [],
 };
 

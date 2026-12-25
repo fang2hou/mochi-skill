@@ -12,6 +12,7 @@ import "./search-field.css";
 const texts = {
   ja: { label: "検索", clear: "検索語を消去" },
   zh: { label: "搜索", clear: "清除搜索词" },
+  ko: { label: "검색", clear: "검색어 지우기" },
   en: { label: "Search", clear: "Clear search" },
 };
 
