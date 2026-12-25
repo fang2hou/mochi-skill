@@ -5,7 +5,6 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    flex-wrap: wrap;
     min-width: 0;
     max-width: 100%;
     border: var(--control-inset) solid transparent;
@@ -37,7 +36,6 @@
   }
 
   .ui-toolbar[data-orientation="vertical"] {
-    flex-wrap: nowrap;
     width: max-content;
   }
 
@@ -52,6 +50,17 @@
     > .ui-toolbar__group
     + .ui-toolbar__group {
     margin: var(--group-gap) 0 0;
+  }
+
+  .ui-toolbar__separator[data-break] {
+    visibility: hidden;
+  }
+
+  /* At the start of a row it leaves no room either, so the rows begin in one line. */
+  .ui-toolbar__separator[data-break="before"] {
+    width: 0;
+    margin-inline: 0 calc(var(--group-gap) * -1);
+    border: 0;
   }
 
   .ui-toolbar[data-orientation="vertical"] > .ui-toolbar__separator {
