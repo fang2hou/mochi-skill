@@ -6,6 +6,7 @@ export const groups = [
   "layout",
   "time",
   "motion",
+  "agents",
 ] as const;
 
 export type DemoGroup = (typeof groups)[number];
@@ -21,6 +22,7 @@ export const groupNames: Readonly<
     layout: "レイアウト",
     time: "日時",
     motion: "モーション",
+    agents: "AIエージェント",
   },
   zh: {
     basics: "基础",
@@ -30,6 +32,7 @@ export const groupNames: Readonly<
     layout: "布局",
     time: "时间",
     motion: "动效",
+    agents: "AI 智能体",
   },
   en: {
     basics: "Basics",
@@ -39,5 +42,6 @@ export const groupNames: Readonly<
     layout: "Layout",
     time: "Time",
     motion: "Motion",
+    agents: "AI agents",
   },
 };

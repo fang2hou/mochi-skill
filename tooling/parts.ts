@@ -313,5 +313,49 @@ const id = toast.add({
   "is-composing": {
     use: "Whether a key press belongs to an input method; ask it before Enter or Escape does anything.",
   },
+  message: {
+    use: "One turn of a conversation with an agent: the user's in a bubble at the end side, the agent's as plain text over the full width, with files above and actions below; `writing` while the answer is on its way.",
+    not: "a chat between people with many names (`list`), a Markdown renderer or a client for a model; pass what yours makes as children.",
+  },
+  composer: {
+    use: "The box in which one writes to an agent: grows, takes files and tools, sends with Enter, and its send button becomes stop while the agent works.",
+    not: "a comment or a field in a form (`textarea`).",
+  },
+  attachment: {
+    use: "A file that goes with a message: its name, size, upload and failure; several in an `AttachmentList`.",
+    not: "the files of a folder (`list`).",
+  },
+  source: {
+    use: "Where a statement comes from: the small number in the sentence with its card (`SourceMark`), and the list under the answer (`SourceList`).",
+    not: "an ordinary link in a text (`preview-card`).",
+  },
+  "run-steps": {
+    use: "What an agent does and did, step by step; one line once it is finished.",
+    not: "steps the user goes through, a share that can be measured (`progress-bar`).",
+  },
+  approval: {
+    use: "The agent asks before it acts, in the flow of the conversation; the answer stays where the buttons were.",
+    not: "a question about the user's own press (`alert-dialog`).",
+  },
+  "code-block": {
+    use: "Code with its file name and a copy button (`CodeBlock`), and a command in one line (`CodeCommand`).",
+    not: "a key or a shortcut (`kbd`), code one can edit.",
+  },
+  "copy-button": {
+    use: "A button that puts a text into the clipboard and draws a check, as an icon or with its word.",
+  },
+  announcement: {
+    use: "One sentence said politely by a screen reader when something changes that has no text of its own on the page.",
+    not: "an error (`error-bar`), news (`toast`); both are announced already.",
+  },
+  "file-name": {
+    use: "The kind of a file, its size in words, and its name cut so that the extension stays.",
+  },
+  "run-state": {
+    use: "Whether a run of steps goes on, is done or has failed.",
+  },
+  "composer-keys": {
+    use: "Whether a key press sends a message: Enter alone, and never while an input method converts.",
+  },
   "error-reports": { use: "Where the errors a `pane` caught are sent." },
 };

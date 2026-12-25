@@ -1,0 +1,216 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-attachment {
+    --attachment-height: 56px;
+    --attachment-inset: 14px;
+    --attachment-ground: var(--color-surface);
+    --attachment-line: var(--color-border);
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    width: 288px;
+    max-width: 100%;
+    height: var(--attachment-height);
+    padding-inline: var(--attachment-inset);
+    border-radius: var(--surface-radius-control);
+    corner-shape: squircle;
+    background: var(--attachment-ground);
+    box-shadow: inset 0 0 0 1px var(--attachment-line);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    line-height: 20px;
+    transition:
+      width var(--duration-screen) var(--ease-in-out),
+      padding-inline var(--duration-screen) var(--ease-in-out),
+      background-color var(--fade-out),
+      box-shadow var(--fade-out),
+      opacity var(--duration-pop-out) var(--ease);
+  }
+
+  .ui-attachment--compact {
+    --attachment-height: 40px;
+    --attachment-inset: 12px;
+
+    gap: var(--space-4);
+    width: 256px;
+  }
+
+  .ui-attachment[data-state="failed"] {
+    --attachment-ground: var(--color-danger-wash);
+    --attachment-line: var(--color-danger-line);
+  }
+
+  .ui-attachment--opens:hover {
+    --attachment-line: var(--color-border-hover);
+    --attachment-ground: var(--color-row-hover);
+  }
+
+  .ui-attachment--opens:has(> .ui-attachment__text > button:active) {
+    --attachment-ground: var(--color-sunken);
+    transition-duration: var(--duration-press);
+  }
+
+  .ui-attachment:has(.ui-attachment__open:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* Faded first, closed after: a file still seen would lose its corners. */
+  .ui-attachment[data-leaving] {
+    width: 0;
+    padding-inline: 0;
+    overflow: hidden;
+    opacity: 0;
+  }
+
+  .ui-attachment > .ui-attachment__icon {
+    flex: none;
+    color: var(--color-text-2);
+  }
+
+  .ui-attachment[data-state="failed"] > .ui-attachment__icon {
+    color: var(--color-danger);
+  }
+
+  .ui-attachment__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ui-attachment--compact > .ui-attachment__text {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .ui-attachment__name {
+    display: flex;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text-strong);
+    font-weight: 700;
+    text-align: start;
+    white-space: pre;
+    outline: none;
+  }
+
+  .ui-attachment__start {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ui-attachment__end {
+    flex: none;
+  }
+
+  .ui-attachment__open {
+    cursor: pointer;
+  }
+
+  /* The whole file answers the press; its other buttons lie over it. */
+  .ui-attachment__open::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .ui-attachment__detail {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-width: 0;
+    height: 18px;
+    color: var(--color-text-2);
+    font-size: var(--text-xs);
+    line-height: 18px;
+    white-space: nowrap;
+  }
+
+  .ui-attachment--compact .ui-attachment__detail {
+    flex: 1 0 auto;
+    max-width: 50%;
+  }
+
+  .ui-attachment--compact .ui-attachment__detail > .ui-progress {
+    min-width: 40px;
+  }
+
+  .ui-attachment__share {
+    flex: none;
+    width: 4ch;
+    text-align: end;
+  }
+
+  .ui-attachment__error {
+    overflow: hidden;
+    color: var(--color-danger);
+    font-weight: 700;
+    text-overflow: ellipsis;
+  }
+
+  .ui-attachment__actions {
+    position: relative;
+    display: flex;
+    flex: none;
+    gap: var(--control-gap);
+  }
+
+  .ui-attachment--compact > .ui-attachment__actions {
+    margin-inline-end: -6px;
+  }
+
+  .ui-attachment-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--group-gap);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    interpolate-size: allow-keywords;
+    transition:
+      height var(--duration-screen) var(--ease-in-out),
+      padding-block var(--duration-screen) var(--ease-in-out);
+  }
+
+  .ui-attachment-list > li {
+    max-width: 100%;
+    transition:
+      margin-inline-end var(--duration-screen) var(--ease-in-out),
+      opacity var(--duration-screen) var(--ease);
+  }
+
+  .ui-attachment-list > li:has(> [data-leaving]) {
+    margin-inline-end: calc(var(--group-gap) * -1);
+  }
+
+  .ui-attachment-list:is(:empty, :has(> li:only-child > [data-leaving])) {
+    height: 0;
+    padding-block: 0;
+  }
+
+  @starting-style {
+    .ui-attachment-list > li {
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .ui-attachment-list > li {
+      width: 100%;
+    }
+
+    .ui-attachment-list > li > .ui-attachment:not([data-leaving]) {
+      width: 100%;
+    }
+  }
+}

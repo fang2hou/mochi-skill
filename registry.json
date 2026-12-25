@@ -11,6 +11,9 @@
       "registryDependencies": [
         "fang2hou/mochi-skill/accordion",
         "fang2hou/mochi-skill/alert-dialog",
+        "fang2hou/mochi-skill/announcement",
+        "fang2hou/mochi-skill/approval",
+        "fang2hou/mochi-skill/attachment",
         "fang2hou/mochi-skill/avatar",
         "fang2hou/mochi-skill/avatar-initials",
         "fang2hou/mochi-skill/badge",
@@ -24,10 +27,14 @@
         "fang2hou/mochi-skill/check-box",
         "fang2hou/mochi-skill/chip",
         "fang2hou/mochi-skill/choice",
+        "fang2hou/mochi-skill/code-block",
         "fang2hou/mochi-skill/collapsible",
         "fang2hou/mochi-skill/combobox",
+        "fang2hou/mochi-skill/composer",
+        "fang2hou/mochi-skill/composer-keys",
         "fang2hou/mochi-skill/confirm-glow",
         "fang2hou/mochi-skill/context-menu",
+        "fang2hou/mochi-skill/copy-button",
         "fang2hou/mochi-skill/date-picker",
         "fang2hou/mochi-skill/day-label",
         "fang2hou/mochi-skill/dialog",
@@ -40,6 +47,7 @@
         "fang2hou/mochi-skill/feedback",
         "fang2hou/mochi-skill/field",
         "fang2hou/mochi-skill/field-box",
+        "fang2hou/mochi-skill/file-name",
         "fang2hou/mochi-skill/floating-bar",
         "fang2hou/mochi-skill/floating-panel",
         "fang2hou/mochi-skill/floating-placement",
@@ -54,6 +62,7 @@
         "fang2hou/mochi-skill/list",
         "fang2hou/mochi-skill/locale",
         "fang2hou/mochi-skill/menu",
+        "fang2hou/mochi-skill/message",
         "fang2hou/mochi-skill/meter",
         "fang2hou/mochi-skill/minutes-since",
         "fang2hou/mochi-skill/notice",
@@ -71,6 +80,8 @@
         "fang2hou/mochi-skill/progress-bar",
         "fang2hou/mochi-skill/radio-group",
         "fang2hou/mochi-skill/run-in-background",
+        "fang2hou/mochi-skill/run-state",
+        "fang2hou/mochi-skill/run-steps",
         "fang2hou/mochi-skill/scroll-area",
         "fang2hou/mochi-skill/search-field",
         "fang2hou/mochi-skill/segmented",
@@ -82,6 +93,7 @@
         "fang2hou/mochi-skill/sidebar",
         "fang2hou/mochi-skill/skeleton",
         "fang2hou/mochi-skill/slider",
+        "fang2hou/mochi-skill/source",
         "fang2hou/mochi-skill/stable-text",
         "fang2hou/mochi-skill/stat-tile",
         "fang2hou/mochi-skill/steady-corners",
@@ -148,6 +160,77 @@
           "path": "registry/ui/alert-dialog.tsx",
           "type": "registry:ui",
           "target": "@ui/alert-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "announcement",
+      "type": "registry:ui",
+      "title": "announcement",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi-skill/theme"],
+      "files": [
+        {
+          "path": "registry/ui/announcement.tsx",
+          "type": "registry:ui",
+          "target": "@ui/announcement.tsx"
+        }
+      ]
+    },
+    {
+      "name": "approval",
+      "type": "registry:ui",
+      "title": "Approval",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/announcement",
+        "fang2hou/mochi-skill/button",
+        "fang2hou/mochi-skill/facts",
+        "fang2hou/mochi-skill/feedback",
+        "fang2hou/mochi-skill/icon",
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/theme",
+        "fang2hou/mochi-skill/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/approval.tsx",
+          "type": "registry:ui",
+          "target": "@ui/approval.tsx"
+        },
+        {
+          "path": "registry/ui/approval.css",
+          "type": "registry:ui",
+          "target": "@ui/approval.css"
+        }
+      ]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/button",
+        "fang2hou/mochi-skill/file-name",
+        "fang2hou/mochi-skill/icon",
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/progress-bar",
+        "fang2hou/mochi-skill/theme",
+        "fang2hou/mochi-skill/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/attachment.tsx",
+          "type": "registry:ui",
+          "target": "@ui/attachment.tsx"
+        },
+        {
+          "path": "registry/ui/attachment.css",
+          "type": "registry:ui",
+          "target": "@ui/attachment.css"
         }
       ]
     },
@@ -434,6 +517,32 @@
       ]
     },
     {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code block",
+      "categories": ["agents"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/copy-button",
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/scroll-area",
+        "fang2hou/mochi-skill/theme",
+        "fang2hou/mochi-skill/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/code-block.tsx",
+          "type": "registry:ui",
+          "target": "@ui/code-block.tsx"
+        },
+        {
+          "path": "registry/ui/code-block.css",
+          "type": "registry:ui",
+          "target": "@ui/code-block.css"
+        }
+      ]
+    },
+    {
       "name": "collapsible",
       "type": "registry:ui",
       "title": "Collapsible",
@@ -486,6 +595,51 @@
       ]
     },
     {
+      "name": "composer",
+      "type": "registry:ui",
+      "title": "Composer",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/button",
+        "fang2hou/mochi-skill/composer-keys",
+        "fang2hou/mochi-skill/icon",
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/textarea",
+        "fang2hou/mochi-skill/theme",
+        "fang2hou/mochi-skill/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/composer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/composer.tsx"
+        },
+        {
+          "path": "registry/ui/composer.css",
+          "type": "registry:ui",
+          "target": "@ui/composer.css"
+        }
+      ]
+    },
+    {
+      "name": "composer-keys",
+      "type": "registry:ui",
+      "title": "composer-keys",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/is-composing",
+        "fang2hou/mochi-skill/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/composer-keys.ts",
+          "type": "registry:ui",
+          "target": "@ui/composer-keys.ts"
+        }
+      ]
+    },
+    {
       "name": "confirm-glow",
       "type": "registry:ui",
       "title": "confirm-glow",
@@ -523,6 +677,32 @@
           "path": "registry/ui/context-menu.tsx",
           "type": "registry:ui",
           "target": "@ui/context-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "copy-button",
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/feedback",
+        "fang2hou/mochi-skill/icon",
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/theme",
+        "fang2hou/mochi-skill/tooltip",
+        "fang2hou/mochi-skill/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/copy-button.tsx"
+        },
+        {
+          "path": "registry/ui/copy-button.css",
+          "type": "registry:ui",
+          "target": "@ui/copy-button.css"
         }
       ]
     },
@@ -811,6 +991,23 @@
           "path": "registry/ui/field-box.css",
           "type": "registry:ui",
           "target": "@ui/field-box.css"
+        }
+      ]
+    },
+    {
+      "name": "file-name",
+      "type": "registry:ui",
+      "title": "file-name",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/locale",
+        "fang2hou/mochi-skill/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/file-name.ts",
+          "type": "registry:ui",
+          "target": "@ui/file-name.ts"
         }
       ]
     },
@@ -1148,6 +1345,35 @@
           "path": "registry/ui/menu.css",
           "type": "registry:ui",
           "target": "@ui/menu.css"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/announcement",
+        "fang2hou/mochi-skill/button",
+        "fang2hou/mochi-skill/copy-button",
+        "fang2hou/mochi-skill/feedback",
+        "fang2hou/mochi-skill/icon",
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/theme",
+        "fang2hou/mochi-skill/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/message.tsx",
+          "type": "registry:ui",
+          "target": "@ui/message.tsx"
+        },
+        {
+          "path": "registry/ui/message.css",
+          "type": "registry:ui",
+          "target": "@ui/message.css"
         }
       ]
     },
@@ -1524,6 +1750,55 @@
       ]
     },
     {
+      "name": "run-state",
+      "type": "registry:ui",
+      "title": "run-state",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/locale",
+        "fang2hou/mochi-skill/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/run-state.ts",
+          "type": "registry:ui",
+          "target": "@ui/run-state.ts"
+        }
+      ]
+    },
+    {
+      "name": "run-steps",
+      "type": "registry:ui",
+      "title": "Run steps",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/announcement",
+        "fang2hou/mochi-skill/collapsible",
+        "fang2hou/mochi-skill/feedback",
+        "fang2hou/mochi-skill/icon",
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/run-state",
+        "fang2hou/mochi-skill/stable-text",
+        "fang2hou/mochi-skill/theme",
+        "fang2hou/mochi-skill/time-format",
+        "fang2hou/mochi-skill/ui-text",
+        "fang2hou/mochi-skill/use-now"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/run-steps.tsx",
+          "type": "registry:ui",
+          "target": "@ui/run-steps.tsx"
+        },
+        {
+          "path": "registry/ui/run-steps.css",
+          "type": "registry:ui",
+          "target": "@ui/run-steps.css"
+        }
+      ]
+    },
+    {
       "name": "scroll-area",
       "type": "registry:ui",
       "title": "Scroll area",
@@ -1794,6 +2069,31 @@
           "path": "registry/ui/slider.css",
           "type": "registry:ui",
           "target": "@ui/slider.css"
+        }
+      ]
+    },
+    {
+      "name": "source",
+      "type": "registry:ui",
+      "title": "Source",
+      "categories": ["agents"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/preview-card",
+        "fang2hou/mochi-skill/theme",
+        "fang2hou/mochi-skill/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/source.tsx",
+          "type": "registry:ui",
+          "target": "@ui/source.tsx"
+        },
+        {
+          "path": "registry/ui/source.css",
+          "type": "registry:ui",
+          "target": "@ui/source.css"
         }
       ]
     },

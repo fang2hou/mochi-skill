@@ -42,7 +42,7 @@ The registry check enforces the ones it can; the others hold all the same.
 - Every sheet starts with `@layer theme, base, components, utilities;`, so the order holds whichever sheet loads first. Component rules are in `@layer components`. The names are Tailwind v4's, so its utilities override us; a project without Tailwind overrides with plain rules.
 - Classes are prefixed: `ui-button`, `ui-button--primary`, `ui-button__label`. States come from data attributes, Base UI's where it has them.
 - Colours, radii, sizes, durations and layers only through the tokens in `tokens.css`. Never write a colour value. Token names do not change. A value one component needs alone is a local variable in its own sheet.
-- Shared helpers are in `base.css`: `ui-hover-fade`, `ui-press`, `ui-label`, `ui-tabular`, `ui-surface`. Use the class; do not copy the rule.
+- Shared helpers are in `base.css`: `ui-hover-fade`, `ui-press`, `ui-label`, `ui-tabular`, `ui-surface`, `ui-spoken`. Use the class; do not copy the rule.
 
 **API**
 
@@ -73,6 +73,9 @@ The registry check enforces the ones it can; the others hold all the same.
   | Toolbar                   | 40     | 4     | 32            | 16   |
   | Row `regular`             | 56     | 14    | 28            | 16   |
   | Row `compact`             | 40     | 6     | 28            | 16   |
+  | Attachment `regular`      | 56     | 14    | 28            | 16   |
+  | Attachment `compact`      | 40     | 6     | 28            | 16   |
+  | Composer                  |        | 8     | 32            | 16   |
   | Switch `regular`, thumb   | 24     | 2     | 20            |      |
   | Switch `small`, thumb     | 20     | 2     | 16            |      |
 
@@ -87,7 +90,7 @@ The registry check enforces the ones it can; the others hold all the same.
 
 **Demos and registry**
 
-- `preview/demos/<name>.tsx` exports `meta = { title, group, order }` and a default component that shows every size, tone and state, and the part in a realistic little scene. The title is given in `ja`, `zh` and `en`; the group is one of `basics`, `inputs`, `overlays`, `display`, `layout`, `time`, `motion`. Sample text goes through `defineTexts` and `useTexts`. Use `DemoSection` and `DemoRow` from `../src/demo`; styles only a demo needs go into `preview/demos/<name>.css` with classes `pv-<name>-…`.
+- `preview/demos/<name>.tsx` exports `meta = { title, group, order }` and a default component that shows every size, tone and state, and the part in a realistic little scene. The title is given in `ja`, `zh` and `en`; the group is one of `basics`, `inputs`, `overlays`, `display`, `layout`, `time`, `motion`, `agents`. Sample text goes through `defineTexts` and `useTexts`. Use `DemoSection` and `DemoRow` from `../src/demo`; styles only a demo needs go into `preview/demos/<name>.css` with classes `pv-<name>-…`.
 - The preview speaks Japanese, Simplified Chinese and English, frame and samples alike. Each language is written natively, with its own names and dates, without markers that the content is made up.
 - The name, the mark and the install address live in `tooling/brand.ts`.
 - `registry.json` is worked out from the files: one item per file in `registry/ui`, its npm packages and its other items from the imports, title and group from the demo's `meta`. A component exports nothing extra for it.

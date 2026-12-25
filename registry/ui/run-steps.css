@@ -1,0 +1,177 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-run-steps {
+    position: relative;
+    min-width: 0;
+    color: var(--color-text-2);
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  .ui-message > .ui-run-steps {
+    margin-inline: -8px;
+  }
+
+  .ui-run-steps__head,
+  .ui-run-steps__row {
+    display: flex;
+    gap: var(--space-4);
+    max-width: 100%;
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    border: 0;
+    border-radius: var(--radius-button);
+    corner-shape: squircle;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+  }
+
+  .ui-run-steps__head {
+    align-items: center;
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  .ui-run-steps__row {
+    padding-inline-start: 32px;
+  }
+
+  .ui-run-steps__step > .ui-run-steps__icon {
+    position: absolute;
+    z-index: 1;
+    top: 6px;
+    left: 8px;
+    pointer-events: none;
+  }
+
+  button:is(.ui-run-steps__head, .ui-run-steps__row) {
+    cursor: pointer;
+    transition: background-color var(--fade-out);
+  }
+
+  button:is(.ui-run-steps__head, .ui-run-steps__row):hover {
+    background: var(--color-row-hover);
+    transition: background-color var(--fade-in);
+  }
+
+  button:is(.ui-run-steps__head, .ui-run-steps__row):active {
+    background: var(--color-sunken);
+    transition-duration: var(--duration-press);
+  }
+
+  button:is(.ui-run-steps__head, .ui-run-steps__row):focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
+  .ui-run-steps__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 16px;
+    height: 20px;
+    color: var(--color-text-3);
+  }
+
+  .ui-run-steps__icon[data-state="done"] {
+    color: var(--color-success);
+  }
+
+  .ui-run-steps__icon[data-state="running"] {
+    color: var(--color-accent);
+  }
+
+  .ui-run-steps__icon[data-state="failed"] {
+    color: var(--color-danger);
+  }
+
+  .ui-run-steps__icon > .ui-icon {
+    animation: ui-run-steps-in var(--fade-in);
+  }
+
+  .ui-run-steps__icon > .ui-spinner {
+    animation:
+      ui-spinner-turn 900ms linear infinite,
+      ui-run-steps-in var(--fade-in);
+  }
+
+  .ui-run-steps__text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    transition: color var(--fade-in);
+  }
+
+  .ui-run-steps__step[data-state="running"] .ui-run-steps__text {
+    color: var(--color-text-strong);
+    font-weight: 500;
+  }
+
+  .ui-run-steps__step[data-state="waiting"] .ui-run-steps__text {
+    color: var(--color-text-3);
+  }
+
+  .ui-run-steps__time {
+    margin-inline-start: var(--space-1);
+    color: var(--color-text-3);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .ui-run-steps__chevron {
+    display: inline-grid;
+    flex: none;
+    color: var(--color-text-3);
+    rotate: -90deg;
+    vertical-align: -2px;
+    transition: rotate var(--duration-screen) var(--ease-in-out);
+  }
+
+  .ui-run-steps__row .ui-run-steps__chevron {
+    margin-block: -2px;
+    margin-inline-start: var(--space-2);
+  }
+
+  [data-panel-open] > .ui-run-steps__chevron,
+  [data-panel-open] > .ui-run-steps__text > .ui-run-steps__chevron {
+    rotate: 0deg;
+  }
+
+  .ui-run-steps__list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-run-steps__step {
+    position: relative;
+    animation: ui-run-steps-in var(--duration-screen) var(--ease);
+  }
+
+  /* The line from one icon to the next. */
+  .ui-run-steps__step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 26px;
+    bottom: -6px;
+    left: 15px;
+    border-inline-start: 1px solid var(--color-border-strong);
+    pointer-events: none;
+  }
+
+  .ui-run-steps__detail > .ui-collapsible__content {
+    padding: 0 var(--space-4) var(--space-4) 32px;
+    color: var(--color-text-2);
+  }
+
+  @keyframes ui-run-steps-in {
+    from {
+      opacity: 0;
+    }
+  }
+}

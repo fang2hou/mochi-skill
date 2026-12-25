@@ -23,6 +23,8 @@ export interface TextareaProps extends Omit<
   // Grows with its text from `minRows` to `maxRows`, then scrolls.
   readonly minRows?: number;
   readonly maxRows?: number;
+  // Over the text, such as the files that go with it.
+  readonly head?: ReactNode;
   // A row under the text for a count, a hint or buttons.
   readonly foot?: ReactNode;
   // Ctrl+Enter or ⌘+Enter, never while an input method is converting.
@@ -35,6 +37,7 @@ export interface TextareaProps extends Omit<
 export function Textarea({
   minRows = 3,
   maxRows = 10,
+  head,
   foot,
   onSubmit,
   className,
@@ -70,6 +73,7 @@ export function Textarea({
         } as CSSProperties
       }
     >
+      {head}
       <ScrollArea className="ui-textarea__scroll">
         <BaseField.Control
           value={value}

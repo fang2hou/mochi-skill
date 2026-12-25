@@ -1,0 +1,132 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-approval {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    width: 100%;
+    max-width: 560px;
+    padding: var(--space-8);
+    border-radius: var(--surface-radius-section);
+    corner-shape: squircle;
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--color-border-strong);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    line-height: 20px;
+    transition: box-shadow var(--duration-screen) var(--ease);
+  }
+
+  .ui-approval[data-decision] {
+    box-shadow: inset 0 0 0 1px var(--color-border);
+  }
+
+  .ui-approval__request {
+    margin: 0;
+    padding-inline: var(--space-2);
+    color: var(--color-text-strong);
+    font-size: var(--text-lg);
+    line-height: 24px;
+    font-weight: 700;
+  }
+
+  .ui-approval__facts {
+    display: grid;
+    grid-template-columns: fit-content(40%) minmax(0, 1fr);
+    gap: var(--space-2) var(--space-8);
+    margin: 0;
+    padding-inline: var(--space-2);
+  }
+
+  .ui-approval__fact {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+
+  .ui-approval__fact > dt {
+    color: var(--color-text-3);
+  }
+
+  .ui-approval__fact > dd {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* The answer takes the place of the buttons, so nothing below moves. */
+  .ui-approval__foot {
+    display: grid;
+    align-items: center;
+    margin-top: var(--space-2);
+  }
+
+  .ui-approval__foot > * {
+    grid-area: 1 / 1;
+  }
+
+  .ui-approval__buttons {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    justify-self: end;
+    gap: var(--space-4);
+    opacity: 0;
+    transition: opacity var(--fade-out);
+  }
+
+  @media (max-width: 480px) {
+    .ui-approval__buttons {
+      justify-self: stretch;
+    }
+
+    .ui-approval__buttons > .ui-button {
+      padding-inline: var(--space-2);
+      font-size: var(--text-sm);
+    }
+  }
+
+  .ui-approval__buttons[data-shown] {
+    opacity: 1;
+  }
+
+  .ui-approval__result {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin: 0;
+    padding-inline: var(--space-2);
+    color: var(--color-text-2);
+    outline: none;
+    animation: ui-approval-in var(--duration-screen) var(--ease);
+  }
+
+  .ui-approval__result:focus-visible {
+    border-radius: var(--radius-button-tiny);
+    corner-shape: squircle;
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .ui-approval__result > .ui-icon {
+    flex: none;
+    color: var(--color-text-3);
+  }
+
+  .ui-approval__result > .ui-drawn-check {
+    color: var(--color-success);
+  }
+
+  .ui-approval__still > path {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  @keyframes ui-approval-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
