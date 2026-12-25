@@ -150,13 +150,12 @@ export const wallTexts = defineTexts({
 
     corners: "角の丸み",
     skill: "エージェント用のスキル",
-    request: "設定画面を mochi でつくって",
+    request: "mochi で設定画面を作って",
     done: [
-      ["選ぶ", "部品を3つ"],
-      ["入れる", "src/ui に追加"],
-      ["直す", "角の丸みを変更"],
-      ["見直す", "指摘なし"],
-    ] as readonly (readonly [name: string, detail: string])[],
+      "スイッチなど3つの部品を追加しました",
+      "角の丸みをほかの画面に揃えました",
+      "デザインのルールも確認済みです",
+    ] as readonly string[],
   },
   zh: {
     calendar: "日历",
@@ -293,10 +292,9 @@ export const wallTexts = defineTexts({
     skill: "给智能体的技能",
     request: "用 mochi 做一个设置页面",
     done: [
-      ["挑选", "三个组件"],
-      ["安装", "放进 src/ui"],
-      ["修改", "调整圆角"],
-      ["检查", "没有问题"],
+      "已添加开关等 3 个组件",
+      "圆角已和其他页面统一",
+      "已按设计规则检查，没有问题",
     ],
   },
   en: {
@@ -434,10 +432,9 @@ export const wallTexts = defineTexts({
     skill: "A skill for your agent",
     request: "Build a settings page with mochi",
     done: [
-      ["Pick", "three parts"],
-      ["Install", "into src/ui"],
-      ["Change", "the corner radius"],
-      ["Review", "nothing to fix"],
+      "Added a switch and two more parts",
+      "Matched the corners to your other pages",
+      "Checked it against the design rules",
     ],
   },
 });

@@ -342,17 +342,6 @@
   color: var(--color-code-name);
 }
 
-.pv-wall .pv-command {
-  height: auto;
-  padding-block: var(--space-2);
-}
-
-.pv-wall .pv-command__text {
-  line-height: 18px;
-  text-wrap: balance;
-  white-space: normal;
-}
-
 .pv-skill__request {
   align-self: flex-end;
   margin: 0;
@@ -361,30 +350,25 @@
   corner-shape: squircle;
   background: var(--color-hit);
   color: var(--color-accent);
-  font-weight: 700;
 }
 
 .pv-skill__steps {
   display: grid;
-  grid-template-columns: max-content max-content minmax(0, 1fr);
-  gap: var(--space-3) var(--space-5);
+  gap: var(--space-4);
   margin: 0;
-  padding: 0 var(--space-2);
+  padding: 0;
   list-style: none;
 }
 
 .pv-skill__steps li {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-  align-items: center;
+  display: flex;
+  gap: var(--space-4);
   color: var(--color-surface);
+  line-height: 20px;
 }
 
 .pv-skill__steps .ui-icon {
+  flex: none;
+  margin-top: 2px;
   color: var(--color-hit);
-}
-
-.pv-skill__steps span {
-  color: var(--color-sunken);
 }

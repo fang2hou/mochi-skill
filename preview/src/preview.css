@@ -157,24 +157,44 @@
 }
 
 .pv-command {
+  --ground: var(--color-subtle);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-6);
+  gap: var(--space-2);
   height: 36px;
-  padding: 0 var(--space-2) 0 var(--space-6);
+  padding: 0 var(--space-2) 0 var(--space-5);
   border-radius: var(--radius-button-group);
   corner-shape: squircle;
-  background: var(--color-subtle);
+  background: var(--ground);
+}
+
+/* One line has no room for a bar: only the fades tell that there is more. */
+.pv-command__scroll {
+  --scroll-fade-color: var(--ground);
+  --scroll-fade-side: 32px;
+  --scroll-track-inset: -14px;
+  --scroll-track-inset-x: -14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.pv-command__scroll > .ui-scroll-area__track {
+  display: none;
 }
 
 .pv-command__text {
-  overflow: hidden;
+  display: block;
+  width: max-content;
   color: var(--color-text);
   font-size: var(--text-xs);
-  text-overflow: ellipsis;
+  line-height: 20px;
   white-space: nowrap;
   user-select: all;
+}
+
+.pv-copy-icon.ui-button {
+  width: 28px;
+  padding: 0;
 }
 
 .pv-install {
@@ -535,7 +555,6 @@
   }
 
   .pv-top__tools .ui-button,
-  .pv-command .ui-button,
   .pv-codeblock__copy .ui-button {
     height: 40px;
     border-radius: var(--radius-button);
@@ -563,16 +582,15 @@
   }
 
   .pv-command {
-    height: auto;
-    min-height: 48px;
-    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-7);
+    height: 40px;
+    padding-inline-end: var(--space-3);
   }
 
-  .pv-command__text {
-    overflow: visible;
-    overflow-wrap: anywhere;
-    line-height: 18px;
-    white-space: normal;
+  /* The room around the button answers the finger too. */
+  .pv-copy-icon::after {
+    content: "";
+    position: absolute;
+    inset: -7px;
   }
 
   .pv-install__facts a {
