@@ -44,7 +44,7 @@ The registry check enforces the ones it can; the others hold all the same.
 - Colours, radii, sizes, durations and layers only through the tokens in `tokens.css`. Never write a colour value. Token names do not change. A colour token holds both sides, `light-dark(…, …)`, and stands on `:root, .dark, .light`; a role that is one colour in the light but parts from it in the dark is a token of its own. A value one component needs alone is a local variable in its own sheet.
 - Letters on a ground take its `--color-on-…`, never the colour of another ground. Small gold (`accent-fill`, `accent-chip`) shines with dark letters, wide gold (`accent-tint`) is deep in the dark with light ones, and controls on it stay in its family (`ui-gold-ground`). `tooling/token-contrast.test.ts` holds the pairs: 4.5 for letters, 3 for edges; a new pair goes in there.
 - What opens in a portal from a part takes its side through `usePopupSide`; dialogs, drawers and toasts take that of the page.
-- Shared helpers are in `base.css`: `ui-hover-fade`, `ui-press`, `ui-touch`, `ui-bold-room`, `ui-label`, `ui-tabular`, `ui-surface`, `ui-spoken`. Use the class; do not copy the rule.
+- Shared helpers are in `base.css`: `ui-hover-fade`, `ui-press`, `ui-touch`, `ui-bold-room`, `ui-label`, `ui-tabular`, `ui-surface`, `ui-lined`, `ui-spoken`. Use the class; do not copy the rule.
 
 **API**
 
@@ -89,6 +89,7 @@ The registry check enforces the ones it can; the others hold all the same.
 - Neighbours of one group, such as buttons in a row of tools, chips, badges and names, stand `--group-gap` apart, two groups at least twice as far.
 - A confirming press ends in a drawn check and one glow from the edge (`confirmGlow`), on the user's own action only. The light is a shadow of the control, on its layer: what covers or scrolls away the control does the same to its light.
 - A box that opens grows itself, at a constant radius, and is never lower than twice that radius; no plain panel clips a rounded box.
+- Nothing inside a surface covers its line: the surface takes `ui-lined`, which lays the line over its content (`--line-color`, `--line-width`), or a real border where it scrolls itself, and it says its ground in `--surface-color`, the colour the fades take.
 - Hover and selected backgrounds keep a gap from edges, dividers and each other. Buttons hug icon and label with equal side padding; buttons of one level are equally wide.
 - No layout shift: a label that changes keeps its width (`StableText`), work and success show inside the button (`FeedbackButton`, a green button with a drawn check).
 - Never the browser scrollbar (`ScrollArea`); its fades exist from the first frame. Dialog backdrops are frosted page colour.

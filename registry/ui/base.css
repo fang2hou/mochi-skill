@@ -126,6 +126,28 @@
     corner-shape: squircle;
   }
 
+  /* The line of a surface, over everything in it: the last of its layers, so it needs no place above the page. What is
+     raised on purpose, such as a tooltip, still passes over it. A box that scrolls itself takes a border instead, for
+     this line would scroll away with the content. */
+  :where(.ui-lined) {
+    --line-color: var(--color-border);
+    --line-width: 1px;
+    --line-fade: var(--fade-out);
+
+    position: relative;
+  }
+
+  .ui-lined::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    corner-shape: inherit;
+    box-shadow: inset 0 0 0 var(--line-width) var(--line-color);
+    transition: box-shadow var(--line-fade);
+    pointer-events: none;
+  }
+
   /* For a screen reader alone. */
   .ui-spoken {
     position: absolute;

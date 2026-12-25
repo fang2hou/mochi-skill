@@ -7,8 +7,8 @@
     padding: var(--space-4);
     border-radius: var(--surface-radius-section);
     corner-shape: squircle;
-    background: var(--color-surface);
-    box-shadow: inset 0 0 0 1px var(--color-border);
+    --surface-color: var(--color-surface);
+    background: var(--surface-color);
     color: var(--color-text);
     font-size: var(--text-sm);
     line-height: 20px;

@@ -187,7 +187,7 @@ export function FileChanges({
     <section
       aria-label={heading}
       {...rest}
-      className={classes("ui-file-changes", className)}
+      className={classes("ui-file-changes ui-lined", className)}
     >
       <div className="ui-file-changes__head">
         <span className="ui-file-changes__title">{heading}</span>

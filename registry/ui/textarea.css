@@ -2,6 +2,7 @@
 
 @layer components {
   .ui-textarea {
+    --surface-color: var(--color-field);
     --textarea-line: 22px;
     --scroll-fade-top: 20px;
     --scroll-fade-bottom: 20px;
@@ -17,12 +18,13 @@
   .ui-textarea:has(
     .ui-textarea__input:is([data-invalid], [aria-invalid="true"])
   ) {
-    box-shadow: inset 0 0 0 1.5px var(--color-danger);
+    --line-color: var(--color-danger);
+    --line-width: 1.5px;
   }
 
   .ui-textarea:has(.ui-textarea__input[readonly]) {
-    --scroll-fade-color: var(--color-subtle);
-    background: var(--color-subtle);
+    --surface-color: var(--color-subtle);
+    background: var(--surface-color);
   }
 
   .ui-textarea:has(.ui-textarea__input:disabled) {
@@ -31,7 +33,7 @@
     cursor: default;
   }
 
-  /* The frame lies over the fades, so they never cover its line. */
+  /* The text and its fades end at the line. */
   .ui-textarea__scroll {
     margin: 1.5px;
     max-height: calc(var(--textarea-max-rows) * var(--textarea-line) + 15px);

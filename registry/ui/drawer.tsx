@@ -95,7 +95,11 @@ export function DrawerContent({
         <BaseDrawer.Popup
           ref={hold}
           initialFocus={initialFocus ?? popup}
-          className={classes("ui-drawer", `ui-drawer--${side}`, className)}
+          className={classes(
+            "ui-drawer ui-lined",
+            `ui-drawer--${side}`,
+            className,
+          )}
           {...rest}
         >
           {sheet && <span aria-hidden className="ui-drawer__handle" />}

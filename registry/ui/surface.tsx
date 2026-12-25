@@ -1,4 +1,4 @@
-import { type PartProps, usePart } from "./part";
+import { classes, type PartProps, usePart } from "./part";
 import "./surface.css";
 
 export type SurfaceTone =
@@ -30,5 +30,8 @@ export function Surface({
     "data-radius": radius,
     "data-outlined": outlined ? "" : undefined,
   };
-  return usePart("div", "ui-surface-area", { ...attributes, ...rest });
+  return usePart("div", classes("ui-surface-area", outlined && "ui-lined"), {
+    ...attributes,
+    ...rest,
+  });
 }

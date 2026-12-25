@@ -22,7 +22,11 @@ export const fieldIconSize: Record<FieldSize, IconSize> = {
 };
 
 const fieldBoxClass = (size: FieldSize, className?: string) =>
-  classes("ui-field-box ui-holder", `ui-field-box--${size}`, className);
+  classes(
+    "ui-field-box ui-lined ui-holder",
+    `ui-field-box--${size}`,
+    className,
+  );
 
 export const fieldTriggerClass = (size: FieldSize, className?: string) =>
   fieldBoxClass(size, classes("ui-field-trigger ui-touch", className));

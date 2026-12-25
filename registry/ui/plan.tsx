@@ -54,7 +54,7 @@ export function Plan({
     <section
       aria-label={text.title}
       {...rest}
-      className={classes("ui-plan", className)}
+      className={classes("ui-plan ui-lined", className)}
     >
       <Collapsible
         open={open}

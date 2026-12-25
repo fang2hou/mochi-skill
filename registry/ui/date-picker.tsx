@@ -91,7 +91,7 @@ export function DatePicker({
         {...rest}
         className={classes(
           "ui-date-trigger",
-          "ui-hover-fade ui-touch",
+          "ui-lined ui-hover-fade ui-touch",
           className,
         )}
       >

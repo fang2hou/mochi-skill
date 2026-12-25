@@ -45,7 +45,7 @@ export function TerminalOutput({
   const printed = output.replace(/\s+$/, "");
   return (
     <div
-      className="ui-terminal"
+      className="ui-terminal ui-lined"
       style={{ "--terminal-max-rows": maxRows } as CSSProperties}
     >
       <CodeCommand command={command} className="ui-terminal__command" />
