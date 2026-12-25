@@ -3,38 +3,53 @@ export const brand = {
   repository: "fang2hou/mochi-skill",
 } as const;
 
+// Five letters drawn for the name, not taken from a font.
+export const wordmark = {
+  width: 356,
+  height: 92,
+  path: "M1 42C1 33.2 5.2 29 14 29L36 29C51 29 59.1 30.9 61.5 35.1L61.3 34.7C61.8 35.6 62.2 35.6 62.7 34.7L62.5 35.1C64.9 30.9 73 29 88 29L77 29C96 29 105 39.2 105 61L105 80C105 87.5 101.5 91 94 91L84 91C77.9 91 75 88.1 75 82L75 57.5C75 55.1 73.9 54 71.5 54L71.5 54C69.1 54 68 55.1 68 57.5L68 82C68 88.1 65.1 91 59 91L47 91C40.9 91 38 88.1 38 82L38 57.5C38 55.1 36.9 54 34.5 54L34.5 54C32.1 54 31 55.1 31 57.5L31 82C31 88.1 28.1 91 22 91L12 91C4.5 91 1 87.5 1 80ZM109 60C109 38.9 118.9 29 140 29L150 29C171.1 29 181 38.9 181 60L181 60C181 81.1 171.1 91 150 91L140 91C118.9 91 109 81.1 109 60ZM144.5 51C140.1 51 138 53.1 138 57.5L138 62.5C138 66.9 140.1 69 144.5 69L145.5 69C149.9 69 152 66.9 152 62.5L152 57.5C152 53.1 149.9 51 145.5 51ZM185 60C185 38.9 194.9 29 216 29L224 29C241 29 249 33.5 249 43L249 46.5C249 52.6 246.1 55.5 240 55.5L219.5 55.5C216.4 55.5 215 56.9 215 60L215 60C215 63.1 216.4 64.5 219.5 64.5L240 64.5C246.1 64.5 249 67.4 249 73.5L249 77C249 86.5 241 91 224 91L216 91C194.9 91 185 81.1 185 60ZM253 13C253 4.8 256.8 1 265 1L271 1C279.2 1 283 4.8 283 13L283 26.5C283 28.9 284.1 30 286.5 30L295 30C312.7 30 321 39.6 321 60L321 80C321 87.5 317.5 91 310 91L299.5 91C293.4 91 290.5 88.1 290.5 82L290.5 57.5C290.5 55.1 289.4 54 287 54L287 54C284.6 54 283.5 55.1 283.5 57.5L283.5 82C283.5 88.1 280.6 91 274.5 91L264 91C256.5 91 253 87.5 253 80ZM325 46C325 37.8 328.8 34 337 34L343 34C351.2 34 355 37.8 355 46L355 80C355 87.5 351.5 91 344 91L336 91C328.5 91 325 87.5 325 80ZM324 14C324 5.2 328.2 1 337 1L343 1C351.8 1 356 5.2 356 14L356 15C356 23.8 351.8 28 343 28L337 28C328.2 28 324 23.8 324 15Z",
+} as const;
+
 export interface MarkPiece {
   readonly token: string;
   readonly path: string;
-}
-
-// One soft piece at rest on another: fuller below its middle than above, as a thing that has weight.
-function piece(
-  centre: number,
-  waist: number,
-  half: number,
-  above: number,
-  below: number,
-): string {
-  const top = [half * 0.7, above * 0.62] as const;
-  const bottom = [half * 0.86, below * 0.78] as const;
-  const at = (x: number, y: number) =>
-    `${Number((centre + x).toFixed(2))} ${Number((waist + y).toFixed(2))}`;
-  return [
-    `M${at(-half, 0)}`,
-    `C${at(-half, -top[1])} ${at(-top[0], -above)} ${at(0, -above)}`,
-    `S${at(half, -top[1])} ${at(half, 0)}`,
-    `S${at(bottom[0], below)} ${at(0, below)}`,
-    `S${at(-half, bottom[1])} ${at(-half, 0)}Z`,
-  ].join("");
+  // The width of the line, for a piece that is drawn as a line.
+  readonly line?: number;
 }
 
 export const markSize = 32;
 
+// A daifuku, open at the top, with a strawberry in its bean paste.
 export const mark: readonly MarkPiece[] = [
-  { token: "--color-accent-line", path: piece(16, 22.5, 14.5, 7.5, 6) },
-  { token: "--color-accent", path: piece(16, 11.5, 10.5, 7, 5) },
+  {
+    token: "--color-accent-tint",
+    path: "M1.6 20.6C1.6 14.6 6.8 11.4 16 11.4S30.4 14.6 30.4 20.6C30.4 26 26.4 28.4 16 28.4S1.6 26 1.6 20.6Z",
+  },
+  {
+    token: "--color-accent-line",
+    path: "M1.6 20.6C1.6 14.6 6.8 11.4 16 11.4S30.4 14.6 30.4 20.6C30.4 26 26.4 28.4 16 28.4S1.6 26 1.6 20.6Z",
+    line: 1.2,
+  },
+  {
+    token: "--color-accent",
+    path: "M6.4 16.6C6.4 14.9 10 14 16 14S25.6 14.9 25.6 16.6S22 20 16 20S6.4 18.3 6.4 16.6Z",
+  },
+  {
+    token: "--color-danger",
+    path: "M16.00 18.16C13.41 18.16 8.87 12.11 8.87 8.44C8.87 5.42 11.46 4.55 16.00 4.55S23.13 5.42 23.13 8.44C23.13 12.11 18.59 18.16 16.00 18.16Z",
+  },
+  {
+    token: "--color-success",
+    path: "M9.52 3.72C11.68 1.08 14.08 1.32 16.00 2.76C17.92 1.32 20.32 1.08 22.48 3.72C21.04 6.12 19.12 6.36 17.92 5.64L16.00 8.04L14.08 5.64C12.88 6.36 10.96 6.12 9.52 3.72Z",
+  },
+  {
+    token: "--color-danger-line",
+    path: "M11.9 10.9V11.4M20.1 10.9V11.4M16 13.4V13.9",
+    line: 1.3,
+  },
 ];
 
 export const installCommand = (item: string) =>
   `bunx shadcn@latest add ${brand.repository}/${item}`;
+
+export const skillCommand = `bunx skills add ${brand.repository}`;

@@ -8,7 +8,7 @@ import {
   TableHeader,
   TableRow,
 } from "../../registry/ui/table";
-import { Code } from "./demo";
+import { Code, Wide } from "./demo";
 import { useTexts } from "./language";
 import type { PartEntry } from "./part-entry";
 import { frameTexts } from "./texts";
@@ -46,39 +46,41 @@ function Part({ part }: { readonly part: PartEntry }) {
         )}
       </header>
       {part.props.length === 0 ? null : (
-        <Table fixed className="pv-props">
-          <colgroup>
-            <col style={{ width: "26%" }} />
-            <col />
-            <col style={{ width: "22%" }} />
-          </colgroup>
-          <TableHeader>
-            <TableRow>
-              <TableHead>{t.prop}</TableHead>
-              <TableHead>{t.type}</TableHead>
-              <TableHead>{t.fallback}</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {part.props.map((prop) => (
-              <TableRow key={prop.name}>
-                <TableHead scope="row">
-                  <code>{prop.name}</code>
-                </TableHead>
-                <TableCell>
-                  <TypeOf type={prop.type} />
-                </TableCell>
-                <TableCell>
-                  {prop.required ? (
-                    <Badge tone="accent">{t.required}</Badge>
-                  ) : prop.fallback === undefined ? null : (
-                    <Code>{prop.fallback.replace(/^"(.*)"$/, "$1")}</Code>
-                  )}
-                </TableCell>
+        <Wide>
+          <Table fixed className="pv-props">
+            <colgroup>
+              <col style={{ width: "26%" }} />
+              <col />
+              <col style={{ width: "22%" }} />
+            </colgroup>
+            <TableHeader>
+              <TableRow>
+                <TableHead>{t.prop}</TableHead>
+                <TableHead>{t.type}</TableHead>
+                <TableHead>{t.fallback}</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {part.props.map((prop) => (
+                <TableRow key={prop.name}>
+                  <TableHead scope="row">
+                    <code>{prop.name}</code>
+                  </TableHead>
+                  <TableCell>
+                    <TypeOf type={prop.type} />
+                  </TableCell>
+                  <TableCell>
+                    {prop.required ? (
+                      <Badge tone="accent">{t.required}</Badge>
+                    ) : prop.fallback === undefined ? null : (
+                      <Code>{prop.fallback.replace(/^"(.*)"$/, "$1")}</Code>
+                    )}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </Wide>
       )}
     </section>
   );

@@ -33,17 +33,47 @@
   padding: 0 var(--space-8) 0 var(--space-6);
 }
 
+.pv-head__start {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pv-head__navigation {
+  display: flex;
+  align-items: center;
+  height: 40px;
+}
+
+.pv-head__navigation:empty,
+.pv-head .pv-head__settings {
+  display: none;
+}
+
+.pv-wordmark {
+  display: block;
+  flex: none;
+  fill: var(--color-text-strong);
+}
+
+.pv-brand .pv-wordmark {
+  height: 21px;
+}
+
+.pv-settings__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
 .pv-brand {
   display: flex;
   align-items: center;
-  gap: var(--space-5);
-  height: 36px;
+  gap: var(--space-4);
+  height: 40px;
   padding: 0 var(--space-5);
   border-radius: var(--radius-button);
   corner-shape: squircle;
-  color: var(--color-text-strong);
-  font-size: var(--text-3xl);
-  font-weight: 700;
   text-decoration: none;
 }
 
@@ -445,6 +475,8 @@
 
 .pv-codeblock__copy {
   position: absolute;
+  /* Above the fades of the scroll area. */
+  z-index: 3;
   top: var(--space-3);
   right: var(--space-3);
   border-radius: var(--radius-button-compact);
@@ -538,4 +570,172 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+}
+
+.pv-wide {
+  --scroll-track-inset: -14px;
+}
+
+@media (width < 900px) {
+  .pv-frame {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows:
+      calc(56px + env(safe-area-inset-top))
+      minmax(0, 1fr);
+  }
+
+  .pv-frame > .pv-nav,
+  .pv-head .pv-head__tools {
+    display: none;
+  }
+
+  .pv-head {
+    padding: env(safe-area-inset-top)
+      max(var(--space-4), env(safe-area-inset-right)) 0
+      max(var(--space-4), env(safe-area-inset-left));
+  }
+
+  .pv-head .pv-head__settings {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+  }
+
+  .pv-sheet {
+    margin: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  /* The scroll area keeps 16 px for its bar, which the padding at the end leaves out. */
+  .pv-page {
+    padding: 0 max(var(--space-2), env(safe-area-inset-right))
+      calc(var(--space-16) * 2 + env(safe-area-inset-bottom))
+      max(var(--space-10), env(safe-area-inset-left));
+  }
+
+  .pv-top {
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-8);
+    height: auto;
+    padding: var(--space-8) max(var(--space-2), env(safe-area-inset-right))
+      var(--space-6) max(var(--space-10), env(safe-area-inset-left));
+  }
+
+  .pv-top__tools .ui-segmented {
+    --segment-track: 40px;
+  }
+
+  .pv-top__tools .ui-button,
+  .pv-command .ui-button,
+  .pv-codeblock__copy .ui-button {
+    height: 40px;
+    border-radius: var(--radius-button);
+  }
+
+  .pv-section__tools .ui-icon-button {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-button);
+  }
+
+  /* The room between a segment and the edge around it answers the finger too. */
+  :is(.pv-top__tools, .pv-settings, .pv-shape__sizes)
+    .ui-segmented__item::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--control-inset) * -1) 0;
+  }
+
+  .pv-codeblock__copy {
+    border-radius: var(--radius-button);
+  }
+
+  .pv-codeblock pre {
+    padding-top: 52px;
+  }
+
+  .pv-command {
+    height: auto;
+    min-height: 48px;
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-7);
+  }
+
+  .pv-command__text {
+    overflow: visible;
+    overflow-wrap: anywhere;
+    line-height: 18px;
+    white-space: normal;
+  }
+
+  .pv-install__facts a {
+    align-items: center;
+    height: 40px;
+  }
+
+  .pv-install__facts dt {
+    line-height: 40px;
+  }
+
+  .pv-install__facts dd {
+    align-items: center;
+    min-height: 40px;
+  }
+}
+
+@media (width < 600px) {
+  .pv-top__text {
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .pv-top__title {
+    white-space: normal;
+  }
+
+  .pv-top__tools {
+    flex: 1;
+  }
+
+  .pv-top__tools .ui-segmented {
+    flex: 1;
+  }
+
+  .pv-section__head {
+    column-gap: var(--space-4);
+  }
+
+  .pv-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-4);
+  }
+
+  .pv-wide__content {
+    min-width: 560px;
+  }
+
+  /* A sample says how wide it would like to be; the page has the last word. */
+  :is(.pv-section__body, .pv-row__items, .pv-verdict__stage) > * {
+    max-width: 100%;
+  }
+
+  .pv-row__label {
+    width: auto;
+  }
+
+  /* As a column the row no longer gives its items a width to fill, only a height. */
+  .pv-row__items {
+    flex: none;
+  }
+
+  .pv-compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pv-install__facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
 }

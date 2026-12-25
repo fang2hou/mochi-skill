@@ -81,3 +81,64 @@
 .pv-scene__meeting .ui-card__footer {
   justify-content: stretch;
 }
+
+@container (width < 760px) {
+  .pv-scene {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-10);
+  }
+}
+
+@container (width < 480px) {
+  .pv-scene {
+    padding: var(--space-5);
+    border-radius: var(--surface-radius-section);
+  }
+
+  .pv-scene .ui-card {
+    padding: var(--space-8);
+  }
+
+  .pv-scene__checks {
+    gap: 0;
+  }
+
+  /* The guests stand below, so the title has the whole row and breaks instead of ending early. */
+  .pv-scene .ui-card__title {
+    white-space: normal;
+  }
+
+  .pv-scene__checks,
+  .pv-scene__fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pv-scene__fields {
+    gap: var(--space-3);
+  }
+
+  .pv-scene__fields dd + dt {
+    margin-top: var(--space-4);
+  }
+}
+
+@media (width < 900px) {
+  .pv-scene :is(.ui-button, .ui-date-trigger, .ui-choice) {
+    min-height: 40px;
+  }
+
+  .pv-scene .ui-segmented {
+    --segment-track: 40px;
+  }
+
+  .pv-scene .ui-slider__control {
+    height: 40px;
+  }
+
+  /* The room between a segment and the edge around it answers the finger too. */
+  .pv-scene .ui-segmented__item::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--control-inset) * -1) 0;
+  }
+}

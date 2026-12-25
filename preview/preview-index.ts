@@ -71,11 +71,20 @@ function parts() {
   );
 }
 
-function favicon(): string {
+function colourOf(token: string): string {
   const tokens = readFileSync(join(uiFolder, "tokens.css"), "utf8");
-  const pieces = mark.map(({ token, path }) => {
-    const colour = new RegExp(`${token}: ([^;]+);`).exec(tokens)?.[1];
-    return `<path d="${path}" fill="${colour}"/>`;
+  const colour = new RegExp(`${token}: ([^;]+);`).exec(tokens)?.[1];
+  if (colour === undefined) throw new Error(`There is no token ${token}`);
+  return colour;
+}
+
+function favicon(): string {
+  const pieces = mark.map(({ token, path, line }) => {
+    const paint =
+      line === undefined
+        ? `fill="${colourOf(token)}"`
+        : `fill="none" stroke="${colourOf(token)}" stroke-width="${line}" stroke-linecap="round"`;
+    return `<path d="${path}" ${paint}/>`;
   });
   const drawing = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${markSize} ${markSize}">${pieces.join("")}</svg>`;
   return `data:image/svg+xml,${encodeURIComponent(drawing)}`;
@@ -100,6 +109,10 @@ export function previewIndex(): Plugin {
           : undefined,
     transformIndexHtml: () => [
       { tag: "title", children: brand.name },
+      {
+        tag: "meta",
+        attrs: { name: "theme-color", content: colourOf("--color-desk") },
+      },
       { tag: "link", attrs: { rel: "icon", href: favicon() } },
     ],
     configureServer(server) {

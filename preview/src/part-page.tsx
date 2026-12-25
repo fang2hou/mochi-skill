@@ -1,5 +1,6 @@
 import { Download } from "lucide-react";
 import { lazy, Suspense, useLayoutEffect, useRef } from "react";
+import { installCommand } from "../../tooling/brand";
 import { Button } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
 import {
@@ -37,7 +38,7 @@ function Install({ demo }: { readonly demo: Demo }) {
       </PopoverTrigger>
       <PopoverContent padded align="end" className="pv-install">
         <PopoverTitle>{t.install}</PopoverTitle>
-        <CopyCommand item={demo.name} />
+        <CopyCommand command={installCommand(demo.name)} />
         <dl className="pv-install__facts">
           <dt>{t.files}</dt>
           <dd>
