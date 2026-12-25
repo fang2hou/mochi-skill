@@ -6,6 +6,7 @@ import {
   formatElapsed,
   formatMinutes,
   formatMonth,
+  formatSeconds,
   formatSpokenClock,
   weekdayName,
 } from "./time-format";
@@ -63,4 +64,13 @@ test("counts lengths without negative values", () => {
   expect(formatDuration(90 * minute, "ko")).toBe("1시간 30분");
   expect(formatDuration(90 * minute, "en")).toBe("1 h 30 min");
   expect(formatDuration(120 * minute, "en")).toBe("2 h");
+});
+
+test("says how long a piece of work took", () => {
+  expect(formatSeconds(38_400, "ja")).toBe("38秒");
+  expect(formatSeconds(72_000, "ja")).toBe("1分12秒");
+  expect(formatSeconds(72_000, "zh")).toBe("1分12秒");
+  expect(formatSeconds(72_000, "ko")).toBe("1분 12초");
+  expect(formatSeconds(72_000, "en")).toBe("1 min 12 s");
+  expect(formatSeconds(-5, "en")).toBe("0 s");
 });

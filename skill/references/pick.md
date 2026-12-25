@@ -27,6 +27,11 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 | see its properties                     | `facts` in a line, `chip`, or a column        | words joined by `·`             |
 | open one of several records            | `list`                                        | `table` with a link in each row |
 | compare records by columns             | `table`                                       | `list`                          |
+| write to an agent                      | `composer`                                    | `textarea` with a button        |
+| read what an agent says                | `message`                                     | `card` for each turn            |
+| see what an agent does                 | `run-steps`                                   | `progress-bar`, a spinner alone |
+| allow what an agent wants to do        | `approval`                                    | `alert-dialog`                  |
+| check where a statement comes from     | `source`                                      | a bare link at the end          |
 
 ## Frames of pages
 

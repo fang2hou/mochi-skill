@@ -59,7 +59,7 @@ export function Button({
 }
 
 export type IconButtonTone =
-  "quiet" | "plain" | "ghost" | "secondary" | "danger" | "success";
+  "primary" | "quiet" | "plain" | "ghost" | "secondary" | "danger" | "success";
 
 export interface IconButtonProps extends BaseButtonProps {
   readonly label: string;

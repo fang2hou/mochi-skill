@@ -10,8 +10,9 @@ Files: `textarea.tsx`, `textarea.css`. Comes with: `field-box`, `is-composing`, 
 
 ## Components
 
-- `Textarea`: `value?: string`, `defaultValue?: string`, `onValueChange?: (value: string) => void`, `minRows?: number`, `maxRows?: number`, `foot?: ReactNode`, `onSubmit?: (value: string) => void`, `className?: string`, `style?: CSSProperties`, `inputClassName?: string`; plus the props of `<textarea>`
+- `Textarea`: `value?: string`, `defaultValue?: string`, `onValueChange?: (value: string) => void`, `minRows?: number`, `maxRows?: number`, `head?: ReactNode`, `foot?: ReactNode`, `onSubmit?: (value: string) => void`, `className?: string`, `style?: CSSProperties`, `inputClassName?: string`; plus the props of `<textarea>`
   - `minRows`: Grows with its text from `minRows` to `maxRows`, then scrolls.
+  - `head`: Over the text, such as the files that go with it.
   - `foot`: A row under the text for a count, a hint or buttons.
   - `onSubmit`: Ctrl+Enter or ⌘+Enter, never while an input method is converting.
 

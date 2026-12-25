@@ -110,6 +110,16 @@
     corner-shape: squircle;
   }
 
+  /* For a screen reader alone. */
+  .ui-spoken {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   /* What holds a control inside itself. It says its height, its radius and its inset; the control in it takes
      `--inner-radius`, which keeps the two curves parallel also where the height cuts the outer one short. The inset
      itself is a transparent border: borders fall on whole device pixels, so the room is the same on every side at

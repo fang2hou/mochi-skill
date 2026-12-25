@@ -1,0 +1,11 @@
+.pv-message,
+.pv-message-talk {
+  width: 100%;
+  max-width: 640px;
+}
+
+.pv-message-talk {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}

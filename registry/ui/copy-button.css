@@ -1,0 +1,13 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-button.ui-copy-button {
+    width: 28px;
+    padding: 0;
+  }
+
+  .ui-copy-button .ui-drawn-check {
+    width: 16px;
+    height: 16px;
+  }
+}

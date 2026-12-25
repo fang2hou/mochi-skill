@@ -94,15 +94,30 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `selection-thumb`: The ground that slides to the selected item in a control of your own. Not for: `tabs` and `segmented-control`; they have it.
 - `steady-corners`: Corners that keep their radius while a box is animated by Motion. The box is never lower than twice its radius.
 
+## AI agents
+
+- `approval`: The agent asks before it acts, in the flow of the conversation; the answer stays where the buttons were. Not for: a question about the user's own press (`alert-dialog`).
+- `attachment`: A file that goes with a message: its name, size, upload and failure; several in an `AttachmentList`. Not for: the files of a folder (`list`).
+- `code-block`: Code with its file name and a copy button (`CodeBlock`), and a command in one line (`CodeCommand`). Not for: a key or a shortcut (`kbd`), code one can edit.
+- `composer`: The box in which one writes to an agent: grows, takes files and tools, sends with Enter, and its send button becomes stop while the agent works. Not for: a comment or a field in a form (`textarea`).
+- `message`: One turn of a conversation with an agent: the user's in a bubble at the end side, the agent's as plain text over the full width, with files above and actions below; `writing` while the answer is on its way. Not for: a chat between people with many names (`list`), a Markdown renderer or a client for a model; pass what yours makes as children.
+- `run-steps`: What an agent does and did, step by step; one line once it is finished. Not for: steps the user goes through, a share that can be measured (`progress-bar`).
+- `source`: Where a statement comes from: the small number in the sentence with its card (`SourceMark`), and the list under the answer (`SourceList`). Not for: an ordinary link in a text (`preview-card`).
+
 ## Helpers
 
+- `announcement`: One sentence said politely by a screen reader when something changes that has no text of its own on the page. Not for: an error (`error-bar`), news (`toast`); both are announced already.
 - `choice`: The label, the description and the card around a check box, radio or switch.
+- `composer-keys`: Whether a key press sends a message: Enter alone, and never while an input method converts.
 - `confirm-glow`: One soft light from the edge of a control of your own, once its check is drawn: call `confirmGlow(control, { after })` in the handler of the press. `--glow-color`, `--glow-spread` and `--glow-duration` set it. Not for: `feedback`, `check-box` and `toast`, which do it already; a value that changed by itself, a first render, an error, decoration.
+- `copy-button`: A button that puts a text into the clipboard and draws a check, as an icon or with its word.
 - `error-reports`: Where the errors a `pane` caught are sent.
+- `file-name`: The kind of a file, its size in words, and its name cut so that the extension stays.
 - `glide`: The springs of something that moves along one axis.
 - `is-composing`: Whether a key press belongs to an input method; ask it before Enter or Escape does anything.
 - `minutes-since`: The whole minutes since a moment, kept up to date.
 - `plate-motion`: The springs of a plate that can be sent elsewhere at any moment, and the row under the pointer.
+- `run-state`: Whether a run of steps goes on, is done or has failed.
 - `time-format`: Clock times, durations and dates in any locale.
 - `use-auto-height`: The height of a text box that follows its content.
 - `use-now`: The current time, for everything that counts.

@@ -12,6 +12,7 @@ interface TimeUnits {
   readonly hours: string;
   readonly minutes: string;
   readonly minutesAfterHours: string;
+  readonly seconds: string;
   readonly gap: string;
 }
 
@@ -22,6 +23,7 @@ const units: ByLanguage<TimeUnits> = {
     hours: "時間",
     minutes: "分",
     minutesAfterHours: "分",
+    seconds: "秒",
     gap: "",
   },
   zh: {
@@ -30,6 +32,7 @@ const units: ByLanguage<TimeUnits> = {
     hours: "小时",
     minutes: "分钟",
     minutesAfterHours: "分",
+    seconds: "秒",
     gap: "",
   },
   "zh-Hant": {
@@ -38,6 +41,7 @@ const units: ByLanguage<TimeUnits> = {
     hours: "小時",
     minutes: "分鐘",
     minutesAfterHours: "分",
+    seconds: "秒",
     gap: "",
   },
   ko: {
@@ -46,6 +50,7 @@ const units: ByLanguage<TimeUnits> = {
     hours: "시간",
     minutes: "분",
     minutesAfterHours: "분",
+    seconds: "초",
     gap: " ",
   },
   en: {
@@ -54,6 +59,7 @@ const units: ByLanguage<TimeUnits> = {
     hours: " h",
     minutes: " min",
     minutesAfterHours: " min",
+    seconds: " s",
     gap: " ",
   },
 };
@@ -144,7 +150,11 @@ export function formatElapsed(ms: number, locale = "en"): string {
   return `${formatDigits(Math.floor(totalSeconds / 60), locale, 2)}:${formatDigits(totalSeconds % 60, locale, 2)}`;
 }
 
-const inUnit = (value: number, unit: "hour" | "minute", locale: string) =>
+const inUnit = (
+  value: number,
+  unit: "hour" | "minute" | "second",
+  locale: string,
+) =>
   numberFormat(locale, { style: "unit", unit, unitDisplay: "short" }).format(
     value,
   );
@@ -172,6 +182,22 @@ export function formatDuration(ms: number, locale = "ja"): string {
   return minutes === 0
     ? wholeHours
     : `${wholeHours}${unit.gap}${minutes}${unit.minutesAfterHours}`;
+}
+
+// How long a piece of work took, to the second: 38秒, 1分12秒.
+export function formatSeconds(ms: number, locale = "ja"): string {
+  const total = Math.max(0, Math.round(ms / 1000));
+  const minutes = Math.floor(total / 60);
+  const seconds = total % 60;
+  if (!hasOwnWords(locale))
+    return minutes === 0
+      ? inUnit(seconds, "second", locale)
+      : `${inUnit(minutes, "minute", locale)} ${inUnit(seconds, "second", locale)}`;
+  const unit = textIn(units, locale);
+  const rest = `${seconds}${unit.seconds}`;
+  return minutes === 0
+    ? rest
+    : `${minutes}${unit.minutesAfterHours}${unit.gap}${rest}`;
 }
 
 export interface DateFormatOptions {

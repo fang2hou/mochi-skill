@@ -43,6 +43,7 @@
       .ui-button--ai
     ):active:not(:disabled, [data-disabled]),
   .ui-icon-button:is(
+      .ui-icon-button--primary,
       .ui-icon-button--danger,
       .ui-icon-button--success
     ):active:not(:disabled, [data-disabled]) {
@@ -176,6 +177,11 @@
     width: 24px;
     height: 24px;
     border-radius: var(--radius-button-tiny);
+  }
+
+  .ui-icon-button--primary {
+    background: var(--color-accent);
+    color: var(--color-surface);
   }
 
   .ui-icon-button--quiet {

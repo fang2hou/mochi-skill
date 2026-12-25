@@ -19,7 +19,7 @@ Files: `button.tsx`, `button.css`. Comes with: `part`. npm: `@base-ui/react@^1.1
 
 - `ButtonTone`: `"primary" | "secondary" | "ghost" | "quiet" | "plain" | "danger" | "danger-soft" | "danger-tint" | "warning" | "warning-soft" | "surface" | "ai"`
 - `ButtonSize`: `"regular" | "small" | "compact" | "tiny"`
-- `IconButtonTone`: `"quiet" | "plain" | "ghost" | "secondary" | "danger" | "success"`
+- `IconButtonTone`: `"primary" | "quiet" | "plain" | "ghost" | "secondary" | "danger" | "success"`
 
 ## Sample
 
