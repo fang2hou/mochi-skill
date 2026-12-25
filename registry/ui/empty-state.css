@@ -1,0 +1,56 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-empty-state {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-5);
+    min-height: 160px;
+    padding: var(--space-8);
+    text-align: center;
+    animation: ui-empty-state-in var(--duration-screen) var(--ease-out)
+      backwards;
+  }
+
+  .ui-empty-state__icon {
+    color: var(--color-text-3);
+  }
+
+  .ui-empty-state__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    max-width: 32em;
+  }
+
+  .ui-empty-state__title {
+    margin: 0;
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  .ui-empty-state__description {
+    margin: 0;
+    color: var(--color-text-2);
+    font-size: var(--text-sm);
+    line-height: 20px;
+    text-wrap: balance;
+  }
+
+  .ui-empty-state__actions {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+  }
+
+  @keyframes ui-empty-state-in {
+    from {
+      opacity: 0;
+    }
+  }
+}

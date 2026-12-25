@@ -1,0 +1,90 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-collapsible__trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    min-height: 36px;
+    padding: var(--space-3) var(--space-5);
+    border: 0;
+    border-radius: var(--radius-button);
+    corner-shape: squircle;
+    background: none;
+    color: var(--color-text-2);
+    font: inherit;
+    font-size: var(--text-sm);
+    line-height: 20px;
+    font-weight: 700;
+    text-align: start;
+    cursor: pointer;
+    transition:
+      background-color var(--fade-out),
+      color var(--fade-out);
+  }
+
+  .ui-collapsible__trigger:hover:not([data-disabled]) {
+    background: var(--color-row-hover);
+    color: var(--color-text);
+    transition:
+      background-color var(--fade-in),
+      color var(--fade-in);
+  }
+
+  .ui-collapsible__trigger:active:not([data-disabled]) {
+    background: var(--color-sunken);
+    transition-duration: var(--duration-press);
+  }
+
+  .ui-collapsible__trigger:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
+  .ui-collapsible__trigger[data-disabled] {
+    cursor: default;
+    opacity: 0.55;
+  }
+
+  .ui-collapsible__chevron {
+    display: grid;
+    flex: none;
+    color: var(--color-text-3);
+    rotate: -90deg;
+    transition: rotate var(--duration-screen) var(--ease-in-out);
+  }
+
+  .ui-collapsible__trigger[data-panel-open] > .ui-collapsible__chevron {
+    rotate: 0deg;
+  }
+
+  .ui-collapsible__label {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ui-collapsible__trailing {
+    flex: none;
+    color: var(--color-text-3);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-collapsible__panel {
+    height: var(--collapsible-panel-height);
+    overflow: hidden;
+    transition:
+      height var(--duration-screen) var(--ease-in-out),
+      opacity var(--duration-screen) var(--ease);
+  }
+
+  .ui-collapsible__panel:is([data-starting-style], [data-ending-style]) {
+    height: 0;
+    opacity: 0;
+  }
+
+  .ui-collapsible__content {
+    padding-block: var(--space-2);
+  }
+}

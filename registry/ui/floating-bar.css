@@ -1,0 +1,78 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-floating-bar {
+    position: fixed;
+    bottom: var(--floating-bar-inset, 24px);
+    left: 50%;
+    z-index: var(--layer-raised);
+    display: none;
+    grid-auto-flow: column;
+    align-items: center;
+    gap: var(--space-4);
+    max-width: calc(100vw - 48px);
+    opacity: 0;
+    translate: -50% 12px;
+    transition:
+      opacity var(--duration-pop-out) var(--ease-in),
+      translate var(--duration-pop-out) var(--ease-in),
+      display var(--duration-pop-out) allow-discrete;
+  }
+
+  .ui-floating-bar[data-open] {
+    display: grid;
+    opacity: 1;
+    translate: -50% 0;
+    transition:
+      opacity var(--duration-screen) var(--ease-out),
+      translate var(--duration-screen) var(--ease-out),
+      display var(--duration-screen) allow-discrete;
+  }
+
+  @starting-style {
+    .ui-floating-bar[data-open] {
+      opacity: 0;
+      translate: -50% 12px;
+    }
+  }
+
+  .ui-floating-bar:not([data-framed]) > .ui-button {
+    box-shadow: var(--shadow-floating);
+  }
+
+  .ui-floating-bar[data-framed] {
+    padding: var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-button-group);
+    corner-shape: squircle;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-popover);
+    font-size: var(--text-sm);
+    line-height: 20px;
+    white-space: nowrap;
+  }
+
+  .ui-floating-bar__text {
+    padding-inline: var(--space-6) var(--space-4);
+    color: var(--color-text);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The bar with the same gap above it as below; the page's own padding is part of it. */
+  .ui-page:has(> .ui-floating-bar[data-open])
+    > .ui-page__body
+    > .ui-scroll-area
+    > .ui-scroll-area__viewport {
+    padding-bottom: calc(
+      var(--floating-bar-inset, 24px) * 2 + 36px - var(--space-16)
+    );
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-floating-bar,
+    .ui-floating-bar[data-open] {
+      translate: -50% 0;
+    }
+  }
+}

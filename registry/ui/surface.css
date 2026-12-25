@@ -1,0 +1,65 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-surface-area {
+    --surface-color: var(--color-surface);
+    --surface-line: var(--color-border);
+    border-radius: var(--surface-radius-card);
+    corner-shape: squircle;
+    background: var(--surface-color);
+  }
+
+  .ui-surface-area[data-tone="subtle"] {
+    --surface-color: var(--color-subtle);
+  }
+
+  .ui-surface-area[data-tone="sunken"] {
+    --surface-color: var(--color-sunken);
+    --surface-line: var(--color-border-strong);
+  }
+
+  .ui-surface-area[data-tone="accent"] {
+    --surface-color: var(--color-accent-tint);
+    --surface-line: var(--color-accent-line);
+  }
+
+  .ui-surface-area[data-tone="ai"] {
+    --surface-color: var(--color-ai-tint);
+    --surface-line: var(--color-ai-line);
+  }
+
+  .ui-surface-area[data-tone="success"] {
+    --surface-color: var(--color-success-tint);
+    --surface-line: var(--color-success-fill);
+  }
+
+  .ui-surface-area[data-tone="warning"] {
+    --surface-color: var(--color-warning-tint);
+    --surface-line: var(--color-warning-line);
+  }
+
+  .ui-surface-area[data-tone="danger"] {
+    --surface-color: var(--color-danger-tint);
+    --surface-line: var(--color-danger-line);
+  }
+
+  .ui-surface-area[data-radius="control"] {
+    border-radius: var(--surface-radius-control);
+  }
+
+  .ui-surface-area[data-radius="section"] {
+    border-radius: var(--surface-radius-section);
+  }
+
+  .ui-surface-area[data-radius="dialog"] {
+    border-radius: var(--surface-radius-dialog);
+  }
+
+  .ui-surface-area[data-radius="sheet"] {
+    border-radius: var(--surface-radius-sheet);
+  }
+
+  .ui-surface-area[data-outlined] {
+    box-shadow: inset 0 0 0 1.5px var(--surface-line);
+  }
+}

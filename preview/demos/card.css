@@ -1,0 +1,10 @@
+.pv-card-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-8);
+}
+
+.pv-card-scroll {
+  width: min(100%, 460px);
+  height: 340px;
+}

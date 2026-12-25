@@ -1,0 +1,273 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--menu-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-list[data-divided] {
+    gap: 0;
+  }
+
+  .ui-list__item {
+    position: relative;
+    flex: none;
+    interpolate-size: allow-keywords;
+    transition:
+      height var(--duration-screen) var(--ease-in-out),
+      padding-block var(--duration-screen) var(--ease-in-out),
+      margin-block var(--duration-screen) var(--ease-in-out),
+      opacity var(--duration-screen) var(--ease);
+  }
+
+  .ui-list[data-divided] > .ui-list__item {
+    padding: var(--space-2);
+  }
+
+  .ui-list[data-divided] > .ui-list__item + .ui-list__item {
+    margin-top: 1px;
+  }
+
+  .ui-list[data-divided] > .ui-list__item + .ui-list__item::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    right: 16px;
+    left: 16px;
+    height: 1px;
+    background: var(--color-border);
+  }
+
+  .ui-list > .ui-list__item[data-leaving] {
+    height: 0;
+    padding-block: 0;
+    overflow: hidden;
+    opacity: 0;
+  }
+
+  .ui-list:not([data-divided]) > .ui-list__item[data-leaving] {
+    margin-top: calc(var(--menu-gap) * -1);
+  }
+
+  .ui-list__row,
+  .ui-list-head {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding-inline: var(--space-6);
+  }
+
+  .ui-list__row {
+    position: relative;
+    min-height: 56px;
+    padding-block: var(--space-3);
+    border: 0;
+    border-radius: var(--radius-button);
+    corner-shape: squircle;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--text-md);
+    line-height: 22px;
+    text-align: start;
+    text-decoration: none;
+    transition: background-color var(--fade-out);
+  }
+
+  .ui-list[data-size="compact"] > .ui-list__item > .ui-list__row {
+    min-height: 40px;
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  .ui-list__row:is(a, button) {
+    cursor: pointer;
+  }
+
+  .ui-list__item:is(
+      :hover,
+      :has([aria-expanded="true"]),
+      :has([data-popup-open])
+    )
+    > .ui-list__row:is(a, button, :has(+ .ui-list__actions)),
+  .ui-list__row[aria-busy="true"] {
+    background: var(--color-row-hover);
+    transition: background-color var(--fade-in);
+  }
+
+  .ui-list__item > .ui-list__row:is(a, button):active {
+    background: var(--color-sunken);
+    transition-duration: var(--duration-press);
+  }
+
+  .ui-list__row:is(a, button)[aria-busy="true"] {
+    cursor: progress;
+  }
+
+  .ui-list__row:is(a, button):disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
+
+  .ui-list__item > .ui-list__row[data-selected] {
+    background: var(--color-accent-tint);
+    color: var(--color-accent);
+  }
+
+  .ui-list__row:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
+  .ui-list__cells {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--space-6);
+    min-width: 0;
+    /* A compact button and the gap before it, for each action. */
+    margin-inline-end: calc(var(--list-actions) * 32px);
+  }
+
+  :is(.ui-list, .ui-list-head)[data-columns] .ui-list__cells {
+    display: grid;
+    grid-template-columns: var(--list-columns);
+    gap: var(--list-gap, var(--space-12));
+  }
+
+  .ui-list__arrow {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 16px;
+    margin-inline-start: var(--space-4);
+    color: var(--color-text-2);
+    transition: translate var(--fade-out);
+  }
+
+  .ui-list__item:hover > .ui-list__row > .ui-list__arrow {
+    translate: 2px 0;
+    transition: translate var(--fade-in);
+  }
+
+  .ui-list__actions {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: var(--space-6);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--fade-out);
+  }
+
+  .ui-list[data-divided] .ui-list__actions {
+    inset-inline-end: calc(var(--space-6) + var(--space-2));
+  }
+
+  .ui-list[data-arrow] .ui-list__actions {
+    margin-inline-end: 24px;
+  }
+
+  .ui-list__item:is(
+      :hover,
+      :focus-within,
+      :has([aria-expanded="true"]),
+      :has([data-popup-open])
+    )
+    > .ui-list__actions,
+  .ui-list__actions[data-always] {
+    opacity: 1;
+    transition: opacity var(--fade-in);
+  }
+
+  .ui-list__actions > * {
+    pointer-events: auto;
+  }
+
+  @media (hover: none) {
+    .ui-list__actions {
+      opacity: 1;
+    }
+  }
+
+  .ui-list__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ui-list__title,
+  .ui-list__description,
+  .ui-list__cell {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .ui-list__title {
+    color: var(--color-text-strong);
+    font-weight: 700;
+  }
+
+  .ui-list__row[data-selected] .ui-list__title {
+    color: inherit;
+  }
+
+  .ui-list__description {
+    color: var(--color-text-2);
+    font-size: var(--text-xs);
+    line-height: 18px;
+  }
+
+  .ui-list-head {
+    position: relative;
+    height: 36px;
+    padding-inline: calc(var(--space-6) + var(--space-2));
+    color: var(--color-text-2);
+    font-size: var(--text-xs);
+    line-height: 18px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .ui-list-head[data-arrow] > .ui-list__cells {
+    margin-inline-end: calc(var(--list-actions) * 32px + 24px);
+  }
+
+  .ui-list-head::after {
+    content: "";
+    position: absolute;
+    right: 16px;
+    bottom: 0;
+    left: 16px;
+    height: 1px;
+    background: var(--color-border);
+  }
+
+  .ui-list-label {
+    padding: var(--space-2) var(--space-6);
+    color: var(--color-text-3);
+    font-size: var(--text-xs);
+    line-height: 18px;
+    font-weight: 700;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-list__item {
+      transition-property: opacity;
+    }
+
+    .ui-list__item:hover > .ui-list__row > .ui-list__arrow {
+      translate: none;
+    }
+  }
+}

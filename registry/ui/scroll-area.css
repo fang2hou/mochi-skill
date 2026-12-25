@@ -1,0 +1,285 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-scroll-area {
+    --scroll-fade-color: var(--surface-color, var(--color-surface));
+    --scroll-fade-top: 48px;
+    --scroll-fade-bottom: 56px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .ui-scroll-area__viewport {
+    flex: 1;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* Content stops 4 px short of the 10 px track wherever the track reaches into the area. */
+  .ui-scroll-area
+    > :is(
+      .ui-scroll-area__viewport,
+      .ui-scroll-area__header,
+      .ui-scroll-area__lane
+    ) {
+    margin-inline-end: max(0px, calc(var(--scroll-track-inset, 2px) + 14px));
+  }
+
+  /* The fades and the track take the second row as their frame, so they begin where the header ends. */
+  .ui-scroll-area--grid {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  }
+
+  .ui-scroll-area--grid > :is(.ui-scroll-area__fade, .ui-scroll-area__track) {
+    grid-area: 2 / 1;
+  }
+
+  .ui-scroll-area__header {
+    grid-area: 1 / 1;
+  }
+
+  .ui-scroll-area--grid .ui-scroll-area__viewport {
+    grid-area: 2 / 1;
+  }
+
+  .ui-scroll-area__fade {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .ui-scroll-area[data-scrolling] > .ui-scroll-area__fade {
+    transition: opacity var(--fade-out);
+  }
+
+  .ui-scroll-area__fade--top {
+    top: 0;
+    height: var(--scroll-fade-top);
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--scroll-fade-color) 92%, transparent) 0%,
+      color-mix(in srgb, var(--scroll-fade-color) 91%, transparent) 12%,
+      color-mix(in srgb, var(--scroll-fade-color) 82%, transparent) 25%,
+      color-mix(in srgb, var(--scroll-fade-color) 67%, transparent) 38%,
+      color-mix(in srgb, var(--scroll-fade-color) 46%, transparent) 50%,
+      color-mix(in srgb, var(--scroll-fade-color) 25%, transparent) 62%,
+      color-mix(in srgb, var(--scroll-fade-color) 10%, transparent) 75%,
+      color-mix(in srgb, var(--scroll-fade-color) 1%, transparent) 88%,
+      color-mix(in srgb, var(--scroll-fade-color) 0%, transparent) 100%
+    );
+  }
+
+  .ui-scroll-area__fade--bottom {
+    bottom: 0;
+    height: var(--scroll-fade-bottom);
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--scroll-fade-color) 92%, transparent) 0%,
+      color-mix(in srgb, var(--scroll-fade-color) 91%, transparent) 12%,
+      color-mix(in srgb, var(--scroll-fade-color) 82%, transparent) 25%,
+      color-mix(in srgb, var(--scroll-fade-color) 67%, transparent) 38%,
+      color-mix(in srgb, var(--scroll-fade-color) 46%, transparent) 50%,
+      color-mix(in srgb, var(--scroll-fade-color) 25%, transparent) 62%,
+      color-mix(in srgb, var(--scroll-fade-color) 10%, transparent) 75%,
+      color-mix(in srgb, var(--scroll-fade-color) 1%, transparent) 88%,
+      color-mix(in srgb, var(--scroll-fade-color) 0%, transparent) 100%
+    );
+  }
+
+  .ui-scroll-area[data-more-above] > .ui-scroll-area__fade--top,
+  .ui-scroll-area[data-more-below] > .ui-scroll-area__fade--bottom {
+    opacity: 1;
+  }
+
+  .ui-scroll-area[data-scrolling][data-more-above] > .ui-scroll-area__fade--top,
+  .ui-scroll-area[data-scrolling][data-more-below]
+    > .ui-scroll-area__fade--bottom {
+    transition: opacity var(--fade-in);
+  }
+
+  .ui-scroll-area__track {
+    position: absolute;
+    z-index: 3;
+    top: 6px;
+    right: var(--scroll-track-inset, 2px);
+    bottom: 6px;
+    width: 10px;
+    display: none;
+    border-radius: var(--radius-bar);
+    transition: background-color var(--fade-out);
+  }
+
+  .ui-scroll-area[data-scrollable] > .ui-scroll-area__track {
+    display: block;
+  }
+
+  .ui-scroll-area__thumb {
+    position: absolute;
+    top: 0;
+    right: 2px;
+    width: 6px;
+    border-radius: var(--radius-bar);
+    background: var(--color-scrollbar);
+    opacity: 0;
+    transition:
+      opacity 200ms var(--ease),
+      width var(--fade-out),
+      background-color var(--fade-out);
+    will-change: transform;
+  }
+
+  .ui-scroll-area:is(:hover, [data-scrolling], [data-dragging])
+    > .ui-scroll-area__track
+    > .ui-scroll-area__thumb {
+    opacity: 1;
+    transition:
+      opacity var(--fade-in),
+      width var(--fade-in),
+      background-color var(--fade-in);
+  }
+
+  .ui-scroll-area__track:hover,
+  .ui-scroll-area[data-dragging] > .ui-scroll-area__track {
+    background: var(--color-scrollbar-track);
+    transition: background-color var(--fade-in);
+  }
+
+  .ui-scroll-area__track:hover > .ui-scroll-area__thumb,
+  .ui-scroll-area[data-dragging]
+    > .ui-scroll-area__track
+    > .ui-scroll-area__thumb {
+    width: 8px;
+    background: var(--color-scrollbar-active);
+  }
+
+  /* Scrolls the header and the content sideways together; only the viewport in it scrolls up and down. */
+  .ui-scroll-area__lane {
+    display: grid;
+    grid-row: 1 / 3;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(min-content, 1fr);
+    overflow: auto hidden;
+    overscroll-behavior: contain;
+  }
+
+  .ui-scroll-area__lane > .ui-scroll-area__viewport {
+    overscroll-behavior-x: auto;
+  }
+
+  /* For content with a sticky part of its own: a bounce would push that part away from the fade. */
+  .ui-scroll-area--steady > .ui-scroll-area__viewport {
+    overscroll-behavior-y: none;
+  }
+
+  .ui-scroll-area__fade--left,
+  .ui-scroll-area__fade--right {
+    top: 0;
+    bottom: 0;
+    width: var(--scroll-fade-side, 40px);
+  }
+
+  .ui-scroll-area__fade--left {
+    right: auto;
+    left: 0;
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--scroll-fade-color) 92%, transparent) 0%,
+      color-mix(in srgb, var(--scroll-fade-color) 67%, transparent) 38%,
+      color-mix(in srgb, var(--scroll-fade-color) 25%, transparent) 62%,
+      color-mix(in srgb, var(--scroll-fade-color) 0%, transparent) 100%
+    );
+  }
+
+  .ui-scroll-area__fade--right {
+    right: 0;
+    left: auto;
+    background: linear-gradient(
+      to left,
+      color-mix(in srgb, var(--scroll-fade-color) 92%, transparent) 0%,
+      color-mix(in srgb, var(--scroll-fade-color) 67%, transparent) 38%,
+      color-mix(in srgb, var(--scroll-fade-color) 25%, transparent) 62%,
+      color-mix(in srgb, var(--scroll-fade-color) 0%, transparent) 100%
+    );
+  }
+
+  .ui-scroll-area[data-more-left] > .ui-scroll-area__fade--left,
+  .ui-scroll-area[data-more-right] > .ui-scroll-area__fade--right {
+    opacity: 1;
+  }
+
+  .ui-scroll-area[data-scrolling][data-more-left] > .ui-scroll-area__fade--left,
+  .ui-scroll-area[data-scrolling][data-more-right]
+    > .ui-scroll-area__fade--right {
+    transition: opacity var(--fade-in);
+  }
+
+  .ui-scroll-area > .ui-scroll-area__track--x {
+    top: auto;
+    right: 6px;
+    bottom: var(--scroll-track-inset-x, 2px);
+    left: 6px;
+    width: auto;
+    height: 10px;
+  }
+
+  .ui-scroll-area[data-scrollable-x] > .ui-scroll-area__track--x {
+    display: block;
+  }
+
+  .ui-scroll-area:not([data-scrollable-x]) > .ui-scroll-area__track--x {
+    display: none;
+  }
+
+  .ui-scroll-area__track--x > .ui-scroll-area__thumb {
+    top: auto;
+    right: auto;
+    bottom: 2px;
+    left: 0;
+    width: auto;
+    height: 6px;
+    transition:
+      opacity 200ms var(--ease),
+      height var(--fade-out),
+      background-color var(--fade-out);
+  }
+
+  .ui-scroll-area__track--x:hover > .ui-scroll-area__thumb,
+  .ui-scroll-area[data-dragging]
+    > .ui-scroll-area__track--x
+    > .ui-scroll-area__thumb {
+    height: 8px;
+  }
+
+  /* The bar at the bottom has a place of its own as well, unless the area lets it reach outside. */
+  .ui-scroll-area[data-scrollable-x] {
+    --scroll-bar-room: max(0px, calc(var(--scroll-track-inset-x, 2px) + 14px));
+  }
+
+  .ui-scroll-area[data-scrollable-x]
+    > .ui-scroll-area__lane
+    > .ui-scroll-area__viewport {
+    margin-block-end: var(--scroll-bar-room);
+  }
+
+  .ui-scroll-area[data-scrollable-x]
+    > :is(
+      .ui-scroll-area__fade--bottom,
+      .ui-scroll-area__fade--left,
+      .ui-scroll-area__fade--right
+    ) {
+    bottom: var(--scroll-bar-room);
+  }
+
+  .ui-scroll-area[data-scrollable-x]
+    > .ui-scroll-area__track:not(.ui-scroll-area__track--x) {
+    bottom: calc(var(--scroll-bar-room) + 6px);
+  }
+}
