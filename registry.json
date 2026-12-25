@@ -151,6 +151,7 @@
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
+      "description": "Several parts of a kind, each under its heading.",
       "categories": ["layout"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -176,6 +177,7 @@
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "Alert dialog",
+      "description": "A question before something that cannot be undone; ConfirmDialog is the usual form.",
       "categories": ["overlays"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -199,6 +201,7 @@
       "name": "announcement",
       "type": "registry:ui",
       "title": "announcement",
+      "description": "One sentence said politely by a screen reader when something changes that has no text of its own on the page.",
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi-skill/theme"],
       "files": [
@@ -213,6 +216,7 @@
       "name": "approval",
       "type": "registry:ui",
       "title": "Approval",
+      "description": "The agent asks before it acts, in the flow of the conversation; the answer stays where the buttons were. A field takes what should be done instead (withoutWords leaves it out).",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -245,6 +249,7 @@
       "name": "attachment",
       "type": "registry:ui",
       "title": "Attachment",
+      "description": "A file that goes with a message: its name, size, upload and failure, with a small picture where there is one; several in an AttachmentList.",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -274,6 +279,7 @@
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
+      "description": "A person, as a picture, a short name or initials; several in an AvatarGroup.",
       "categories": ["display"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -312,6 +318,7 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
+      "description": "The state of a thing in one word, filled.",
       "categories": ["display"],
       "dependencies": [],
       "registryDependencies": [
@@ -335,6 +342,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
+      "description": "Anything a press sets off; IconButton where the icon alone is understood, with its name as label.",
       "categories": ["basics"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -359,6 +367,7 @@
       "name": "button-pair",
       "type": "registry:ui",
       "title": "Button pair",
+      "description": "Two actions of one level whose place may get narrow.",
       "categories": ["layout"],
       "dependencies": ["lucide-react@^1.91.0", "motion@^14.14.0"],
       "registryDependencies": [
@@ -399,6 +408,7 @@
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
+      "description": "A month open on the page, in any locale: names, first day of the week and days off follow <html lang>, UiTextProvider or locale.",
       "categories": ["time"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -445,6 +455,7 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
+      "description": "One subject on the page with a title, content and actions.",
       "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
@@ -469,6 +480,7 @@
       "name": "caret",
       "type": "registry:ui",
       "title": "Caret",
+      "description": "The drawn text cursor in an editor of your own.",
       "categories": ["motion"],
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi-skill/theme"],
@@ -489,6 +501,7 @@
       "name": "chat-follow",
       "type": "registry:ui",
       "title": "chat-follow",
+      "description": "Where the view of a chat-thread belongs, worked out from its sizes.",
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi-skill/theme"],
       "files": [
@@ -503,6 +516,7 @@
       "name": "chat-scroll",
       "type": "registry:ui",
       "title": "chat-scroll",
+      "description": "Moves the view of a chat-thread: follows, lets go, keeps the place.",
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/chat-follow",
@@ -521,6 +535,7 @@
       "name": "chat-thread",
       "type": "registry:ui",
       "title": "Chat thread",
+      "description": "The scrolling conversation with an agent: a question goes to the top and its answer grows below it, the view follows until the reader scrolls up, earlier messages load above without a jump.",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -550,6 +565,7 @@
       "name": "check-box",
       "type": "registry:ui",
       "title": "Checkbox",
+      "description": "Something agreed to or picked out of a list, taking effect with the form.",
       "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -575,6 +591,7 @@
       "name": "checkpoint",
       "type": "registry:ui",
       "title": "Checkpoint",
+      "description": "A point between two turns of a conversation one can return to.",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -602,6 +619,7 @@
       "name": "chip",
       "type": "registry:ui",
       "title": "Chip",
+      "description": "A property, a topic or a small fact beside others.",
       "categories": ["display"],
       "dependencies": [],
       "registryDependencies": [
@@ -625,6 +643,7 @@
       "name": "choice",
       "type": "registry:ui",
       "title": "choice",
+      "description": "The label, the description and the card around a check box, radio or switch.",
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -648,6 +667,7 @@
       "name": "code-block",
       "type": "registry:ui",
       "title": "Code block",
+      "description": "Code with its file name and a copy button (CodeBlock), and a command in one line (CodeCommand).",
       "categories": ["agents"],
       "dependencies": [],
       "registryDependencies": [
@@ -674,6 +694,7 @@
       "name": "collapsible",
       "type": "registry:ui",
       "title": "Collapsible",
+      "description": "One part that opens and closes.",
       "categories": ["layout"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -699,6 +720,7 @@
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
+      "description": "An option out of many, found by typing; several of them as chips.",
       "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -728,6 +750,7 @@
       "name": "composer",
       "type": "registry:ui",
       "title": "Composer",
+      "description": "The box in which one writes to an agent: grows, takes tools and files, also pasted or dropped, sends with Enter, and its send button becomes stop while the agent works.",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -756,6 +779,7 @@
       "name": "composer-keys",
       "type": "registry:ui",
       "title": "composer-keys",
+      "description": "Whether a key press sends a message: Enter alone, and never while an input method converts.",
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/is-composing",
@@ -773,6 +797,7 @@
       "name": "confirm-glow",
       "type": "registry:ui",
       "title": "confirm-glow",
+      "description": "One soft light from the edge of a control of your own, once its check is drawn: call confirmGlow(control, { after }) in the handler of the press. --glow-color, --glow-spread and --glow-duration set it.",
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/light-room",
@@ -795,6 +820,7 @@
       "name": "context-menu",
       "type": "registry:ui",
       "title": "Context menu",
+      "description": "The same commands on a right click.",
       "categories": ["overlays"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -817,6 +843,7 @@
       "name": "context-meter",
       "type": "registry:ui",
       "title": "Context meter",
+      "description": "How much of the room of a conversation is used: a small ring for the row of a composer, with the parts on hover or press.",
       "categories": ["agents"],
       "dependencies": [],
       "registryDependencies": [
@@ -845,6 +872,7 @@
       "name": "context-use",
       "type": "registry:ui",
       "title": "context-use",
+      "description": "The share of a conversation's room that is used, when it runs low, and large amounts as each language writes them.",
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/locale",
@@ -862,6 +890,7 @@
       "name": "copy-button",
       "type": "registry:ui",
       "title": "copy-button",
+      "description": "A button that puts a text into the clipboard and draws a check, as an icon or with its word.",
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/feedback",
@@ -888,6 +917,7 @@
       "name": "date-picker",
       "type": "registry:ui",
       "title": "Date picker",
+      "description": "A date in a form.",
       "categories": ["time"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -918,6 +948,7 @@
       "name": "day-label",
       "type": "registry:ui",
       "title": "Day label",
+      "description": "A date in words with its weekday.",
       "categories": ["time"],
       "dependencies": [],
       "registryDependencies": [
@@ -944,6 +975,7 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
+      "description": "A short task that has to be finished or left before going on.",
       "categories": ["overlays"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -971,6 +1003,7 @@
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
+      "description": "A detail or a list from the edge, with the page still in mind; the sheet from below on a phone.",
       "categories": ["overlays"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -998,6 +1031,7 @@
       "name": "elapsed-time",
       "type": "registry:ui",
       "title": "Elapsed time",
+      "description": "A running clock since a moment.",
       "categories": ["time"],
       "dependencies": [],
       "registryDependencies": [
@@ -1018,6 +1052,7 @@
       "name": "empty-state",
       "type": "registry:ui",
       "title": "Empty state",
+      "description": "The place of a list with nothing in it, and the first step.",
       "categories": ["layout"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -1042,6 +1077,7 @@
       "name": "error-bar",
       "type": "registry:ui",
       "title": "Error bar",
+      "description": "What failed in this place, and the way on.",
       "categories": ["display"],
       "dependencies": [],
       "registryDependencies": [
@@ -1067,6 +1103,7 @@
       "name": "error-reports",
       "type": "registry:ui",
       "title": "error-reports",
+      "description": "Where the errors a pane caught are sent.",
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi-skill/theme"],
       "files": [
@@ -1081,6 +1118,7 @@
       "name": "exchange",
       "type": "registry:ui",
       "title": "Exchange",
+      "description": "Content that is exchanged in one place: it fades over, the room glides to the new height, and what takes time shows its skeleton, neither too early nor too briefly.",
       "categories": ["motion"],
       "dependencies": [],
       "registryDependencies": [
@@ -1123,6 +1161,7 @@
       "name": "facts",
       "type": "registry:ui",
       "title": "Facts",
+      "description": "Facts or figures side by side in one line, told apart by space and weight (Facts, Tallies), or each with its name in two columns (FactList).",
       "categories": ["display"],
       "dependencies": [],
       "registryDependencies": [
@@ -1146,6 +1185,7 @@
       "name": "feedback",
       "type": "registry:ui",
       "title": "Feedback",
+      "description": "A button whose work takes time: the turning mark and the drawn check appear inside it, and its edge glows once (FeedbackButton, useFeedback).",
       "categories": ["display"],
       "dependencies": [],
       "registryDependencies": [
@@ -1174,6 +1214,7 @@
       "name": "field",
       "type": "registry:ui",
       "title": "Field",
+      "description": "A label, a description and an error around one control; Fieldset around several.",
       "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -1220,6 +1261,7 @@
       "name": "file-changes",
       "type": "registry:ui",
       "title": "File changes",
+      "description": "The files an agent changed, folder by folder, with the lines added and removed.",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -1250,6 +1292,7 @@
       "name": "file-name",
       "type": "registry:ui",
       "title": "file-name",
+      "description": "The kind of a file, its size in words, and its name cut so that the extension stays.",
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/locale",
@@ -1267,6 +1310,7 @@
       "name": "file-tree",
       "type": "registry:ui",
       "title": "file-tree",
+      "description": "Folders and files from a list of paths, and the sum of their changed lines.",
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi-skill/theme"],
       "files": [
@@ -1281,6 +1325,7 @@
       "name": "floating-bar",
       "type": "registry:ui",
       "title": "Floating bar",
+      "description": "Actions on a selection, floating over the content.",
       "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
@@ -1304,6 +1349,7 @@
       "name": "floating-panel",
       "type": "registry:ui",
       "title": "Floating panel",
+      "description": "A popover the app opens itself, at an element or a place in a text.",
       "categories": ["overlays"],
       "dependencies": ["@floating-ui/dom@^1.8.1"],
       "registryDependencies": [
@@ -1338,6 +1384,7 @@
       "name": "following-plate",
       "type": "registry:ui",
       "title": "Following plate",
+      "description": "The ground that follows the pointer and the one that slides to the current row, in a column of rows of your own. A row turns bold and takes the ink once the plate lies under it; ui-bold-room with data-text keeps the room of a bold name.",
       "categories": ["motion"],
       "dependencies": ["motion@^14.14.0"],
       "registryDependencies": [
@@ -1421,6 +1468,7 @@
       "name": "glide",
       "type": "registry:ui",
       "title": "glide",
+      "description": "The springs of something that moves along one axis.",
       "dependencies": ["motion@^14.14.0"],
       "registryDependencies": ["fang2hou/mochi-skill/theme"],
       "files": [
@@ -1435,6 +1483,7 @@
       "name": "ground-arrival",
       "type": "registry:ui",
       "title": "ground-arrival",
+      "description": "The way of a ground that slides, frame by frame, and when it lies under the chosen item, which turns bold then.",
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi-skill/theme"],
       "files": [
@@ -1449,6 +1498,7 @@
       "name": "ground-copy",
       "type": "registry:ui",
       "title": "ground-copy",
+      "description": "The items of a track once more, in the ink of the ground that slides over them.",
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi-skill/theme"],
       "files": [
@@ -1463,6 +1513,7 @@
       "name": "ground-window",
       "type": "registry:ui",
       "title": "ground-window",
+      "description": "Moves a ground of changing length by the browser alone, so that a busy page does not hold it up and its corners keep their shape.",
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/ground-arrival",
@@ -1480,6 +1531,7 @@
       "name": "icon",
       "type": "registry:ui",
       "title": "Icon",
+      "description": "Every Lucide icon, at one of five sizes with a stroke that fits.",
       "categories": ["basics"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": ["fang2hou/mochi-skill/theme"],
@@ -1500,6 +1552,7 @@
       "name": "inline-field",
       "type": "registry:ui",
       "title": "Inline field",
+      "description": "Text that is read first and edited in its own place: a title, a name.",
       "categories": ["inputs"],
       "dependencies": [],
       "registryDependencies": [
@@ -1524,6 +1577,7 @@
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
+      "description": "One line of text.",
       "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -1544,6 +1598,7 @@
       "name": "is-composing",
       "type": "registry:ui",
       "title": "is-composing",
+      "description": "Whether a key press belongs to an input method; ask it before Enter or Escape does anything.",
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi-skill/theme"],
       "files": [
@@ -1558,6 +1613,7 @@
       "name": "kbd",
       "type": "registry:ui",
       "title": "Keyboard key",
+      "description": "A key or a shortcut in a text or at the end of a row.",
       "categories": ["display"],
       "dependencies": [],
       "registryDependencies": [
@@ -1581,6 +1637,7 @@
       "name": "lazy-code",
       "type": "registry:ui",
       "title": "Lazy code",
+      "description": "A heavy part loaded on hover or in idle time, without a flash.",
       "categories": ["motion"],
       "dependencies": [],
       "registryDependencies": [
@@ -1599,6 +1656,7 @@
       "name": "light-room",
       "type": "registry:ui",
       "title": "light-room",
+      "description": "How far the light of confirm-glow may shine on each side of a control.",
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi-skill/theme"],
       "files": [
@@ -1613,6 +1671,7 @@
       "name": "list",
       "type": "registry:ui",
       "title": "List",
+      "description": "Rows that open something, with a state and actions of their own.",
       "categories": ["layout"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -1652,6 +1711,7 @@
       "name": "marker",
       "type": "registry:ui",
       "title": "Marker",
+      "description": "One line in a conversation that nobody has said: a state, an event, a date, where something new begins.",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -1677,6 +1737,7 @@
       "name": "menu",
       "type": "registry:ui",
       "title": "Menu",
+      "description": "Commands on one thing, behind a button.",
       "categories": ["overlays"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -1705,6 +1766,7 @@
       "name": "message",
       "type": "registry:ui",
       "title": "Message",
+      "description": "One turn of a conversation with an agent: the user's in a bubble at the end side, the agent's as plain text over the full width, with files above and actions below; writing while the answer is on its way.",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -1734,6 +1796,7 @@
       "name": "meter",
       "type": "registry:ui",
       "title": "Meter",
+      "description": "A measured share of a limit: storage, a quota.",
       "categories": ["display"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -1757,6 +1820,7 @@
       "name": "minutes-since",
       "type": "registry:ui",
       "title": "minutes-since",
+      "description": "The whole minutes since a moment, kept up to date.",
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/part",
@@ -1777,6 +1841,7 @@
       "name": "model-picker",
       "type": "registry:ui",
       "title": "Model picker",
+      "description": "Which model answers and how long it thinks, two menus in one control for the row of a composer.",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -1805,6 +1870,7 @@
       "name": "notice",
       "type": "registry:ui",
       "title": "Notice",
+      "description": "A lasting word about the page or the section it stands in.",
       "categories": ["layout"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -1830,6 +1896,7 @@
       "name": "number-field",
       "type": "registry:ui",
       "title": "Number field",
+      "description": "A number with steps and a unit.",
       "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -1882,6 +1949,7 @@
       "name": "page",
       "type": "registry:ui",
       "title": "Page",
+      "description": "The frame of a screen that fills the window, in columns; EntryPage for a single card.",
       "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
@@ -1905,6 +1973,7 @@
       "name": "page-header",
       "type": "registry:ui",
       "title": "Page header",
+      "description": "The bar over a screen: where one is, its name, its actions.",
       "categories": ["layout"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -1933,6 +2002,7 @@
       "name": "pane",
       "type": "registry:ui",
       "title": "Pane",
+      "description": "A border around a part of a screen: an error in it leaves the rest working.",
       "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
@@ -1971,6 +2041,7 @@
       "name": "plan",
       "type": "registry:ui",
       "title": "Plan",
+      "description": "What an agent intends to do and how far it is, visible while the work goes on; also a queue or a list of tasks.",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -2001,6 +2072,7 @@
       "name": "plate-motion",
       "type": "registry:ui",
       "title": "plate-motion",
+      "description": "The springs of a plate that can be sent elsewhere at any moment, and the row under the pointer.",
       "dependencies": ["motion@^14.14.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/ground-arrival",
@@ -2018,6 +2090,7 @@
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
+      "description": "A small panel at its trigger: filters, details, two or three fields.",
       "categories": ["overlays"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -2044,6 +2117,7 @@
       "name": "portal-host",
       "type": "registry:ui",
       "title": "Portal host",
+      "description": "Overlays in another window or frame, such as Picture-in-Picture.",
       "categories": ["overlays"],
       "dependencies": [],
       "registryDependencies": [
@@ -2062,6 +2136,7 @@
       "name": "presence",
       "type": "registry:ui",
       "title": "Presence",
+      "description": "Fading and moving out of an element the parts do not cover.",
       "categories": ["motion"],
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi-skill/theme"],
@@ -2082,6 +2157,7 @@
       "name": "press",
       "type": "registry:ui",
       "title": "press",
+      "description": "Which class makes a control of your own give way under a press (pressClass), and how far (pressScale).",
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi-skill/theme"],
       "files": [
@@ -2096,6 +2172,7 @@
       "name": "preview-card",
       "type": "registry:ui",
       "title": "Preview card",
+      "description": "A look at what lies behind a link, on hover.",
       "categories": ["overlays"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -2122,6 +2199,7 @@
       "name": "progress-bar",
       "type": "registry:ui",
       "title": "Progress bar",
+      "description": "How far a piece of work is.",
       "categories": ["display"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -2145,6 +2223,7 @@
       "name": "questionnaire",
       "type": "registry:ui",
       "title": "Questionnaire",
+      "description": "The agent asks back: one question at a time, a choice, several or free words, and all answers once more before they are sent. Every choice ends with a row for the user's own words, and a message sent from the composer below answers as well (closed).",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -2181,6 +2260,7 @@
       "name": "questionnaire-state",
       "type": "registry:ui",
       "title": "questionnaire-state",
+      "description": "When a question counts as answered, what is sent of the form, the answer in words, and which question comes next.",
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/locale",
@@ -2198,6 +2278,7 @@
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio group",
+      "description": "One of 2 to 5 options that need a sentence each.",
       "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -2222,6 +2303,7 @@
       "name": "reasoning",
       "type": "registry:ui",
       "title": "Reasoning",
+      "description": "What an agent thinks: open while the words come, one line afterwards.",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -2266,6 +2348,7 @@
       "name": "run-line",
       "type": "registry:ui",
       "title": "run-line",
+      "description": "The one shape of everything an agent does: icon, sentence, time and what lies behind it. run-steps, reasoning, tool-call, terminal-run and sub-agent are built on it.",
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/announcement",
@@ -2299,6 +2382,7 @@
       "name": "run-state",
       "type": "registry:ui",
       "title": "run-state",
+      "description": "Whether a run of steps goes on, is done or has failed.",
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/locale",
@@ -2316,6 +2400,7 @@
       "name": "run-steps",
       "type": "registry:ui",
       "title": "Run steps",
+      "description": "What an agent does and did, step by step; one line once it is finished.",
       "categories": ["agents"],
       "dependencies": [],
       "registryDependencies": [
@@ -2343,6 +2428,7 @@
       "name": "scroll-area",
       "type": "registry:ui",
       "title": "Scroll area",
+      "description": "Everything that scrolls, with its fades and its own bar.",
       "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
@@ -2366,6 +2452,7 @@
       "name": "search-field",
       "type": "registry:ui",
       "title": "Search field",
+      "description": "A text that filters or searches, with a clear button.",
       "categories": ["inputs"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -2418,6 +2505,7 @@
       "name": "segmented-control",
       "type": "registry:ui",
       "title": "Segmented control",
+      "description": "One of 2 to 4 short options, all in sight: a view, a mode, a period.",
       "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -2439,6 +2527,7 @@
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
+      "description": "One or several of about 5 to 20 known options, composed by hand.",
       "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -2461,6 +2550,7 @@
       "name": "select-menu",
       "type": "registry:ui",
       "title": "Select menu",
+      "description": "The same as select from an array of options, with columns of figures to compare.",
       "categories": ["inputs"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -2482,6 +2572,7 @@
       "name": "selection-thumb",
       "type": "registry:ui",
       "title": "Selection thumb",
+      "description": "The ground that slides to the selected item in a control of your own. Put it first in the track. It carries the items once more in its own ink, so give them color: var(--ground-ink, var(--color-text-2)) and a radius, isolation: isolate to the track, and write the bold look for [data-selected]:not([data-awaits-ground]): that is on the item until the ground is there. The copies are hidden from screen readers and from the pointer, but a selector for all items finds them too: ask for the children of the track.",
       "categories": ["motion"],
       "dependencies": [],
       "registryDependencies": [
@@ -2510,6 +2601,7 @@
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
+      "description": "A line between groups that space alone does not part.",
       "categories": ["display"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -2547,6 +2639,7 @@
       "name": "shimmer-text",
       "type": "registry:ui",
       "title": "Shimmer text",
+      "description": "A few words that say what is being worked on, with a soft white light passing over them until it is done. --shimmer-color gives it a colour of your own.",
       "categories": ["motion"],
       "dependencies": [],
       "registryDependencies": [
@@ -2570,6 +2663,7 @@
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
+      "description": "The pages of an app or a site beside the content, in groups, with search; a drawer by itself in a narrow window (SidebarProvider around the page, SidebarTrigger in its header).",
       "categories": ["layout"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -2603,6 +2697,7 @@
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
+      "description": "Loading: one bar in the place of one word, picture or button on its way, at its final size.",
       "categories": ["display"],
       "dependencies": [],
       "registryDependencies": [
@@ -2626,6 +2721,7 @@
       "name": "skeleton-shape",
       "type": "registry:ui",
       "title": "Skeleton shapes",
+      "description": "Loading: the shape of a text, rows of a list, a table, a card or a chart, as high as the real one, in a SkeletonGroup that is announced once. Exchange brings it and takes it away.",
       "categories": ["display"],
       "dependencies": [],
       "registryDependencies": [
@@ -2655,6 +2751,7 @@
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
+      "description": "A rough amount or a range on a scale.",
       "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -2678,6 +2775,7 @@
       "name": "source",
       "type": "registry:ui",
       "title": "Source",
+      "description": "Where a statement comes from: the small number in the sentence with its card (SourceMark), and the list under the answer (SourceList).",
       "categories": ["agents"],
       "dependencies": [],
       "registryDependencies": [
@@ -2704,6 +2802,7 @@
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
+      "description": "The turning mark for work without a known end, in the text colour and the sizes of the icons: in a button, a badge, a field, an empty state.",
       "categories": ["display"],
       "dependencies": [],
       "registryDependencies": [
@@ -2728,6 +2827,7 @@
       "name": "stable-text",
       "type": "registry:ui",
       "title": "Stable text",
+      "description": "A text that changes in place among a known few, at the width of the longest.",
       "categories": ["display"],
       "dependencies": [],
       "registryDependencies": [
@@ -2751,6 +2851,7 @@
       "name": "stat-tile",
       "type": "registry:ui",
       "title": "Stat tile",
+      "description": "A figure with its name; one of a group may be the main one.",
       "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
@@ -2776,6 +2877,7 @@
       "name": "steady-corners",
       "type": "registry:ui",
       "title": "Steady corners",
+      "description": "Corners that keep their radius while a box is animated by Motion. The box is never lower than twice its radius.",
       "categories": ["motion"],
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi-skill/theme"],
@@ -2791,6 +2893,7 @@
       "name": "sub-agent",
       "type": "registry:ui",
       "title": "Sub-agent",
+      "description": "Another agent that was given a part of the work: its task, its own steps and its report.",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -2818,6 +2921,7 @@
       "name": "suggestion",
       "type": "registry:ui",
       "title": "Suggestion",
+      "description": "Short prompts that one press sends, at the start of a conversation or after an answer.",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -2844,6 +2948,7 @@
       "name": "surface",
       "type": "registry:ui",
       "title": "Surface",
+      "description": "A painted area with the right corners, for a frame of your own.",
       "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
@@ -2867,6 +2972,7 @@
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
+      "description": "A setting that is on or off and takes effect at once.",
       "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -2891,6 +2997,7 @@
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
+      "description": "Records compared column by column.",
       "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
@@ -2914,6 +3021,7 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
+      "description": "Panels of one subject of which one is shown.",
       "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -2942,6 +3050,7 @@
       "name": "terminal-run",
       "type": "registry:ui",
       "title": "Terminal run",
+      "description": "A command an agent runs, with its output as it comes in (TerminalRun); inside a step of run-steps, TerminalOutput.",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -2971,6 +3080,7 @@
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
+      "description": "Several lines; it grows with its content.",
       "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -3015,6 +3125,7 @@
       "name": "thumb-course",
       "type": "registry:ui",
       "title": "thumb-course",
+      "description": "The springs of the ground in a row of segments or tabs.",
       "dependencies": ["motion@^14.14.0"],
       "registryDependencies": [
         "fang2hou/mochi-skill/glide",
@@ -3033,6 +3144,7 @@
       "name": "time-format",
       "type": "registry:ui",
       "title": "time-format",
+      "description": "Clock times, durations and dates in any locale.",
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi-skill/locale",
@@ -3050,6 +3162,7 @@
       "name": "time-range-picker",
       "type": "registry:ui",
       "title": "Time range picker",
+      "description": "A start and an end within a day.",
       "categories": ["time"],
       "dependencies": [],
       "registryDependencies": [
@@ -3092,6 +3205,7 @@
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
+      "description": "News of something that happened elsewhere or can be undone.",
       "categories": ["overlays"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -3120,6 +3234,7 @@
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
+      "description": "One button that stays pressed: a filter, a pin.",
       "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -3144,6 +3259,7 @@
       "name": "toggle-group",
       "type": "registry:ui",
       "title": "Toggle group",
+      "description": "Several toggles that belong together, one or more pressed.",
       "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -3167,6 +3283,7 @@
       "name": "tool-call",
       "type": "registry:ui",
       "title": "Tool call",
+      "description": "One use of a tool from input to result or error (ToolCall); inside a step of run-steps, ToolCallDetail.",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -3195,6 +3312,7 @@
       "name": "toolbar",
       "type": "registry:ui",
       "title": "Toolbar",
+      "description": "Tools for one thing in a row, walked with the arrow keys.",
       "categories": ["layout"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -3221,6 +3339,7 @@
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
+      "description": "The name or the shortcut of a control, on hover and focus.",
       "categories": ["overlays"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -3246,6 +3365,7 @@
       "name": "ui-text",
       "type": "registry:ui",
       "title": "Component text",
+      "description": "The language of the texts the parts bring (Japanese, Chinese, Korean, English; any other reads English) and the locale of the dates: UiTextProvider, or <html lang> alone.",
       "categories": ["basics"],
       "dependencies": [],
       "registryDependencies": [
@@ -3264,6 +3384,7 @@
       "name": "use-auto-height",
       "type": "registry:ui",
       "title": "use-auto-height",
+      "description": "The height of a text box that follows its content.",
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi-skill/theme"],
       "files": [
@@ -3278,6 +3399,7 @@
       "name": "use-follow-end",
       "type": "registry:ui",
       "title": "use-follow-end",
+      "description": "Keeps the end of growing text in sight in a scroll-area, until the user scrolls up.",
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi-skill/theme"],
       "files": [
@@ -3292,6 +3414,7 @@
       "name": "use-now",
       "type": "registry:ui",
       "title": "use-now",
+      "description": "The current time, for everything that counts.",
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi-skill/theme"],
       "files": [

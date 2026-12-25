@@ -7,10 +7,124 @@ A component library and design system of its own: React 19 components on [Base U
 What it is for is the feel: squircle corners that stay parallel, optical icon sizes, motion that never snaps, no layout shift, calm warm surfaces.
 
 - The preview shows every part with samples, code and props, and the tokens, in Japanese, Chinese and English.
-- For agents there is [a skill](#the-skill) that picks, installs, changes and reviews.
+- For agents there are [a prompt that sets everything up, a skill and MCP](#set-up-with-your-agent).
 - Rules for working on the library: [AGENTS.md](AGENTS.md).
 
-## Install
+## Set up with your agent
+
+Copy this prompt and hand it to your agent. It installs mochi in the project at hand, adds the skill, connects MCP and checks the result. The [site](https://fang2hou.github.io/mochi-skill/) has it in Japanese and Chinese too.
+
+<details>
+<summary>The prompt</summary>
+
+````text
+Set up mochi in this project and get yourself ready to work with it.
+
+mochi is a library of React 19 components on Base UI with plain CSS. The shadcn CLI copies their source into the project.
+Repository: https://github.com/fang2hou/mochi-skill
+Every part at work: https://fang2hou.github.io/mochi-skill/
+
+Ground rules
+- Look at the project first and follow the way it is written.
+- Ask me before you overwrite, replace or delete a file or setting that is already there, and before you change anything outside this project.
+- Never use --overwrite. If the CLI asks whether to overwrite a file, answer no and show me the difference.
+- The commands use bunx. Without Bun, use npx -y instead. git has to be installed.
+- Do not commit.
+
+1. Check the project
+It needs React 19, TypeScript and a bundler that takes CSS imports, such as Vite or Next.js. If there is no React project in this folder, ask me whether to create one with this command, then install its packages.
+```sh
+bunx create-vite@latest . --template react-ts --no-interactive
+```
+
+2. Choose the folder for the parts
+If there is no components.json at the root, create it with this content. The parts go into the folder under aliases; change src/ui if the source lives elsewhere.
+```json
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "",
+    "baseColor": "neutral",
+    "cssVariables": true
+  },
+  "aliases": {
+    "components": "src/ui",
+    "ui": "src/ui",
+    "lib": "src/ui",
+    "hooks": "src/ui",
+    "utils": "src/ui/utils"
+  }
+}
+```
+If there is one, leave it as it is, add --path src/mochi to the command in step 3 and adjust the paths that follow.
+
+3. Add the first part and the theme
+```sh
+bunx shadcn@latest add fang2hou/mochi-skill/button --yes
+```
+Import the theme once in the entry file (src/main.tsx, or app/layout.tsx in Next.js), before the project's own styles and after Tailwind if it is used.
+```ts
+import "./ui/tokens.css";
+import "./ui/base.css";
+```
+Set lang on <html> to the language of the product.
+
+4. Install the skill
+If the project already has mochi-skill, this command replaces it, so ask me first. Run the one for the agent you are:
+- Claude Code: bunx skills add fang2hou/mochi-skill --agent claude-code --yes
+- Codex: bunx skills add fang2hou/mochi-skill --agent codex --yes
+- Cursor: bunx skills add fang2hou/mochi-skill --agent cursor --yes
+- Any other agent: the same command, with its name from https://github.com/vercel-labs/skills/blob/main/docs/agents.md after --agent.
+
+5. Connect MCP
+The shadcn MCP server reads the parts of mochi straight from GitHub; components.json needs no entry for it. If there is already a server named shadcn, keep it.
+- Claude Code: claude mcp add --scope project shadcn -- npx shadcn@latest mcp
+- Codex: codex mcp add shadcn -- npx shadcn@latest mcp
+  This writes to ~/.codex/config.toml, outside the project, so ask me first.
+- Cursor: bunx shadcn@latest mcp init --client cursor
+  This also adds shadcn to the dev dependencies.
+- Any other agent: follow its official documentation to add a stdio server named shadcn, with the command npx and the arguments shadcn@latest and mcp.
+
+6. Check the result
+- bunx shadcn@latest list fang2hou/mochi-skill lists the parts.
+- The folder named in the output of step 4 has a SKILL.md.
+- The project passes its type check and builds.
+- The MCP server may not work until you have been restarted and I have approved it. Tell me what to do. Once it works, use it to search the registry fang2hou/mochi-skill for dialog.
+
+Finish with the files you created or changed, what you left alone and what is left for me to do. Read the skill before you build anything with mochi.
+````
+
+</details>
+
+Or set it up yourself. Without Bun, use `npx` in place of `bunx`.
+
+### The skill
+
+[The skill](skill/SKILL.md) teaches your agent which part to pick, how to change it and which design rules to keep. Use it to build, change or review a page. It has a page with the props and a sample of every part, and a program that finds breaches of the design in source.
+
+| Agent       | Command                                                          | Goes into        |
+| ----------- | ---------------------------------------------------------------- | ---------------- |
+| Claude Code | `bunx skills add fang2hou/mochi-skill --agent claude-code --yes` | `.claude/skills` |
+| Codex       | `bunx skills add fang2hou/mochi-skill --agent codex --yes`       | `.agents/skills` |
+| Cursor      | `bunx skills add fang2hou/mochi-skill --agent cursor --yes`      | `.agents/skills` |
+
+For any other agent, `bunx skills add fang2hou/mochi-skill` asks where the skill should go.
+
+### MCP
+
+Your agent searches the parts of mochi through the [shadcn MCP server](https://ui.shadcn.com/docs/mcp) and adds what it finds. Use it to see what there is. The server reads the registry straight from GitHub, so `components.json` needs no entry for it; name the registry when you ask: "Find a date picker in fang2hou/mochi-skill".
+
+| Agent       | Command                                                          | Written to                                    | Then                                                                    |
+| ----------- | ---------------------------------------------------------------- | --------------------------------------------- | ----------------------------------------------------------------------- |
+| Claude Code | `claude mcp add --scope project shadcn -- npx shadcn@latest mcp` | `.mcp.json`                                   | Approve shadcn the next time Claude Code starts                         |
+| Codex       | `codex mcp add shadcn -- npx shadcn@latest mcp`                  | `~/.codex/config.toml`, for all your projects | Restart Codex                                                           |
+| Cursor      | `bunx shadcn@latest mcp init --client cursor`                    | `.cursor/mcp.json`                            | Check under Customize that shadcn is on; Cursor is now named Grok Build |
+
+## Install by hand
 
 The shadcn CLI reads the parts straight from this repository. It needs [git](https://git-scm.com) on the machine, and no account. The commands below use [Bun](https://bun.sh); `npx` works in place of `bunx`.
 
@@ -102,14 +216,6 @@ Changes worth having everywhere belong in this repository, as an issue or a pull
 ## The colours
 
 Ink and gold. Emphasis is sepia ink: the main button, a selection and a link are dark, never a hue. Gold is light only, the tint and the line behind what is selected or pressed, never text or a solid fill. Accent, danger, warning, success and AI stand on one ladder of lightness (ink for text and solid fills, tint and fill for grounds, line for outlines), so a role can change without the contrast changing. The tokens page of the preview shows each colour with its contrast.
-
-## The skill
-
-```sh
-bunx skills add fang2hou/mochi-skill
-```
-
-This puts [the skill](skill/SKILL.md) into a project, so that an agent working there knows the parts: which one to pick, how to install and change it, and how to review a page against the design. It has a page with the props and a sample of every part, and a program that finds breaches of the design in source.
 
 ## Working on the library
 
