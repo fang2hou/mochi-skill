@@ -1,6 +1,6 @@
 # shimmer-text
 
-A few words that say what is being worked on, with a soft light passing over them until it is done.
+A few words that say what is being worked on, with a soft white light passing over them until it is done. `--shimmer-color` gives it a colour of your own.
 
 Not for: words that are to be noticed (`badge`, `notice`), text one reads at length.
 

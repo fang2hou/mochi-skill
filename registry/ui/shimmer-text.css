@@ -2,9 +2,9 @@
 
 /* Registered, so that the light fades in and out instead of being switched. */
 @property --shimmer-glow {
-  syntax: "<percentage>";
+  syntax: "<number>";
   inherits: false;
-  initial-value: 0%;
+  initial-value: 0;
 }
 
 @layer components {
@@ -17,50 +17,52 @@
   @supports (color: oklch(from currentColor l c h)) {
     .ui-shimmer-text {
       --shimmer-half: var(--shimmer-spread, calc(1.6em + 16px));
-      /* Gold over coloured letters would turn grey: they take a lighter tone of their own hue, which is there only
-         where the text has a hue. Ink, grey and white take the gold. */
-      --shimmer-tone: oklch(
-        from currentColor calc(l + (1 - l) * 0.7) c h / calc((c - 0.06) * 50)
+      /* White light: dark letters brighten as far as they can still be read, light ones rest dimmer and reach white.
+         Dark letters keep their own slight warmth in it, as a pure grey looks cold on gold. All in oklab, as Chrome
+         drops the hue of a near grey in oklch. */
+      --shimmer-rest: oklab(
+        from currentColor l a b /
+          calc(alpha - var(--shimmer-glow) * clamp(0, l - 0.6, 0.4))
       );
       --shimmer-light: var(
         --shimmer-color,
-        oklch(
-          from
-            color-mix(in oklab, var(--shimmer-tone) 98%, var(--color-shimmer)) l
-            c h / 1
+        oklab(
+          from currentColor calc(0.65 + 0.35 * clamp(0, (l - 0.62) * 20, 1))
+            calc(a * (1 - 0.75 * clamp(0, (l - 0.62) * 20, 1)))
+            calc(b * (1 - 0.75 * clamp(0, (l - 0.62) * 20, 1)))
         )
       );
       --shimmer-faint: color-mix(
         in oklab,
-        currentColor,
-        var(--shimmer-light) calc(var(--shimmer-glow) * 0.15)
+        var(--shimmer-rest),
+        var(--shimmer-light) calc(var(--shimmer-glow) * 15%)
       );
       --shimmer-half-lit: color-mix(
         in oklab,
-        currentColor,
-        var(--shimmer-light) calc(var(--shimmer-glow) * 0.5)
+        var(--shimmer-rest),
+        var(--shimmer-light) calc(var(--shimmer-glow) * 50%)
       );
       --shimmer-bright: color-mix(
         in oklab,
-        currentColor,
-        var(--shimmer-light) calc(var(--shimmer-glow) * 0.85)
+        var(--shimmer-rest),
+        var(--shimmer-light) calc(var(--shimmer-glow) * 85%)
       );
       background: linear-gradient(
           100deg,
-          currentColor calc(50% - var(--shimmer-half)),
+          var(--shimmer-rest) calc(50% - var(--shimmer-half)),
           var(--shimmer-faint) calc(50% - var(--shimmer-half) * 0.75),
           var(--shimmer-half-lit) calc(50% - var(--shimmer-half) * 0.5),
           var(--shimmer-bright) calc(50% - var(--shimmer-half) * 0.25),
           color-mix(
               in oklab,
-              currentColor,
-              var(--shimmer-light) var(--shimmer-glow)
+              var(--shimmer-rest),
+              var(--shimmer-light) calc(var(--shimmer-glow) * 100%)
             )
             50%,
           var(--shimmer-bright) calc(50% + var(--shimmer-half) * 0.25),
           var(--shimmer-half-lit) calc(50% + var(--shimmer-half) * 0.5),
           var(--shimmer-faint) calc(50% + var(--shimmer-half) * 0.75),
-          currentColor calc(50% + var(--shimmer-half))
+          var(--shimmer-rest) calc(50% + var(--shimmer-half))
         )
         150% 0 / 200% 100%;
       background-clip: text;
@@ -72,7 +74,7 @@
   }
 
   .ui-shimmer-text[data-active] {
-    --shimmer-glow: 62%;
+    --shimmer-glow: 1;
     animation-play-state: running;
   }
 
@@ -82,7 +84,7 @@
 
   @starting-style {
     .ui-shimmer-text[data-active] {
-      --shimmer-glow: 0%;
+      --shimmer-glow: 0;
     }
   }
 

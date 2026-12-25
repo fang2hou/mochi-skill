@@ -93,7 +93,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `lazy-code`: A heavy part loaded on hover or in idle time, without a flash.
 - `presence`: Fading and moving out of an element the parts do not cover. Not for: overlays; each brings its motion.
 - `selection-thumb`: The ground that slides to the selected item in a control of your own. Not for: `tabs` and `segmented-control`; they have it.
-- `shimmer-text`: A few words that say what is being worked on, with a soft light passing over them until it is done. Not for: words that are to be noticed (`badge`, `notice`), text one reads at length.
+- `shimmer-text`: A few words that say what is being worked on, with a soft white light passing over them until it is done. `--shimmer-color` gives it a colour of your own. Not for: words that are to be noticed (`badge`, `notice`), text one reads at length.
 - `steady-corners`: Corners that keep their radius while a box is animated by Motion. The box is never lower than twice its radius.
 
 ## AI agents

@@ -87,13 +87,13 @@ const families = [
   ["lines", /^--color-(border|check|scrollbar)/],
   [
     "controls",
-    /^--color-(control|fill|track|thumb|knob|switch|tag|row|field|tooltip|ink|selection|shimmer|skeleton)/,
+    /^--color-(control|fill|track|thumb|knob|switch|tag|row|field|tooltip|ink|selection|skeleton)/,
   ],
   ["surfaces", /^--color-/],
 ] as const;
 
 const linePattern =
-  /^--color-(border|check|scrollbar|knob|switch|shimmer|skeleton)|-line$|-border$/;
+  /^--color-(border|check|scrollbar|knob|switch|skeleton)|-line$|-border$/;
 const inkPattern =
   /^--color-(text|code|(accent|danger|warning|success|ai)(-strong|-pressed)?$)/;
 const semanticPattern = /^--color-(accent|danger|warning|success|ai)/;
