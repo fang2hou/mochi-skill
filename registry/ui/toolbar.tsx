@@ -1,3 +1,5 @@
+"use client";
+
 import { Toolbar as Primitive } from "@base-ui/react/toolbar";
 import type { LucideIcon } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";

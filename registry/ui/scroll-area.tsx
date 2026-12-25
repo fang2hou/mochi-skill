@@ -1,3 +1,5 @@
+"use client";
+
 import {
   type HTMLAttributes,
   type PointerEvent as ReactPointerEvent,

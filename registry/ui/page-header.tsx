@@ -1,3 +1,5 @@
+"use client";
+
 import { type LucideIcon, Pencil } from "lucide-react";
 import { type ComponentProps, type ReactNode, useState } from "react";
 import { IconButton } from "./button";

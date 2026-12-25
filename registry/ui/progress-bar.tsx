@@ -1,3 +1,5 @@
+"use client";
+
 import { Progress } from "@base-ui/react/progress";
 import { classes } from "./part";
 import "./progress-bar.css";
