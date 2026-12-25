@@ -33,6 +33,7 @@ import {
   useSidebar,
 } from "../../registry/ui/sidebar";
 import { demos, findDemos, groupNames, groups, type Demo } from "./demos";
+import { headTexts } from "./head-texts";
 import {
   languageNames,
   languages,
@@ -301,6 +302,13 @@ export function App() {
   const ChatPage = useLazyCode(chats ? chatCode : nothingToLoad);
   const Samples = useLazyCode(current?.code ?? nothingToLoad);
   useEffect(() => loadWhenIdle([propsCode, chatCode]), []);
+  useEffect(() => {
+    const { title, description } = headTexts[language];
+    document.title = title;
+    document
+      .querySelector("meta[name=description]")
+      ?.setAttribute("content", description);
+  }, [language]);
   return (
     <SidebarProvider>
       <div className="pv-frame">

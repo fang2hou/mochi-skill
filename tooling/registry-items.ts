@@ -73,7 +73,7 @@ const themeSheets = ["tokens.css", "base.css"];
 const fontFolder = "preview/public/fonts";
 const isBinary = (file: string) => file.endsWith(".woff2");
 
-// The shadcn CLI reads registry files as text, so the font files themselves are fetched with gh.
+// The shadcn CLI reads registry files as text, so the font files themselves are fetched with curl.
 const fontDocs = (files: readonly string[]) =>
   [
     "The font files are binary and do not come with this item. Fetch them into public/fonts:",
@@ -81,7 +81,7 @@ const fontDocs = (files: readonly string[]) =>
       .filter(isBinary)
       .map(
         (file) =>
-          `gh api repos/${repository}/contents/${fontFolder}/${file} -H "Accept: application/vnd.github.raw" > public/fonts/${file}`,
+          `curl -fsSL --create-dirs -o public/fonts/${file} https://raw.githubusercontent.com/${repository}/main/${fontFolder}/${file}`,
       ),
   ].join("\n");
 

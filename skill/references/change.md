@@ -87,7 +87,7 @@ git checkout -- src/ui/icon.css      # each file that was changed here
 
 ```sh
 file=button.css; began=<commit>
-raw() { gh api "repos/fang2hou/mochi-skill/contents/registry/ui/$file?ref=$1" -H "Accept: application/vnd.github.raw"; }
+raw() { curl -fsSL "https://raw.githubusercontent.com/fang2hou/mochi-skill/$1/registry/ui/$file"; }
 raw $began > /tmp/base; raw main > /tmp/theirs
 git merge-file src/ui/$file /tmp/base /tmp/theirs                # marks what it cannot decide
 ```
