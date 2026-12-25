@@ -1,0 +1,42 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-separator {
+    flex: none;
+    background: var(--color-border);
+  }
+
+  .ui-separator[data-orientation="horizontal"] {
+    width: 100%;
+    height: 1px;
+  }
+
+  .ui-separator[data-orientation="vertical"] {
+    align-self: stretch;
+    width: 1px;
+  }
+
+  .ui-separator[data-labelled] {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    height: auto;
+    background: none;
+  }
+
+  .ui-separator[data-labelled]::before,
+  .ui-separator[data-labelled]::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--color-border);
+  }
+
+  .ui-separator__label {
+    flex: none;
+    color: var(--color-text-3);
+    font-size: var(--text-xs);
+    line-height: 18px;
+    font-weight: 700;
+  }
+}

@@ -1,0 +1,57 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-skeleton {
+    --skeleton-base: var(--color-sunken);
+    --skeleton-shine: var(--color-subtle);
+    display: block;
+    flex: none;
+    max-width: 100%;
+    background: linear-gradient(
+      100deg,
+      var(--skeleton-base) 0%,
+      var(--skeleton-base) 40%,
+      var(--skeleton-shine) 50%,
+      var(--skeleton-base) 60%,
+      var(--skeleton-base) 100%
+    );
+    background-attachment: fixed;
+    background-size: 200vw 100%;
+    animation: ui-skeleton-shimmer 1.6s var(--ease-in-out) infinite;
+  }
+
+  .ui-skeleton--text,
+  .ui-skeleton--full {
+    border-radius: var(--radius-full);
+  }
+
+  .ui-skeleton--tag {
+    border-radius: var(--radius-tag);
+  }
+
+  .ui-skeleton--button {
+    border-radius: var(--radius-button);
+    corner-shape: squircle;
+  }
+
+  @keyframes ui-skeleton-shimmer {
+    from {
+      background-position: 100vw 0;
+    }
+
+    to {
+      background-position: -100vw 0;
+    }
+  }
+
+  /* For the content that takes the place of a skeleton. */
+  .ui-data-in {
+    animation: ui-data-in var(--duration-screen) var(--ease-out) backwards;
+  }
+
+  @keyframes ui-data-in {
+    from {
+      opacity: 0;
+    }
+  }
+}

@@ -1,0 +1,58 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-chip {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-2);
+    height: 24px;
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-tag);
+    font-size: var(--text-xs);
+    line-height: 18px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .ui-chip--neutral {
+    background: var(--color-sunken);
+    color: var(--color-text-2);
+  }
+
+  .ui-chip--quiet {
+    background: var(--color-sunken);
+    color: var(--color-text-2);
+    font-weight: 500;
+  }
+
+  .ui-chip--accent {
+    background: var(--color-accent-tint);
+    color: var(--color-accent);
+  }
+
+  .ui-chip--danger {
+    background: var(--color-danger-tint);
+    color: var(--color-danger);
+  }
+
+  .ui-chip--warning {
+    background: var(--color-warning-tint);
+    color: var(--color-warning);
+  }
+
+  .ui-chip--success {
+    background: var(--color-success-tint);
+    color: var(--color-success);
+  }
+
+  .ui-chip--ai {
+    background: var(--color-ai-tint);
+    color: var(--color-ai);
+  }
+
+  .ui-chip--white {
+    background: var(--color-surface);
+    color: var(--color-text-2);
+  }
+}

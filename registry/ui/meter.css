@@ -1,0 +1,60 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-meter {
+    --meter-fill: var(--color-accent);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    flex: 1;
+    align-items: baseline;
+    gap: var(--space-3) var(--space-6);
+    min-width: 0;
+  }
+
+  .ui-meter--success {
+    --meter-fill: var(--color-success);
+  }
+
+  .ui-meter--warning {
+    --meter-fill: var(--color-warning);
+  }
+
+  .ui-meter--danger {
+    --meter-fill: var(--color-danger);
+  }
+
+  .ui-meter--ai {
+    --meter-fill: var(--color-ai);
+  }
+
+  .ui-meter__track {
+    grid-column: 1 / -1;
+    height: 8px;
+    border-radius: var(--radius-bar);
+    background: var(--color-sunken);
+    overflow: hidden;
+  }
+
+  .ui-meter__fill {
+    border-radius: inherit;
+    background: var(--meter-fill);
+    transition:
+      width 400ms var(--spring-snappy),
+      background-color var(--fade-in);
+  }
+
+  .ui-meter__label {
+    min-width: 0;
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    line-height: 20px;
+    font-weight: 700;
+  }
+
+  .ui-meter__value {
+    grid-column: 2;
+    color: var(--color-text-2);
+    font-size: var(--text-xs);
+    line-height: 18px;
+  }
+}

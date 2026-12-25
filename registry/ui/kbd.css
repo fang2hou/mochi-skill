@@ -1,0 +1,39 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-kbd {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    box-sizing: border-box;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: var(--radius-button-tiny);
+    corner-shape: squircle;
+    background: var(--color-tag);
+    color: var(--color-text-2);
+    font-family: inherit;
+    font-size: var(--text-2xs);
+    line-height: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .ui-shortcut {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  .ui-shortcut__spoken {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

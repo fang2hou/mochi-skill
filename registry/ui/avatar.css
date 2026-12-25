@@ -1,0 +1,105 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-avatar {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    overflow: hidden;
+    corner-shape: squircle;
+    font-weight: 700;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .ui-avatar--tiny {
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-button-tiny);
+    font-size: var(--text-2xs);
+  }
+
+  .ui-avatar--compact {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-button-compact);
+    font-size: var(--text-xs);
+  }
+
+  .ui-avatar--small {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-button);
+    font-size: var(--text-sm);
+  }
+
+  .ui-avatar--regular {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-button);
+    font-size: var(--text-md);
+  }
+
+  .ui-avatar--large {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-button-group);
+    font-size: var(--text-2xl);
+  }
+
+  .ui-avatar--neutral {
+    background: var(--color-tag);
+    color: var(--color-text-2);
+  }
+
+  .ui-avatar--accent {
+    background: var(--color-accent-tint);
+    color: var(--color-accent);
+  }
+
+  .ui-avatar--success {
+    background: var(--color-success-fill);
+    color: var(--color-success);
+  }
+
+  .ui-avatar--warning {
+    background: var(--color-warning-fill);
+    color: var(--color-warning);
+  }
+
+  .ui-avatar--danger {
+    background: var(--color-danger-fill);
+    color: var(--color-danger);
+  }
+
+  .ui-avatar--ai {
+    background: var(--color-ai-selected);
+    color: var(--color-ai);
+  }
+
+  .ui-avatar__image,
+  .ui-avatar__fallback {
+    grid-area: 1 / 1;
+  }
+
+  .ui-avatar__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity var(--fade-in);
+  }
+
+  .ui-avatar__image[data-starting-style] {
+    opacity: 0;
+  }
+
+  .ui-avatar__fallback {
+    line-height: 1;
+  }
+
+  .ui-avatar-group {
+    display: inline-flex;
+    flex: none;
+    gap: var(--space-1);
+  }
+}

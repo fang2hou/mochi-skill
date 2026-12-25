@@ -1,0 +1,83 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-progress {
+    --progress-fill: var(--color-success);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    flex: 1;
+    align-items: baseline;
+    gap: var(--space-3) var(--space-6);
+    min-width: 0;
+  }
+
+  .ui-progress--accent {
+    --progress-fill: var(--color-accent);
+  }
+
+  .ui-progress--warning {
+    --progress-fill: var(--color-warning);
+  }
+
+  .ui-progress--danger {
+    --progress-fill: var(--color-danger);
+  }
+
+  .ui-progress--ai {
+    --progress-fill: var(--color-ai);
+  }
+
+  .ui-progress__track {
+    grid-column: 1 / -1;
+    height: 6px;
+    border-radius: var(--radius-bar);
+    background: var(--color-sunken);
+    overflow: hidden;
+  }
+
+  .ui-progress__fill {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--progress-fill);
+    transition: translate 400ms var(--spring-snappy);
+  }
+
+  .ui-progress__fill[data-indeterminate] {
+    width: 40%;
+    animation: ui-progress-travel 1.6s var(--ease-in-out) infinite;
+  }
+
+  @keyframes ui-progress-travel {
+    from {
+      translate: -100% 0;
+    }
+
+    to {
+      translate: 250% 0;
+    }
+  }
+
+  .ui-progress__label {
+    min-width: 0;
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    line-height: 20px;
+    font-weight: 700;
+  }
+
+  .ui-progress__value {
+    grid-column: 2;
+    color: var(--color-text-2);
+    font-size: var(--text-xs);
+    line-height: 18px;
+  }
+
+  /* A fill that stands still would read as progress. */
+  @media (prefers-reduced-motion: reduce) {
+    .ui-progress__fill[data-indeterminate] {
+      width: 100%;
+      opacity: 0.4;
+      animation: none;
+    }
+  }
+}
