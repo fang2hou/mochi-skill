@@ -54,7 +54,6 @@
 .pv-wordmark {
   display: block;
   flex: none;
-  fill: var(--color-text-strong);
 }
 
 .pv-brand .pv-wordmark {
@@ -549,8 +548,7 @@
   }
 
   /* The room between a segment and the edge around it answers the finger too. */
-  :is(.pv-top__tools, .pv-settings, .pv-shape__sizes)
-    .ui-segmented__item::after {
+  :is(.pv-top__tools, .pv-settings, .pv-wall) .ui-segmented__item::after {
     content: "";
     position: absolute;
     inset: calc(var(--control-inset) * -1) 0;

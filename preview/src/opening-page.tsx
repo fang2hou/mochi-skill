@@ -1,16 +1,21 @@
 import { ArrowRight } from "lucide-react";
-import { Suspense, useEffect, useRef, useState } from "react";
+import {
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { installCommand } from "../../tooling/brand";
 import { Icon } from "../../registry/ui/icon";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { CodeBlock } from "./code-block";
-import { CopyCommand } from "./copy-command";
 import { DemoBoundary } from "./demo-boundary";
 import { demos, groupNames, groups, type Demo } from "./demos";
 import { useLanguage, useTexts } from "./language";
-import { Mark, Wordmark } from "./mark";
-import { OpeningFeatures } from "./opening-features";
-import { OpeningScene } from "./opening-scene";
+import { OpeningBanner } from "./opening-banner";
+import { OpeningWall } from "./opening-wall";
+import { fullRows } from "./row-sums";
 import { openingTexts } from "./texts";
 import "./opening-page.css";
 
@@ -68,9 +73,20 @@ function Start() {
   );
 }
 
-function Tile({ demo }: { readonly demo: Demo }) {
+// A row of tiles is divided into six, for three, two or one of them.
+const spansOf = (count: number, most: 2 | 3) =>
+  fullRows(count, most).flatMap((tiles) =>
+    Array.from({ length: tiles }, () => 6 / tiles),
+  );
+
+interface TileProps {
+  readonly demo: Demo;
+  readonly style: CSSProperties;
+}
+
+function Tile({ demo, style }: TileProps) {
   const language = useLanguage();
-  const tile = useRef<HTMLAnchorElement>(null);
+  const tile = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   useEffect(() => {
     const element = tile.current;
@@ -87,9 +103,9 @@ function Tile({ demo }: { readonly demo: Demo }) {
     return () => observer.disconnect();
   }, []);
   return (
-    <a ref={tile} className="pv-tile" href={`#/${demo.name}`}>
-      <span className="pv-tile__stage" aria-hidden inert>
-        <span className="pv-tile__zoom">
+    <div ref={tile} className="pv-tile" style={style}>
+      <div className="pv-tile__stage" aria-hidden inert>
+        <div className="pv-tile__zoom">
           {near ? (
             <DemoBoundary name={demo.name}>
               <Suspense fallback={null}>
@@ -97,14 +113,35 @@ function Tile({ demo }: { readonly demo: Demo }) {
               </Suspense>
             </DemoBoundary>
           ) : null}
-        </span>
-      </span>
-      <span className="pv-tile__name">
+        </div>
+      </div>
+      <a className="pv-tile__name" href={`#/${demo.name}`}>
         <strong>{demo.title[language]}</strong>
         <code>{demo.name}</code>
         <Icon icon={ArrowRight} size={16} />
-      </span>
-    </a>
+      </a>
+    </div>
+  );
+}
+
+function Tiles({ demos: shown }: { readonly demos: readonly Demo[] }) {
+  const threes = spansOf(shown.length, 3);
+  const pairs = spansOf(shown.length, 2);
+  return (
+    <div className="pv-tiles">
+      {shown.map((demo, index) => (
+        <Tile
+          key={demo.name}
+          demo={demo}
+          style={
+            {
+              "--of-three": threes[index],
+              "--of-two": pairs[index],
+            } as CSSProperties
+          }
+        />
+      ))}
+    </div>
   );
 }
 
@@ -112,21 +149,10 @@ export function OpeningPage() {
   const t = useTexts(openingTexts);
   const language = useLanguage();
   return (
-    <ScrollArea className="pv-main">
+    <ScrollArea className="pv-main pv-main--opening">
+      <OpeningBanner />
       <div className="pv-opening">
-        <header className="pv-hero">
-          <h1 className="pv-hero__name">
-            <Mark />
-            <Wordmark />
-          </h1>
-          <div className="pv-hero__text">
-            <p className="pv-hero__line">{t.line}</p>
-            <p>{t.ground}</p>
-          </div>
-          <CopyCommand command={installCommand("all")} />
-        </header>
-        <OpeningFeatures />
-        <OpeningScene />
+        <OpeningWall key={language} />
         <section className="pv-opening__section">
           <h2>{t.start}</h2>
           <Start />
@@ -134,13 +160,7 @@ export function OpeningPage() {
         {groups.map((group) => (
           <section key={group} className="pv-opening__section">
             <h2>{groupNames[language][group]}</h2>
-            <div className="pv-tiles">
-              {demos
-                .filter((demo) => demo.group === group)
-                .map((demo) => (
-                  <Tile key={demo.name} demo={demo} />
-                ))}
-            </div>
+            <Tiles demos={demos.filter((demo) => demo.group === group)} />
           </section>
         ))}
       </div>
