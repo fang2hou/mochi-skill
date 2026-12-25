@@ -6,6 +6,7 @@ import { viewportMargin } from "./floating-placement";
 import {
   type PortalContainer,
   TriggerHost,
+  usePopupSide,
   usePortalContainer,
   useTriggerRef,
 } from "./portal-host";
@@ -67,10 +68,12 @@ export function PreviewCardContent({
   container,
   ...rest
 }: PreviewCardContentProps) {
+  const [drawnOn, hold] = usePopupSide(anchor);
   return (
     <BasePreviewCard.Portal container={usePortalContainer(container)}>
       <BasePreviewCard.Positioner
-        className="ui-preview-card__positioner"
+        ref={hold}
+        className={classes("ui-preview-card__positioner", drawnOn)}
         positionMethod="fixed"
         side={side}
         align={align}

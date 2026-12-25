@@ -1,12 +1,19 @@
 "use client";
 
 import { Popover as BasePopover } from "@base-ui/react/popover";
-import { type ComponentProps, useEffect, useRef, useState } from "react";
+import {
+  type ComponentProps,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { viewportMargin } from "./floating-placement";
 import "./popover.css";
 import {
   type PortalContainer,
   TriggerHost,
+  usePopupSide,
   usePortalContainer,
   useTriggerRef,
 } from "./portal-host";
@@ -76,9 +83,18 @@ function Positioner({
   positionerClassName,
   sideOffset = 6,
   collisionPadding = viewportMargin,
+  anchor,
   ...rest
 }: Placing & Pick<PositionerProps, "children">) {
   const positioner = useRef<HTMLDivElement>(null);
+  const [drawnOn, takeSide] = usePopupSide(anchor);
+  const hold = useCallback(
+    (element: HTMLDivElement | null) => {
+      positioner.current = element;
+      takeSide(element);
+    },
+    [takeSide],
+  );
   const [held, setHeld] = useState<Side>();
   useEffect(() => {
     if (!holdSide) return undefined;
@@ -92,8 +108,13 @@ function Positioner({
   }, [holdSide]);
   return (
     <BasePopover.Positioner
-      ref={positioner}
-      className={classes("ui-popover__positioner", positionerClassName)}
+      ref={hold}
+      anchor={anchor}
+      className={classes(
+        "ui-popover__positioner",
+        positionerClassName,
+        drawnOn,
+      )}
       positionMethod="fixed"
       side={held ?? side}
       sideOffset={sideOffset}

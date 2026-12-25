@@ -21,10 +21,10 @@ Each rule can be answered with yes or no. **P** marks what `scripts/review.ts` f
 
 A control inside another one, such as a button in a field, keeps the same room above, below and at the end: at least `--control-inset` (4 px), and `--control-gap` to its neighbour. Separate neighbours of one group, such as buttons in a row of tools, chips, badges and names, stand at least `--group-gap` (6 px) apart, and two groups at least twice as far; the segments of a `SegmentedControl` are one control. The parts do it; put such a button into `leading` or `trailing` instead of placing it by hand.
 
-**4. Only tokens paint (P).** No colour, shadow or font size is written by hand.
+**4. Only tokens paint (P).** No colour, shadow or font size is written by hand. Letters take a token for letters, never that of a ground: `--color-surface` turns dark with the page. On a solid fill they are `--color-on-solid`, on the thumb of a selection `--color-on-thumb`.
 
-- Right: `color: var(--color-text-2);`
-- Wrong: `color: #666;`, `text-gray-500`
+- Right: `color: var(--color-text-2);`; `background: var(--color-accent); color: var(--color-on-solid);`
+- Wrong: `color: #666;`, `text-gray-500`; `color: var(--color-surface);`
 
 ## Icons and gaps
 
@@ -55,9 +55,11 @@ A control inside another one, such as a button in a field, keeps the same room a
 - Right: 保存 `primary`, the others `ghost`, `quiet` or `plain`.
 - Wrong: a `primary` button in each card of a page.
 
-**10. Gold is light only (P in part).** `--color-accent-tint`, `--color-accent-fill` and `--color-accent-line` are the ground and the line behind what is selected or pressed, not the look of a button at rest. Text, icons and solid fills are ink, `--color-accent`.
+**10. Gold is light only (P in part).** `--color-accent-tint`, `--color-accent-fill` and `--color-accent-line` are the ground and the line behind what is selected or pressed, not the look of a button at rest. Text, icons and solid fills are ink, `--color-accent`, which is the cream of paper in the dark.
 
-- Right: `background: var(--color-accent-tint); color: var(--color-accent);`
+Gold has two strengths in the dark. Small things shine and have dark letters: `--color-accent-fill` and `--color-accent-chip` with `--color-on-accent-fill`. Wide grounds are deep and have light letters: `--color-accent-tint` with `--color-on-accent-tint`. On a wide gold ground the controls stay in its family, never neutral grey; `Surface tone="accent"` does it, and a ground of your own takes the class `ui-gold-ground`.
+
+- Right: `background: var(--color-accent-tint); color: var(--color-on-accent-tint);`
 - Wrong: `color: var(--color-accent-line);`
 
 **11. Nothing stands between things side by side (P in part).** No `·`, `・`, `/` or `|` as a mark between two facts. Show the relation by form: `Facts` (the first bold, the others lighter) or `Tallies` from `facts`, a badge, a column of its own, or space. A `・` inside a name or a loan-word (レオナルド・ダ・ヴィンチ) is spelling and stays, and so does the slash of a ratio (3 / 10).

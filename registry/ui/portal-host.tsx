@@ -8,6 +8,7 @@ import {
   type RefObject,
   use,
   useCallback,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -18,6 +19,7 @@ export type PortalContainer = HTMLElement | ShadowRoot;
 interface Host {
   readonly container: PortalContainer | undefined;
   readonly track: (element: Element | null) => void;
+  readonly trigger?: RefObject<Element | null>;
 }
 
 const ignore = () => undefined;
@@ -53,11 +55,13 @@ export function PortalHost({ container, children }: PortalHostProps) {
 export function TriggerHost({ children }: { readonly children: ReactNode }) {
   const inherited = use(HostContext).container;
   const [found, setFound] = useState<HTMLElement>();
+  const trigger = useRef<Element | null>(null);
   const track = useCallback((element: Element | null) => {
+    trigger.current = element;
     if (element !== null) setFound(foreignBody(element));
   }, []);
   const host = useMemo(
-    () => ({ container: found ?? inherited, track }),
+    () => ({ container: found ?? inherited, track, trigger }),
     [found, inherited, track],
   );
   return <HostContext value={host}>{children}</HostContext>;
@@ -76,6 +80,48 @@ export function useTriggerRef<Target extends Element>(
     },
     [ref, track],
   );
+}
+
+interface Placed {
+  readonly contextElement?: Element | undefined;
+}
+type Anchor = Element | Placed | RefObject<Element | Placed | null> | null;
+
+function elementOf(
+  anchor: Anchor | (() => Anchor) | undefined,
+): Element | undefined {
+  const found = typeof anchor === "function" ? anchor() : anchor;
+  const place = found && "current" in found ? found.current : found;
+  if (!place) return undefined;
+  return "nodeType" in place ? place : place.contextElement;
+}
+
+// A popup is drawn on the light or dark side of what it hangs on, though its portal lies elsewhere on the page. Where
+// both agree it takes no class, so an open popup turns with the page.
+export function usePopupSide(
+  anchor?: Anchor | (() => Anchor),
+): readonly [side: string | undefined, hold: RefCallback<HTMLElement>] {
+  const { trigger } = use(HostContext);
+  const [side, setSide] = useState<string>();
+  const latest = useRef(anchor);
+  useLayoutEffect(() => {
+    latest.current = anchor;
+  });
+  const hold = useCallback(
+    (popup: HTMLElement | null) => {
+      const origin = trigger?.current ?? elementOf(latest.current);
+      if (!popup?.parentElement || !origin?.isConnected) return;
+      const { colorScheme } = getComputedStyle(origin);
+      const around = getComputedStyle(popup.parentElement).colorScheme;
+      setSide(
+        colorScheme !== around && /^(?:light|dark)$/.test(colorScheme)
+          ? colorScheme
+          : undefined,
+      );
+    },
+    [trigger],
+  );
+  return [side, hold];
 }
 
 // The first control of a dialog is often the button that closes it, and a browser that marks the focus after a press

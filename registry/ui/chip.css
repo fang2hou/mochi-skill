@@ -16,19 +16,19 @@
   }
 
   .ui-chip--neutral {
-    background: var(--color-sunken);
+    background: var(--color-fill);
     color: var(--color-text-2);
   }
 
   .ui-chip--quiet {
-    background: var(--color-sunken);
+    background: var(--color-fill);
     color: var(--color-text-2);
     font-weight: 500;
   }
 
   .ui-chip--accent {
-    background: var(--color-accent-tint);
-    color: var(--color-accent);
+    background: var(--color-accent-chip);
+    color: var(--color-on-accent-fill);
   }
 
   .ui-chip--danger {
@@ -52,7 +52,7 @@
   }
 
   .ui-chip--white {
-    background: var(--color-surface);
+    background: light-dark(var(--color-surface), var(--color-fill));
     color: var(--color-text-2);
   }
 }

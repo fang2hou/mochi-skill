@@ -39,7 +39,7 @@
   }
 
   .ui-plan__head:active {
-    background: var(--color-sunken);
+    background: var(--color-fill);
     transition-duration: var(--duration-press);
   }
 

@@ -2,61 +2,121 @@
 
 @layer theme {
   :root {
-    --color-desk: #f5f2eb;
-    --color-surface: #ffffff;
-    --color-sunken: #e8e5dd;
-    --color-subtle: #f2efe7;
-    --color-border: #e3dfd6;
-    --color-border-strong: #d2cdc3;
-    --color-border-hover: #c2bdb1;
-    --color-text-strong: #2a241d;
-    --color-text: #413b33;
-    --color-text-2: #554f46;
-    --color-text-3: #696259;
-    --color-text-muted: #746e65;
-    --color-border-hold: #ada799;
-    --color-accent: #3e2c18;
-    --color-accent-tint: #f6e6c0;
-    --color-accent-line: #eccf8d;
-    --color-accent-fill: #f3d07d;
-    --color-danger: #9d1137;
-    --color-danger-tint: #ffe5e6;
-    --color-danger-line: #feb8bd;
-    --color-danger-fill: #ffd6d9;
-    --color-danger-wash: #fdf1f2;
-    --color-warning: #9c4d00;
-    --color-warning-tint: #fff0e6;
-    --color-warning-fill: #ffe6d6;
-    --color-warning-line: #ffcaa8;
-    --color-success: #006758;
-    --color-success-tint: #e2f7f1;
-    --color-success-fill: #cef3e9;
-    --color-ai: #5a3d96;
-    --color-ai-tint: #eee9ff;
-    --color-ai-line: #d1c5fb;
-    --color-ai-border: #b5a2ee;
-    --color-ai-strong: #755ab5;
-    --color-ai-selected: #e3dcfc;
-    --color-glass: #f5f2ebb8;
-    --color-frost: #f5f2ebc7;
-    --color-row-hover: #f2efe7;
-    --color-tag: #edeae2;
-    --color-tag-hover: #ddd9cf;
-    --color-control-hover: #e0dcd3;
-    --color-check-border: #87806e;
-    --color-check-locked: #d6d2c8;
-    --color-accent-pressed: #2a1c0b;
-    --color-scrollbar: #8c857c66;
-    --color-scrollbar-active: #8c857ca6;
-    --color-scrollbar-track: #e8e5dd99;
-    --color-hit: #ffe5aa;
-    --color-hit-current: #edc154;
-    --color-code-comment: #696259;
-    --color-code-keyword: #442878;
-    --color-code-string: #236647;
-    --color-code-constant: #005f98;
-    --color-code-name: #003344;
+    color-scheme: light;
+  }
 
+  /* Important, so that the class also holds where the page itself says `color-scheme: light dark`. */
+  .dark {
+    color-scheme: dark !important;
+  }
+
+  .light {
+    color-scheme: light !important;
+  }
+
+  /* A build for older browsers turns `light-dark()` into variables that are worked out where the token is written, so the
+     colours are written again wherever the side changes. */
+  :root,
+  .dark,
+  .light {
+    --color-desk: light-dark(#f5f2eb, #110e0b);
+    --color-surface: light-dark(#ffffff, #1a1613);
+    --color-sunken: light-dark(#e8e5dd, #352e28);
+    --color-subtle: light-dark(#f2efe7, #241e1a);
+    --color-border: light-dark(#e3dfd6, #f8e7d121);
+    --color-border-strong: light-dark(#d2cdc3, #f8e7d138);
+    --color-border-hover: light-dark(#c2bdb1, #f8e7d152);
+    --color-text-strong: light-dark(#2a241d, #f4f0e6);
+    --color-text: light-dark(#413b33, #ded8ce);
+    --color-text-2: light-dark(#554f46, #c9c1b6);
+    --color-text-3: light-dark(#696259, #b5ada0);
+    --color-text-muted: light-dark(#746e65, #a9a094);
+    --color-border-hold: light-dark(#ada799, #f8e7d175);
+    --color-accent: light-dark(#3e2c18, #efe2c4);
+    --color-accent-tint: light-dark(#f6e6c0, #463115);
+    --color-accent-line: light-dark(#eccf8d, #805b25);
+    --color-accent-fill: light-dark(#f3d07d, #ecbf5f);
+    --color-danger: light-dark(#9d1137, #fb99a1);
+    --color-danger-tint: light-dark(#ffe5e6, #431f23);
+    --color-danger-line: light-dark(#feb8bd, #8a404a);
+    --color-danger-fill: light-dark(#ffd6d9, #59282e);
+    --color-danger-wash: light-dark(#fdf1f2, #2d1a1b);
+    --color-warning: light-dark(#9c4d00, #f8b884);
+    --color-warning-tint: light-dark(#fff0e6, #3c2515);
+    --color-warning-fill: light-dark(#ffe6d6, #523219);
+    --color-warning-line: light-dark(#ffcaa8, #82502a);
+    --color-success: light-dark(#006758, #89dac5);
+    --color-success-tint: light-dark(#e2f7f1, #142e29);
+    --color-success-fill: light-dark(#cef3e9, #194038);
+    --color-ai: light-dark(#5a3d96, #cab9f5);
+    --color-ai-tint: light-dark(#eee9ff, #2c253f);
+    --color-ai-line: light-dark(#d1c5fb, #57487c);
+    --color-ai-border: light-dark(#b5a2ee, #7b66ad);
+    --color-ai-strong: light-dark(#755ab5, #ad94e7);
+    --color-ai-selected: light-dark(#e3dcfc, #3f345b);
+    --color-glass: light-dark(#f5f2ebb8, #110e0bb8);
+    --color-frost: light-dark(#f5f2ebc7, #110e0bc7);
+    --color-row-hover: light-dark(#f2efe7, #f8e7d111);
+    --color-tag: light-dark(#edeae2, #f8e7d11f);
+    --color-tag-hover: light-dark(#ddd9cf, #f8e7d130);
+    --color-control-hover: light-dark(#e0dcd3, #f8e7d124);
+    --color-check-border: light-dark(#87806e, #f8e7d18a);
+    --color-check-locked: light-dark(#d6d2c8, #f8e7d133);
+    --color-accent-pressed: light-dark(#2a1c0b, #fef5df);
+    --color-scrollbar: light-dark(#8c857c66, #f8e7d13d);
+    --color-scrollbar-active: light-dark(#8c857ca6, #f8e7d16b);
+    --color-scrollbar-track: light-dark(#e8e5dd99, #f8e7d114);
+    --color-hit: light-dark(#ffe5aa, #b48a46);
+    --color-hit-current: light-dark(#edc154, #f2c156);
+    --color-code-comment: light-dark(#696259, #a9a094);
+    --color-code-keyword: light-dark(#442878, #c4b2f1);
+    --color-code-string: light-dark(#236647, #98d4b1);
+    --color-code-constant: light-dark(#005f98, #91c5ea);
+    --color-code-name: light-dark(#003344, #b8dfec);
+
+    /* Roles that are one colour in the light and part ways in the dark. */
+    --color-popover: light-dark(var(--color-surface), #2c2520);
+    --color-field: light-dark(var(--color-surface), #14110e);
+    --color-control: light-dark(var(--color-surface), #f8e7d10b);
+    --color-fill: light-dark(var(--color-sunken), #f8e7d11d);
+    --color-track: light-dark(var(--color-sunken), #f8e7d116);
+    --color-thumb: light-dark(var(--color-surface), #e4d6b9);
+    --color-on-thumb: light-dark(var(--color-text), #291c0f);
+    --color-knob: light-dark(var(--color-surface), #faf3e3);
+    --color-switch: light-dark(var(--color-accent), #aa7d34);
+    --color-switch-hover: light-dark(var(--color-accent-pressed), #ba8c3e);
+    --color-on-solid: light-dark(var(--color-surface), #211911);
+    --color-fill-quiet: light-dark(var(--color-subtle), #f8e7d112);
+    --color-on-accent-tint: light-dark(var(--color-accent), #f7e6c3);
+    --color-accent-chip: light-dark(var(--color-accent-tint), #ecbf5f);
+    --color-on-accent-fill: light-dark(var(--color-accent), #291906);
+    --color-on-hit: light-dark(var(--color-text-strong), #1f1307);
+    --color-ink: light-dark(var(--color-accent), #362717);
+    --color-on-ink: light-dark(var(--color-surface), #f3ecde);
+    --color-tooltip: light-dark(var(--color-text), #4d4138);
+    --color-on-tooltip: light-dark(var(--color-surface), #f4f0e6);
+    --color-selection: light-dark(var(--color-accent-line), #d4aa5a);
+    --color-on-selection: light-dark(var(--color-text-strong), #24180b);
+    --color-shimmer: light-dark(var(--color-accent-fill), #ffd152);
+    --color-skeleton: light-dark(var(--color-sunken), #f8e7d114);
+    --color-skeleton-shine: light-dark(var(--color-subtle), #f8e7d126);
+
+    --shadow-popover: 0 12px 32px light-dark(#2a241d24, #0000007a);
+    --shadow-compact:
+      0 16px 40px light-dark(#2a241d2e, #0000008f),
+      inset 0 0 0 1px light-dark(#ffffff00, #f5e9d01c);
+    --shadow-floating: 0 4px 12px light-dark(#2a241d1a, #00000059);
+    --shadow-raised: 0 1px 2px light-dark(#2a241d1a, #0000004d);
+
+    /* The light that leaves the edge of a control once its check is drawn. */
+    --glow-color: color-mix(
+      in srgb,
+      var(--color-success) 48%,
+      var(--color-success-fill)
+    );
+  }
+
+  :root {
     --radius-tag: 6px;
     --radius-tool: 10px;
     --radius-control: 14px;
@@ -83,11 +143,6 @@
       var(--radius-dialog) * var(--squircle-extent)
     );
     --surface-radius-sheet: calc(var(--radius-sheet) * var(--squircle-extent));
-
-    --shadow-popover: 0 12px 32px #2a241d24;
-    --shadow-compact: 0 16px 40px #2a241d2e;
-    --shadow-floating: 0 4px 12px #2a241d1a;
-    --shadow-raised: 0 1px 2px #2a241d1a;
 
     --font-body: "M PLUS 1p", "Hiragino Sans", "Yu Gothic UI", sans-serif;
     --font-body-zh:
@@ -152,13 +207,38 @@
     --group-gap: 6px;
     --glass-blur: 24px;
 
-    /* The light that leaves the edge of a control once its check is drawn. */
-    --glow-color: color-mix(
-      in srgb,
-      var(--color-success) 48%,
-      var(--color-success-fill)
-    );
     --glow-spread: 10px;
     --glow-duration: 760ms;
+  }
+
+  /* The colour of text is inherited as it was worked out on the other side. */
+  .dark,
+  .light {
+    color: var(--color-text);
+  }
+
+  /* On gold everything stays in the family of the ground and the selected thing shines. In the light nothing changes. */
+  .ui-gold-ground,
+  .ui-surface-area[data-tone="accent"] {
+    --color-surface: light-dark(#ffffff, #3b2a14);
+    --color-subtle: light-dark(#f2efe7, #48351d);
+    --color-sunken: light-dark(#e8e5dd, #594329);
+    --color-field: light-dark(var(--color-surface), #281b0d);
+    --color-control: light-dark(var(--color-surface), #f0cb9112);
+    --color-fill: light-dark(var(--color-sunken), #f0cb9129);
+    --color-fill-quiet: light-dark(var(--color-subtle), #f0cb911a);
+    --color-row-hover: light-dark(#f2efe7, #f0cb9117);
+    --color-control-hover: light-dark(#e0dcd3, #f0cb9133);
+    --color-tag: light-dark(#edeae2, #f0cb912b);
+    --color-tag-hover: light-dark(#ddd9cf, #f0cb9142);
+    --color-track: light-dark(var(--color-sunken), #281b0d);
+    --color-thumb: light-dark(var(--color-surface), #ecbf5f);
+    --color-on-thumb: light-dark(var(--color-text), #2c1b08);
+    --color-accent-tint: light-dark(#f6e6c0, #664a25);
+    --color-text-strong: light-dark(#2a241d, #f8f0db);
+    --color-text: light-dark(#413b33, #e7ddc7);
+    --color-text-2: light-dark(#554f46, #d7cbb2);
+    --color-text-3: light-dark(#696259, #d0c3a7);
+    --color-text-muted: light-dark(#746e65, #c8b99d);
   }
 }

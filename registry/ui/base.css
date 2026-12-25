@@ -86,8 +86,8 @@
 
   /* Ink on gold wherever text is selected, so that light text on a dark ground stays readable too. */
   ::selection {
-    background-color: var(--color-accent-line);
-    color: var(--color-text-strong);
+    background-color: var(--color-selection);
+    color: var(--color-on-selection);
   }
 }
 

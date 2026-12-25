@@ -90,7 +90,7 @@
 
   .ui-time-column__slot[aria-selected="true"] {
     background: var(--color-accent);
-    color: var(--color-surface);
+    color: var(--color-on-solid);
     font-weight: 700;
   }
 
@@ -107,6 +107,6 @@
   }
 
   .ui-time-column__slot[aria-selected="true"] > .ui-time-column__detail {
-    color: var(--color-accent-tint);
+    color: light-dark(var(--color-accent-tint), var(--color-on-solid));
   }
 }

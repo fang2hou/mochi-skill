@@ -15,7 +15,7 @@ import {
   TableRow,
 } from "../../registry/ui/table";
 import type { UiLanguage } from "../../registry/ui/ui-text";
-import { contrast, grade, luminance, over, parseColour } from "./colour";
+import { colourOf, contrast, grade, hexOf, over, parseColour } from "./colour";
 import {
   Code,
   Wide,
@@ -26,6 +26,7 @@ import {
   uiLanguages,
 } from "./demo";
 import { useTexts } from "./language";
+import { useIsDark } from "./side";
 import { frameTexts } from "./texts";
 import { tokenTexts } from "./token-texts";
 import "./tokens-page.css";
@@ -52,13 +53,19 @@ function readTokens(): Tokens {
   }
   const computed = getComputedStyle(document.documentElement);
   return new Map(
-    [...names].map((name) => [name, computed.getPropertyValue(name).trim()]),
+    [...names].map((name) => [
+      name,
+      name.startsWith("--color-")
+        ? hexOf(colourOf(name, document.body))
+        : computed.getPropertyValue(name).trim(),
+    ]),
   );
 }
 
 function useTokens(): Tokens {
   const [tokens, setTokens] = useState<Tokens>(new Map());
-  useLayoutEffect(() => setTokens(readTokens()), []);
+  const isDark = useIsDark();
+  useLayoutEffect(() => setTokens(readTokens()), [isDark]);
   return tokens;
 }
 
@@ -70,7 +77,7 @@ interface TokensProps {
 }
 
 const families = [
-  ["ink", /^--color-text/],
+  ["ink", /^--color-(text|on-)/],
   ["accent", /^--color-(accent|hit)/],
   ["danger", /^--color-danger/],
   ["warning", /^--color-warning/],
@@ -78,11 +85,37 @@ const families = [
   ["ai", /^--color-ai/],
   ["code", /^--color-code/],
   ["lines", /^--color-(border|check|scrollbar)/],
+  [
+    "controls",
+    /^--color-(control|fill|track|thumb|knob|switch|tag|row|field|tooltip|ink|selection|shimmer|skeleton)/,
+  ],
   ["surfaces", /^--color-/],
 ] as const;
 
-const linePattern = /^--color-(border|check|scrollbar)|-line$|-border$/;
+const linePattern =
+  /^--color-(border|check|scrollbar|knob|switch|shimmer|skeleton)|-line$|-border$/;
+const inkPattern =
+  /^--color-(text|code|(accent|danger|warning|success|ai)(-strong|-pressed)?$)/;
 const semanticPattern = /^--color-(accent|danger|warning|success|ai)/;
+
+// Grounds with letters of their own.
+const lettersOn: Readonly<Record<string, string>> = {
+  "--color-thumb": "--color-on-thumb",
+  "--color-accent": "--color-on-solid",
+  "--color-accent-tint": "--color-on-accent-tint",
+  "--color-accent-chip": "--color-on-accent-fill",
+  "--color-accent-fill": "--color-on-accent-fill",
+  "--color-hit": "--color-on-hit",
+  "--color-hit-current": "--color-on-hit",
+  "--color-ink": "--color-on-ink",
+  "--color-tooltip": "--color-on-tooltip",
+  "--color-selection": "--color-on-selection",
+};
+
+const groundOf = (letters: string) =>
+  Object.keys(lettersOn).findLast((ground) => lettersOn[ground] === letters);
+
+const shortName = (token: string) => token.replace("--color-", "");
 
 interface Measure {
   readonly label: string;
@@ -96,41 +129,58 @@ interface SwatchProps extends TokensProps {
 
 function Swatch({ name, value, tokens }: SwatchProps) {
   const t = useTexts(tokenTexts);
-  const colourOf = (token: string) => parseColour(tokens.get(token) ?? "#fff");
-  const surface = colourOf("--color-surface");
-  const desk = over(colourOf("--color-desk"), surface);
+  const valueOf = (token: string) => parseColour(tokens.get(token) ?? "#fff");
+  const surface = valueOf("--color-surface");
+  const desk = over(valueOf("--color-desk"), surface);
   const colour = parseColour(value);
   const onSurface = over(colour, surface);
   const isLine = linePattern.test(name);
-  const isInk = /^--color-(text|code)/.test(name) || luminance(onSurface) < 0.3;
-  const family = name.startsWith("--color-hit")
-    ? "--color-accent"
-    : semanticPattern.exec(name)?.[0];
+  const isInk = inkPattern.test(name);
+  const ground = groundOf(name);
+  const letters = lettersOn[name];
+  const family = semanticPattern.exec(name)?.[0];
   const against = (ink: string) =>
-    contrast(over(colourOf(ink), onSurface), onSurface);
+    contrast(over(valueOf(ink), onSurface), onSurface);
   const measures: readonly Measure[] = isLine
     ? [{ label: t.onSurface, ratio: contrast(onSurface, surface) }]
-    : isInk
+    : ground !== undefined
       ? [
-          { label: t.onSurface, ratio: contrast(onSurface, surface) },
-          { label: t.onDesk, ratio: contrast(over(colour, desk), desk) },
+          {
+            label: shortName(ground),
+            ratio: contrast(colour, over(valueOf(ground), surface)),
+          },
         ]
-      : [
-          { label: t.withText, ratio: against("--color-text") },
-          ...(family === undefined
-            ? []
-            : [{ label: t.withInk, ratio: against(family) }]),
-        ];
+      : isInk
+        ? [
+            { label: t.onSurface, ratio: contrast(onSurface, surface) },
+            { label: t.onDesk, ratio: contrast(over(colour, desk), desk) },
+          ]
+        : letters !== undefined
+          ? [{ label: shortName(letters), ratio: against(letters) }]
+          : [
+              { label: t.withText, ratio: against("--color-text") },
+              ...(family === undefined
+                ? []
+                : [{ label: t.withInk, ratio: against(family) }]),
+            ];
   const level = grade(Math.min(...measures.map((each) => each.ratio)));
   return (
     <figure className="pv-swatch">
-      <div className="pv-swatch__chip" style={{ background: `var(${name})` }}>
+      <div
+        className="pv-swatch__chip"
+        style={{ background: `var(${ground ?? name})` }}
+      >
         {isLine ? null : (
           <span
             style={{
-              color: isInk
-                ? "var(--color-surface)"
-                : `var(${family ?? "--color-text-strong"})`,
+              color: `var(${
+                ground !== undefined
+                  ? name
+                  : (letters ??
+                    (isInk
+                      ? "--color-on-solid"
+                      : (family ?? "--color-text-strong")))
+              })`,
             }}
           >
             Aa
@@ -138,7 +188,7 @@ function Swatch({ name, value, tokens }: SwatchProps) {
         )}
       </div>
       <figcaption>
-        <strong>{name.replace("--color-", "")}</strong>
+        <strong>{shortName(name)}</strong>
         <span className="pv-swatch__value">
           <code>{value}</code>
           {isLine ? null : (

@@ -24,7 +24,7 @@ Files: `surface.tsx`, `surface.css`. Comes with: `part`.
 ```tsx
 import { Surface } from "./surface";
 
-<Surface key={tone} tone={tone} radius="control">
-  {tone}
+<Surface tone="surface">
+  <Invitation />
 </Surface>;
 ```

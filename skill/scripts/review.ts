@@ -94,6 +94,10 @@ export function blocksOf(css: string): readonly Block[] {
   return blocks;
 }
 
+// The two sides of a page, where a project sets its tokens and those of its other libraries.
+const wholePage = /:root|:host|\bhtml\b|\.(?:dark|light)\b|^@theme/;
+const ofGround = /var\(--color-(?:surface|desk|subtle|sunken)\)/;
+
 const focusSelector = /:focus|\[data-(?:focused|highlighted|popup-open)/;
 const pressed =
   /(?:^|[-_.\s])(?:button|btn|tab|chip|badge|tag)s?(?:$|[-_.\s:,[>])/i;
@@ -122,6 +126,25 @@ function reviewCss(css: string, report: Report): void {
           "colour",
           text,
           "a token of tokens.css: var(--color-…), var(--shadow-…)",
+        );
+      if (
+        property.startsWith("--") &&
+        !/^--(?:color|shadow|glow)-/.test(property) &&
+        !wholePage.test(selector) &&
+        colourValue.test(value)
+      )
+        report(
+          at,
+          "colour",
+          text,
+          "a token, which has a light and a dark side",
+        );
+      if (property === "color" && ofGround.test(value))
+        report(
+          at,
+          "dark",
+          text,
+          "var(--color-on-solid): the colour of a ground turns dark with the page",
         );
       if (
         /^(?:color|fill|stroke)$/.test(property) &&
@@ -221,6 +244,13 @@ const utilities: readonly (readonly [string, RegExp, string])[] = [
       `(?:bg|text|border|ring|fill|stroke|from|via|to|outline|shadow)-(?:(?:${palette})-\\d{2,3}(?:/\\d+)?|(?:white|black)(?:/\\d+)?|\\[(?:#|rgb|hsl|oklch)[^\\]]*\\])`,
     ),
     "a token: bg-[var(--color-…)]",
+  ],
+  [
+    "dark",
+    utility(
+      "text-\\[(?:color:)?var\\(--color-(?:surface|desk|subtle|sunken)\\)\\]",
+    ),
+    "text-[var(--color-on-solid)]: the colour of a ground turns dark with the page",
   ],
   [
     "radius",

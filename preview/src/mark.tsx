@@ -5,6 +5,7 @@ import {
   wordmark,
   type Piece,
 } from "../../tooling/brand";
+import "./mark.css";
 
 function Pieces({ pieces }: { readonly pieces: readonly Piece[] }) {
   return pieces.map(({ token, path }) => (

@@ -31,7 +31,7 @@
     grid-column: 1 / -1;
     height: 8px;
     border-radius: var(--radius-bar);
-    background: var(--color-sunken);
+    background: var(--color-track);
     overflow: hidden;
   }
 

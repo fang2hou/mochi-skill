@@ -24,7 +24,8 @@
     border: 1px solid var(--color-border);
     border-radius: var(--surface-radius-control);
     corner-shape: squircle;
-    background: var(--color-surface);
+    --surface-color: var(--color-popover);
+    background: var(--surface-color);
     color: var(--color-text);
     box-shadow: var(--shadow-compact);
     translate: var(--toast-swipe-movement-x) var(--ui-toast-y);

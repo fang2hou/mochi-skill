@@ -64,7 +64,8 @@
     border: 0;
     border-radius: var(--surface-radius-dialog);
     corner-shape: squircle;
-    background: var(--color-surface);
+    --surface-color: var(--color-popover);
+    background: var(--surface-color);
     color: var(--color-text);
     box-shadow: var(--shadow-compact);
     outline: none;

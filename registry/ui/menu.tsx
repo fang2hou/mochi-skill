@@ -16,6 +16,7 @@ import "./menu.css";
 import {
   type PortalContainer,
   TriggerHost,
+  usePopupSide,
   usePortalContainer,
   useTriggerRef,
 } from "./portal-host";
@@ -124,10 +125,12 @@ function MenuPanel({
   sticky,
   ...rest
 }: MenuContentProps) {
+  const [drawnOn, hold] = usePopupSide(anchor);
   return (
     <BaseMenu.Portal container={usePortalContainer(container)}>
       <BaseMenu.Positioner
-        className={classes("ui-menu__positioner", positionerClassName)}
+        ref={hold}
+        className={classes("ui-menu__positioner", positionerClassName, drawnOn)}
         positionMethod="fixed"
         side={side}
         align={align}

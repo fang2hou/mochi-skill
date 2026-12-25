@@ -7,6 +7,6 @@
     position: absolute;
     left: 0;
     corner-shape: squircle;
-    background: var(--color-surface);
+    background: var(--color-thumb);
   }
 }

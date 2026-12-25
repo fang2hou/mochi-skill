@@ -15,6 +15,12 @@ test("finds what breaks the design in a sheet", () => {
   expect(rules("a.css", ".a { color: var(--color-accent-line); }")).toEqual([
     "gold",
   ]);
+  expect(rules("a.css", ".ui-a { --tone: light-dark(#fff, #000); }")).toEqual([
+    "colour",
+  ]);
+  expect(rules("a.css", ".a { color: var(--color-surface); }")).toEqual([
+    "dark",
+  ]);
   expect(rules("a.css", '.a + .a::before { content: "·"; }')).toEqual([
     "separator",
   ]);
@@ -34,6 +40,9 @@ test("finds what breaks the design in a component", () => {
       '<Input onKeyDown={(e) => { if (e.key === "Enter") send(); }} />',
     ),
   ).toEqual(["input-method"]);
+  expect(
+    rules("a.tsx", '<p className="text-[var(--color-surface)]" />'),
+  ).toEqual(["dark"]);
   expect(rules("a.tsx", '<button className="rounded-full" />')).toEqual([
     "pill",
   ]);
@@ -42,6 +51,7 @@ test("finds what breaks the design in a component", () => {
 test("leaves alone what only looks like it", () => {
   const sheet = `/* color: #333 */
     :root { --color-accent: #123456; }
+    .dark { --background: #111; }
     .dot { border-radius: 50%; mask-image: linear-gradient(#000, #0000); }
     .panel { border-radius: var(--surface-radius-card); corner-shape: squircle; }
     .field { outline: none; }

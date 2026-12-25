@@ -73,8 +73,19 @@ Take only the languages the product shows. Without them the system font of the l
 
 The font files are binary and the CLI carries text only: after adding the item, **run the commands it prints**; they fill `public/fonts`. Then text in another language than the page needs its own `lang`: `<span lang="zh">李晓明</span>`.
 
+## Light and dark
+
+A project is light until it says otherwise, so taking the theme changes nothing.
+
+- **Follow the system**: `:root { color-scheme: light dark; }` in a sheet of the project, and `<meta name="color-scheme" content="light dark" />` in the head, so that nothing flashes before the sheets arrive.
+- **Choose**: the class `dark` or `light` on `<html>`, or on any element, for it and everything inside. The class wins over the system. A remembered choice is put on `<html>` by a small script in the head, before the first paint.
+
+What opens from a part (menu, select, popover, tooltip) takes the side of that part. Dialogs, drawers and toasts take the side of the page.
+
+Rules of the project need nothing more as long as they paint with tokens. A colour of its own is written `light-dark(<light>, <dark>)`. Browsers know it since Chrome 123, Firefox 120 and Safari 17.5; for older ones the build has to translate it, as Vite does by default.
+
 ## Beside other things
 
-- **Tailwind v4**: utilities override the parts, `<Button className="w-48" />`. Some token names are Tailwind's too (`--text-sm` is 13px here); import the theme later so that ours hold.
+- **Tailwind v4**: utilities override the parts, `<Button className="w-48" />`. Some token names are Tailwind's too (`--text-sm` is 13px here); import the theme later so that ours hold. Its `dark:` follows the system only; where the project sets the class, add `@custom-variant dark (&:where(.dark, .dark *));` to its sheet. `bg-[var(--color-…)]` turns by itself.
 - **Stock shadcn parts**: `add fang2hou/mochi-skill/shadcn-bridge --path src/mochi`, and import `shadcn-bridge.css` after the project's global sheet.
 - **Next.js**: files that need it begin with `"use client"`.

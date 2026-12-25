@@ -19,7 +19,7 @@
   }
 
   .ui-surface-area[data-tone="accent"] {
-    --surface-color: var(--color-accent-tint);
+    --surface-color: light-dark(var(--color-accent-tint), var(--color-surface));
     --surface-line: var(--color-accent-line);
   }
 

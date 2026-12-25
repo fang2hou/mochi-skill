@@ -12,7 +12,7 @@
     border: var(--control-inset) solid transparent;
     border-radius: var(--holder-radius);
     corner-shape: squircle;
-    background: var(--color-subtle);
+    background: var(--color-fill-quiet);
     font-size: var(--text-xs);
     line-height: 18px;
   }
@@ -40,7 +40,7 @@
   }
 
   .ui-model-picker__half:is(:hover, [data-popup-open]):not([data-disabled]) {
-    background: var(--color-sunken);
+    background: var(--color-fill);
   }
 
   .ui-model-picker__half:active:not([data-disabled]) {

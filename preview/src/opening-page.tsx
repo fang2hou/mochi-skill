@@ -44,6 +44,10 @@ const commands = [installCommand("all"), installCommand("dialog")].join("\n");
 const entry = `import "./ui/tokens.css";
 import "./ui/base.css";`;
 
+const sides = `:root {
+  color-scheme: light dark;
+}`;
+
 function Start() {
   const t = useTexts(openingTexts);
   return (
@@ -68,6 +72,13 @@ function Start() {
           <p>{t.themeNote}</p>
         </div>
         <CodeBlock code={entry} />
+      </li>
+      <li>
+        <div>
+          <h3>{t.dark}</h3>
+          <p>{t.darkNote}</p>
+        </div>
+        <CodeBlock code={sides} />
       </li>
     </ol>
   );

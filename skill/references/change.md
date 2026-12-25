@@ -15,14 +15,19 @@ The files belong to the project. Take the first step on this ladder that does th
 Never edit `tokens.css`. Write a sheet of the project's own, such as `src/theme.css`, and import it after the theme. A plain rule wins over the layers of mochi:
 
 ```css
-:root {
-  --color-accent: #1f3b57;
-  --color-accent-pressed: #142a40;
+:root,
+.dark,
+.light {
+  --color-accent: light-dark(#1f3b57, #b9d3ea);
+  --color-accent-pressed: light-dark(#142a40, #d6e6f5);
 }
 ```
 
+- A colour has a light and a dark side, and stands on all three selectors: a build for older browsers works `light-dark()` out where the token is written. In a project that stays light, one value on `:root` is enough.
+- On gold (`.ui-gold-ground`, `Surface tone="accent"`) text, surfaces and controls have values of their own; a project that changes those tokens writes them there too: `.ui-gold-ground, .ui-surface-area[data-tone="accent"]`.
+
 - The names stay; only values change. The names are in `tokens.css`.
-- A role is a family: `--color-accent` (text and solid fills), `-pressed`, `-tint` and `-fill` (grounds, the second for what is pressed), `-line` (outline). Change the members together, and check that text on them keeps a contrast of 4.5.
+- A role is a family: `--color-accent` (text and solid fills), `-pressed`, `-tint` and `-fill` (grounds, the second for what is pressed), `-line` (outline). Change the members together, and check on both sides that text on them keeps a contrast of 4.5. The letters on a ground are a token too: `--color-on-solid` on solid fills, `--color-on-accent-tint`, `--color-on-accent-fill`, `--color-on-thumb` and the other `--color-on-…`.
 - A button's radius is `--radius-tool` (10), times `--squircle-extent`. Change the plain number, not the product, and keep the group radius 4 larger.
 
 ## One place

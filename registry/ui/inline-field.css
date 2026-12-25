@@ -40,7 +40,7 @@
 
   .ui-inline-field__selection {
     position: absolute;
-    background: var(--color-accent-line);
+    background: var(--color-selection);
   }
 
   .ui-inline-field__input {

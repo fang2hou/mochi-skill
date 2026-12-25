@@ -69,9 +69,9 @@
   .ui-page-title__row > .ui-page-title__field {
     flex: 0 1 auto;
     border-radius: var(--radius-tag);
-    background: var(--color-surface);
+    background: var(--color-field);
     box-shadow:
-      0 0 0 3px var(--color-surface),
+      0 0 0 3px var(--color-field),
       0 0 0 4.5px var(--color-accent);
     font-size: var(--text-3xl);
     line-height: 28px;

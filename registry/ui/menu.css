@@ -16,7 +16,8 @@
     border: 1px solid var(--color-border);
     border-radius: var(--radius-button-group);
     corner-shape: squircle;
-    background: var(--color-surface);
+    --surface-color: var(--color-popover);
+    background: var(--surface-color);
     box-shadow: var(--shadow-popover);
     color: var(--color-text);
     overflow-y: auto;
@@ -63,7 +64,7 @@
   .ui-menu__item:is([data-highlighted], [data-popup-open]):not(
       [data-disabled]
     ) {
-    background: var(--color-sunken);
+    background: var(--color-fill);
   }
 
   .ui-menu__item:focus-visible {
@@ -92,7 +93,7 @@
   .ui-menu__item--choice[data-checked],
   .ui-menu__item--choice[data-checked][data-highlighted] {
     background: var(--color-accent-tint);
-    color: var(--color-accent);
+    color: var(--color-on-accent-tint);
     font-weight: 700;
   }
 

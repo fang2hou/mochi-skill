@@ -6,6 +6,16 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        const side = localStorage.getItem("preview-side");
+        if (side === "light" || side === "dark") {
+          document.documentElement.classList.add(side);
+          document.querySelector("meta[name=color-scheme]").content = side;
+        }
+      } catch {}
+    </script>
     <link
       rel="preload"
       href="/fonts/MPLUS1p-Regular.woff2"

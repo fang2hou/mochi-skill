@@ -8,6 +8,10 @@ export const frameTexts = defineTexts({
     search: "名前で探す",
     nothingFound: (word: string) => `「${word}」に一致するものはありません`,
     language: "表示言語",
+    side: "明るさ",
+    followSystem: "自動",
+    light: "ライト",
+    dark: "ダーク",
     speed: "アニメーションの速さ",
     settings: "表示の設定",
     install: "インストール",
@@ -37,6 +41,10 @@ export const frameTexts = defineTexts({
     search: "按名称查找",
     nothingFound: (word: string) => `没有与“${word}”匹配的组件`,
     language: "显示语言",
+    side: "外观",
+    followSystem: "跟随系统",
+    light: "浅色",
+    dark: "深色",
     speed: "动画速度",
     settings: "显示设置",
     install: "安装",
@@ -66,6 +74,10 @@ export const frameTexts = defineTexts({
     search: "Find by name",
     nothingFound: (word: string) => `Nothing matches “${word}”`,
     language: "Language",
+    side: "Appearance",
+    followSystem: "System",
+    light: "Light",
+    dark: "Dark",
     speed: "Animation speed",
     settings: "Display settings",
     install: "Install",
@@ -102,6 +114,9 @@ export const openingTexts = defineTexts({
     addNote: "すべて入れるか、必要なものだけを選びます。",
     theme: "テーマを読み込む",
     themeNote: "エントリーファイルの先頭で一度だけ読み込みます。",
+    dark: "ダークモードに対応する",
+    darkNote:
+      "この指定で端末の設定に従います。dark か light のクラスを付けた要素は、中の部品ごとその明るさに固定されます。",
   },
   zh: {
     line: "手感软糯的 React 组件。",
@@ -113,6 +128,9 @@ export const openingTexts = defineTexts({
     addNote: "可以全部添加，也可以只取需要的。",
     theme: "载入主题",
     themeNote: "在入口文件的最前面载入一次。",
+    dark: "支持深色模式",
+    darkNote:
+      "加上这段样式，外观就会跟随系统。给任意元素加上 dark 或 light 类，它和里面的组件就固定为深色或浅色。",
   },
   en: {
     line: "React components with a soft touch.",
@@ -124,5 +142,8 @@ export const openingTexts = defineTexts({
     addNote: "Take everything, or only what you need.",
     theme: "Load the theme",
     themeNote: "Import it once, at the top of your entry file.",
+    dark: "Add dark mode",
+    darkNote:
+      "This follows the system. Put the class dark or light on any element to fix it, and every part inside, to one side.",
   },
 });

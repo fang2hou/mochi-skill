@@ -2,8 +2,8 @@
 
 @layer components {
   .ui-skeleton {
-    --skeleton-base: var(--color-sunken);
-    --skeleton-shine: var(--color-subtle);
+    --skeleton-base: var(--color-skeleton);
+    --skeleton-shine: var(--color-skeleton-shine);
     display: grid;
     align-items: center;
     flex: none;

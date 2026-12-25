@@ -6,11 +6,11 @@
   --foreground: var(--color-text);
   --card: var(--color-surface);
   --card-foreground: var(--color-text);
-  --popover: var(--color-surface);
+  --popover: var(--color-popover);
   --popover-foreground: var(--color-text);
   --primary: var(--color-accent);
-  --primary-foreground: var(--color-surface);
-  --secondary: var(--color-sunken);
+  --primary-foreground: var(--color-on-solid);
+  --secondary: var(--color-fill);
   --secondary-foreground: var(--color-text-strong);
   --muted: var(--color-subtle);
   --muted-foreground: var(--color-text-3);
@@ -29,7 +29,7 @@
   --sidebar: var(--color-desk);
   --sidebar-foreground: var(--color-text);
   --sidebar-primary: var(--color-accent);
-  --sidebar-primary-foreground: var(--color-surface);
+  --sidebar-primary-foreground: var(--color-on-solid);
   --sidebar-accent: var(--color-row-hover);
   --sidebar-accent-foreground: var(--color-text-strong);
   --sidebar-border: var(--color-border);

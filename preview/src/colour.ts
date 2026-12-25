@@ -2,8 +2,15 @@ export type Rgba = readonly [number, number, number, number];
 
 let context: CanvasRenderingContext2D | null | undefined;
 
-// The browser parses the value, so hex, rgb() and oklch() of a colour proposal all work.
+// The browser parses the value, so hex, rgb() and oklch() of a colour proposal all work. A canvas loses the hue of what is
+// nearly transparent, so rgb() is read as it stands.
 export function parseColour(value: string): Rgba {
+  if (/^rgba?\(/.test(value)) {
+    const [red = 0, green = 0, blue = 0, alpha = 1] = (
+      value.match(/[\d.]+/g) ?? []
+    ).map(Number);
+    return [red, green, blue, alpha];
+  }
   context ??= document
     .createElement("canvas")
     .getContext("2d", { willReadFrequently: true });
@@ -19,6 +26,22 @@ export function parseColour(value: string): Rgba {
     1,
   ).data;
   return [red, green, blue, alpha / 255];
+}
+
+// What a token is worth where `element` stands: `light-dark()` has decided by then.
+export function colourOf(token: string, element: Element): Rgba {
+  const probe = document.createElement("span");
+  probe.style.color = `var(${token})`;
+  element.parentElement?.append(probe);
+  const value = getComputedStyle(probe).color;
+  probe.remove();
+  return parseColour(value);
+}
+
+export function hexOf([red, green, blue, alpha]: Rgba): string {
+  const channels =
+    alpha < 1 ? [red, green, blue, alpha * 255] : [red, green, blue];
+  return `#${channels.map((each) => Math.round(each).toString(16).padStart(2, "0")).join("")}`;
 }
 
 export function over(top: Rgba, ground: Rgba): Rgba {

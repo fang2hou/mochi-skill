@@ -15,3 +15,37 @@
 .pv-surface-tile--tall {
   height: 120px;
 }
+
+.pv-surface-sides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--space-8);
+}
+
+.pv-surface-side {
+  padding: var(--space-10);
+  border-radius: var(--surface-radius-dialog);
+  corner-shape: squircle;
+  background: var(--color-desk);
+}
+
+.pv-surface-side__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12);
+}
+
+.pv-surface-side__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.pv-surface-side__row h4 {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: var(--text-xl);
+  line-height: 24px;
+}

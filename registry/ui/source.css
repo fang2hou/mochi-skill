@@ -31,7 +31,7 @@
 
   .ui-source-mark:is(:hover, [data-popup-open]) {
     background: var(--color-accent-fill);
-    color: var(--color-accent);
+    color: var(--color-on-accent-fill);
     transition-duration: var(--duration-fade-in);
   }
 
@@ -104,7 +104,7 @@
   }
 
   a.ui-source-list__row:active {
-    background: var(--color-sunken);
+    background: var(--color-fill);
     transition-duration: var(--duration-press);
   }
 

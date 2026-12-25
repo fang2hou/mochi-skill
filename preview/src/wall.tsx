@@ -108,7 +108,7 @@ export function Piece({ name, label, tone = "white", children }: PieceProps) {
     <section className="pv-piece" data-piece={name} aria-label={label}>
       <Card
         render={<div />}
-        className="pv-piece__card"
+        className={`pv-piece__card${tone === "gold" ? " ui-gold-ground" : ""}`}
         data-paint={tone}
         tone={tone === "cream" ? "subtle" : "surface"}
         outlined={tone === "white"}

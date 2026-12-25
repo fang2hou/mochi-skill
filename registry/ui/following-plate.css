@@ -57,7 +57,7 @@
     position: absolute;
     inset: 0;
     visibility: hidden;
-    color: var(--plate-current-ink, var(--color-accent));
+    color: var(--plate-current-ink, var(--color-on-accent-tint));
     font-weight: 700;
   }
 

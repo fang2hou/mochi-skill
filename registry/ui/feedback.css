@@ -63,7 +63,7 @@
     --press-line: var(--color-success);
     --press-shade: 0%;
     background: var(--color-success);
-    color: var(--color-surface);
+    color: var(--color-on-solid);
     transition-duration: var(--duration-press);
     transition-timing-function: var(--ease);
   }

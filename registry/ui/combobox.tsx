@@ -24,6 +24,7 @@ import { classes } from "./part";
 import {
   type PortalContainer,
   TriggerHost,
+  usePopupSide,
   usePortalContainer,
   useTriggerRef,
 } from "./portal-host";
@@ -282,10 +283,12 @@ export function ComboboxContent({
   ...rest
 }: ComboboxContentProps) {
   const text = useUiText(texts);
+  const [drawnOn, hold] = usePopupSide();
   return (
     <BaseCombobox.Portal container={usePortalContainer(container)}>
       <BaseCombobox.Positioner
-        className="ui-option-positioner"
+        ref={hold}
+        className={classes("ui-option-positioner", drawnOn)}
         positionMethod="fixed"
         side={side}
         align={align}

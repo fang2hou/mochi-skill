@@ -118,7 +118,7 @@
   }
 
   .ui-list__item > .ui-list__row:is(a, button):active {
-    background: var(--color-sunken);
+    background: var(--color-fill);
     transition-duration: var(--duration-press);
   }
 
@@ -133,7 +133,7 @@
 
   .ui-list__item > .ui-list__row[data-selected] {
     background: var(--color-accent-tint);
-    color: var(--color-accent);
+    color: var(--color-on-accent-tint);
   }
 
   .ui-list__row:focus-visible {
