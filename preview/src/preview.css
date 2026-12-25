@@ -10,8 +10,20 @@
 .pv-frame {
   --surface-color: var(--color-desk);
   display: grid;
-  grid-template-columns: 256px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 56px minmax(0, 1fr);
+  height: 100%;
+}
+
+.pv-below {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: 256px minmax(0, 1fr);
+  height: 100%;
+}
+
+/* The layers of what is exchanged here are as high as the room they stand in. */
+.pv-fill {
   height: 100%;
 }
 
@@ -29,7 +41,6 @@
 
 .pv-head {
   display: flex;
-  grid-column: 1 / -1;
   align-items: center;
   justify-content: space-between;
   padding: 0 var(--space-8) 0 var(--space-6);
@@ -114,6 +125,21 @@
 
 .pv-main {
   height: 100%;
+}
+
+.pv-part-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.pv-part-page__view {
+  flex: 1;
+}
+
+/* In line with a header in a scroll area, which leaves the room of the bar free. */
+.pv-part-page > .pv-top {
+  flex: none;
+  margin-inline-end: 16px;
 }
 
 .pv-top {
@@ -511,8 +537,11 @@
 }
 
 @media (width < 900px) {
-  .pv-frame {
+  .pv-below {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pv-frame {
     grid-template-rows:
       calc(56px + env(safe-area-inset-top))
       minmax(0, 1fr);

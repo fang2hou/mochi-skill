@@ -6,14 +6,18 @@ import "./presence.css";
 // The class that lets a panel fade and move in from its trigger side, for Base UI popups and our own panels alike.
 export const popMotion = "ui-pop";
 
-function exitMs(duration: string, scope: Document): number {
+// A duration of the tokens in milliseconds, for motion in script.
+export function tokenMs(duration: string, scope: Document): number {
   const token = getComputedStyle(scope.documentElement)
     .getPropertyValue(duration)
     .trim();
   const value = Number.parseFloat(token);
-  if (Number.isNaN(value)) return 120;
-  return (token.endsWith("ms") ? value : value * 1000) + 20;
+  if (Number.isNaN(value)) return 100;
+  return token.endsWith("ms") ? value : value * 1000;
 }
+
+const exitMs = (duration: string, scope: Document) =>
+  tokenMs(duration, scope) + 20;
 
 export interface Presence {
   readonly mounted: boolean;

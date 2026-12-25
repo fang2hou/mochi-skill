@@ -1,8 +1,8 @@
 # skeleton
 
-The shape of content on its way, at its final size.
+Loading: one bar in the place of one word, picture or button on its way, at its final size.
 
-Not for: a press being worked on (`feedback`).
+Not for: a whole text, list, table, card or chart (`skeleton-shape`), a press being worked on (`feedback`).
 
 ```sh
 bunx shadcn@latest add fang2hou/mochi-skill/skeleton

@@ -1,11 +1,12 @@
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import { motion } from "motion/react";
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 import { Badge, type BadgeTone } from "../../registry/ui/badge";
 import { Button } from "../../registry/ui/button";
 import { CheckBox } from "../../registry/ui/check-box";
 import { Choice } from "../../registry/ui/choice";
 import { Tallies } from "../../registry/ui/facts";
+import { Exchange } from "../../registry/ui/exchange";
 import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import { still } from "../../registry/ui/glide";
 import { Icon } from "../../registry/ui/icon";
@@ -14,6 +15,7 @@ import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
 import { SelectMenu } from "../../registry/ui/select-menu";
 import { Slider } from "../../registry/ui/slider";
+import { StableText } from "../../registry/ui/stable-text";
 import { Switch } from "../../registry/ui/switch";
 import {
   Table,
@@ -144,7 +146,13 @@ export function ClaimsPiece() {
                 <span className="pv-claims__person">{person}</span>
               </TableCell>
               <TableCell>
-                <Badge tone={toneOf[state]}>{t.status[state]}</Badge>
+                <Badge tone={toneOf[state]}>
+                  <StableText
+                    align="center"
+                    current={t.status[state]}
+                    variants={Object.values(t.status)}
+                  />
+                </Badge>
               </TableCell>
               <TableCell numeric>{t.money(amount)}</TableCell>
             </MovingRow>
@@ -152,7 +160,9 @@ export function ClaimsPiece() {
         </TableBody>
       </Table>
       <div className="pv-claims__foot">
-        <Tallies items={[[t.chosen(chosen.size), t.money(total)]]} />
+        <Exchange value={`${chosen.size} ${total}`} inTurn>
+          <Tallies items={[[t.chosen(chosen.size), t.money(total)]]} />
+        </Exchange>
         <FeedbackButton
           tone="secondary"
           size="small"
@@ -186,19 +196,70 @@ function lastMonths(count: number, language: string): readonly string[] {
 
 type View = "month" | "team";
 
+interface BarsProps {
+  readonly bars: readonly (readonly [name: string, value: number])[];
+  // The bar the card is about.
+  readonly main: number;
+}
+
+const barHeight = 88;
+const mostBars = byMonth.length;
+
+// One chart turns into the other: each bar goes on from where it is, and one too many leaves with its neighbours.
+function Bars({ bars, main }: BarsProps) {
+  const t = useTexts(wallTexts);
+  const language = useLanguage();
+  const [last, setLast] = useState(bars);
+  if (bars.some((bar, index) => bar[0] !== last[index]?.[0]))
+    setLast([...bars, ...last.slice(bars.length)]);
+  const most = Math.max(...bars.map(([, value]) => value));
+  return (
+    <ol
+      className="pv-figures__bars"
+      style={{ "--bars": bars.length } as CSSProperties}
+    >
+      {Array.from({ length: mostBars }, (_, index) => {
+        const [name, value] = bars[index] ?? last[index] ?? ["", 0];
+        const written = value.toLocaleString(language);
+        const extra = index >= bars.length;
+        return (
+          <li
+            key={index}
+            data-extra={extra || undefined}
+            aria-hidden={extra || undefined}
+            aria-label={`${name} ${t.enquiriesOf(written)}`}
+            style={
+              {
+                "--at": index,
+                "--tall": `${Math.round(Math.min(value / most, 1) * barHeight)}px`,
+              } as CSSProperties
+            }
+          >
+            <Exchange value={written} inTurn className="ui-tabular">
+              {index === main ? <strong>{written}</strong> : written}
+            </Exchange>
+            <i data-main={index === main || undefined} />
+            <Exchange value={name} inTurn>
+              {index === main ? <strong>{name}</strong> : name}
+            </Exchange>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 export function FiguresPiece() {
   const t = useTexts(wallTexts);
   const language = useLanguage();
-  const [chosen, setChosen] = useState<View>();
-  const view = chosen ?? "month";
+  const [view, setView] = useState<View>("month");
   const months = lastMonths(byMonth.length, language);
-  const bars: readonly (readonly [string, number])[] =
-    view === "month"
-      ? byMonth.map((value, index) => [months[index] ?? "", value] as const)
-      : byTeam.map(
-          (value, index) => [t.enquiryTeams[index] ?? "", value] as const,
-        );
-  const most = Math.max(...bars.map(([, value]) => value));
+  const byView = {
+    month: byMonth.map((value, index) => [months[index] ?? "", value] as const),
+    team: byTeam.map(
+      (value, index) => [t.enquiryTeams[index] ?? "", value] as const,
+    ),
+  };
   const written = (value: number) => value.toLocaleString(language);
   return (
     <Piece name="figures" label={t.enquiries} tone="cream">
@@ -212,25 +273,12 @@ export function FiguresPiece() {
         <strong>{written(total)}</strong>
         {t.unit}
       </p>
-      <ol
-        key={view}
-        className="pv-figures__bars"
-        data-changed={chosen !== undefined || undefined}
-      >
-        {bars.map(([name, value], index) => (
-          <li
-            key={name}
-            data-main={
-              index === (view === "month" ? bars.length - 1 : 0) || undefined
-            }
-            aria-label={`${name} ${t.enquiriesOf(written(value))}`}
-          >
-            <span className="ui-tabular">{written(value)}</span>
-            <i style={{ height: Math.round((value / most) * 88) }} />
-            <span>{name}</span>
-          </li>
-        ))}
-      </ol>
+      <Exchange value={still() ? view : "both"}>
+        <Bars
+          bars={byView[view]}
+          main={view === "month" ? byMonth.length - 1 : 0}
+        />
+      </Exchange>
       <Tallies
         className="pv-figures__split"
         items={[
@@ -246,7 +294,7 @@ export function FiguresPiece() {
           { value: "team", label: t.byTeam },
         ]}
         value={view}
-        onValueChange={setChosen}
+        onValueChange={setView}
       />
     </Piece>
   );

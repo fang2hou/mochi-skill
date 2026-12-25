@@ -30,6 +30,7 @@ import { Checkpoint } from "../../registry/ui/checkpoint";
 import { Composer } from "../../registry/ui/composer";
 import { ContextMeter } from "../../registry/ui/context-meter";
 import { DayLabel } from "../../registry/ui/day-label";
+import { Exchange, exchangedWord } from "../../registry/ui/exchange";
 import { Icon } from "../../registry/ui/icon";
 import { Marker } from "../../registry/ui/marker";
 import {
@@ -430,13 +431,21 @@ const TurnItem = memo(function TurnItem({
 const isDone = (turn: Turn | undefined): turn is AgentTurn =>
   turn?.from === "agent" && turn.phase === "finished" && !isWaiting(turn);
 
-function Chats() {
+interface TalkProps {
+  readonly current: string;
+  readonly chat: Chat | undefined;
+  readonly agent: ChatAgent;
+  // Counts the presses that ask for a new conversation; each brings the focus to the field.
+  readonly asked: number;
+  readonly onCreate: () => void;
+}
+
+// While one conversation fades over to another both are there, each with a field and a thread of its own.
+function Talk({ current, chat, agent, asked, onCreate }: TalkProps) {
   const t = useTexts(chatTexts);
-  const [chats, agent] = useChatAgent();
-  const [current, setCurrent] = useState(() => chats[0]?.id ?? newId());
   const thread = useRef<ChatThreadActions>(null);
   const field = useRef<HTMLTextAreaElement>(null);
-  const chat = chats.find((each) => each.id === current);
+  const isNew = useRef(chat === undefined);
   const last = chat?.turns.at(-1);
   const next = isDone(last) ? last.script.next : undefined;
 
@@ -444,15 +453,85 @@ function Chats() {
   const focusField = useCallback(() => {
     if (window.matchMedia("(hover: hover)").matches) field.current?.focus();
   }, []);
+  useEffect(() => {
+    if (asked > 0 && isNew.current) focusField();
+  }, [asked, focusField]);
   const send = (text: string, files?: readonly SentFile[]) =>
     agent.send(current, text, files);
   const sendSuggestion = (prompt: string) => {
     send(prompt);
     focusField();
   };
+  return (
+    <div className="pv-talk">
+      <header className="pv-talk__head">
+        <h1 className={`pv-talk__title ${exchangedWord}`}>
+          {chat?.title ?? t.create}
+        </h1>
+        <QuestionMenu turns={chat?.turns ?? []} thread={thread} />
+        <IconButton
+          label={t.create}
+          tone="plain"
+          tooltipAlign="end"
+          onClick={onCreate}
+        >
+          <Icon icon={SquarePen} size={20} />
+        </IconButton>
+      </header>
+      <ChatThread
+        actionsRef={thread}
+        writing={isRunning(last)}
+        onLoadEarlier={
+          chat !== undefined && chat.earlierDays > 0
+            ? () => agent.loadEarlier(chat.id)
+            : undefined
+        }
+        loadingEarlier={chat?.loading}
+        foot={
+          <Writer
+            chat={chat}
+            field={field}
+            onSend={send}
+            onStop={() => agent.stop(current)}
+          />
+        }
+      >
+        {chat === undefined ? (
+          <Start onSend={sendSuggestion} />
+        ) : (
+          chat.turns.map((turn) => (
+            <TurnItem
+              key={turn.id}
+              chat={chat.id}
+              turn={turn}
+              isLast={turn === last}
+              agent={agent}
+              onRetried={focusField}
+            />
+          ))
+        )}
+        {next !== undefined && last !== undefined && (
+          <ChatThreadItem key={`${last.id}-next`} message={`${last.id}-next`}>
+            <SuggestionList className="pv-talk-next" onSend={sendSuggestion}>
+              {next.map((prompt) => (
+                <Suggestion key={prompt}>{prompt}</Suggestion>
+              ))}
+            </SuggestionList>
+          </ChatThreadItem>
+        )}
+      </ChatThread>
+    </div>
+  );
+}
+
+function Chats() {
+  const [chats, agent] = useChatAgent();
+  const [current, setCurrent] = useState(() => chats[0]?.id ?? newId());
+  const [asked, setAsked] = useState(0);
+  const chat = chats.find((each) => each.id === current);
   const create = () => {
     if (chat !== undefined) setCurrent(newId());
-    requestAnimationFrame(focusField);
+    setAsked((count) => count + 1);
   };
   return (
     <>
@@ -462,66 +541,16 @@ function Chats() {
         onOpen={setCurrent}
         onCreate={create}
       />
-      <main className="pv-sheet pv-talk">
-        <header className="pv-talk__head">
-          <h1 className="pv-talk__title">{chat?.title ?? t.create}</h1>
-          <QuestionMenu
-            key={current}
-            turns={chat?.turns ?? []}
-            thread={thread}
+      <main className="pv-sheet">
+        <Exchange value={current} className="pv-fill">
+          <Talk
+            current={current}
+            chat={chat}
+            agent={agent}
+            asked={asked}
+            onCreate={create}
           />
-          <IconButton
-            label={t.create}
-            tone="plain"
-            tooltipAlign="end"
-            onClick={create}
-          >
-            <Icon icon={SquarePen} size={20} />
-          </IconButton>
-        </header>
-        <ChatThread
-          key={current}
-          actionsRef={thread}
-          writing={isRunning(last)}
-          onLoadEarlier={
-            chat !== undefined && chat.earlierDays > 0
-              ? () => agent.loadEarlier(chat.id)
-              : undefined
-          }
-          loadingEarlier={chat?.loading}
-          foot={
-            <Writer
-              chat={chat}
-              field={field}
-              onSend={send}
-              onStop={() => agent.stop(current)}
-            />
-          }
-        >
-          {chat === undefined ? (
-            <Start onSend={sendSuggestion} />
-          ) : (
-            chat.turns.map((turn) => (
-              <TurnItem
-                key={turn.id}
-                chat={chat.id}
-                turn={turn}
-                isLast={turn === last}
-                agent={agent}
-                onRetried={focusField}
-              />
-            ))
-          )}
-          {next !== undefined && last !== undefined && (
-            <ChatThreadItem key={`${last.id}-next`} message={`${last.id}-next`}>
-              <SuggestionList className="pv-talk-next" onSend={sendSuggestion}>
-                {next.map((prompt) => (
-                  <Suggestion key={prompt}>{prompt}</Suggestion>
-                ))}
-              </SuggestionList>
-            </ChatThreadItem>
-          )}
-        </ChatThread>
+        </Exchange>
       </main>
     </>
   );

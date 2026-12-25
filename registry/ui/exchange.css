@@ -1,0 +1,80 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-exchange {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    isolation: isolate;
+  }
+
+  .ui-exchange__layer {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    transition: opacity var(--duration-screen) var(--ease-in-out);
+  }
+
+  /* Chrome drops a group that only `isolation` asks for while its layers fade, and would add them to the ground. */
+  .ui-exchange[data-exchanging] {
+    opacity: 0.999;
+  }
+
+  /* Two halves add up to a whole, so what is the same in both layers stands still. */
+  .ui-exchange[data-exchanging] > .ui-exchange__layer {
+    mix-blend-mode: plus-lighter;
+  }
+
+  .ui-exchange__layer:is([data-away], [data-ending-style]) {
+    position: absolute;
+    top: var(--layer-top, 0);
+    left: var(--layer-left, 0);
+    width: var(--layer-width, 100%);
+    height: var(--layer-height, auto);
+    pointer-events: none;
+  }
+
+  .ui-exchange__layer:is(
+    [data-away],
+    [data-late],
+    [data-starting-style],
+    [data-ending-style]
+  ) {
+    opacity: 0;
+  }
+
+  @starting-style {
+    .ui-exchange__layer[data-added] {
+      opacity: 0;
+    }
+  }
+
+  /* Two short words in one place would be read as one: the old one goes in the first third, the new one has the rest. */
+  .ui-exchange[data-in-turn] > .ui-exchange__layer,
+  .ui-exchange__word {
+    transition: opacity calc(var(--duration-screen) * 2 / 3) var(--ease-out)
+      calc(var(--duration-screen) / 3);
+  }
+
+  .ui-exchange[data-in-turn] > .ui-exchange__layer[data-away],
+  .ui-exchange__layer[data-away]:not([data-skeleton]) .ui-exchange__word {
+    opacity: 0;
+    transition: opacity calc(var(--duration-screen) / 3) var(--ease);
+  }
+
+  /* A skeleton may already show the word that comes; then it stays where it is. */
+  @starting-style {
+    .ui-exchange__layer[data-added="after-content"] .ui-exchange__word {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-exchange:not([data-in-turn]) > .ui-exchange__layer,
+    .ui-tabs__panel {
+      transition-duration: var(--duration-fade-out);
+    }
+  }
+}

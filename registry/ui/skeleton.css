@@ -28,6 +28,13 @@
     animation: ui-skeleton-shimmer 1.6s var(--ease-in-out) infinite;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .ui-skeleton::before {
+      background: var(--skeleton-base);
+      animation: none;
+    }
+  }
+
   .ui-skeleton--text,
   .ui-skeleton--full {
     border-radius: var(--radius-full);

@@ -8,16 +8,11 @@ import {
   SlidersHorizontal,
   Sun,
 } from "lucide-react";
-import {
-  lazy,
-  type ReactNode,
-  Suspense,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { IconButton } from "../../registry/ui/button";
+import { Exchange } from "../../registry/ui/exchange";
 import { Icon } from "../../registry/ui/icon";
+import { useLazyCode } from "../../registry/ui/lazy-code";
 import {
   Popover,
   PopoverContent,
@@ -44,15 +39,17 @@ import {
   useLanguage,
   useTexts,
 } from "./language";
+import { loadsAhead, loadWhenIdle, nothingToLoad, pageCode } from "./loading";
 import { Mark, Wordmark } from "./mark";
 import { OpeningPage } from "./opening-page";
-import { PartPage, type PartView } from "./part-page";
+import { ChatSkeleton } from "./page-skeletons";
+import { PartPage, PartSkeleton, type PartView, propsCode } from "./part-page";
 import { setSide, sides, useSide } from "./side";
 import { setSpeed, useSpeed } from "./speed";
 import { frameTexts } from "./texts";
 import { TokensPage } from "./tokens-page";
 
-const ChatPage = lazy(() => import("./chat-page"));
+const chatCode = pageCode(() => import("./chat-page"));
 
 const routeOf = () => decodeURIComponent(location.hash.replace(/^#\/?/, ""));
 
@@ -100,6 +97,7 @@ function Navigation({ route, current }: NavigationProps) {
       href={`#/${demo.name}`}
       current={demo === current}
       trailing={<code>{demo.name}</code>}
+      {...loadsAhead(demo.code)}
     >
       {demo.title[language]}
     </SidebarItem>
@@ -149,7 +147,11 @@ function Navigation({ route, current }: NavigationProps) {
               >
                 {t.tokens}
               </SidebarItem>
-              <SidebarItem href="#/chat" icon={MessagesSquare}>
+              <SidebarItem
+                href="#/chat"
+                icon={MessagesSquare}
+                {...loadsAhead(chatCode)}
+              >
                 {t.chat}
               </SidebarItem>
             </SidebarGroup>
@@ -301,28 +303,52 @@ export function App() {
   const [name, view] = route.split("/");
   const current = demos.find((demo) => demo.name === name);
   const partView: PartView = view === "props" ? "props" : "samples";
+  const chats = name === "chat";
+  const ChatPage = useLazyCode(chats ? chatCode : nothingToLoad);
+  const Samples = useLazyCode(current?.code ?? nothingToLoad);
+  useEffect(() => loadWhenIdle([propsCode, chatCode]), []);
   return (
     <SidebarProvider>
       <div className="pv-frame">
         <Head navigation={<SidebarTrigger />} />
-        {name === "chat" ? (
-          <Suspense>
-            <ChatPage key={language} />
-          </Suspense>
-        ) : (
-          <>
-            <Navigation route={name ?? ""} current={current} />
-            <main className="pv-sheet">
-              {current !== undefined ? (
-                <PartPage key={current.name} demo={current} view={partView} />
-              ) : name === "tokens" ? (
-                <TokensPage />
-              ) : (
-                <OpeningPage />
-              )}
-            </main>
-          </>
-        )}
+        <Exchange
+          value={chats}
+          loading={ChatPage === undefined}
+          skeleton={<ChatSkeleton />}
+          className="pv-frame__body"
+        >
+          <div className="pv-below">
+            {ChatPage ? (
+              <ChatPage key={language} />
+            ) : (
+              <>
+                <Navigation route={name ?? ""} current={current} />
+                <main className="pv-sheet">
+                  <Exchange
+                    value={current?.name ?? (name === "tokens" ? name : "")}
+                    loading={Samples === undefined}
+                    skeleton={
+                      current && <PartSkeleton demo={current} view={partView} />
+                    }
+                    className="pv-fill"
+                  >
+                    {current && Samples ? (
+                      <PartPage
+                        demo={current}
+                        Samples={Samples}
+                        view={partView}
+                      />
+                    ) : name === "tokens" ? (
+                      <TokensPage />
+                    ) : (
+                      <OpeningPage />
+                    )}
+                  </Exchange>
+                </main>
+              </>
+            )}
+          </div>
+        </Exchange>
       </div>
     </SidebarProvider>
   );

@@ -49,6 +49,8 @@
         "fang2hou/mochi-skill/empty-state",
         "fang2hou/mochi-skill/error-bar",
         "fang2hou/mochi-skill/error-reports",
+        "fang2hou/mochi-skill/exchange",
+        "fang2hou/mochi-skill/exchange-layers",
         "fang2hou/mochi-skill/facts",
         "fang2hou/mochi-skill/feedback",
         "fang2hou/mochi-skill/field",
@@ -111,6 +113,7 @@
         "fang2hou/mochi-skill/shimmer-text",
         "fang2hou/mochi-skill/sidebar",
         "fang2hou/mochi-skill/skeleton",
+        "fang2hou/mochi-skill/skeleton-shape",
         "fang2hou/mochi-skill/slider",
         "fang2hou/mochi-skill/source",
         "fang2hou/mochi-skill/spinner",
@@ -1065,6 +1068,48 @@
           "path": "registry/ui/error-reports.ts",
           "type": "registry:ui",
           "target": "@ui/error-reports.ts"
+        }
+      ]
+    },
+    {
+      "name": "exchange",
+      "type": "registry:ui",
+      "title": "Exchange",
+      "categories": ["motion"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/exchange-layers",
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/exchange.tsx",
+          "type": "registry:ui",
+          "target": "@ui/exchange.tsx"
+        },
+        {
+          "path": "registry/ui/exchange.css",
+          "type": "registry:ui",
+          "target": "@ui/exchange.css"
+        }
+      ]
+    },
+    {
+      "name": "exchange-layers",
+      "type": "registry:ui",
+      "title": "exchange-layers",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/glide",
+        "fang2hou/mochi-skill/presence",
+        "fang2hou/mochi-skill/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/exchange-layers.ts",
+          "type": "registry:ui",
+          "target": "@ui/exchange-layers.ts"
         }
       ]
     },
@@ -2067,12 +2112,14 @@
         "fang2hou/mochi-skill/check-box",
         "fang2hou/mochi-skill/choice",
         "fang2hou/mochi-skill/composer-keys",
+        "fang2hou/mochi-skill/exchange",
         "fang2hou/mochi-skill/feedback",
         "fang2hou/mochi-skill/icon",
         "fang2hou/mochi-skill/input",
         "fang2hou/mochi-skill/part",
         "fang2hou/mochi-skill/questionnaire-state",
         "fang2hou/mochi-skill/radio-group",
+        "fang2hou/mochi-skill/stable-text",
         "fang2hou/mochi-skill/textarea",
         "fang2hou/mochi-skill/theme",
         "fang2hou/mochi-skill/ui-text"
@@ -2533,6 +2580,35 @@
       ]
     },
     {
+      "name": "skeleton-shape",
+      "type": "registry:ui",
+      "title": "Skeleton shapes",
+      "categories": ["display"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi-skill/announcement",
+        "fang2hou/mochi-skill/card",
+        "fang2hou/mochi-skill/list",
+        "fang2hou/mochi-skill/part",
+        "fang2hou/mochi-skill/skeleton",
+        "fang2hou/mochi-skill/table",
+        "fang2hou/mochi-skill/theme",
+        "fang2hou/mochi-skill/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/skeleton-shape.tsx",
+          "type": "registry:ui",
+          "target": "@ui/skeleton-shape.tsx"
+        },
+        {
+          "path": "registry/ui/skeleton-shape.css",
+          "type": "registry:ui",
+          "target": "@ui/skeleton-shape.css"
+        }
+      ]
+    },
+    {
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
@@ -2798,6 +2874,8 @@
       "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
+        "fang2hou/mochi-skill/exchange",
+        "fang2hou/mochi-skill/exchange-layers",
         "fang2hou/mochi-skill/option-list",
         "fang2hou/mochi-skill/part",
         "fang2hou/mochi-skill/segmented",

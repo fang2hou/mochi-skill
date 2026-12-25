@@ -1,8 +1,10 @@
 import { Download } from "lucide-react";
-import { lazy, Suspense, useLayoutEffect, useRef } from "react";
+import type { ComponentType } from "react";
 import { installCommand } from "../../tooling/brand";
 import { Button } from "../../registry/ui/button";
+import { Exchange, exchangedWord } from "../../registry/ui/exchange";
 import { Icon } from "../../registry/ui/icon";
+import { useLazyCode } from "../../registry/ui/lazy-code";
 import {
   Popover,
   PopoverContent,
@@ -16,11 +18,13 @@ import { DemoBoundary } from "./demo-boundary";
 import { Code } from "./demo";
 import { demos, type Demo } from "./demos";
 import { useLanguage, useTexts } from "./language";
+import { loadsAhead, nothingToLoad, pageCode } from "./loading";
+import { PropsSkeleton, SamplesSkeleton } from "./page-skeletons";
 import { frameTexts } from "./texts";
 
 export type PartView = "samples" | "props";
 
-const PropsView = lazy(() => import("./props-view"));
+export const propsCode = pageCode(() => import("./props-view"));
 
 function Install({ demo }: { readonly demo: Demo }) {
   const t = useTexts(frameTexts);
@@ -78,58 +82,90 @@ function Install({ demo }: { readonly demo: Demo }) {
   );
 }
 
-interface PartPageProps {
+interface PartHeadProps {
   readonly demo: Demo;
   readonly view: PartView;
 }
 
-export function PartPage({ demo, view }: PartPageProps) {
+function PartHead({ demo, view }: PartHeadProps) {
   const t = useTexts(frameTexts);
   const language = useLanguage();
-  const viewport = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    viewport.current?.scrollTo(0, 0);
-  }, [view]);
   return (
-    <ScrollArea
-      viewportRef={viewport}
-      className="pv-main"
-      header={
-        <header className="pv-top">
-          <div className="pv-top__text">
-            <h1 className="pv-top__title">{demo.title[language]}</h1>
-            <code className="pv-top__name">{demo.name}</code>
-          </div>
-          <div className="pv-top__tools">
-            {demo.item?.files.some((file) => file.endsWith(".tsx")) ? (
-              <SegmentedControl
-                label={t.view}
-                options={[
-                  { value: "samples", label: t.samples },
-                  { value: "props", label: t.props },
-                ]}
-                value={view}
-                onValueChange={(next) => {
-                  location.hash = `#/${demo.name}${next === "props" ? "/props" : ""}`;
-                }}
-              />
-            ) : null}
-            <Install demo={demo} />
-          </div>
-        </header>
-      }
-    >
-      <article className="pv-page">
-        <DemoBoundary name={demo.name}>
-          <Suspense fallback={null}>
-            {view === "props" ? (
-              <PropsView name={demo.name} />
-            ) : (
-              <demo.Component key={language} />
-            )}
-          </Suspense>
-        </DemoBoundary>
-      </article>
-    </ScrollArea>
+    <header className="pv-top">
+      <div className="pv-top__text">
+        <h1 className={`pv-top__title ${exchangedWord}`}>
+          {demo.title[language]}
+        </h1>
+        <code className={`pv-top__name ${exchangedWord}`}>{demo.name}</code>
+      </div>
+      <div className="pv-top__tools">
+        {demo.item?.files.some((file) => file.endsWith(".tsx")) ? (
+          <SegmentedControl
+            label={t.view}
+            options={[
+              { value: "samples", label: t.samples },
+              { value: "props", label: t.props },
+            ]}
+            value={view}
+            onValueChange={(next) => {
+              location.hash = `#/${demo.name}${next === "props" ? "/props" : ""}`;
+            }}
+            {...loadsAhead(propsCode)}
+          />
+        ) : null}
+        <Install demo={demo} />
+      </div>
+    </header>
+  );
+}
+
+const skeletons = { samples: SamplesSkeleton, props: PropsSkeleton } as const;
+
+// Its name is known before its samples are here.
+export function PartSkeleton({ demo, view }: PartHeadProps) {
+  const Shown = skeletons[view];
+  return (
+    <div className="pv-main pv-part-page">
+      <PartHead demo={demo} view={view} />
+      <ScrollArea className="pv-part-page__view">
+        <Shown />
+      </ScrollArea>
+    </div>
+  );
+}
+
+interface PartPageProps extends PartHeadProps {
+  readonly Samples: ComponentType;
+}
+
+export function PartPage({ demo, view, Samples }: PartPageProps) {
+  const language = useLanguage();
+  const Props = useLazyCode(view === "props" ? propsCode : nothingToLoad);
+  return (
+    <div className="pv-main pv-part-page">
+      <PartHead demo={demo} view={view} />
+      <Exchange
+        value={view}
+        loading={view === "props" && Props === undefined}
+        skeleton={
+          <ScrollArea className="pv-fill">
+            <PropsSkeleton />
+          </ScrollArea>
+        }
+        className="pv-part-page__view"
+      >
+        <ScrollArea className="pv-fill">
+          <article className="pv-page">
+            <DemoBoundary name={demo.name}>
+              {view === "samples" ? (
+                <Samples key={language} />
+              ) : (
+                Props && <Props name={demo.name} />
+              )}
+            </DemoBoundary>
+          </article>
+        </ScrollArea>
+      </Exchange>
+    </div>
   );
 }

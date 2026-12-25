@@ -32,13 +32,14 @@ Emphasis (9 to 12)
 - [ ] Gold only as a ground or line. No dot, slash or bar between facts, in text built from pieces too: look at every `join`, template and separator.
 - [ ] What can be pressed looks like it.
 
-Motion (13 to 17)
+Motion (13 to 18)
 
 - [ ] What appears also leaves with motion, along one axis.
+- [ ] Exchanged content fades over; what takes time shows its shape, never an empty area.
 - [ ] No label that changes its width, no content that pushes other content when it arrives.
 - [ ] One glow after a confirming press, none without one; corners the same in every frame of an opening.
 
-Behaviour (18 to 21)
+Behaviour (19 to 22)
 
 - [ ] `ScrollArea` for what scrolls; focus seen and in order; Enter and Escape wait for the input method.
 - [ ] Empty, loading and failed states exist, and failure says what to do.
@@ -61,7 +62,7 @@ The findings only, the worst first, each on what is there and what to put. No pr
 ```
 Verdict: fix first (1 stop, 2 fix, 0 polish)
 
-Stop  src/pages/settings.tsx:41  rule 21
+Stop  src/pages/settings.tsx:41  rule 22
       The close button has no name. → <IconButton label="閉じる" tone="plain">
 
 Fix   src/pages/settings.tsx:18, :52  rule 11

@@ -1,12 +1,14 @@
-import { lazy, type ComponentType, type LazyExoticComponent } from "react";
+import type { ComponentType } from "react";
 import {
   demos as entries,
   items,
   type DemoEntry,
   type ItemEntry,
 } from "virtual:preview-index";
+import type { LazyCode } from "../../registry/ui/lazy-code";
 import type { DemoGroup } from "./groups";
 import type { Texts } from "./language";
+import { pageCode } from "./loading";
 
 export { groupNames, groups, type DemoGroup } from "./groups";
 
@@ -17,7 +19,7 @@ export interface DemoMeta {
 }
 
 export interface Demo extends DemoEntry {
-  readonly Component: LazyExoticComponent<ComponentType>;
+  readonly code: LazyCode<ComponentType>;
   readonly item: ItemEntry | undefined;
 }
 
@@ -30,7 +32,7 @@ const missing = () =>
 
 export const demos: readonly Demo[] = entries.map((entry) => ({
   ...entry,
-  Component: lazy(loaders[`../demos/${entry.name}.tsx`] ?? missing),
+  code: pageCode(loaders[`../demos/${entry.name}.tsx`] ?? missing),
   item: items.find((item) => item.name === entry.name),
 }));
 

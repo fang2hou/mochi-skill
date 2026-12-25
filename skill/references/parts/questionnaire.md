@@ -8,7 +8,7 @@ Not for: a yes or no to an action (`approval`), a form the user opened (`field`)
 bunx shadcn@latest add fang2hou/mochi-skill/questionnaire
 ```
 
-Files: `questionnaire.tsx`, `questionnaire.css`. Comes with: `button`, `check-box`, `choice`, `composer-keys`, `feedback`, `icon`, `input`, `part`, `questionnaire-state`, `radio-group`, `textarea`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `questionnaire.tsx`, `questionnaire.css`. Comes with: `button`, `check-box`, `choice`, `composer-keys`, `exchange`, `feedback`, `icon`, `input`, `part`, `questionnaire-state`, `radio-group`, `stable-text`, `textarea`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

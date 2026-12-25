@@ -10,6 +10,7 @@ import {
 } from "../../registry/ui/table";
 import { Code, Wide } from "./demo";
 import { useTexts } from "./language";
+import { propsColumns } from "./page-skeletons";
 import type { PartEntry } from "./part-entry";
 import { frameTexts } from "./texts";
 
@@ -49,9 +50,9 @@ function Part({ part }: { readonly part: PartEntry }) {
         <Wide>
           <Table fixed className="pv-props">
             <colgroup>
-              <col style={{ width: "26%" }} />
-              <col />
-              <col style={{ width: "22%" }} />
+              {propsColumns.map((width) => (
+                <col key={width} style={{ width }} />
+              ))}
             </colgroup>
             <TableHeader>
               <TableRow>

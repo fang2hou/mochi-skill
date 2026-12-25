@@ -10,4 +10,4 @@ bunx shadcn@latest add fang2hou/mochi-skill/presence
 
 Files: `presence.ts`, `presence.css`.
 
-Also exports: `popMotion`, `usePresence( open: boolean, duration = "--duration-pop-out", ): Presence`, `presenceProps(closing: boolean)`, `playExit(panel: HTMLElement, container: HTMLElement): void`.
+Also exports: `popMotion`, `tokenMs(duration: string, scope: Document): number`, `usePresence( open: boolean, duration = "--duration-pop-out", ): Presence`, `presenceProps(closing: boolean)`, `playExit(panel: HTMLElement, container: HTMLElement): void`.

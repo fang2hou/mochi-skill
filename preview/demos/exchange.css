@@ -1,0 +1,13 @@
+.pv-exchange-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: min(100%, 420px);
+  padding: var(--space-10);
+}
+
+.pv-exchange-note {
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: var(--text-sm);
+}

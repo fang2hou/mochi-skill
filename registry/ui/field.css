@@ -49,7 +49,9 @@
     margin: 0;
     font-size: var(--text-xs);
     line-height: 18px;
-    transition: opacity var(--fade-in);
+    /* One sentence is gone before the other comes in its place. */
+    transition: opacity calc(var(--duration-fade-in) * 2 / 3) var(--ease)
+      calc(var(--duration-fade-in) / 3);
   }
 
   .ui-field__description {
@@ -77,10 +79,12 @@
     )
     > .ui-field__description {
     opacity: 0;
+    transition: opacity calc(var(--duration-fade-in) / 3) var(--ease);
   }
 
   .ui-field__error--leaving {
-    animation: ui-field-error-leave var(--fade-out) forwards;
+    animation: ui-field-error-leave calc(var(--duration-fade-out) / 3)
+      var(--ease) forwards;
   }
 
   .ui-fieldset {

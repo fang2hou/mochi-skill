@@ -54,7 +54,7 @@
     justify-self: end;
     gap: var(--space-4);
     opacity: 0;
-    transition: opacity var(--fade-out);
+    transition: opacity calc(var(--duration-screen) / 3) var(--ease);
   }
 
   @media (max-width: 480px) {
@@ -80,7 +80,9 @@
     padding-inline: var(--space-2);
     color: var(--color-text-2);
     outline: none;
-    animation: ui-approval-in var(--duration-screen) var(--ease);
+    /* The buttons are gone before the answer comes in their place. */
+    animation: ui-approval-in calc(var(--duration-screen) * 2 / 3) var(--ease)
+      calc(var(--duration-screen) / 3) backwards;
   }
 
   .ui-approval__result:focus-visible {

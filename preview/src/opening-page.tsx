@@ -1,21 +1,19 @@
 import { ArrowRight } from "lucide-react";
-import {
-  Suspense,
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-} from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { installCommand } from "../../tooling/brand";
+import { Exchange } from "../../registry/ui/exchange";
 import { Icon } from "../../registry/ui/icon";
+import { useLazyCode } from "../../registry/ui/lazy-code";
 import { pressClass } from "../../registry/ui/press";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { CodeBlock } from "./code-block";
 import { DemoBoundary } from "./demo-boundary";
 import { demos, groupNames, groups, type Demo } from "./demos";
 import { useLanguage, useTexts } from "./language";
+import { nothingToLoad } from "./loading";
 import { OpeningBanner } from "./opening-banner";
 import { OpeningWall } from "./opening-wall";
+import { TileSkeleton } from "./page-skeletons";
 import { fullRows } from "./row-sums";
 import { openingTexts } from "./texts";
 import "./opening-page.css";
@@ -100,6 +98,7 @@ function Tile({ demo, style }: TileProps) {
   const language = useLanguage();
   const tile = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
+  const Samples = useLazyCode(near ? demo.code : nothingToLoad);
   useEffect(() => {
     const element = tile.current;
     if (element === null) return;
@@ -118,13 +117,19 @@ function Tile({ demo, style }: TileProps) {
     <div ref={tile} className={`pv-tile ${pressClass}`} style={style}>
       <div className="pv-tile__stage" aria-hidden inert>
         <div className="pv-tile__zoom">
-          {near ? (
-            <DemoBoundary name={demo.name}>
-              <Suspense fallback={null}>
-                <demo.Component key={language} />
-              </Suspense>
-            </DemoBoundary>
-          ) : null}
+          <Exchange
+            value={demo.name}
+            loading={!Samples}
+            skeleton={<TileSkeleton />}
+          >
+            {Samples ? (
+              <div className="pv-tile__samples">
+                <DemoBoundary name={demo.name}>
+                  <Samples key={language} />
+                </DemoBoundary>
+              </div>
+            ) : null}
+          </Exchange>
         </div>
       </div>
       <a className="pv-tile__name" href={`#/${demo.name}`}>

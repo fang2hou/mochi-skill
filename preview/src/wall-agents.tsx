@@ -35,6 +35,7 @@ import {
 import { RunSteps } from "../../registry/ui/run-steps";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SourceList, SourceMark } from "../../registry/ui/source";
+import { StableText } from "../../registry/ui/stable-text";
 import { Textarea } from "../../registry/ui/textarea";
 import { formatClock } from "../../registry/ui/time-format";
 import { useLanguage, useTexts } from "./language";
@@ -357,7 +358,11 @@ export function ApprovalPiece() {
       <div className="pv-piece__head">
         <h2>{t.approval}</h2>
         <Badge size="row" tone={approvalTones[state]}>
-          {t.approvalState[state]}
+          <StableText
+            align="center"
+            current={t.approvalState[state]}
+            variants={Object.values(t.approvalState)}
+          />
         </Badge>
       </div>
       <Approval

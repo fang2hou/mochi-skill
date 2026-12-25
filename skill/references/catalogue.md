@@ -54,7 +54,8 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `meter`: A measured share of a limit: storage, a quota. Not for: progress (`progress-bar`).
 - `progress-bar`: How far a piece of work is. Not for: a share of a limit (`meter`), work without a known end (`spinner`).
 - `separator`: A line between groups that space alone does not part. Not for: a mark between two words or facts (space, colour, a `chip`), a line between a header and its page.
-- `skeleton`: The shape of content on its way, at its final size. Not for: a press being worked on (`feedback`).
+- `skeleton`: Loading: one bar in the place of one word, picture or button on its way, at its final size. Not for: a whole text, list, table, card or chart (`skeleton-shape`), a press being worked on (`feedback`).
+- `skeleton-shape`: Loading: the shape of a text, rows of a list, a table, a card or a chart, as high as the real one, in a `SkeletonGroup` that is announced once. `Exchange` brings it and takes it away. Not for: a single value (`skeleton`), a press being worked on (`feedback`), work without a shape (`spinner`).
 - `spinner`: The turning mark for work without a known end, in the text colour and the sizes of the icons: in a button, a badge, a field, an empty state. Not for: content whose shape is known (`skeleton`), work that can be measured (`progress-bar`), a press on a button (`feedback` brings it).
 - `stable-text`: A text that changes in place among a known few, at the width of the longest. Not for: a free text; a changing number takes the class `ui-tabular`.
 
@@ -89,6 +90,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 ## Motion
 
 - `caret`: The drawn text cursor in an editor of your own.
+- `exchange`: Content that is exchanged in one place: it fades over, the room glides to the new height, and what takes time shows its `skeleton`, neither too early nor too briefly. Not for: panels under tabs (`tabs`; they have it), a label among a known few (`stable-text`), text that is being written.
 - `following-plate`: The ground that follows the pointer and the one that slides to the current row, in a column of rows of your own. A row turns bold and takes the ink once the plate lies under it; `ui-bold-room` with `data-text` keeps the room of a bold name. Not for: `sidebar`; it has it. A row of segments or tabs (`selection-thumb`).
 - `lazy-code`: A heavy part loaded on hover or in idle time, without a flash.
 - `presence`: Fading and moving out of an element the parts do not cover. Not for: overlays; each brings its motion.

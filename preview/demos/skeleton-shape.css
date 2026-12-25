@@ -1,0 +1,55 @@
+.pv-skeleton-shape-pair,
+.pv-skeleton-shape-view {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-16);
+}
+
+.pv-skeleton-shape-pair {
+  flex: 1;
+  min-width: 0;
+}
+
+.pv-skeleton-shape-text {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-md);
+  line-height: 22px;
+}
+
+.pv-skeleton-shape-chart {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--space-4);
+  height: 132px;
+  margin: 0;
+  padding: 0;
+  color: var(--color-text-2);
+  font-size: var(--text-xs);
+  line-height: 18px;
+  text-align: center;
+  list-style: none;
+}
+
+.pv-skeleton-shape-chart > li {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.pv-skeleton-shape-chart i {
+  border-radius: var(--radius-button-tiny);
+  corner-shape: squircle;
+  background: var(--color-border-strong);
+}
+
+@media (width < 600px) {
+  .pv-skeleton-shape-pair,
+  .pv-skeleton-shape-view {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+}

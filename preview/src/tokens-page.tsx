@@ -2,6 +2,7 @@ import { Play } from "lucide-react";
 import { useLayoutEffect, useState, type ReactNode } from "react";
 import { Badge } from "../../registry/ui/badge";
 import { Button } from "../../registry/ui/button";
+import { exchangedWord } from "../../registry/ui/exchange";
 import { Tallies } from "../../registry/ui/facts";
 import { Icon } from "../../registry/ui/icon";
 import { ScrollArea } from "../../registry/ui/scroll-area";
@@ -582,7 +583,7 @@ export function TokensPage() {
       className="pv-main"
       header={
         <header className="pv-top">
-          <h1 className="pv-top__title">{t.tokens}</h1>
+          <h1 className={`pv-top__title ${exchangedWord}`}>{t.tokens}</h1>
         </header>
       }
     >

@@ -17,9 +17,18 @@
   .ui-stable-text__item {
     grid-area: 1 / 1;
     white-space: nowrap;
+    /* The word that goes is gone in the first third, before the next one comes. */
+    transition:
+      opacity calc(var(--duration-fade-in) * 2 / 3) var(--ease)
+        calc(var(--duration-fade-in) / 3),
+      visibility 0s calc(var(--duration-fade-in) / 3);
   }
 
   .ui-stable-text__item:not([data-current]) {
     visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity calc(var(--duration-fade-in) / 3) var(--ease),
+      visibility 0s calc(var(--duration-fade-in) / 3);
   }
 }
