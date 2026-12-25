@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"]
+  },
+  "include": ["registry/ui", "preview/src", "preview/demos"],
+  "exclude": ["**/*.test.ts", "**/*.test.tsx"]
+}

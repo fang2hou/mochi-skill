@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "module": "Preserve",
+    "jsx": "react-jsx",
+    "noUncheckedIndexedAccess": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "files": [],
+  "references": [
+    { "path": "tsconfig.web.json" },
+    { "path": "tsconfig.tooling.json" }
+  ]
+}
