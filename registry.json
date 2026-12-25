@@ -10,9 +10,17 @@
       "description": "Every component, hook and helper, with the theme.",
       "registryDependencies": [
         "fang2hou/ui-kit/button",
+        "fang2hou/ui-kit/caret",
+        "fang2hou/ui-kit/error-reports",
+        "fang2hou/ui-kit/glide",
         "fang2hou/ui-kit/icon",
+        "fang2hou/ui-kit/lazy-code",
+        "fang2hou/ui-kit/part",
+        "fang2hou/ui-kit/run-in-background",
+        "fang2hou/ui-kit/steady-corners",
         "fang2hou/ui-kit/theme",
-        "fang2hou/ui-kit/ui-text"
+        "fang2hou/ui-kit/ui-text",
+        "fang2hou/ui-kit/use-auto-height"
       ]
     },
     {
@@ -36,6 +44,39 @@
       ]
     },
     {
+      "name": "caret",
+      "type": "registry:ui",
+      "title": "caret",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/caret.ts",
+          "type": "registry:ui",
+          "target": "@ui/caret.ts"
+        },
+        {
+          "path": "registry/ui/caret.css",
+          "type": "registry:ui",
+          "target": "@ui/caret.css"
+        }
+      ]
+    },
+    {
+      "name": "error-reports",
+      "type": "registry:ui",
+      "title": "error-reports",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/error-reports.ts",
+          "type": "registry:ui",
+          "target": "@ui/error-reports.ts"
+        }
+      ]
+    },
+    {
       "name": "fonts",
       "type": "registry:ui",
       "title": "Fonts",
@@ -51,6 +92,20 @@
           "path": "preview/public/fonts/OFL.txt",
           "type": "registry:file",
           "target": "~/public/fonts/OFL.txt"
+        }
+      ]
+    },
+    {
+      "name": "glide",
+      "type": "registry:ui",
+      "title": "glide",
+      "dependencies": ["motion@^14.14.0"],
+      "registryDependencies": ["fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/glide.ts",
+          "type": "registry:ui",
+          "target": "@ui/glide.ts"
         }
       ]
     },
@@ -74,6 +129,54 @@
       ]
     },
     {
+      "name": "lazy-code",
+      "type": "registry:ui",
+      "title": "lazy-code",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/ui-kit/error-reports",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/lazy-code.ts",
+          "type": "registry:ui",
+          "target": "@ui/lazy-code.ts"
+        }
+      ]
+    },
+    {
+      "name": "part",
+      "type": "registry:ui",
+      "title": "part",
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": ["fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/part.ts",
+          "type": "registry:ui",
+          "target": "@ui/part.ts"
+        }
+      ]
+    },
+    {
+      "name": "run-in-background",
+      "type": "registry:ui",
+      "title": "run-in-background",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/ui-kit/error-reports",
+        "fang2hou/ui-kit/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/run-in-background.ts",
+          "type": "registry:ui",
+          "target": "@ui/run-in-background.ts"
+        }
+      ]
+    },
+    {
       "name": "shadcn-bridge",
       "type": "registry:ui",
       "title": "Bridge for stock shadcn components",
@@ -84,6 +187,20 @@
           "path": "registry/ui/shadcn-bridge.css",
           "type": "registry:ui",
           "target": "@ui/shadcn-bridge.css"
+        }
+      ]
+    },
+    {
+      "name": "steady-corners",
+      "type": "registry:ui",
+      "title": "steady-corners",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/steady-corners.ts",
+          "type": "registry:ui",
+          "target": "@ui/steady-corners.ts"
         }
       ]
     },
@@ -116,6 +233,20 @@
           "path": "registry/ui/ui-text.tsx",
           "type": "registry:ui",
           "target": "@ui/ui-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "use-auto-height",
+      "type": "registry:ui",
+      "title": "use-auto-height",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/ui-kit/theme"],
+      "files": [
+        {
+          "path": "registry/ui/use-auto-height.ts",
+          "type": "registry:ui",
+          "target": "@ui/use-auto-height.ts"
         }
       ]
     }
