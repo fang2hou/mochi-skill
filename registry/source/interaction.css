@@ -1,0 +1,181 @@
+.hover-fade {
+  transition-property:
+    background-color, border-color, color, box-shadow, opacity;
+  transition-duration: var(--duration-fade-out);
+  transition-timing-function: var(--ease);
+}
+
+.hover-fade:is(
+  :hover,
+  [data-highlighted],
+  :focus-visible,
+  [aria-expanded="true"],
+  [aria-checked="true"],
+  [aria-selected="true"],
+  [aria-pressed="true"]
+) {
+  transition-duration: var(--duration-fade-in);
+  transition-timing-function: var(--ease);
+}
+
+.hover-fade:active {
+  transition-duration: var(--duration-press);
+}
+
+.caret {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--color-accent);
+  pointer-events: none;
+  animation: caret-blink 1.1s step-end infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.stable-text {
+  display: inline-grid;
+  justify-items: start;
+}
+
+.stable-text__item {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+.stable-text__item:not([data-current]) {
+  visibility: hidden;
+}
+
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  z-index: var(--layer-tooltip);
+  top: calc(100% + 8px);
+  left: 50%;
+  height: 28px;
+  padding: 5px var(--space-5);
+  border-radius: var(--radius-button);
+  corner-shape: squircle;
+  background: var(--color-text);
+  box-shadow: var(--shadow-popover);
+  color: var(--color-surface);
+  font-size: var(--text-xs);
+  line-height: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  translate: -50% -2px;
+  transition:
+    opacity var(--fade-out),
+    translate var(--fade-out);
+}
+
+[data-tooltip][data-tooltip-align="end"]::after {
+  left: auto;
+  right: 0;
+  translate: 0 -2px;
+}
+
+[data-tooltip][data-tooltip-side="top"]::after {
+  top: auto;
+  bottom: calc(100% + 8px);
+  translate: -50% 2px;
+}
+
+[data-tooltip]:is(:hover, :focus-visible)::after {
+  opacity: 1;
+  translate: -50% 0;
+  transition:
+    opacity var(--fade-in) 400ms,
+    translate var(--fade-in) 400ms;
+}
+
+[data-tooltip][data-tooltip-align="end"]:is(:hover, :focus-visible)::after {
+  translate: 0 0;
+}
+
+[data-tooltip]:focus-visible::after {
+  transition-delay: 0ms;
+}
+
+.hover-fade:hover .hover-fade {
+  transition-duration: var(--duration-fade-in);
+  transition-timing-function: var(--ease);
+}
+
+.pop-motion {
+  --pop-shift-x: 0px;
+  --pop-shift-y: -4px;
+  opacity: 0;
+  scale: 0.96;
+  translate: var(--pop-shift-x) var(--pop-shift-y);
+  transition:
+    opacity var(--duration-pop-out) var(--ease-in),
+    scale var(--duration-pop-out) var(--ease-in),
+    translate var(--duration-pop-out) var(--ease-in);
+}
+
+.pop-motion[data-side="top"] {
+  --pop-shift-y: 4px;
+}
+
+.pop-motion[data-side="left"] {
+  --pop-shift-x: 4px;
+  --pop-shift-y: 0px;
+}
+
+.pop-motion[data-side="right"] {
+  --pop-shift-x: -4px;
+  --pop-shift-y: 0px;
+}
+
+/* `data-placed` and `data-closing` are set by our own panels, the others by Base UI. */
+.pop-motion:is(
+  [data-placed]:not([data-closing]),
+  [data-open]:not([data-starting-style])
+) {
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+  transition-duration: var(--duration-pop-in);
+  transition-timing-function: var(--ease-out);
+}
+
+@starting-style {
+  .pop-motion[data-placed]:not([data-closing]) {
+    opacity: 0;
+    scale: 0.96;
+    translate: var(--pop-shift-x) var(--pop-shift-y);
+  }
+}
+
+.pop-motion:is([data-closing], [data-closed]) {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop-motion,
+  .pop-motion[data-placed] {
+    scale: 1 !important;
+    translate: none !important;
+    transition-property: opacity !important;
+    transition-duration: var(--duration-pop-out) !important;
+  }
+
+  .pop-motion:is([data-placed]:not([data-closing]), [data-open]) {
+    transition-duration: var(--duration-pop-in) !important;
+  }
+}
