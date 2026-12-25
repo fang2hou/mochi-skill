@@ -1,0 +1,138 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-toast-stack {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: var(--layer-panel);
+    width: min(360px, calc(100vw - 32px));
+  }
+
+  .ui-toast {
+    --ui-toast-gap: var(--space-4);
+    --ui-toast-rise: 12px;
+    --ui-toast-y: calc(
+      var(--toast-swipe-movement-y) - var(--toast-offset-y) -
+        var(--toast-index) * var(--ui-toast-gap)
+    );
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: calc(100 - var(--toast-index));
+    width: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: var(--surface-radius-control);
+    corner-shape: squircle;
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-compact);
+    translate: var(--toast-swipe-movement-x) var(--ui-toast-y);
+    transition:
+      translate var(--duration-screen) var(--ease-out),
+      opacity var(--fade-in);
+    user-select: none;
+  }
+
+  /* Keeps the pointer inside the stack between two toasts, so their timers stay paused. */
+  .ui-toast::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: calc(var(--ui-toast-gap) + 1px);
+  }
+
+  .ui-toast[data-starting-style] {
+    opacity: 0;
+    translate: 0 calc(var(--ui-toast-y) + var(--ui-toast-rise));
+  }
+
+  .ui-toast[data-ending-style] {
+    opacity: 0;
+    transition:
+      translate var(--duration-fade-out) var(--ease-in),
+      opacity var(--fade-out);
+  }
+
+  .ui-toast[data-ending-style][data-swipe-direction="right"] {
+    translate: calc(var(--toast-swipe-movement-x) + 48px) var(--ui-toast-y);
+  }
+
+  .ui-toast[data-ending-style][data-swipe-direction="down"] {
+    translate: 0 calc(var(--ui-toast-y) + 32px);
+  }
+
+  .ui-toast[data-swiping] {
+    transition: opacity var(--fade-in);
+  }
+
+  .ui-toast[data-limited] {
+    opacity: 0;
+  }
+
+  .ui-toast:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .ui-toast__content {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--space-6);
+  }
+
+  .ui-toast__mark {
+    flex: none;
+    margin-block: 7px;
+    color: var(--color-text-3);
+  }
+
+  .ui-toast[data-type="success"] .ui-toast__mark {
+    color: var(--color-success);
+  }
+
+  .ui-toast:is([data-type="danger"], [data-type="error"]) .ui-toast__mark {
+    color: var(--color-danger);
+  }
+
+  .ui-toast__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    padding: 5px 0;
+    overflow-wrap: anywhere;
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  .ui-toast__title {
+    margin: 0;
+    color: var(--color-text-strong);
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: 700;
+  }
+
+  .ui-toast__message {
+    margin: 0;
+  }
+
+  .ui-toast__title + .ui-toast__message {
+    color: var(--color-text-2);
+  }
+
+  .ui-toast__action {
+    margin-block: 1px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-toast {
+      --ui-toast-rise: 0px;
+      transition-property: opacity !important;
+    }
+  }
+}

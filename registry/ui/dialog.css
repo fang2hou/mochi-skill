@@ -1,0 +1,153 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-dialog__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--layer-panel);
+    background: transparent;
+    backdrop-filter: blur(0);
+    transition:
+      background-color var(--fade-out),
+      backdrop-filter var(--fade-out);
+  }
+
+  .ui-dialog__backdrop[data-open]:not([data-starting-style]) {
+    background: var(--color-glass);
+    backdrop-filter: blur(var(--glass-blur));
+    transition:
+      background-color var(--fade-in),
+      backdrop-filter var(--fade-in);
+  }
+
+  .ui-dialog {
+    --ui-dialog-width: 540px;
+    position: fixed;
+    inset: 0;
+    z-index: var(--layer-panel);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+    box-sizing: border-box;
+    width: min(var(--ui-dialog-width), calc(100vw - 64px));
+    height: fit-content;
+    max-height: calc(100dvh - 96px);
+    margin: auto;
+    padding: var(--space-12);
+    border: 0;
+    border-radius: var(--surface-radius-dialog);
+    corner-shape: squircle;
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-compact);
+    outline: none;
+    overflow-y: auto;
+    opacity: 0;
+    scale: 0.98;
+    transition:
+      opacity var(--fade-out),
+      scale var(--fade-out);
+  }
+
+  .ui-dialog[data-open]:not([data-starting-style]) {
+    opacity: 1;
+    scale: 1;
+    transition:
+      opacity var(--fade-in),
+      scale var(--fade-in);
+  }
+
+  .ui-dialog[data-closed] {
+    pointer-events: none;
+  }
+
+  .ui-dialog__header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    row-gap: var(--space-3);
+    flex: none;
+  }
+
+  .ui-dialog__header > * {
+    grid-column: 2;
+  }
+
+  .ui-dialog__icon {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    display: grid;
+    place-items: center;
+    height: 28px;
+    margin-inline-end: var(--space-5);
+    color: var(--color-accent);
+  }
+
+  .ui-dialog__icon--ai {
+    color: var(--color-ai);
+  }
+
+  .ui-dialog__icon--danger {
+    color: var(--color-danger);
+  }
+
+  .ui-dialog__icon--warning {
+    color: var(--color-warning);
+  }
+
+  .ui-dialog__title {
+    margin: 0;
+    color: var(--color-text);
+    font-size: var(--text-3xl);
+    line-height: 28px;
+    font-weight: 700;
+  }
+
+  .ui-dialog__title--large {
+    font-size: var(--text-4xl);
+    line-height: 32px;
+  }
+
+  .ui-dialog__header:has(.ui-dialog__title--large) > .ui-dialog__icon {
+    height: 32px;
+  }
+
+  .ui-dialog__description {
+    max-width: 420px;
+    margin: 0;
+    color: var(--color-text-2);
+    font-size: var(--text-md);
+    line-height: 22px;
+  }
+
+  /* A button in the corner of a surface takes the surface radius less its inset, so the two curves stay parallel. */
+  .ui-dialog .ui-dialog__close {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    margin-inline-start: var(--space-6);
+    border-radius: var(--surface-radius-control);
+  }
+
+  .ui-dialog__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .ui-dialog__footer {
+    display: grid;
+    grid-auto-columns: minmax(96px, 1fr);
+    grid-auto-flow: column;
+    gap: var(--space-4);
+    flex: none;
+    align-self: flex-end;
+  }
+
+  @media (max-width: 400px) {
+    .ui-dialog__footer {
+      grid-auto-columns: minmax(0, 1fr);
+      align-self: stretch;
+    }
+  }
+}

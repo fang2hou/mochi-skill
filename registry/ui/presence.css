@@ -1,0 +1,53 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-pop {
+    --pop-shift-x: 0px;
+    --pop-shift-y: -4px;
+    opacity: 0;
+    scale: 0.96;
+    translate: var(--pop-shift-x) var(--pop-shift-y);
+    transition:
+      opacity var(--duration-pop-out) var(--ease-in),
+      scale var(--duration-pop-out) var(--ease-in),
+      translate var(--duration-pop-out) var(--ease-in);
+  }
+
+  .ui-pop[data-side="top"] {
+    --pop-shift-y: 4px;
+  }
+
+  .ui-pop:is([data-side="left"], [data-side="inline-start"]) {
+    --pop-shift-x: 4px;
+    --pop-shift-y: 0px;
+  }
+
+  .ui-pop:is([data-side="right"], [data-side="inline-end"]) {
+    --pop-shift-x: -4px;
+    --pop-shift-y: 0px;
+  }
+
+  /* `data-placed` and `data-closing` are set by our own panels, the others by Base UI. */
+  .ui-pop:is(
+    [data-placed]:not([data-closing]),
+    [data-open]:not([data-starting-style])
+  ) {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+    transition-duration: var(--duration-pop-in);
+    transition-timing-function: var(--ease-out);
+  }
+
+  @starting-style {
+    .ui-pop[data-placed]:not([data-closing]) {
+      opacity: 0;
+      scale: 0.96;
+      translate: var(--pop-shift-x) var(--pop-shift-y);
+    }
+  }
+
+  .ui-pop:is([data-closing], [data-closed]) {
+    pointer-events: none;
+  }
+}

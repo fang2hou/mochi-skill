@@ -1,0 +1,55 @@
+.pv-preview-card-text {
+  max-width: 560px;
+  margin: 0;
+  line-height: 26px;
+}
+
+.pv-preview-card-person {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 264px;
+}
+
+.pv-preview-card-person__name {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: var(--text-lg);
+  line-height: 22px;
+  font-weight: 700;
+}
+
+.pv-preview-card-person__role {
+  margin: 0;
+  color: var(--color-text-3);
+  font-size: var(--text-xs);
+  line-height: 18px;
+}
+
+.pv-preview-card-person__note {
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: var(--text-sm);
+  line-height: 20px;
+}
+
+.pv-preview-card-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-1) var(--space-6);
+  margin: 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-xs);
+  line-height: 18px;
+}
+
+.pv-preview-card-facts dt {
+  color: var(--color-text-3);
+  font-weight: 700;
+}
+
+.pv-preview-card-facts dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
