@@ -74,6 +74,10 @@
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
     animation: ui-draw-check 260ms linear 80ms forwards;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation-delay: 0s;
+    }
   }
 
   @keyframes ui-draw-check {

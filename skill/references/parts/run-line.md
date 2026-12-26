@@ -6,7 +6,7 @@ The one shape of everything an agent does: icon, sentence, time and what lies be
 npx shadcn@latest add fang2hou/mochi/run-line
 ```
 
-Files: `run-line.tsx`, `run-line.css`. Comes with: `announcement`, `collapsible`, `feedback`, `icon`, `part`, `press`, `run-state`, `spinner`, `stable-text`, `time-format`, `ui-text`, `use-now`. npm: `lucide-react@^1.91.0`.
+Files: `run-line.tsx`, `run-line.css`. Comes with: `announcement`, `changing-text`, `collapsible`, `exchange`, `feedback`, `icon`, `letter-passage`, `part`, `press`, `run-state`, `spinner`, `stable-text`, `time-format`, `ui-text`, `use-now`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

@@ -7,6 +7,7 @@ import { offCentre } from "./ink-centre";
 import { leaksOfTiles } from "./leaks";
 import { markedNames } from "./marked-names";
 import { restless } from "./restless";
+import { restlessSteps } from "./restless-steps";
 import { unparallelCorners } from "./parallel-corners";
 
 // Opens every page of the built preview in every language and names whatever goes wrong there.
@@ -184,12 +185,27 @@ async function lookForLeaks() {
   standing.delete("tiles");
 }
 
+async function watchSteps() {
+  const page = await browser.newPage();
+  standing.set("steps", "the steps of a run on the opening page");
+  try {
+    await page.goto(`${site.address}#/`);
+    await page.waitForSelector('[data-piece="run"]', { timeout: patienceMs });
+    for (const problem of await page.evaluate(restlessSteps, patienceMs))
+      problems.add(`#/: ${problem}`);
+  } catch {
+    problems.add("#/: The steps of the run do not appear");
+  }
+  await page.close();
+  standing.delete("steps");
+}
+
 await Promise.all(
   languages.flatMap((language) =>
     Array.from({ length: tabsPerLanguage }, (_, tab) => visit(language, tab)),
   ),
 );
-await lookForLeaks();
+await Promise.all([lookForLeaks(), watchSteps()]);
 await browser.close();
 await site.stop();
 

@@ -2686,9 +2686,12 @@
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/announcement",
+        "fang2hou/mochi/changing-text",
         "fang2hou/mochi/collapsible",
+        "fang2hou/mochi/exchange",
         "fang2hou/mochi/feedback",
         "fang2hou/mochi/icon",
+        "fang2hou/mochi/letter-passage",
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
         "fang2hou/mochi/run-state",

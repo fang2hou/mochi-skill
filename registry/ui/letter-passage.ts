@@ -7,6 +7,7 @@ import {
   passageTo,
   type Passage,
   seenAt,
+  type Spot,
 } from "./text-change";
 
 const highlightName = "ui-changing-text";
@@ -31,10 +32,22 @@ export interface SeenText extends Room {
   // It has less room than it needs and ends in an ellipsis.
   readonly cut: boolean;
   readonly passage: Passage;
+  // The letters that go keep the look they had.
+  readonly color: string;
+  readonly weight: string;
+  // Where in the window its places are counted from.
+  readonly left: number;
+  readonly top: number;
 }
 
-function measure(root: HTMLElement, text: Text | undefined): SeenText {
+function measure(
+  root: HTMLElement,
+  stage: HTMLElement,
+  text: Text | undefined,
+): SeenText {
   const box = root.getBoundingClientRect();
+  // In a text of several lines the first may begin further in than the box of them all.
+  const origin = stage.getBoundingClientRect();
   const style = getComputedStyle(root);
   // A control that is being pressed is smaller than its layout.
   const scale = box.width / Number.parseFloat(style.width) || 1;
@@ -46,8 +59,8 @@ function measure(root: HTMLElement, text: Text | undefined): SeenText {
     if (text !== undefined) range.setEnd(text, end);
     const place = range.getBoundingClientRect();
     const spot = {
-      x: (place.left - box.left) / scale,
-      y: (place.top - box.top) / scale,
+      x: (place.left - origin.left) / scale,
+      y: (place.top - origin.top) / scale,
       ink: 1,
     };
     return {
@@ -63,7 +76,21 @@ function measure(root: HTMLElement, text: Text | undefined): SeenText {
     width: box.width / scale,
     height: box.height / scale,
     cut: root.scrollWidth > root.clientWidth,
+    color: style.color,
+    weight: style.fontWeight,
+    left: origin.left,
+    top: origin.top,
   };
+}
+
+function movedBy(x: number, y: number, { letters, leaving }: Passage): Passage {
+  const spot = (at: Spot): Spot => ({ ...at, x: at.x + x, y: at.y + y });
+  const move = (letter: Letter): Letter => ({
+    ...letter,
+    from: spot(letter.from),
+    to: spot(letter.to),
+  });
+  return { letters: letters.map(move), leaving: leaving.map(move) };
 }
 
 const isSame = (one: number, other: number) => Math.abs(one - other) < 0.05;
@@ -97,6 +124,8 @@ export interface LetterPassage {
   readonly seen: () => SeenText | undefined;
   // The text has changed: its letters go on from there.
   readonly pass: (seen: SeenText) => void;
+  // The same, for a text that stood in another element until now.
+  readonly arrive: (seen: SeenText) => void;
   readonly end: () => void;
 }
 
@@ -113,6 +142,8 @@ export function letterPassage(
         readonly ranges: readonly Range[];
         readonly room: (share: number) => Room;
         readonly cut: boolean;
+        readonly color: string;
+        readonly weight: string;
       }
     | undefined;
 
@@ -126,16 +157,22 @@ export function letterPassage(
     for (const range of ranges) coveredLetters()?.delete(range);
     for (const animation of animations) animation.cancel();
     stage.replaceChildren();
+    text.classList.remove("ui-content");
   };
 
   const seen = () => {
     if (root.getClientRects().length === 0) return undefined;
-    if (running === undefined) return measure(root, written());
+    if (running === undefined) return measure(root, stage, written());
     const share = running.clock.effect?.getComputedTiming().progress ?? 1;
+    const { left, top } = stage.getBoundingClientRect();
     return {
       passage: seenAt(share, running.passage),
       ...running.room(share),
       cut: running.cut,
+      color: running.color,
+      weight: running.weight,
+      left,
+      top,
     };
   };
 
@@ -148,7 +185,7 @@ export function letterPassage(
       getComputedStyle(text).getPropertyValue("-webkit-text-fill-color") ===
       "rgba(0, 0, 0, 0)";
     if (covered === undefined || filled || still()) return;
-    const after = measure(root, now);
+    const after = measure(root, stage, now);
     const passage = passageTo(before.passage, after.passage.letters);
     const timing: KeyframeAnimationOptions = {
       duration: tokenMs("--duration-screen", document),
@@ -158,12 +195,21 @@ export function letterPassage(
       fill: "both",
     };
 
+    const then = { color: before.color, fontWeight: before.weight };
+    // A letter that stays but looks different now loses its old look over the new one.
+    const turned =
+      before.color === after.color && before.weight === after.weight
+        ? []
+        : passage.letters
+            .filter(({ from }) => from.ink === 1)
+            .map((letter) => ({ ...letter, to: { ...letter.to, ink: 0 } }));
     const animations = [
-      ...piecesOf(passage.leaving),
-      ...piecesOf(passage.letters),
+      ...piecesOf(passage.leaving).map((piece) => ({ piece, look: then })),
+      ...piecesOf(passage.letters).map((piece) => ({ piece, look: {} })),
+      ...piecesOf(turned).map((piece) => ({ piece, look: then })),
     ]
-      .filter((piece) => piece.some((letter) => letter.text.trim() !== ""))
-      .flatMap((piece) => {
+      .filter(({ piece }) => piece.some(({ text }) => text.trim() !== ""))
+      .flatMap(({ piece, look }) => {
         const [first] = piece;
         if (first === undefined) return [];
         const { from, to, height } = first;
@@ -173,6 +219,7 @@ export function letterPassage(
           left: `${to.x}px`,
           top: `${to.y}px`,
           lineHeight: `${height}px`,
+          ...look,
         });
         stage.append(element);
         return element.animate(
@@ -187,9 +234,10 @@ export function letterPassage(
         );
       });
 
-    // What stands around the text glides along with its end.
-    const wider = before.width - after.width;
-    const higher = before.height - after.height;
+    // What stands around the text glides along with its end; in running text it could be pushed into another line.
+    const inLine = getComputedStyle(root).display === "inline";
+    const wider = inLine ? 0 : before.width - after.width;
+    const higher = inLine ? 0 : before.height - after.height;
     const cut = before.cut || after.cut;
     const clock = root.animate(
       {
@@ -216,6 +264,8 @@ export function letterPassage(
         ),
       );
 
+    // Safari seeks a highlight in text that cannot be marked in the next text that can, and hides that one instead.
+    text.classList.add("ui-content");
     const ranges: Range[] = [];
     let place = 0;
     for (const letter of passage.letters) {
@@ -235,6 +285,8 @@ export function letterPassage(
       animations: [...animations, clock],
       ranges,
       cut,
+      color: after.color,
+      weight: after.weight,
       room: (share) => ({
         width: after.width + wider * (1 - share),
         height: after.height + higher * (1 - share),
@@ -243,5 +295,13 @@ export function letterPassage(
     clock.onfinish = end;
   };
 
-  return { seen, pass, end };
+  const arrive = (before: SeenText) => {
+    const { left, top } = stage.getBoundingClientRect();
+    pass({
+      ...before,
+      passage: movedBy(before.left - left, before.top - top, before.passage),
+    });
+  };
+
+  return { seen, pass, arrive, end };
 }

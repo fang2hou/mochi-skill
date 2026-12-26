@@ -44,6 +44,10 @@
     text-align: start;
   }
 
+  div.ui-run-line__row {
+    transition: color var(--fade-in);
+  }
+
   button.ui-run-line__row {
     cursor: pointer;
   }
@@ -67,6 +71,11 @@
     overflow-wrap: anywhere;
   }
 
+  /* A long sentence breaks as text does, and the time and the arrow follow its last word. */
+  .ui-run-line__text > .ui-changing-text {
+    display: inline;
+  }
+
   .ui-run-line__lead {
     margin-inline-end: var(--space-3);
     color: var(--color-text);
@@ -74,10 +83,15 @@
   }
 
   .ui-run-line__icon {
-    display: grid;
-    place-items: center;
     width: 16px;
     height: 20px;
+  }
+
+  /* The sign that goes keeps its colour while the next one comes. */
+  .ui-run-line__sign {
+    display: grid;
+    place-items: center;
+    height: 100%;
     color: var(--color-text-3);
   }
 
@@ -100,26 +114,27 @@
     }
   }
 
-  .ui-run-line__icon[data-state="done"]:not([data-kind]) {
+  .ui-run-line__sign[data-state="done"]:not([data-kind]) {
     color: var(--color-success);
   }
 
-  .ui-run-line__icon[data-state="running"] {
+  .ui-run-line__sign[data-state="running"] {
     color: var(--color-accent);
   }
 
-  .ui-run-line__icon[data-state="failed"] {
+  .ui-run-line__sign[data-state="failed"] {
     color: var(--color-danger);
   }
 
-  .ui-run-line__icon > .ui-icon {
-    animation: ui-run-line-in var(--fade-in);
+  .ui-run-line__sign > .ui-icon {
+    animation: none;
   }
 
   .ui-run-line__time {
     margin-inline-start: var(--space-1);
     color: var(--color-text-3);
     font-size: var(--text-xs);
+    line-height: 1;
     font-weight: 500;
     white-space: nowrap;
   }
@@ -131,6 +146,7 @@
     color: var(--color-text-3);
     rotate: -90deg;
     vertical-align: -2px;
+    animation: ui-run-line-in var(--fade-in);
     transition: rotate var(--duration-screen) var(--ease-in-out);
   }
 
