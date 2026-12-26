@@ -66,10 +66,8 @@
     --touch-block: calc(var(--menu-gap) / -2);
     --touch-inline: 0px;
 
-    display: grid;
-    grid-template-columns: 18px auto minmax(0, 1fr);
-    align-content: center;
-    align-items: baseline;
+    display: flex;
+    align-items: center;
     gap: var(--space-4);
     width: fit-content;
     max-width: calc(100% + 12px);
@@ -101,8 +99,9 @@
 
   .ui-source-list__number {
     display: grid;
-    align-self: center;
+    flex: none;
     place-items: center;
+    width: 18px;
     height: 18px;
     border-radius: var(--radius-button-tiny);
     corner-shape: squircle;
@@ -111,6 +110,10 @@
     font-size: var(--text-2xs);
     line-height: 18px;
     font-weight: 700;
+  }
+
+  .ui-source-list__lines {
+    min-width: 0;
   }
 
   .ui-source-list__title {
@@ -125,14 +128,19 @@
     text-overflow: ellipsis;
   }
 
-  @media (max-width: 480px) {
-    .ui-source-list__row {
-      grid-template-columns: 18px minmax(0, 1fr);
-      row-gap: 0;
+  /* Side by side the two are one line, with only the script to even out. */
+  @media (width > 480px) {
+    .ui-source-list__lines.ui-ink-box {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: baseline;
+      column-gap: var(--space-4);
+      margin-block-end: calc((var(--ink-under) - var(--ink-over)) * 1em);
+      padding-block: 0;
     }
 
-    .ui-source-list__place {
-      grid-column: 2;
+    .ui-source-list__lines.ui-ink-box > * {
+      margin-block: 0;
     }
   }
 }

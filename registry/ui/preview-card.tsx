@@ -107,7 +107,7 @@ export function PreviewCardHead({
   return (
     <div {...rest} className={classes("ui-preview-card__head", className)}>
       {mark}
-      <div className="ui-preview-card__lines">{children}</div>
+      <div className="ui-preview-card__lines ui-ink-box">{children}</div>
     </div>
   );
 }

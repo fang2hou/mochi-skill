@@ -47,7 +47,7 @@ The registry check enforces the ones it can; the others hold all the same.
 - Colours, radii, sizes, durations and layers only through the tokens in `tokens.css`. Never write a colour value. Token names do not change. A colour token holds both sides, `light-dark(…, …)`, and stands on `:root, .dark, .light`; a role that is one colour in the light but parts from it in the dark is a token of its own. A value one component needs alone is a local variable in its own sheet.
 - Letters on a ground take its `--color-on-…`, never the colour of another ground. Small gold (`accent-fill`, `accent-chip`) shines with dark letters, wide gold (`accent-tint`) is deep in the dark with light ones, and controls on it stay in its family (`ui-gold-ground`). `tooling/token-contrast.test.ts` holds the pairs: 4.5 for letters, 3 for edges; a new pair goes in there.
 - What opens in a portal from a part takes its side through `usePopupSide`; dialogs, drawers and toasts take that of the page.
-- Shared helpers are in `base.css`: `ui-hover-fade`, `ui-press`, `ui-touch`, `ui-bold-room`, `ui-label`, `ui-tabular`, `ui-surface`, `ui-lined`, `ui-spoken`, `ui-typed`. Use the class; do not copy the rule.
+- Shared helpers are in `base.css`: `ui-hover-fade`, `ui-press`, `ui-touch`, `ui-bold-room`, `ui-ink-box`, `ui-label`, `ui-tabular`, `ui-surface`, `ui-lined`, `ui-spoken`, `ui-typed`. Use the class; do not copy the rule.
 
 **API**
 
@@ -97,6 +97,7 @@ The registry check enforces the ones it can; the others hold all the same.
   | Switch `small`, thumb     | 20     | 2     | 16            |      |
 
 - A badge says a state; it never stands in one line with thin facts to name a kind. In a preview card the mark tells the kind and `PreviewCardDetail` holds the facts in one weight: `PreviewCardHead`, `PreviewCardText` and `FactList` bring the distances, so no card lays itself out by hand.
+- A mark and the lines beside it share one visual centre: from the top of the mark to the letters of the first line it is as far as from the letters of the last line to its bottom, however many lines there are. The lines take `ui-ink-box` around them, one element per line, and the row `align-items: center`; `--ink-over` and `--ink-under` in `base.css` say how far a script goes over the capitals and under the baseline, and Latin letters count from capitals to baseline. This is for what stands for the whole: an avatar, the mark of a preview card, the icon of a file, a row or an option, the number of a source. What belongs to the first line stays with it, centred on that line: the tick, radio or switch of a choice, the icon of a notice, a toast, a marker or a step of a run. `check:site` measures the first kind.
 - Neighbours of one group, such as buttons in a row of tools, chips, badges and names, stand `--group-gap` apart, two groups at least twice as far.
 - A confirming press ends in a drawn check and one glow from the edge (`confirmGlow`), on the user's own action only. The light is a shadow of the control, on its layer: what covers or scrolls away the control does the same to its light.
 - A box that opens grows itself, at a constant radius, and is never lower than twice that radius; no plain panel clips a rounded box.

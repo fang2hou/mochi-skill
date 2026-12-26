@@ -68,16 +68,13 @@
 
   .ui-preview-card__head {
     display: flex;
+    align-items: center;
     gap: var(--space-6);
     min-width: 0;
   }
 
-  /* As high as the mark at least, so a title alone stands at its middle and a long one starts at its top. */
   .ui-preview-card__lines {
-    display: flex;
     flex: 1;
-    flex-direction: column;
-    justify-content: center;
     min-width: 0;
   }
 

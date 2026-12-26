@@ -60,8 +60,6 @@
   }
 
   .ui-model-picker__text {
-    display: flex;
-    flex-direction: column;
     line-height: 20px;
   }
 

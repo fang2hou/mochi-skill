@@ -178,7 +178,7 @@ export function ListText({
   ...rest
 }: ListTextProps) {
   return (
-    <span className={classes("ui-list__text", className)} {...rest}>
+    <span className={classes("ui-list__text ui-ink-box", className)} {...rest}>
       <span className="ui-list__title">{title}</span>
       {description !== undefined && (
         <span className="ui-list__description">{description}</span>

@@ -136,8 +136,10 @@ export function SourceList({
               <span className="ui-source-list__number ui-tabular" aria-hidden>
                 {index + 1}
               </span>
-              <span className="ui-source-list__title">{title}</span>{" "}
-              <span className="ui-source-list__place">{place}</span>
+              <span className="ui-source-list__lines ui-ink-box">
+                <span className="ui-source-list__title">{title}</span>{" "}
+                <span className="ui-source-list__place">{place}</span>
+              </span>
             </>
           );
           return (
