@@ -505,6 +505,12 @@ const id = toast.add({
   "spoken-text": {
     use: "Text that comes with a voice: settled words in full ink, uncertain ones or those still to be said quieter.",
   },
+  "voice-look": {
+    use: "The eyes and the mouth of a `voice-face`: how they look in each state, when they blink and when they smile.",
+  },
+  "soft-shape": {
+    use: "Closed curves without a corner, as the `d` of a path: the outline of the mochi and what lies at one distance around it, and ovals whose halves move on their own.",
+  },
   "voice-motion": {
     use: "How a voice moves things: the level as a number or a function asked once per frame, its rise and fall, and the spring of the dough.",
   },

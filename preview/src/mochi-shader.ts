@@ -24,6 +24,7 @@ out vec4 paint;
 
 const vec3 radii = vec3(2.95, 2.32, 2.5);
 const float foot = 1.12;
+const float turning = 1.1;
 const float tilt = 0.27;
 const vec3 bounce = vec3(0.831, 0.624, 0.266);
 
@@ -74,10 +75,12 @@ float body(vec3 p) {
   p.y /= max(1.0 - 0.17 * press.z * exp(-0.17 * dot(away, away)), 0.4);
   p.x = p.x / (1.0 + 0.035 * press.z) - 0.06 * p.y;
   p.y -= foot;
-  bool above = p.y > 0.0;
-  vec3 q = abs(p) / vec3(radii.x, above ? radii.y : foot, radii.z);
+  // The low half passes into the high one over a good part of the height, so the sides have no corner.
+  float rise = clamp(0.5 + 0.5 * p.y / turning, 0.0, 1.0);
+  rise *= rise * rise * (rise * (6.0 * rise - 15.0) + 10.0);
+  vec3 q = abs(p) / vec3(radii.x, mix(foot, radii.y, rise), radii.z);
   q *= 1.0 + 0.018 * (noise(p * 0.62 + vec3(4.0, 1.0, 2.0)) - 0.5);
-  float power = above ? 2.15 : 2.5;
+  float power = mix(2.5, 2.15, rise);
   float around = pow(pow(q.x, 2.25) + pow(q.z, 2.25), 1.0 / 2.25);
   return (pow(pow(around, power) + pow(q.y, power), 1.0 / power) - 1.0) * radii.y * 0.8;
 }

@@ -8,7 +8,7 @@ Not for: an avatar in a list (`avatar`), a sign of work in a line (`spinner`).
 bunx shadcn@latest add fang2hou/mochi/voice-face
 ```
 
-Files: `voice-face.tsx`, `voice-face.css`. Comes with: `glide`, `part`, `voice-motion`.
+Files: `voice-face.tsx`, `voice-face.css`. Comes with: `glide`, `part`, `soft-shape`, `voice-look`, `voice-motion`.
 
 ## Components
 

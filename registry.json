@@ -125,6 +125,7 @@
         "fang2hou/mochi/skeleton-shape",
         "fang2hou/mochi/slider",
         "fang2hou/mochi/sliding-ground",
+        "fang2hou/mochi/soft-shape",
         "fang2hou/mochi/source",
         "fang2hou/mochi/spinner",
         "fang2hou/mochi/spoken-text",
@@ -159,6 +160,7 @@
         "fang2hou/mochi/voice-conversation",
         "fang2hou/mochi/voice-face",
         "fang2hou/mochi/voice-level",
+        "fang2hou/mochi/voice-look",
         "fang2hou/mochi/voice-motion"
       ]
     },
@@ -2936,6 +2938,21 @@
       ]
     },
     {
+      "name": "soft-shape",
+      "type": "registry:ui",
+      "title": "soft-shape",
+      "description": "Closed curves without a corner, as the d of a path: the outline of the mochi and what lies at one distance around it, and ovals whose halves move on their own.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/soft-shape.ts",
+          "type": "registry:ui",
+          "target": "@ui/soft-shape.ts"
+        }
+      ]
+    },
+    {
       "name": "source",
       "type": "registry:ui",
       "title": "Source",
@@ -3674,7 +3691,9 @@
       "registryDependencies": [
         "fang2hou/mochi/glide",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/soft-shape",
         "fang2hou/mochi/theme",
+        "fang2hou/mochi/voice-look",
         "fang2hou/mochi/voice-motion"
       ],
       "files": [
@@ -3713,6 +3732,24 @@
           "path": "registry/ui/voice-level.css",
           "type": "registry:ui",
           "target": "@ui/voice-level.css"
+        }
+      ]
+    },
+    {
+      "name": "voice-look",
+      "type": "registry:ui",
+      "title": "voice-look",
+      "description": "The eyes and the mouth of a voice-face: how they look in each state, when they blink and when they smile.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/soft-shape",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/voice-look.ts",
+          "type": "registry:ui",
+          "target": "@ui/voice-look.ts"
         }
       ]
     },
