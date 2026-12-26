@@ -11,11 +11,8 @@
     position: relative;
     isolation: isolate;
     display: inline-grid;
-    grid-auto-columns: minmax(0, 1fr);
-    grid-auto-flow: column;
+    grid-template: 100% / minmax(0, 1fr);
     flex: none;
-    grid-auto-rows: 100%;
-    gap: var(--control-gap);
     width: fit-content;
     max-width: 100%;
     height: var(--segment-track);
@@ -27,95 +24,112 @@
     line-height: 22px;
   }
 
+  .ui-segmented__row {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-column: 1 / -1;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    grid-auto-rows: 100%;
+    gap: var(--control-gap);
+  }
+
   /* In HTML from a server nothing is measured yet, and no name may run into the next one. */
-  .ui-segmented:has(> .ui-selection-thumb:not([data-laid])) {
+  .ui-segmented__row:has(> .ui-selection-thumb:not([data-laid])) {
     grid-auto-columns: 1fr;
   }
 
-  .ui-segmented[data-tight] > .ui-segmented__item.ui-segmented__item {
-    width: var(--segment-width);
-    margin-inline-start: var(--segment-shift);
+  /* From then on the names alone say how wide the track would like to be, and less is no harm to it. What the row
+     gives its items counts for nothing there, so it never changes the room they were measured for. */
+  .ui-segmented[data-fitted] {
+    grid-template-columns: minmax(0, var(--segments-wish)) minmax(0, 1fr);
   }
 
-  .ui-segmented[data-measuring] > .ui-segmented__item.ui-segmented__item {
+  .ui-segmented[data-fitted] > .ui-segmented__row {
+    contain: inline-size;
+    display: flex;
+  }
+
+  .ui-segmented[data-fitted] .ui-segmented__item.ui-segmented__item {
+    flex: none;
+    width: var(--segment-width);
+    column-gap: calc(var(--segment-gap) - var(--segment-closer));
+  }
+
+  .ui-segmented[data-fitted]
+    > [data-measuring]
+    > .ui-segmented__item.ui-segmented__item {
     width: max-content;
-    margin: 0;
+    column-gap: var(--segment-gap);
   }
 
   /* A row wider than its room scrolls in itself; the thumb says so and keeps the chosen item in view. */
-  .ui-segmented[data-overflowing] {
+  .ui-segmented__row[data-overflowing] {
     overflow: auto hidden;
     overscroll-behavior-x: contain;
   }
 
-  .ui-segmented[data-overflowing] > .ui-segmented__item.ui-segmented__item {
+  .ui-segmented__row[data-overflowing]
+    > .ui-segmented__item.ui-segmented__item {
     --touch-block: 0px;
     --touch-inline: 0px;
   }
 
-  .ui-segmented[data-overflowing]::before,
-  .ui-segmented[data-overflowing]::after {
+  /* The fades lie on the track, outside of what scrolls, and are there from the first paint. */
+  .ui-segmented::before,
+  .ui-segmented::after {
     content: "";
     position: absolute;
     z-index: 1;
     inset-block: 0;
-    left: 0;
+    inset-inline-start: 0;
     width: 28px;
     opacity: 0;
     background: linear-gradient(
-      to right,
+      var(--fade-to, to right),
       var(--color-track),
       color-mix(in srgb, var(--color-track) 0%, transparent)
     );
     pointer-events: none;
   }
 
-  .ui-segmented[data-overflowing]::after {
-    right: 0;
-    left: auto;
-    background: linear-gradient(
-      to left,
-      var(--color-track),
-      color-mix(in srgb, var(--color-track) 0%, transparent)
-    );
+  .ui-segmented::after {
+    --fade-to: to left;
+
+    inset-inline: auto 0;
   }
 
-  /* The fades lie in what scrolls: the scrolling itself carries them along and shows as much of them as there is
-     hidden behind them, on the curve of `scroll-fade`. A timeline of scrolling stretches any duration to its range,
-     but none at all, which a bundler may write out, would stand at the end. */
-  @supports (animation-timeline: scroll()) {
-    .ui-segmented[data-overflowing] {
-      --fade-reach: 40px;
-      --fade-way: var(--segments-hidden);
-    }
-
-    .ui-segmented[data-overflowing][data-reversed] {
-      --fade-way: calc(var(--segments-hidden) * -1);
-    }
-
-    .ui-segmented[data-overflowing]::before,
-    .ui-segmented[data-overflowing]::after {
-      animation:
-        ui-segmented-along 1s linear both,
-        ui-segmented-appear 1s cubic-bezier(0.3333, 0, 0.6667, 1) both;
-      animation-timeline: scroll(nearest inline);
-      animation-range:
-        normal,
-        0px var(--fade-reach);
-    }
-
-    .ui-segmented[data-overflowing]:not([data-reversed])::after,
-    .ui-segmented[data-overflowing][data-reversed]::before {
-      animation-direction: normal, reverse;
-      animation-range:
-        normal,
-        calc(100% - var(--fade-reach)) 100%;
-    }
+  .ui-segmented:has(> [data-reversed])::before {
+    --fade-to: to left;
   }
 
-  @keyframes ui-segmented-along {
-    to {
-      transform: translateX(var(--fade-way));
+  .ui-segmented:has(> [data-reversed])::after {
+    --fade-to: to right;
+  }
+
+  /* The scrolling itself shows as much of them as there is hidden behind them, on the curve of `scroll-fade`. A
+     timeline of scrolling stretches any duration to its range, but none at all, which a bundler may write out, would
+     stand at the end. */
+  @supports (timeline-scope: --segments) {
+    .ui-segmented {
+      timeline-scope: --segments;
+    }
+
+    .ui-segmented__row[data-overflowing] {
+      scroll-timeline: --segments inline;
+    }
+
+    .ui-segmented:has(> [data-overflowing])::before,
+    .ui-segmented:has(> [data-overflowing])::after {
+      animation: ui-segmented-appear 1s cubic-bezier(0.3333, 0, 0.6667, 1) both;
+      animation-timeline: --segments;
+      animation-range: 0px 40px;
+    }
+
+    .ui-segmented:has(> [data-overflowing])::after {
+      animation-direction: reverse;
+      animation-range: calc(100% - 40px) 100%;
     }
   }
 
@@ -148,12 +162,13 @@
   .ui-segmented__item {
     --touch-block: min(var(--control-inset) * -1, (100% - 44px) / 2);
     --touch-inline: calc(var(--control-gap) / -2);
+    --segment-gap: var(--space-3);
 
     position: relative;
     display: inline-flex;
     align-items: baseline;
     justify-content: center;
-    gap: var(--space-3);
+    gap: var(--segment-gap);
     height: 100%;
     margin: 0;
     padding: 0 var(--space-6);
@@ -167,6 +182,10 @@
     font-weight: 500;
     white-space: nowrap;
     cursor: pointer;
+  }
+
+  .ui-segmented__item > * {
+    flex: none;
   }
 
   .ui-segmented__item > :is(svg, .ui-skeleton) {

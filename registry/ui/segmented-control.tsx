@@ -5,6 +5,7 @@ import { RadioGroup } from "@base-ui/react/radio-group";
 import type { LucideIcon } from "lucide-react";
 import type { CSSProperties } from "react";
 import { Icon } from "./icon";
+import { segmentRowClass } from "./segment-room";
 import { segmentClass, segmentedClass, type SegmentedSize } from "./segmented";
 import { SelectionThumb } from "./selection-thumb";
 import { Skeleton } from "./skeleton";
@@ -55,39 +56,41 @@ export function SegmentedControl<Value extends string>({
         if (next !== null) onValueChange(next);
       }}
     >
-      <SelectionThumb />
-      {options.map((option) => (
-        <Radio.Root
-          key={option.value}
-          value={option.value}
-          disabled={option.disabled}
-          nativeButton
-          render={<button type="button" />}
-          aria-label={iconOnly ? option.label : undefined}
-          className={segmentClass()}
-        >
-          {option.icon !== undefined && (
-            <Icon icon={option.icon} size={size === "compact" ? 14 : 16} />
-          )}
-          {!iconOnly && (
-            <span
-              className="ui-segmented__label ui-bold-room"
-              data-text={option.label}
-            >
-              {option.label}
-            </span>
-          )}
-          {option.count === "loading" ? (
-            <Skeleton width={8} height={8} line={18} />
-          ) : (
-            option.count !== undefined && (
-              <span className="ui-segmented__count ui-tabular">
-                {option.count}
+      <div className={segmentRowClass}>
+        <SelectionThumb />
+        {options.map((option) => (
+          <Radio.Root
+            key={option.value}
+            value={option.value}
+            disabled={option.disabled}
+            nativeButton
+            render={<button type="button" />}
+            aria-label={iconOnly ? option.label : undefined}
+            className={segmentClass()}
+          >
+            {option.icon !== undefined && (
+              <Icon icon={option.icon} size={size === "compact" ? 14 : 16} />
+            )}
+            {!iconOnly && (
+              <span
+                className="ui-segmented__label ui-bold-room"
+                data-text={option.label}
+              >
+                {option.label}
               </span>
-            )
-          )}
-        </Radio.Root>
-      ))}
+            )}
+            {option.count === "loading" ? (
+              <Skeleton width={8} height={8} line={18} />
+            ) : (
+              option.count !== undefined && (
+                <span className="ui-segmented__count ui-tabular">
+                  {option.count}
+                </span>
+              )
+            )}
+          </Radio.Root>
+        ))}
+      </div>
     </RadioGroup>
   );
 }

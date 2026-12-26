@@ -6,6 +6,7 @@ import { serveSite } from "./built-site";
 import { offCentre } from "./ink-centre";
 import { leaksOfTiles } from "./leaks";
 import { markedNames } from "./marked-names";
+import { restless } from "./restless";
 import { unparallelCorners } from "./parallel-corners";
 
 // Opens every page of the built preview in every language and names whatever goes wrong there.
@@ -17,6 +18,7 @@ const tabsPerLanguage = 4;
 const patienceMs = 15_000;
 // A page that never answers would hold up everything after it.
 const limitMs = 240_000;
+const watchedFrames = 16;
 
 const args = process.argv.slice(2);
 if (args.some((each) => each !== "--webkit")) {
@@ -107,11 +109,10 @@ setTimeout(() => {
   process.exit(1);
 }, limitMs);
 
+const inSafari = args.includes("--webkit");
 const site = serveSite(join(root, "preview/dist"));
 const browser = await (
-  args.includes("--webkit")
-    ? webkit.launch()
-    : chromium.launch({ channel: "chrome" })
+  inSafari ? webkit.launch() : chromium.launch({ channel: "chrome" })
 ).catch((error: unknown) => {
   console.error(error);
   process.exit(1);
@@ -125,8 +126,13 @@ async function visit(language: (typeof languages)[number], tab: number) {
   const context = await browser.newContext({ reducedMotion: "reduce" });
   const page = await context.newPage();
   let at = own[0] ?? "";
-  const report = (problem: string) =>
+  let atRest = false;
+  // The browser says so once when a part that has just come measures itself in its first frame. One that never stops is
+  // found by `restless`.
+  const report = (problem: string) => {
+    if (atRest && problem.startsWith("ResizeObserver loop")) return;
     problems.add(`#/${at} (${language}): ${problem}`);
+  };
   watch(page, report);
   await page.goto(`${site.address}?lang=${language}#/${at}`);
   for (const route of own) {
@@ -143,6 +149,13 @@ async function visit(language: (typeof languages)[number], tab: number) {
         report(lines);
       for (const name of await page.evaluate(markedNames)) report(name);
       for (const pair of await page.evaluate(unparallelCorners)) report(pair);
+      // Safari rounds lengths in its own way, above all under a zoom, so it is the one where a part may never settle.
+      if (inSafari) {
+        atRest = true;
+        for (const part of await page.evaluate(restless, watchedFrames))
+          report(part);
+        atRest = false;
+      }
     } catch {
       report("The page does not appear");
     }

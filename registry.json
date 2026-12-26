@@ -2746,6 +2746,7 @@
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/icon",
+        "fang2hou/mochi/segment-room",
         "fang2hou/mochi/segmented",
         "fang2hou/mochi/selection-thumb",
         "fang2hou/mochi/skeleton",
@@ -3358,6 +3359,7 @@
         "fang2hou/mochi/exchange-layers",
         "fang2hou/mochi/option-list",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/segment-room",
         "fang2hou/mochi/segmented",
         "fang2hou/mochi/selection-thumb",
         "fang2hou/mochi/theme"
