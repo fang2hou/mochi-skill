@@ -38,8 +38,18 @@ const sinksInMs = 200;
 const sinking: Keyframe = { opacity: 0, scale: "0.94 0.5" };
 const sinksByPx = 5;
 
+// Fainter than this, the ground under the pointer does not travel to the next row but comes up there.
+const plainlySeen = 0.3;
+
 const near = (a: Span, b: Span) =>
   Math.abs(a.top - b.top) < 0.01 && Math.abs(a.bottom - b.bottom) < 0.01;
+
+interface HoverLook {
+  readonly transform: string;
+  readonly borderRadius: string;
+  readonly "--plate-own": number | string;
+  readonly "--plate-seen": number | string;
+}
 
 // The backgrounds of a column of rows. All of them are there from the first paint to the last, each with a layer of its
 // own, and are only moved and faded: Safari on a phone may show nothing while it changes its layers.
@@ -47,7 +57,8 @@ export function softPlates(track: HTMLElement, plates: Plates) {
   let rows: readonly Row[] = [];
   let current: Row | undefined;
   let pointed: Row | undefined;
-  // The plate under the pointer waits in the chosen row until the other one is there, also after a finger has left.
+  // The plate under the pointer waits in the chosen row until the other one is there. When the pointer or a finger has
+  // left, it does so only where it lies there already.
   let landing: Row | undefined;
   let currentAt = nowhere;
   let hoverAt = nowhere;
@@ -89,18 +100,21 @@ export function softPlates(track: HTMLElement, plates: Plates) {
     plate.style.transform = `translateY(${at.top}px)`;
   };
 
-  // Everything in its place, below the animations and after them.
+  // Everything in its place, below the animations and after them. Without a row under the pointer its plate stays as it
+  // was left.
   const rest = () => {
     const over = hovered();
     currentAt = current ?? currentAt;
-    hoverAt = over ?? hoverAt;
     lay(plates.current, currentAt);
-    lay(plates.hover, hoverAt);
     plates.current.toggleAttribute("data-away", current === undefined);
-    plates.hover.toggleAttribute(
-      "data-covered",
-      over !== undefined && over === current,
-    );
+    if (over === undefined) return;
+    hoverAt = over;
+    const { style } = plates.hover;
+    style.borderRadius = "";
+    style.removeProperty("--plate-own");
+    style.removeProperty("--plate-seen");
+    lay(plates.hover, hoverAt);
+    plates.hover.toggleAttribute("data-covered", over === current);
   };
 
   const currentFrame = (each: GroundState, width: number) =>
@@ -115,7 +129,10 @@ export function softPlates(track: HTMLElement, plates: Plates) {
       leanOf(each.current),
     );
 
-  const hoverFrames = (states: readonly GroundState[], width: number) => {
+  const hoverFrames = (
+    states: readonly GroundState[],
+    width: number,
+  ): readonly HoverLook[] => {
     const over = hovered();
     const taken = over !== undefined && over === current ? over : undefined;
     let most = 1;
@@ -143,6 +160,31 @@ export function softPlates(track: HTMLElement, plates: Plates) {
     });
   };
 
+  // The pointer has left: its plate keeps the place and the look it has and only fades.
+  const leaveHover = (look: HoverLook | undefined) => {
+    state = { ...state, hover: resting(state.hover) };
+    if (look === undefined) return;
+    const { style } = plates.hover;
+    style.transform = look.transform;
+    style.borderRadius = look.borderRadius;
+    style.setProperty("--plate-own", String(look["--plate-own"]));
+    style.setProperty("--plate-seen", String(look["--plate-seen"]));
+  };
+
+  const hoverOpacity = () => Number(getComputedStyle(plates.hover).opacity);
+
+  // Gone at once, to come up in another place.
+  const dropHover = () => {
+    const { style } = plates.hover;
+    plates.hover.toggleAttribute("data-shown", false);
+    style.transition = "none";
+    void plates.hover.offsetHeight;
+    style.transition = "";
+  };
+
+  const hoverLiesOn = (row: Row) =>
+    Math.abs(middleOf(state.hover) - middleOf(row)) < 0.5;
+
   // Each row takes the ink of its ground as far as the ground lies under it.
   const inkAlong = (states: readonly GroundState[], duration: number) =>
     rows.flatMap((row) => {
@@ -161,22 +203,26 @@ export function softPlates(track: HTMLElement, plates: Plates) {
     const options = { duration: ms };
     const width = track.clientWidth;
     const goal = current;
-    const under = hoverFrames(states, width);
-    const own = [
-      plates.hover.animate(
-        under.map(({ transform }) => ({ transform })),
-        options,
-      ),
-      plates.hover.animate(
-        under.map(({ transform: _, ...look }) => look),
-        options,
-      ),
-    ];
+    const under = hovered() === undefined ? [] : hoverFrames(states, width);
+    const own =
+      under.length === 0
+        ? []
+        : [
+            plates.hover.animate(
+              under.map(({ transform }) => ({ transform })),
+              options,
+            ),
+            plates.hover.animate(
+              under.map(({ transform: _, ...look }) => look),
+              options,
+            ),
+          ];
     const [first] = states;
     if (
       goal === undefined ||
       first === undefined ||
-      (near(first.current, goal) &&
+      (own.length > 0 &&
+        near(first.current, goal) &&
         first.shown > 0.99 &&
         first.current.topSpeed === 0)
     )
@@ -214,7 +260,7 @@ export function softPlates(track: HTMLElement, plates: Plates) {
       current: resting(current ?? nowhere),
       shown: 1,
       force: 0,
-      hover: resting(hovered() ?? nowhere),
+      hover: resting(hovered() ?? state.hover),
     };
     rest();
     showHover();
@@ -248,17 +294,23 @@ export function softPlates(track: HTMLElement, plates: Plates) {
   // The plate under the pointer slides from row to row, and comes up in its place where it was not seen close by.
   const aim = (change: () => void) => {
     const before = hovered();
+    const outside = pointed === undefined;
+    const look =
+      before === undefined
+        ? undefined
+        : hoverFrames([state], track.clientWidth)[0];
     change();
     const row = hovered();
-    if (row !== undefined && before === undefined) {
-      const { style } = plates.hover;
-      const seen = Number(getComputedStyle(plates.hover).opacity) > 0.05;
+    if (row === undefined) {
+      if (before !== undefined) leaveHover(look);
+    } else if (
+      (before === undefined || (outside && pointed !== undefined)) &&
+      !near(state.hover, row)
+    ) {
       const way = Math.abs(middleOf(state.hover) - middleOf(row));
-      if (!seen || way >= 2 * heightOf(row)) {
+      if (way >= 2 * heightOf(row) || hoverOpacity() < plainlySeen) {
         state = { ...state, hover: resting(row) };
-        style.transition = "none";
-        void plates.hover.offsetHeight;
-        style.transition = "";
+        dropHover();
       }
     }
     showHover();
@@ -312,21 +364,25 @@ export function softPlates(track: HTMLElement, plates: Plates) {
     sinks.set(plate, [fades, ...inks]);
   };
 
-  const choose = (row: Row | undefined) => {
+  // From the place that `catchUp` has found.
+  const send = (row: Row | undefined) => {
     const from = current;
-    catchUp();
-    current = row;
     const moves = !still() && "animate" in track;
+    // The choice may be marked only after the pointer has left; the plate that fades elsewhere is not called back.
+    const fades =
+      row !== undefined &&
+      pointed === undefined &&
+      hoverOpacity() > 0 &&
+      !hoverLiesOn(row);
+    aim(() => {
+      current = row;
+      landing = fades ? undefined : row;
+    });
     if (row === undefined) {
-      landing = undefined;
       if (from !== undefined && moves) sink(0);
-      showHover();
       go();
       return;
     }
-    aim(() => {
-      landing = row;
-    });
     if (from === undefined) {
       state = { ...state, current: resting(row), shown: 0 };
       rowsToGo = 0;
@@ -355,38 +411,58 @@ export function softPlates(track: HTMLElement, plates: Plates) {
       glides: boolean,
     ) => {
       const before = current?.element;
+      const change = () => {
+        pointed = under;
+        landing = undefined;
+      };
       rows = next;
-      pointed = under;
-      landing = undefined;
+      catchUp();
+      aim(change);
       if (glides && chosen !== undefined) {
         if (chosen.element !== before) {
-          choose(chosen);
+          send(chosen);
           return;
         }
-        catchUp();
         current = chosen;
-        showHover();
         go();
         return;
       }
-      catchUp();
       const styles = getComputedStyle(plates.current);
       radius = Number.parseFloat(styles.borderTopLeftRadius);
       for (const plate of plates.spare) release(plate);
       current = chosen;
       currentAt = nowhere;
-      hoverAt = nowhere;
+      // One that still fades stays where it is, unless the list ends above it.
+      if (
+        hovered() === undefined &&
+        (hoverAt.bottom > track.clientHeight || hoverOpacity() === 0)
+      ) {
+        dropHover();
+        hoverAt = nowhere;
+        state = { ...state, hover: resting(nowhere) };
+        lay(plates.hover, nowhere);
+      }
       standStill();
     },
     point: (row: Row | undefined) => {
       if (row === pointed) return;
       catchUp();
       aim(() => {
+        const waits =
+          row === undefined
+            ? landing === pointed &&
+              landing !== undefined &&
+              hoverLiesOn(landing)
+            : landing === row;
+        if (!waits) landing = undefined;
         pointed = row;
       });
       go();
     },
-    choose,
+    choose: (row: Row | undefined) => {
+      catchUp();
+      send(row);
+    },
     press: (row: Row | undefined) => {
       const pressed = row === undefined ? [] : [plates.hover];
       if (row !== undefined && row === current) pressed.push(plates.current);
