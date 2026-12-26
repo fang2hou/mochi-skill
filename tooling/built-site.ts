@@ -1,12 +1,14 @@
 import { join, normalize } from "node:path";
+import { brand } from "./brand";
 
 export interface ServedSite {
   readonly address: string;
   readonly stop: () => Promise<void>;
 }
 
-// Serves a built site below a path, as the published one is.
-export function serveSite(folder: string, path = "/mochi/"): ServedSite {
+// Serves a built site below the path of the published one.
+export function serveSite(folder: string): ServedSite {
+  const path = new URL(brand.site).pathname;
   const server = Bun.serve({
     port: 0,
     hostname: "127.0.0.1",

@@ -1,6 +1,6 @@
 # mochi
 
-**See every part at work: <https://fang2hou.github.io/mochi/>**
+**See every part at work: <https://mochi.fang2hou.com/>**
 
 A component library and design system of its own: React 19 components on [Base UI](https://base-ui.com), plain CSS, distributed the shadcn way. A project runs one command, gets the source files into one folder, and may change them.
 
@@ -12,7 +12,7 @@ What it is for is the feel: squircle corners that stay parallel, optical icon si
 
 ## Set up with your agent
 
-Copy this prompt and hand it to your agent. It installs mochi in the project at hand, adds the skill, connects MCP and checks the result. The [site](https://fang2hou.github.io/mochi/) has it in Japanese and Chinese too.
+Copy this prompt and hand it to your agent. It installs mochi in the project at hand, adds the skill, connects MCP and checks the result. The [site](https://mochi.fang2hou.com/) has it in Japanese and Chinese too.
 
 <details>
 <summary>The prompt</summary>
@@ -22,7 +22,7 @@ Set up mochi in this project and get yourself ready to work with it.
 
 mochi is a library of React 19 components on Base UI with plain CSS. The shadcn CLI copies their source into the project.
 Repository: https://github.com/fang2hou/mochi
-Every part at work: https://fang2hou.github.io/mochi/
+Every part at work: https://mochi.fang2hou.com/
 
 Ground rules
 - Look at the project first and follow the way it is written.
@@ -237,6 +237,6 @@ mochi is under the [MIT licence](LICENSE). It does not cover the letters of the 
 
 ## Licences of others
 
-The preview comes with M PLUS 1p and IBM Plex Sans, both under the SIL Open Font License; each folder of [preview/public/fonts](preview/public/fonts) has its `OFL.txt`. The licences of the npm packages in the published preview are in its [licenses.md](https://fang2hou.github.io/mochi/licenses.md), and those of the few lines of code taken from others in [THIRD_PARTY_NOTICES.md](preview/public/THIRD_PARTY_NOTICES.md).
+The preview comes with M PLUS 1p and IBM Plex Sans, both under the SIL Open Font License; each folder of [preview/public/fonts](preview/public/fonts) has its `OFL.txt`. The licences of the npm packages in the published preview are in its [licenses.md](https://mochi.fang2hou.com/licenses.md), and those of the few lines of code taken from others in [THIRD_PARTY_NOTICES.md](preview/public/THIRD_PARTY_NOTICES.md).
 
 The letters of the name mochi, in [brand](brand), in [tooling/brand.ts](tooling/brand.ts) and wherever the preview shows them, are drawn from the font Tokyo Matcha by Khurasan and are not covered by the MIT licence. The font itself is not part of this repository.

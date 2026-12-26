@@ -3,12 +3,14 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { brand } from "./brand";
-import { type EarlierFiles, filesInUse, filesToKeep } from "./earlier-files";
+import { type EarlierFiles, filesToKeep } from "./earlier-files";
 
 const root = join(import.meta.dir, "..");
 const site = join(root, "preview/dist");
 const branch = "gh-pages";
 const record = "earlier-files.json";
+// GitHub Pages reads the domain of the site from this file; a publish without it takes the domain away.
+const domainFile = "CNAME";
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
 
@@ -18,6 +20,12 @@ function stop(reason: string): never {
 }
 
 const git = (...given: readonly string[]) => $`git ${given}`.cwd(root);
+const blobOf = async (content: string) =>
+  (
+    await $`git hash-object -w --stdin < ${new Response(content)}`
+      .cwd(root)
+      .text()
+  ).trim();
 const isClean = async () =>
   (await git("status", "--porcelain").text()).trim() === "";
 
@@ -47,7 +55,6 @@ const recorded = await git("show", `${published}:${record}`).nothrow().quiet();
 const earlier = (
   recorded.exitCode === 0 ? recorded.json() : {}
 ) as EarlierFiles;
-const index = await git("show", `${published}:index.html`).text();
 
 const scratch = await mkdtemp(join(tmpdir(), "mochi-site-"));
 try {
@@ -59,16 +66,15 @@ try {
   await ofSite("add", "--all", "--force", ".", ":(exclude,glob)**/.DS_Store");
   const built = (await ofSite("ls-files", "--", "assets").text()).trim();
   const kept = filesToKeep(
-    filesInUse([...blobs.keys()], earlier, index, brand.site),
+    [...blobs.keys()],
     new Set(built.split("\n")),
     earlier,
     new Date(),
   );
-  const list = new Response(JSON.stringify(kept, null, 2));
-  const listed = await $`git hash-object -w --stdin < ${list}`.cwd(root).text();
   const added = [
     ...Object.keys(kept).map((file) => [blobs.get(file), file]),
-    [listed.trim(), record],
+    [await blobOf(JSON.stringify(kept, null, 2)), record],
+    [await blobOf(`${new URL(brand.site).hostname}\n`), domainFile],
   ].map(([blob, file]) => `100644 ${blob}\t${file}\n`);
   await $`git update-index --add --index-info < ${new Response(added.join(""))}`
     .cwd(root)
