@@ -10,17 +10,18 @@ const chrome =
 const measure = `(async () => {
   while (document.querySelector("[contenteditable]") === null)
     await new Promise(requestAnimationFrame);
-  return [...document.querySelectorAll("input, textarea, [contenteditable]")]
+  const read = getComputedStyle(document.body).fontSize;
+  return [["body", Number.parseFloat(read)], ...[...document.querySelectorAll("input, textarea, [contenteditable]")]
     .filter((field) => !["radio", "checkbox"].includes(field.type))
     .map((field) => [
       field.className,
       Number.parseFloat(getComputedStyle(field).fontSize),
-    ]);
+    ])];
 })()`;
 
 // Safari on a phone zooms the page in for a field with smaller letters. It needs a browser, so it rests without one.
 test.skipIf(!existsSync(chrome))(
-  "every field has letters of 16 px or more under a finger",
+  "every field has letters of 16 px or more under a finger, and as large as what is read",
   async () => {
     const { outputs } = await Bun.build({
       entrypoints: [join(import.meta.dir, "touch-fields.tsx")],
@@ -59,7 +60,7 @@ test.skipIf(!existsSync(chrome))(
     await view.cdp("Emulation.setTouchEmulationEnabled", { enabled: true });
     const fields = await view.evaluate<[string, number][]>(measure);
     expect(fields.length).toBeGreaterThan(14);
-    expect(fields.filter(([, size]) => size < 16)).toEqual([]);
+    expect(fields.filter(([, size]) => size !== 16)).toEqual([]);
   },
   30_000,
 );

@@ -28,7 +28,8 @@ Never edit `tokens.css`. Write a sheet of the project's own, such as `src/theme.
 
 - The names stay; only values change. The names are in `tokens.css`.
 - A role is a family: `--color-accent` (text and solid fills), `-pressed`, `-tint` and `-fill` (grounds, the second for what is pressed), `-line` (outline). Change the members together, and check on both sides that text on them keeps a contrast of 4.5. The letters on a ground are a token too: `--color-on-solid` on solid fills, `--color-on-accent-tint`, `--color-on-accent-fill`, `--color-on-thumb` and the other `--color-on-…`.
-- A button's radius is `--radius-tool` (10), times `--squircle-extent`. Change the plain number, not the product, and keep the group radius 4 larger.
+- A button's radius is `--radius-tool` (10), times `--squircle-extent`. Change the plain number, not the product, and keep the group radius 4 larger. `--squircle-offset` belongs to the shape of the corner and stays.
+- The `--text-…` tokens have a second value under `@media (pointer: coarse)`. A project that changes one writes both, and leaves `--text-md` at 16 px or more there.
 
 ## One place
 

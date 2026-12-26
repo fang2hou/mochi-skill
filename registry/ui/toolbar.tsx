@@ -67,7 +67,7 @@ export function Toolbar({
   return (
     <Primitive.Root
       ref={attach}
-      className={classes("ui-toolbar", className)}
+      className={classes("ui-toolbar ui-holder", className)}
       {...rest}
     />
   );

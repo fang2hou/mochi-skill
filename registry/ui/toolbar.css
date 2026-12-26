@@ -2,13 +2,17 @@
 
 @layer components {
   .ui-toolbar {
+    --holder-height: 40px;
+    --holder-radius: var(--radius-button-group);
+    --holder-inset: var(--control-inset);
+
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     min-width: 0;
     max-width: 100%;
     border: var(--control-inset) solid transparent;
-    border-radius: var(--radius-button-group);
+    border-radius: var(--holder-corner);
     corner-shape: squircle;
     background: var(--color-fill-quiet);
   }
@@ -91,6 +95,10 @@
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
+  }
+
+  .ui-toolbar :is(.ui-toolbar__tool, .ui-toolbar__button, .ui-toolbar__input) {
+    border-radius: var(--inner-radius);
   }
 
   .ui-toolbar :is(.ui-toolbar__tool, .ui-toolbar__button) {

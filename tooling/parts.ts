@@ -387,7 +387,7 @@ const id = toast.add({
     not: "a yes or no to an action (`approval`), a form the user opened (`field`).",
   },
   "model-picker": {
-    use: "Which model answers and how long it thinks, two menus in one control for the row of a `composer`.",
+    use: "Which model answers and how long it thinks, two quiet menus side by side for the row of a `composer`.",
     not: "a choice in a form (`select-menu`).",
   },
   "context-meter": {

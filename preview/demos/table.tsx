@@ -60,9 +60,9 @@ const texts = defineTexts({
       "The columns keep their width whatever they hold, so nothing jumps when the data arrives.",
     usage: "Usage by month",
     tax: "Tax included",
-    oct: "October",
-    nov: "November",
-    dec: "December",
+    oct: "Oct",
+    nov: "Nov",
+    dec: "Dec",
     total: "Total",
     month: "Month",
     times: "Meetings",
@@ -146,13 +146,18 @@ function Heads() {
   const t = useTexts(texts);
 
   return (
-    <TableHeader>
-      <TableRow>
-        <TableHead>{t.month}</TableHead>
-        <TableHead numeric>{t.times}</TableHead>
-        <TableHead numeric>{t.minutes}</TableHead>
-        <TableHead numeric>{t.cost}</TableHead>
-      </TableRow>
-    </TableHeader>
+    <>
+      <colgroup>
+        <col style={{ width: "22%" }} />
+      </colgroup>
+      <TableHeader>
+        <TableRow>
+          <TableHead>{t.month}</TableHead>
+          <TableHead numeric>{t.times}</TableHead>
+          <TableHead numeric>{t.minutes}</TableHead>
+          <TableHead numeric>{t.cost}</TableHead>
+        </TableRow>
+      </TableHeader>
+    </>
   );
 }

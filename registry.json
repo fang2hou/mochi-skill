@@ -840,6 +840,7 @@
         "fang2hou/mochi/facts",
         "fang2hou/mochi/meter",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
         "fang2hou/mochi/preview-card",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text"
@@ -1776,7 +1777,7 @@
       "name": "model-picker",
       "type": "registry:ui",
       "title": "Model picker",
-      "description": "Which model answers and how long it thinks, two menus in one control for the row of a composer.",
+      "description": "Which model answers and how long it thinks, two quiet menus side by side for the row of a composer.",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [

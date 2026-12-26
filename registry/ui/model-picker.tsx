@@ -61,7 +61,7 @@ function Half<Value extends string>({
   return (
     <Menu>
       <MenuTrigger
-        className={`ui-model-picker__half ui-hover-fade ${pressClass}`}
+        className={`ui-model-picker__half ${pressClass}`}
         disabled={disabled}
         aria-label={`${label} ${current ?? ""}`}
       >
@@ -95,7 +95,7 @@ function Half<Value extends string>({
   );
 }
 
-// Two menus in one control for the row of a `Composer`: who answers, and how long it thinks.
+// Two menus side by side for the row of a `Composer`: who answers, and how long it thinks.
 export function ModelPicker<
   Model extends string,
   Effort extends string = string,
@@ -127,7 +127,7 @@ export function ModelPicker<
       {...rest}
       role="group"
       aria-label={text.model}
-      className={classes("ui-model-picker ui-holder", className)}
+      className={classes("ui-model-picker", className)}
     >
       <Half
         label={text.model}

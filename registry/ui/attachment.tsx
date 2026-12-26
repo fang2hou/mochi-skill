@@ -172,7 +172,7 @@ export function Attachment({
     <div
       {...rest}
       className={classes(
-        "ui-attachment ui-lined",
+        "ui-attachment ui-lined ui-holder",
         `ui-attachment--${size}`,
         onOpen !== undefined && `ui-attachment--opens ${pressClass}`,
         className,

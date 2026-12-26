@@ -190,8 +190,13 @@
   white-space: nowrap;
 }
 
+/* Gives way before the title does. */
 .pv-top__name {
-  flex: none;
+  flex: 0 1000 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--color-text-3);
   font-size: var(--text-md);
 }

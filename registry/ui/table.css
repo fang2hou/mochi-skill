@@ -34,6 +34,13 @@
     font-weight: 500;
   }
 
+  @media (width < 600px) {
+    .ui-table__head,
+    .ui-table__cell {
+      padding-inline-start: var(--space-5);
+    }
+  }
+
   :is(.ui-table__head, .ui-table__cell):first-child {
     padding-inline-start: 0;
   }

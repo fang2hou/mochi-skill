@@ -28,6 +28,13 @@
     --touch-inline: calc(var(--group-gap) / -2);
 
     --toggle-line: transparent;
+    border-radius: calc(
+      min(
+          var(--radius-button-group),
+          var(--toggle-height) / 2 + var(--control-inset)
+        ) -
+        var(--control-inset) * var(--squircle-offset)
+    );
     background: none;
   }
 

@@ -107,6 +107,13 @@
     color: var(--color-text);
   }
 
+  :is(.ui-button--plain, .ui-icon-button--plain):is(
+      [aria-expanded="true"],
+      [data-popup-open]
+    ):not([data-disabled]) {
+    --press-shade: var(--button-hover);
+  }
+
   .ui-button--danger {
     --press-ink: var(--color-text-strong);
     --button-hover: 12%;

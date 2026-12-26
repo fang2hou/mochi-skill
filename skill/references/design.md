@@ -14,7 +14,7 @@ Each rule can be answered with yes or no. **P** marks what `scripts/review.ts` f
 - Right: `border-radius: var(--surface-radius-card); corner-shape: squircle;`
 - Wrong: `border-radius: 12px;`
 
-**3. Nested edges run parallel.** The outer radius is the inner radius plus the gap: a frame 4 px around buttons of 10 has 14, `--radius-button-group`.
+**3. Nested edges run parallel.** The outer radius is the inner radius plus the gap: a frame 4 px around buttons of 10 has 14, `--radius-button-group`. In drawn pixels a squircle needs more: each pixel of distance adds `--squircle-offset` to the radius, and no corner counts for more than half the height of its box.
 
 - Right: a bar with `padding: 4px; border-radius: var(--radius-button-group)` around regular buttons.
 - Wrong: the same radius outside and inside.
@@ -152,7 +152,7 @@ A finger is not a pointer that hovers: after a tap `:hover` stays on what was ta
 - Right: `<IconButton label="閉じる"><Icon icon={X} /></IconButton>`
 - Wrong: `<Input placeholder="メールアドレス" />` with nothing else.
 
-A tap never zooms the page, and two fingers always can. `base.css` gives every field letters of at least 16 px under a finger and the root `touch-action: manipulation`; nothing is wider than the screen.
+A tap never zooms the page, and two fingers always can. `base.css` gives every field letters of at least 16 px under a finger and the root `touch-action: manipulation`; nothing is wider than the screen. The `--text-…` tokens grow under a finger too, `--text-md` to the 16 px of a field, so what is read beside a field is as large as what is written in it; take the token and never a size of your own.
 
 - Right: `<meta name="viewport" content="width=device-width, initial-scale=1" />`
 - Wrong: `user-scalable=no` or `maximum-scale=1`, which take the zoom from those who need it.

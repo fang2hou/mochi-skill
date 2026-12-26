@@ -4,6 +4,9 @@
   .ui-attachment {
     --attachment-height: 56px;
     --attachment-inset: 14px;
+    --holder-height: var(--attachment-height);
+    --holder-radius: var(--surface-radius-control);
+    --holder-inset: 6px;
     --attachment-ground: var(--color-control);
     --attachment-line: var(--color-border);
     --attachment-leave:
@@ -19,7 +22,7 @@
     max-width: 100%;
     height: var(--attachment-height);
     padding-inline: var(--attachment-inset);
-    border-radius: var(--surface-radius-control);
+    border-radius: var(--holder-radius);
     corner-shape: squircle;
     background: var(--attachment-ground);
     --line-color: var(--attachment-line);
@@ -189,6 +192,10 @@
 
   .ui-attachment--compact > .ui-attachment__actions {
     margin-inline-end: -6px;
+  }
+
+  .ui-attachment--compact > .ui-attachment__actions > .ui-icon-button {
+    border-radius: var(--inner-radius);
   }
 
   .ui-attachment-list {
