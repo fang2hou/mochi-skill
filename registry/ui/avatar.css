@@ -1,9 +1,17 @@
 @layer theme, base, components, utilities;
 
 @layer components {
+  /* In a list the marks keep the room of its longest short name, `--avatar-letters`, so what follows them begins on one
+     edge. */
   .ui-avatar {
+    --avatar-room: calc(
+      var(--avatar-letters, 0) * var(--avatar-text) + var(--avatar-pad) * 2
+    );
     display: inline-grid;
     flex: none;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    margin-inline-end: max(0px, var(--avatar-room) - var(--avatar-size));
     place-items: center;
     overflow: hidden;
     corner-shape: squircle;
@@ -13,36 +21,41 @@
   }
 
   .ui-avatar--tiny {
-    width: 24px;
-    height: 24px;
+    --avatar-size: 24px;
+    --avatar-text: var(--text-2xs);
+    --avatar-pad: var(--space-2);
     border-radius: var(--radius-button-tiny);
     font-size: var(--text-2xs);
   }
 
   .ui-avatar--compact {
-    width: 28px;
-    height: 28px;
+    --avatar-size: 28px;
+    --avatar-text: var(--text-xs);
+    --avatar-pad: var(--space-3);
     border-radius: var(--radius-button-compact);
     font-size: var(--text-xs);
   }
 
   .ui-avatar--small {
-    width: 32px;
-    height: 32px;
+    --avatar-size: 32px;
+    --avatar-text: var(--text-xs);
+    --avatar-pad: var(--space-4);
     border-radius: var(--radius-button);
     font-size: var(--text-sm);
   }
 
   .ui-avatar--regular {
-    width: 36px;
-    height: 36px;
+    --avatar-size: 36px;
+    --avatar-text: var(--text-sm);
+    --avatar-pad: var(--space-5);
     border-radius: var(--radius-button);
     font-size: var(--text-md);
   }
 
   .ui-avatar--large {
-    width: 48px;
-    height: 48px;
+    --avatar-size: 48px;
+    --avatar-text: var(--text-xl);
+    --avatar-pad: var(--space-6);
     border-radius: var(--radius-button-group);
     font-size: var(--text-2xl);
   }
@@ -99,34 +112,10 @@
 
   .ui-avatar--tag {
     width: auto;
-    padding-inline: var(--space-3);
-  }
-
-  .ui-avatar--tag.ui-avatar--tiny {
-    min-width: 24px;
-    padding-inline: var(--space-2);
-  }
-
-  .ui-avatar--tag.ui-avatar--compact {
-    min-width: 28px;
-  }
-
-  .ui-avatar--tag.ui-avatar--small {
-    min-width: 32px;
-    padding-inline: var(--space-4);
-    font-size: var(--text-xs);
-  }
-
-  .ui-avatar--tag.ui-avatar--regular {
-    min-width: 36px;
-    padding-inline: var(--space-5);
-    font-size: var(--text-sm);
-  }
-
-  .ui-avatar--tag.ui-avatar--large {
-    min-width: 48px;
-    padding-inline: var(--space-6);
-    font-size: var(--text-xl);
+    min-width: max(var(--avatar-size), var(--avatar-room));
+    margin-inline-end: 0;
+    padding-inline: var(--avatar-pad);
+    font-size: var(--avatar-text);
   }
 
   /* Four characters and a little for rounding; a longer name ends in an ellipsis. */

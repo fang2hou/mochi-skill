@@ -184,6 +184,23 @@
     gap: var(--list-gap, var(--space-12));
   }
 
+  /* Every mark takes the room of the longest one in the list. */
+  .ui-list:has(.ui-list__cells > .ui-avatar[data-letters="2"]) {
+    --list-letters: 2;
+  }
+
+  .ui-list:has(.ui-list__cells > .ui-avatar[data-letters="3"]) {
+    --list-letters: 3;
+  }
+
+  .ui-list:has(.ui-list__cells > .ui-avatar[data-letters="4"]) {
+    --list-letters: 4.25;
+  }
+
+  .ui-list__cells > .ui-avatar {
+    --avatar-letters: var(--list-letters, 0);
+  }
+
   .ui-list__arrow {
     display: grid;
     flex: none;

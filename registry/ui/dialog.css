@@ -175,6 +175,25 @@
     height: 32px;
   }
 
+  /* A title alone is as high as the button beside it, so their middles are on one line. */
+  .ui-dialog__header:has(> .ui-icon-button):not(
+      :has(> .ui-dialog__description)
+    ) {
+    --ui-dialog-head: 36px;
+
+    > .ui-dialog__title {
+      padding-block: calc((var(--ui-dialog-head) - 1lh) / 2);
+    }
+
+    > :is(.ui-dialog__icon, .ui-dialog__close) {
+      grid-row: 1;
+    }
+
+    > .ui-dialog__icon {
+      height: var(--ui-dialog-head);
+    }
+  }
+
   .ui-dialog__description {
     max-width: var(--ui-dialog-measure);
     /* Under reduced motion every property has a tiny transition, and a new measure would come a frame late. */
