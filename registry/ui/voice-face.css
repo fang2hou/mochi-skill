@@ -6,6 +6,7 @@
     --face-change: var(--duration-screen) var(--ease-in-out);
 
     position: relative;
+    container-type: inline-size;
     flex: none;
     width: calc(var(--face-unit) * 100);
     height: calc(var(--face-unit) * 68);
@@ -55,9 +56,10 @@
     opacity: 1;
   }
 
-  /* One dough in two colours: a light place above, the shade at its edge, and the shadow it casts. The shade is a
-     deeper amber and no ink, as light goes through dough. One shape changes its colour, so no edge of the white is ever
-     seen around the gold. */
+  /* One dough in two colours. White, it has a light place above, the shade at its edge and the shadow it casts; the
+     shade is a deeper amber and no ink, as light goes through dough. Golden, it is drawn like honey: deep above, light
+     towards the foot, where the light comes out again and lies in its shadow. The white takes the gold in place below
+     it, so no edge of the white is ever seen around the gold. */
   .ui-voice-face {
     --dough-shade: oklch(
       from var(--color-accent-fill) calc(l - 0.1) calc(c * 0.7) calc(h - 6)
@@ -70,32 +72,34 @@
       color-mix(in srgb, var(--color-ink) 38%, transparent),
       var(--color-desk)
     );
+    --honey-deep: light-dark(
+      oklch(
+        from var(--color-accent-fill) calc(l - 0.055) calc(c + 0.038)
+          calc(h - 8)
+      ),
+      oklch(
+        from var(--color-accent-fill) calc(l - 0.03) calc(c + 0.034) calc(h - 7)
+      )
+    );
+    --honey: light-dark(
+      oklch(
+        from var(--color-accent-fill) calc(l + 0.01) calc(c + 0.042) calc(h + 1)
+      ),
+      oklch(
+        from var(--color-accent-fill) calc(l + 0.03) calc(c + 0.028) calc(h + 2)
+      )
+    );
+    --honey-light: oklch(
+      from var(--color-accent-fill) calc(l + 0.08) calc(c * 0.95) calc(h + 7)
+    );
   }
 
   .ui-voice-face[data-state="speaking"] {
-    --dough-shade: oklch(
-      from var(--color-accent-fill) calc(l - 0.145) calc(c + 0.018) calc(h - 13)
-    );
-    --dough-light: color-mix(
-      in srgb,
-      var(--color-accent-fill) 58%,
-      var(--color-knob)
-    );
-    --dough: var(--color-accent-fill);
-    --dough-far: color-mix(
-      in oklab,
-      var(--color-accent-fill) 84%,
-      var(--dough-shade)
-    );
-    --dough-edge: color-mix(in oklab, var(--dough-shade) 66%, transparent);
-    --dough-shadow: light-dark(
-      color-mix(
-        in srgb,
-        color-mix(in srgb, var(--color-ink) 50%, var(--color-accent-fill)) 56%,
-        transparent
-      ),
-      var(--color-desk)
-    );
+    --dough-light: var(--honey);
+    --dough: var(--honey);
+    --dough-far: var(--honey);
+    --dough-edge: transparent;
+    --dough-shadow: transparent;
   }
 
   .ui-voice-face stop {
@@ -123,6 +127,88 @@
     stroke: var(--dough-edge);
     stroke-width: 8.5;
     transition: stroke var(--face-change);
+  }
+
+  .ui-voice-face__gold {
+    opacity: 0;
+    transition: opacity var(--face-change);
+  }
+
+  .ui-voice-face[data-state="speaking"] .ui-voice-face__gold {
+    opacity: 1;
+  }
+
+  .ui-voice-face__honey stop {
+    stop-color: var(--honey);
+  }
+
+  .ui-voice-face__honey stop:first-child {
+    stop-color: var(--honey-light);
+  }
+
+  .ui-voice-face__honey stop:last-child {
+    stop-color: var(--honey-deep);
+  }
+
+  /* Lines along the outline, which starts at the top and goes round with the clock. */
+  :is(
+    .ui-voice-face__gloss,
+    .ui-voice-face__gloss-dot,
+    .ui-voice-face__reflection
+  ) {
+    fill: none;
+    stroke: var(--color-knob);
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+
+  .ui-voice-face__gloss {
+    stroke-dasharray: 7 93;
+    stroke-dashoffset: -86;
+  }
+
+  .ui-voice-face__gloss-dot {
+    stroke-dasharray: 0.01 99.99;
+    stroke-dashoffset: -81.2;
+  }
+
+  .ui-voice-face__reflection {
+    stroke-width: 1.5;
+    stroke-dasharray: 13 87;
+    stroke-dashoffset: -34;
+    opacity: 0.8;
+  }
+
+  .ui-voice-face__gold-shadow {
+    fill: light-dark(
+      oklch(
+        from var(--color-accent-fill) calc(l + 0.035) calc(c * 0.62) calc(h - 5)
+      ),
+      var(--color-desk)
+    );
+  }
+
+  .ui-voice-face__gold-patch {
+    fill: light-dark(
+      oklch(
+        from var(--color-accent-fill) calc(l + 0.025) calc(c + 0.012)
+          calc(h + 1)
+      ),
+      oklch(
+        from var(--color-accent-fill) calc(l - 0.36) calc(c * 0.68) calc(h - 12)
+      )
+    );
+  }
+
+  /* So small, only the gloss is still read, and it is broader. */
+  @container (width < 48px) {
+    .ui-voice-face__gloss {
+      stroke-width: 6;
+    }
+
+    :is(.ui-voice-face__gloss-dot, .ui-voice-face__reflection) {
+      display: none;
+    }
   }
 
   .ui-voice-face__features {
