@@ -77,17 +77,26 @@ Set lang on <html> to the language of the product.
 If the project already has the mochi skill, this command replaces it, so ask me first. Run the one for the agent you are:
 - Claude Code: bunx skills add fang2hou/mochi --agent claude-code --yes
 - Codex: bunx skills add fang2hou/mochi --agent codex --yes
-- Cursor: bunx skills add fang2hou/mochi --agent cursor --yes
-- Any other agent: the same command, with its name from https://github.com/vercel-labs/skills/blob/main/docs/agents.md after --agent.
+- Any other agent: bunx skills add fang2hou/mochi --agent <name> --yes
+  Look up <name> in https://github.com/vercel-labs/skills/blob/main/docs/agents.md.
 
 5. Connect MCP
 The shadcn MCP server reads the parts of mochi straight from GitHub; components.json needs no entry for it. If there is already a server named shadcn, keep it.
 - Claude Code: claude mcp add --scope project shadcn -- npx shadcn@latest mcp
 - Codex: codex mcp add shadcn -- npx shadcn@latest mcp
   This writes to ~/.codex/config.toml, outside the project, so ask me first.
-- Cursor: bunx shadcn@latest mcp init --client cursor
-  This also adds shadcn to the dev dependencies.
-- Any other agent: follow its official documentation to add a stdio server named shadcn, with the command npx and the arguments shadcn@latest and mcp.
+- Any other agent: if it reads mcpServers, add this to its configuration file and keep the servers that are already there.
+```json
+{
+  "mcpServers": {
+    "shadcn": {
+      "command": "npx",
+      "args": ["shadcn@latest", "mcp"]
+    }
+  }
+}
+```
+  If its form differs, as that of OpenCode does, follow its official documentation to add the same server.
 
 6. Check the result
 - bunx shadcn@latest list fang2hou/mochi lists the parts.
@@ -110,7 +119,6 @@ Or set it up yourself. Without Bun, use `npx` in place of `bunx`.
 | ----------- | ---------------------------------------------------------- | ---------------- |
 | Claude Code | `bunx skills add fang2hou/mochi --agent claude-code --yes` | `.claude/skills` |
 | Codex       | `bunx skills add fang2hou/mochi --agent codex --yes`       | `.agents/skills` |
-| Cursor      | `bunx skills add fang2hou/mochi --agent cursor --yes`      | `.agents/skills` |
 
 For any other agent, `bunx skills add fang2hou/mochi` asks where the skill should go.
 
@@ -118,11 +126,25 @@ For any other agent, `bunx skills add fang2hou/mochi` asks where the skill shoul
 
 Your agent searches the parts of mochi through the [shadcn MCP server](https://ui.shadcn.com/docs/mcp) and adds what it finds. Use it to see what there is. The server reads the registry straight from GitHub, so `components.json` needs no entry for it; name the registry when you ask: "Find a date picker in fang2hou/mochi".
 
-| Agent       | Command                                                          | Written to                                    | Then                                                                    |
-| ----------- | ---------------------------------------------------------------- | --------------------------------------------- | ----------------------------------------------------------------------- |
-| Claude Code | `claude mcp add --scope project shadcn -- npx shadcn@latest mcp` | `.mcp.json`                                   | Approve shadcn the next time Claude Code starts                         |
-| Codex       | `codex mcp add shadcn -- npx shadcn@latest mcp`                  | `~/.codex/config.toml`, for all your projects | Restart Codex                                                           |
-| Cursor      | `bunx shadcn@latest mcp init --client cursor`                    | `.cursor/mcp.json`                            | Check under Customize that shadcn is on; Cursor is now named Grok Build |
+| Agent       | Command                                                          | Written to                                    | Then                                            |
+| ----------- | ---------------------------------------------------------------- | --------------------------------------------- | ----------------------------------------------- |
+| Claude Code | `claude mcp add --scope project shadcn -- npx shadcn@latest mcp` | `.mcp.json`                                   | Approve shadcn the next time Claude Code starts |
+| Codex       | `codex mcp add shadcn -- npx shadcn@latest mcp`                  | `~/.codex/config.toml`, for all your projects | Restart Codex                                   |
+
+Any other agent that reads `mcpServers` takes this configuration; [Pi](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/mcp.md) has it in `.pi/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "shadcn": {
+      "command": "npx",
+      "args": ["shadcn@latest", "mcp"]
+    }
+  }
+}
+```
+
+OpenCode has a form of its own; [its documentation](https://opencode.ai/docs/mcp-servers/) shows it.
 
 ## Install by hand
 

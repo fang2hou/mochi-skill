@@ -223,14 +223,23 @@
 
 .pv-command {
   --ground: var(--color-subtle);
+  --height: 36px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-2);
-  height: 36px;
   padding: 0 var(--space-2) 0 var(--space-5);
   border-radius: var(--radius-button-group);
   corner-shape: squircle;
   background: var(--ground);
+}
+
+.pv-command > .pv-copy-icon {
+  flex: none;
+  margin-block: calc((var(--height) - 28px) / 2);
+}
+
+.pv-command__body {
+  flex: 1;
 }
 
 /* One line has no room for a bar: only the fades tell that there is more. */
@@ -251,10 +260,11 @@
   display: block;
   width: max-content;
   max-width: none;
+  padding-block: calc((var(--height) - 20px) / 2);
   color: var(--color-text);
   font-size: var(--text-xs);
   line-height: 20px;
-  white-space: nowrap;
+  white-space: pre;
   user-select: all;
 }
 
@@ -647,7 +657,7 @@
   }
 
   .pv-command {
-    height: 40px;
+    --height: 40px;
     padding-inline-end: var(--space-3);
   }
 

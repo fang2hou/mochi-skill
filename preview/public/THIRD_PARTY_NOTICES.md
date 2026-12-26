@@ -4,6 +4,7 @@ Code of others that stands in the source of the preview and ships with the site.
 
 - The hash of three numbers and the value noise in `preview/src/mochi-shader.ts`, from <https://www.shadertoy.com/view/4sfGzS>: Copyright © 2013 Inigo Quilez
 - The hash of two numbers in the same file, from "Hash without Sine", <https://www.shadertoy.com/view/4djSRW>: Copyright (c) 2014 David Hoskins
+- The marks of Claude and Codex in `preview/src/agent-marks.ts`, from <https://github.com/lobehub/lobe-icons>: Copyright (c) 2023 LobeHub. The marks themselves belong to their owners, Anthropic and OpenAI; they only name the agents here and do not mean that either endorses mochi.
 - The small script Vite adds to the built page: Copyright (c) 2019-present, VoidZero Inc. and Vite contributors
 
 All of them are under the MIT License:

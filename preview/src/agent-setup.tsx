@@ -1,4 +1,4 @@
-import { Copy } from "lucide-react";
+import { Bot, Copy } from "lucide-react";
 import { useState } from "react";
 import { type AgentId, agentIds, agents } from "../../tooling/agent-setup";
 import { Button } from "../../registry/ui/button";
@@ -27,6 +27,8 @@ import {
 import { Icon } from "../../registry/ui/icon";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
+import { StableText } from "../../registry/ui/stable-text";
+import { ClaudeMark, CodexMark } from "./agent-marks";
 import { agentPrompt } from "./agent-prompt";
 import { agentSetupTexts } from "./agent-setup-texts";
 import { CopyCommand } from "./copy-command";
@@ -34,10 +36,7 @@ import { useTexts } from "./language";
 import { frameTexts } from "./texts";
 import "./agent-setup.css";
 
-const agentOptions = agentIds.map((id) => ({
-  value: id,
-  label: agents[id].name,
-}));
+const marks = { claude: ClaudeMark, codex: CodexMark, other: Bot } as const;
 
 function CopyPromptButton({
   tone,
@@ -97,12 +96,13 @@ function PromptDialog() {
 interface WayProps {
   readonly title: string;
   readonly text: string;
+  readonly label: string;
   readonly command: string;
   readonly note: string;
   readonly request: string;
 }
 
-function Way({ title, text, command, note, request }: WayProps) {
+function Way({ title, text, label, command, note, request }: WayProps) {
   const t = useTexts(agentSetupTexts);
   return (
     <Card outlined className="pv-way">
@@ -111,7 +111,9 @@ function Way({ title, text, command, note, request }: WayProps) {
         <CardDescription>{text}</CardDescription>
       </CardHeader>
       <div className="pv-way__step">
-        <h4>{t.command}</h4>
+        <h4>
+          <StableText current={label} variants={[t.command, t.configuration]} />
+        </h4>
         <CopyCommand command={command} />
         <ChangingText render={<p />} text={note} />
       </div>
@@ -125,6 +127,7 @@ function Way({ title, text, command, note, request }: WayProps) {
 
 export function AgentSetup() {
   const t = useTexts(agentSetupTexts);
+  const names = { claude: "Claude Code", codex: "Codex", other: t.other };
   const [agent, setAgent] = useState<AgentId>("claude");
   return (
     <section className="pv-opening__section pv-agents">
@@ -143,7 +146,11 @@ export function AgentSetup() {
         </div>
         <SegmentedControl
           label={t.agent}
-          options={agentOptions}
+          options={agentIds.map((id) => ({
+            value: id,
+            label: names[id],
+            icon: marks[id],
+          }))}
           value={agent}
           onValueChange={setAgent}
         />
@@ -152,6 +159,7 @@ export function AgentSetup() {
         <Way
           title={t.skill}
           text={t.skillText}
+          label={t.command}
           command={agents[agent].skill}
           note={t.skillNote(agent)}
           request={t.skillRequest}
@@ -159,6 +167,7 @@ export function AgentSetup() {
         <Way
           title="MCP"
           text={t.mcpText}
+          label={agent === "other" ? t.configuration : t.command}
           command={agents[agent].mcp}
           note={t.mcpNote(agent)}
           request={t.mcpRequest}
