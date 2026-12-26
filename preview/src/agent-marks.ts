@@ -2,7 +2,7 @@ import { createLucideIcon } from "lucide-react";
 
 // From lobehub/lobe-icons, see THIRD_PARTY_NOTICES.md. Filled marks in the colour of the text, drawn by `Icon` like any
 // other. The one of Codex is a dense shape and a little smaller, so that it weighs as much as its neighbours.
-const filled = {
+export const filled = {
   fill: "currentColor",
   fillRule: "evenodd",
   stroke: "none",

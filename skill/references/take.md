@@ -50,12 +50,11 @@ The repository is public: no account, token or GitHub CLI is needed. The shadcn 
 
 The commands of this skill are written with `npx`. Use the package manager of the project, which its lock file names; one the user asks for goes first:
 
-| Lock file                    | In place of `npx`                           |
-| ---------------------------- | ------------------------------------------- |
-| `package-lock.json`, or none | `npx`                                       |
-| `pnpm-lock.yaml`             | `pnpm dlx`                                  |
-| `yarn.lock`                  | `yarn dlx`; Yarn 1 has none, so `npx` there |
-| `bun.lock`, `bun.lockb`      | `bunx`                                      |
+| Lock file                    | In place of `npx` |
+| ---------------------------- | ----------------- |
+| `package-lock.json`, or none | `npx`             |
+| `pnpm-lock.yaml`             | `pnpm dlx`        |
+| `bun.lock`, `bun.lockb`      | `bunx`            |
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/dialog fang2hou/mochi/field --yes

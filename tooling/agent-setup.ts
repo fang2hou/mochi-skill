@@ -1,9 +1,5 @@
 import { brand, skillCommand } from "./brand";
-import {
-  type PackageManager,
-  runners,
-  serverRunners,
-} from "./package-managers";
+import { type PackageManager, runners } from "./package-managers";
 
 export const componentsJson = `{
   "$schema": "https://ui.shadcn.com/schema.json",
@@ -39,7 +35,7 @@ interface AgentCommands {
 }
 
 const serverCommand = (manager: PackageManager) =>
-  `${serverRunners[manager]} shadcn@latest mcp`;
+  `${runners[manager]} shadcn@latest mcp`;
 
 const mcpJson = (manager: PackageManager) => {
   const [command, ...args] = serverCommand(manager).split(" ");

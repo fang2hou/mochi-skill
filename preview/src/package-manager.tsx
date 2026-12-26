@@ -6,6 +6,7 @@ import {
   packageManagers,
 } from "../../tooling/package-managers";
 import { useTexts } from "./language";
+import { managerMarks } from "./package-marks";
 import { frameTexts } from "./texts";
 
 const storageKey = "preview-package-manager";
@@ -55,6 +56,7 @@ export const usePackageManager = (): PackageManager =>
 const options = packageManagers.map((manager) => ({
   value: manager,
   label: manager,
+  icon: managerMarks[manager],
 }));
 
 export function PackageManagerControl({
