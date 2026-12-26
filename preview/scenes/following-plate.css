@@ -1,0 +1,34 @@
+.pv-hours {
+  --plate-radius: calc(14px * var(--squircle-extent));
+  position: absolute;
+  inset-inline: 32px;
+  display: grid;
+  gap: 2px;
+}
+
+.pv-hours > .ui-plate-row {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  padding-inline: 24px;
+  font-size: 22px;
+}
+
+@container pv-scene (height < 160px) {
+  .pv-hours > .ui-plate-row {
+    height: 40px;
+    font-size: 18px;
+  }
+}
+
+@container pv-scene (width < 220px) {
+  .pv-hours {
+    inset-inline: 16px;
+  }
+
+  .pv-hours > .ui-plate-row {
+    height: 40px;
+    padding-inline: 16px;
+    font-size: 16px;
+  }
+}

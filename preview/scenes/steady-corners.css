@@ -1,0 +1,46 @@
+/* Four corners stand ready, and the box fits them at every size. */
+.pv-growing {
+  --corner: calc(20px * var(--squircle-extent));
+  --reach: 46px;
+  position: relative;
+  width: 224px;
+  height: 128px;
+}
+
+.pv-growing::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 3px solid var(--color-border-hold);
+  border-radius: calc(var(--corner) + 8px * var(--squircle-offset));
+  corner-shape: squircle;
+  mask:
+    linear-gradient(#000 0 0) top left,
+    linear-gradient(#000 0 0) top right,
+    linear-gradient(#000 0 0) bottom left,
+    linear-gradient(#000 0 0) bottom right;
+  mask-repeat: no-repeat;
+  mask-size: var(--reach) var(--reach);
+}
+
+.pv-growing > i {
+  position: absolute;
+  inset: 0 50% 34% 0;
+  border-radius: var(--corner);
+  corner-shape: squircle;
+  background: var(--color-accent);
+  transition: inset 720ms var(--ease-in-out);
+}
+
+.pv-scene--steady-corners[data-beat="1"] .pv-growing > i {
+  inset: 0;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-growing {
+    --corner: calc(14px * var(--squircle-extent));
+    --reach: 32px;
+    width: 116px;
+    height: 84px;
+  }
+}
