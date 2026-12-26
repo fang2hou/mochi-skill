@@ -19,7 +19,6 @@
     font-weight: 700;
     text-decoration: none;
     cursor: pointer;
-    user-select: none;
   }
 
   .ui-context-meter[data-popup-open] {

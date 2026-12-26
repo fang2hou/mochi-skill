@@ -5,6 +5,7 @@ import { CircleAlert, CircleCheck, X } from "lucide-react";
 import {
   type ComponentProps,
   createContext,
+  type PointerEvent,
   type ReactNode,
   use,
   useEffect,
@@ -71,6 +72,13 @@ function SuccessMark() {
   );
 }
 
+// A mouse marks the words, a finger on them pushes the toast away.
+const leaveWordsToMouse = (event: PointerEvent<HTMLElement>) =>
+  event.currentTarget.toggleAttribute(
+    "data-base-ui-swipe-ignore",
+    event.pointerType === "mouse",
+  );
+
 function Toasts({ closeLabel }: { readonly closeLabel: string | undefined }) {
   const { toasts } = useToast();
   const text = useUiText(texts, { close: closeLabel });
@@ -84,7 +92,10 @@ function Toasts({ closeLabel }: { readonly closeLabel: string | undefined }) {
           ) : (
             <Icon icon={mark} className="ui-toast__mark" />
           )}
-          <div className="ui-toast__text">
+          <div
+            className="ui-toast__text"
+            onPointerDownCapture={leaveWordsToMouse}
+          >
             <BaseToast.Title className="ui-toast__title" />
             <BaseToast.Description className="ui-toast__message" />
           </div>

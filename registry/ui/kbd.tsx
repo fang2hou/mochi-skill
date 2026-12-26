@@ -31,7 +31,7 @@ const onApple = () => /mac|iphone|ipad/i.test(navigator.userAgent);
 export type KbdProps = PartProps<"span">;
 
 export function Kbd({ render = <kbd />, ...rest }: KbdProps) {
-  return usePart("span", "ui-kbd", { ...rest, render });
+  return usePart("span", "ui-kbd ui-word", { ...rest, render });
 }
 
 export interface ShortcutProps extends Omit<PartProps<"span">, "children"> {
@@ -54,7 +54,7 @@ export function Shortcut({ keys, className, ...rest }: ShortcutProps) {
     ...rest,
     children: (
       <>
-        <span className="ui-shortcut__spoken">
+        <span className="ui-shortcut__spoken ui-chrome">
           {shown.map(({ spoken }) => spoken).join(" ")}
         </span>
         {shown.map(({ key, label }) => (

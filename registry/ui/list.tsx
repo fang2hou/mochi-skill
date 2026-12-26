@@ -87,7 +87,7 @@ export function ListHead({
   const layout = { columns, actions, arrow };
   return (
     <div
-      className={classes("ui-list-head", className)}
+      className={classes("ui-list-head ui-chrome", className)}
       {...layoutAttributes(layout)}
       style={{ ...layoutStyle(layout), ...style }}
       {...rest}
@@ -192,5 +192,7 @@ export function ListCell({ className, ...rest }: ComponentProps<"span">) {
 }
 
 export function ListLabel({ className, ...rest }: ComponentProps<"div">) {
-  return <div className={classes("ui-list-label", className)} {...rest} />;
+  return (
+    <div className={classes("ui-list-label ui-chrome", className)} {...rest} />
+  );
 }

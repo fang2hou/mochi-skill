@@ -14,7 +14,7 @@ export function Separator({ className, children, ...rest }: SeparatorProps) {
     <BaseSeparator
       aria-label={typeof children === "string" ? children : undefined}
       {...rest}
-      className={classes("ui-separator", className)}
+      className={classes("ui-separator ui-chrome", className)}
       data-labelled={labelled || undefined}
     >
       {labelled && <span className="ui-separator__label">{children}</span>}

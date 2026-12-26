@@ -51,7 +51,7 @@ class Letters extends Component<LettersProps> {
         <span ref={this.#text}>{this.props.text}</span>
         <span
           ref={this.#stage}
-          className="ui-changing-text__passage"
+          className="ui-changing-text__passage ui-chrome"
           aria-hidden
         />
       </>

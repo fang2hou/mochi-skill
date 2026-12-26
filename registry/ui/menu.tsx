@@ -145,7 +145,7 @@ function MenuPanel({
       >
         <BaseMenu.Popup
           aria-label={label}
-          className={classes("ui-menu", popMotion, className)}
+          className={classes("ui-menu ui-chrome", popMotion, className)}
           {...rest}
         />
       </BaseMenu.Positioner>

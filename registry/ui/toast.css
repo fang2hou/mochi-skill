@@ -32,7 +32,6 @@
     transition:
       translate var(--duration-screen) var(--ease-out),
       opacity var(--fade-in);
-    user-select: none;
   }
 
   /* Keeps the pointer inside the stack between two toasts, so their timers stay paused. */

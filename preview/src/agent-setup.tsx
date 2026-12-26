@@ -111,14 +111,14 @@ function Way({ title, text, label, command, note, request }: WayProps) {
         <CardDescription>{text}</CardDescription>
       </CardHeader>
       <div className="pv-way__step">
-        <h4>
+        <h4 className="ui-chrome">
           <StableText current={label} variants={[t.command, t.configuration]} />
         </h4>
         <CopyCommand command={command} />
         <ChangingText render={<p />} text={note} />
       </div>
       <div className="pv-way__step pv-way__step--ask">
-        <h4>{t.ask}</h4>
+        <h4 className="ui-chrome">{t.ask}</h4>
         <CopyCommand command={request} />
       </div>
     </Card>
@@ -132,7 +132,7 @@ export function AgentSetup() {
   return (
     <section className="pv-opening__section pv-agents">
       <div className="pv-agents__lead">
-        <h2>{t.title}</h2>
+        <h2 className="ui-chrome">{t.title}</h2>
         <p>{t.lead}</p>
         <div className="pv-agents__actions">
           <CopyPromptButton tone="primary">{t.copy}</CopyPromptButton>
@@ -141,7 +141,7 @@ export function AgentSetup() {
       </div>
       <div className="pv-agents__choice">
         <div>
-          <h3>{t.byHand}</h3>
+          <h3 className="ui-chrome">{t.byHand}</h3>
           <p>{t.byHandNote}</p>
         </div>
         <SegmentedControl

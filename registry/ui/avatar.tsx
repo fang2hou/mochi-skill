@@ -41,7 +41,7 @@ export function Avatar({
       }
       {...rest}
       className={classes(
-        "ui-avatar",
+        "ui-avatar ui-chrome",
         `ui-avatar--${size}`,
         `ui-avatar--${tone}`,
         tag && !pictured && "ui-avatar--tag",

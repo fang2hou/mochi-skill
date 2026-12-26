@@ -147,6 +147,7 @@
 
   .ui-drawer[data-swiping] {
     transition-duration: 0ms;
+    -webkit-user-select: none;
     user-select: none;
   }
 

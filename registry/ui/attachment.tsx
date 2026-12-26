@@ -160,7 +160,7 @@ export function Attachment({
         label={`${text.uploading} ${name}`}
       />
       {progress !== null && (
-        <span className="ui-attachment__share ui-tabular" aria-hidden>
+        <span className="ui-attachment__share ui-tabular ui-chrome" aria-hidden>
           {Math.round(progress)}%
         </span>
       )}
@@ -174,7 +174,7 @@ export function Attachment({
       className={classes(
         "ui-attachment ui-lined ui-holder",
         `ui-attachment--${size}`,
-        onOpen !== undefined && `ui-attachment--opens ${pressClass}`,
+        onOpen !== undefined && `ui-attachment--opens ui-chrome ${pressClass}`,
         className,
       )}
       data-state={hasFailed ? "failed" : uploading ? "uploading" : "ready"}

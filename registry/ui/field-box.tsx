@@ -65,11 +65,11 @@ export function FieldBox({
       {...rest}
     >
       {leading !== undefined && (
-        <span className="ui-field-box__side">{leading}</span>
+        <span className="ui-field-box__side ui-chrome">{leading}</span>
       )}
       {children}
       {trailing !== undefined && (
-        <span className="ui-field-box__side ui-field-box__side--end">
+        <span className="ui-field-box__side ui-field-box__side--end ui-chrome">
           {trailing}
         </span>
       )}

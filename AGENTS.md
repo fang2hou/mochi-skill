@@ -38,7 +38,7 @@ The registry check enforces the ones it can; the others hold all the same.
 
 - `<name>.tsx` (or `.ts`) with its styles in `<name>.css` beside it, imported by the component itself: `import "./<name>.css"`. Names are lower-case with hyphens.
 - Imports between files are relative and without extension (`./icon`), and never leave the folder, so the files work wherever a project puts them.
-- A file that imports a value from `react`, `react-dom`, `motion/react` or `@base-ui/react/*` starts with `"use client";`. A file that imports only types does not.
+- A file that imports a value from `react`, `react-dom`, `motion/react` or `@base-ui/react/*` starts with `"use client";`. A file that imports only types does not, unless it hands a function to an element.
 - A component knows no app, route or domain word.
 
 **CSS**
@@ -48,7 +48,7 @@ The registry check enforces the ones it can; the others hold all the same.
 - Colours, radii, sizes, durations and layers only through the tokens in `tokens.css`. Never write a colour value. Token names do not change. A colour token holds both sides, `light-dark(…, …)`, and stands on `:root, .dark, .light`; a role that is one colour in the light but parts from it in the dark is a token of its own. A value one component needs alone is a local variable in its own sheet.
 - Letters on a ground take its `--color-on-…`, never the colour of another ground. Small gold (`accent-fill`, `accent-chip`) shines with dark letters, wide gold (`accent-tint`) is deep in the dark with light ones, and controls on it stay in its family (`ui-gold-ground`). `tooling/token-contrast.test.ts` holds the pairs: 4.5 for letters, 3 for edges; a new pair goes in there.
 - What opens in a portal from a part takes its side through `usePopupSide`; dialogs, drawers and toasts take that of the page.
-- Shared helpers are in `base.css`: `ui-hover-fade`, `ui-press`, `ui-touch`, `ui-bold-room`, `ui-ink-box`, `ui-label`, `ui-tabular`, `ui-surface`, `ui-lined`, `ui-spoken`, `ui-typed`. Use the class; do not copy the rule.
+- Shared helpers are in `base.css`: `ui-hover-fade`, `ui-press`, `ui-touch`, `ui-bold-room`, `ui-ink-box`, `ui-label`, `ui-tabular`, `ui-surface`, `ui-lined`, `ui-spoken`, `ui-typed`, `ui-chrome`, `ui-word`, `ui-content`. Use the class; do not copy the rule.
 
 **API**
 
@@ -74,6 +74,25 @@ The registry check enforces the ones it can; the others hold all the same.
 - A pressed control shrinks as one body, plate, line, icon and letters, by about 3 px whatever its size, and springs back. The one rule is `ui-press` in `base.css`: a control takes `pressClass` from `./press`, writes no `scale` on `:active` and no `transition` of its own, and names what else it changes in `--press-also`. The browser moves a picture of the control, so its layer stays while it is held and none is left at rest. The focus ring, the tooltip, the neighbours and what the control has opened stand still. Under reduced motion only the shade changes.
 - The shade of a control goes one way from rest over hover to pressed, darker in the light and, unless it lies on gold, lighter in the dark, and the same way back: `--press-ink` belongs to the tone and no state changes it, only `--press-shade` grows. The registry check and `tooling/press-shade.test.ts` read it.
 - Text of different sizes in one line stands on one baseline, a figure with its unit as much as a label with its count: `align-items: baseline`, with the line height of the row. Only what is not text, an icon, a badge, an avatar or a control, is centred (`align-self: center`).
+- Every text is interface or content, and the part decides which. What one presses is interface, with everything in it, and so are the names that lead: nobody can mark them. `base.css` does it for buttons, labels and pressed links, `ui-chrome` for the rest: a heading of a group, or the whole of a shell such as a sidebar or a menu. All else is content and can always be marked; `ui-content` gives it back inside a shell. Three things are pressed and still content: a field, a link in running text, and the title of a page that is edited in place (`useMarking` tells a drag over it from a press). `ui-word` is for a badge or a key cap: interface alone, a word where it stands in a sentence, a cell or a message. No other sheet says `user-select`; the registry check reads it, and `check:site` looks at what is called `__label`, `__heading`, `__legend`, `__count` or `__unit`.
+
+  | Borderline                                    | It is     | Because                                                                         |
+  | --------------------------------------------- | --------- | ------------------------------------------------------------------------------- |
+  | Title of a dialog, card, page or empty state  | Content   | It says something about this one thing, and one quotes it to ask for help       |
+  | Name in `FactList`, `StatTile`, `Meter`       | Content   | A figure copied without its name says nothing                                   |
+  | Column head of a table                        | Interface | It leads; in a message the table is what was written, and its heads go along    |
+  | Head of a row, caption, foot of a table       | Content   | They are data                                                                   |
+  | Badge, key cap or chip in a cell or sentence  | Content   | The copied row or sentence would lack a word                                    |
+  | Row, run or file that opens when pressed      | Interface | It is pressed as a whole; the same line without a press is content              |
+  | Description of an option                      | Interface | It lies in what one presses; the question, its note and the summary are content |
+  | Number of a source in a message               | Interface | It is a button, and a copied sentence should not end in a stray 1               |
+  | `Marker`                                      | Content   | It records what happened; with `line` it is a separator and interface           |
+  | `ShimmerText`, `Thinking`                     | Interface | They say that work goes on; once `active` is over, the words are content        |
+  | Date in `DayLabel`                            | As around | It is a value in a text and a separator in a chat                               |
+  | Value of a slider, unit in a field            | Interface | They are the reading of a control                                               |
+  | Text of a toast                               | Content   | Errors arrive there; a mouse marks it, a finger still pushes the toast away     |
+  | Name of a file in a `CodeBlock`, `Attachment` | Content   | One looks for the file by it                                                    |
+
 - Selected text is ink on gold everywhere (`::selection` in `base.css`). A selection we paint ourselves follows `selectionchange` in the frame it changes, never the `select` event.
 - A control inside another one keeps at least `--control-inset` to the edge around it, the same above, below and at the end, and the same room to its neighbour: inside one holder with a ground the gap equals the inset (`--control-gap` beside `--control-inset`), and `--group-gap` is for neighbours without a shared ground. The outer one takes `ui-holder` and makes the inset a transparent border, the inner one takes `--inner-radius`; a holder sets its own `--holder-inset`, for one around it may have set another; a field gives its buttons their size and `fieldIconSize` their icon. Lines are borders, never a box 1 px high, so they and the insets fall on whole device pixels at every zoom.
 

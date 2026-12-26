@@ -17,7 +17,6 @@
     corner-shape: squircle;
     font-weight: 700;
     white-space: nowrap;
-    user-select: none;
   }
 
   .ui-avatar--tiny {

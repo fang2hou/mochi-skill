@@ -469,7 +469,7 @@ export function Questionnaire({
                     }
                   />
                   <ChangingText
-                    className="ui-questionnaire__count"
+                    className="ui-questionnaire__count ui-chrome"
                     text={
                       question === undefined || alone
                         ? ""
@@ -549,7 +549,11 @@ export function Questionnaire({
       </div>
       <Exchange value={sent || closed} className="ui-questionnaire__end">
         {sent || closed ? (
-          <p ref={result} tabIndex={-1} className="ui-questionnaire__sent">
+          <p
+            ref={result}
+            tabIndex={-1}
+            className="ui-questionnaire__sent ui-chrome"
+          >
             <DrawnCheck size={16} />
             {sent ? text.sent : text.closed}
           </p>

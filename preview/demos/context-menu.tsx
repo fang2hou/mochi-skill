@@ -128,6 +128,7 @@ function Basic() {
   return (
     <ContextMenu onOpenChange={setOpen}>
       <ContextMenuTrigger
+        className="ui-chrome"
         style={{
           display: "grid",
           placeItems: "center",
@@ -140,7 +141,6 @@ function Basic() {
           cornerShape: "squircle",
           color: "var(--color-text-3)",
           fontSize: "var(--text-sm)",
-          userSelect: "none",
         }}
       >
         {t.here}
@@ -215,10 +215,8 @@ function FileRow({ title }: { readonly title: string }) {
       <ContextMenuTrigger render={<ListItem />}>
         <ListRow
           render={<div />}
-          style={{
-            background: open ? "var(--color-sunken)" : undefined,
-            userSelect: "none",
-          }}
+          className="ui-chrome"
+          style={{ background: open ? "var(--color-sunken)" : undefined }}
         >
           <Icon icon={FileText} size={20} />
           <span style={{ flex: 1, fontWeight: 500 }}>{title}</span>

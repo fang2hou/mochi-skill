@@ -38,7 +38,7 @@ export function Slider<Value extends SliderValue>({
   return (
     <BaseSlider.Root
       thumbAlignment="edge"
-      className={classes("ui-slider", className)}
+      className={classes("ui-slider ui-chrome", className)}
       {...rest}
     >
       {(label !== undefined || showValue !== false) && (

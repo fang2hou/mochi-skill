@@ -74,7 +74,6 @@
     font-weight: 500;
     cursor: pointer;
     outline: none;
-    user-select: none;
   }
 
   .ui-option[data-highlighted]:not([data-disabled]) {

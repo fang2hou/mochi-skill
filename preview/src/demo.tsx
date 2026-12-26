@@ -54,7 +54,7 @@ export function DemoSection({
     <Collapsible render={<section />} className="pv-section">
       <header className="pv-section__head">
         <div className="pv-section__heading">
-          <h3 className="pv-section__title">{title}</h3>
+          <h3 className="pv-section__title ui-chrome">{title}</h3>
           {props?.map((name) => (
             <Code key={name}>{name}</Code>
           ))}
@@ -115,13 +115,15 @@ export function DemoRow({
       {labelled ? (
         <div className="pv-row__label">
           {label === undefined ? null : (
-            <span className="pv-row__word">{label}</span>
+            <span className="pv-row__word ui-chrome">{label}</span>
           )}
           {names.map((each) => (
             <Code key={each}>{each}</Code>
           ))}
           {measure === undefined ? null : (
-            <span className="pv-row__measure ui-tabular">{measure}</span>
+            <span className="pv-row__measure ui-tabular ui-chrome">
+              {measure}
+            </span>
           )}
         </div>
       ) : null}

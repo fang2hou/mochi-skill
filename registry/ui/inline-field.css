@@ -27,7 +27,6 @@
   .ui-inline-field__mirror {
     color: transparent;
     pointer-events: none;
-    user-select: none;
   }
 
   .ui-inline-field__marks {

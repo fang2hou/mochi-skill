@@ -25,7 +25,6 @@
     line-height: 20px;
     font-weight: 700;
     cursor: pointer;
-    user-select: none;
   }
 
   .ui-model-picker__half[data-popup-open]:not([data-disabled]) {

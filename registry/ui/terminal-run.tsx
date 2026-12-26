@@ -61,7 +61,7 @@ export function TerminalOutput({
           data-running={state === "running" || undefined}
         >
           {printed === "" && state !== "running" ? (
-            <span className="ui-terminal__none">{text.none}</span>
+            <span className="ui-terminal__none ui-chrome">{text.none}</span>
           ) : (
             <samp>{printed}</samp>
           )}

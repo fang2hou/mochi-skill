@@ -265,6 +265,7 @@
   font-size: var(--text-xs);
   line-height: 20px;
   white-space: pre;
+  -webkit-user-select: all;
   user-select: all;
 }
 

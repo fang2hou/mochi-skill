@@ -142,7 +142,7 @@ export function MessageContent({
         if (ref) ref.current = element;
         return undefined;
       }}
-      className={classes("ui-message__content", className)}
+      className={classes("ui-message__content ui-content", className)}
     >
       {isEmpty && writing ? (
         <p>

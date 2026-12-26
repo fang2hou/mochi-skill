@@ -118,6 +118,15 @@ test("a box in the page that keeps a finished scroll is named", () => {
   expect(sheet(".ui-a { overscroll-behavior-y: none; }")).toHaveLength(1);
 });
 
+test("a sheet that decides by itself what can be marked is named", () => {
+  const sheet = (name: string, rules: string) =>
+    contractProblems(new Map([[name, `${layerOrder}\n${rules}`]]));
+  const none = "{ -webkit-user-select: none; user-select: none; }";
+  expect(sheet("base.css", `.ui-chrome ${none}`)).toEqual([]);
+  expect(sheet("a.css", `.ui-a[data-swiping] ${none}`)).toEqual([]);
+  expect(sheet("a.css", `.ui-a ${none}`)).toHaveLength(1);
+});
+
 test("only values from React, Motion and Base UI ask for the client directive", () => {
   expect(needsClientDirective('import { useState } from "react";')).toBe(true);
   expect(

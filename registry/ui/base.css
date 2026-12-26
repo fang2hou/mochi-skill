@@ -123,14 +123,78 @@
     }
   }
 
+  /* What one presses is interface, with everything in it; see `ui-chrome`. A field in it is written in all the same,
+     also in Safari, which would take no letter there. */
+  :where(
+    button,
+    summary,
+    label,
+    legend,
+    a.ui-press,
+    [role="button"],
+    [role="tablist"],
+    [role="menu"],
+    [role="listbox"],
+    [role="toolbar"],
+    [role="tooltip"]
+  ) {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  :where(input, textarea, [contenteditable]:not([contenteditable="false"])) {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
+
   /* Ink on gold wherever text is selected, so that light text on a dark ground stays readable too. */
   ::selection {
     background-color: var(--color-selection);
     color: var(--color-on-selection);
   }
+
+  /* An empty field has nothing to mark, but when all of the page is, the browser paints its placeholder. */
+  ::placeholder {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  :is(input, textarea):placeholder-shown::selection {
+    background-color: transparent;
+  }
 }
 
 @layer components {
+  /* Every text is interface or content. `ui-chrome` is interface, with all that is in it: what one presses and the
+     names that lead, which nobody marks and no copy brings along. `ui-word` is the same as long as it stands alone, such
+     as a badge or a key cap, but in a sentence, a cell or a message it is a word of it. `ui-content` gives a text back
+     inside a shell. The pointer follows by itself: the arrow or the text bar. */
+  :where(
+    .ui-chrome,
+    .ui-word,
+    .ui-label,
+    .ui-spoken,
+    :is(.ui-meter, .ui-progress) > [role="presentation"]:not([class])
+  ) {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  :where(p, td, dd, .ui-content) :where(.ui-word) {
+    -webkit-user-select: inherit;
+    user-select: inherit;
+    -webkit-touch-callout: inherit;
+  }
+
+  :where(.ui-content) {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
+
   .ui-tabular {
     font-variant-numeric: tabular-nums;
     text-autospace: no-autospace;

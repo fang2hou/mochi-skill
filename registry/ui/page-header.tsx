@@ -13,6 +13,7 @@ import { IconButton } from "./button";
 import { headerMiddle } from "./header-room";
 import { Icon } from "./icon";
 import { InlineField } from "./inline-field";
+import { useMarking } from "./marked-text";
 import { classes } from "./part";
 import { Skeleton } from "./skeleton";
 import { type UiTexts, useUiText } from "./ui-text";
@@ -106,7 +107,10 @@ export function PageHeader({
 
 export function PageHeaderNav({ className, ...rest }: ComponentProps<"nav">) {
   return (
-    <nav className={classes("ui-page-header__nav", className)} {...rest} />
+    <nav
+      className={classes("ui-page-header__nav ui-chrome", className)}
+      {...rest}
+    />
   );
 }
 
@@ -153,6 +157,7 @@ export function PageTitle({
   const [editing, setEditing] = useState(false);
   const editable = onRename !== undefined && title !== undefined;
   const edit = () => setEditing(true);
+  const { noteStart, hasMarked } = useMarking();
   return (
     <div className={classes("ui-page-title", className)} {...rest}>
       {icon !== undefined && (
@@ -180,10 +185,20 @@ export function PageTitle({
           />
         ) : (
           <h1
-            className="ui-page-title__text"
+            className={classes(
+              "ui-page-title__text",
+              title.length === 0 && "ui-chrome",
+            )}
             data-placeholder={title.length === 0 || undefined}
             data-editable={editable || undefined}
-            onClick={editable ? edit : undefined}
+            onPointerDown={noteStart}
+            onClick={
+              editable
+                ? (event) => {
+                    if (!hasMarked(event, event.currentTarget)) edit();
+                  }
+                : undefined
+            }
           >
             {title.length === 0 ? placeholder : title}
           </h1>

@@ -46,5 +46,9 @@ export function Marker({
       </>
     ),
   };
-  return usePart("div", classes("ui-marker", line && "ui-marker--line"), props);
+  return usePart(
+    "div",
+    classes("ui-marker", line && "ui-marker--line ui-chrome"),
+    props,
+  );
 }

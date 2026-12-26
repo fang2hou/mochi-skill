@@ -226,7 +226,7 @@ export function Dictation({
       </IconButton>
       <Exchange value={isOn} glides={false} className="ui-dictation__middle">
         {isOn ? (
-          <div className="ui-dictation__run">
+          <div className="ui-dictation__run ui-chrome">
             <span className="ui-dictation__voice">
               <VoiceLevel level={phase === "listening" ? level : 0} />
               <span className="ui-dictation__asking">{text.asking}</span>

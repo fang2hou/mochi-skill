@@ -221,7 +221,7 @@ function Bars({ bars, main }: BarsProps) {
   const most = Math.max(...bars.map(([, value]) => value));
   return (
     <ol
-      className="pv-figures__bars"
+      className="pv-figures__bars ui-chrome"
       style={{ "--bars": bars.length } as CSSProperties}
     >
       {Array.from({ length: mostBars }, (_, index) => {

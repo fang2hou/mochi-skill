@@ -78,6 +78,7 @@
         "fang2hou/mochi/light-room",
         "fang2hou/mochi/list",
         "fang2hou/mochi/locale",
+        "fang2hou/mochi/marked-text",
         "fang2hou/mochi/marker",
         "fang2hou/mochi/menu",
         "fang2hou/mochi/message",
@@ -1779,6 +1780,20 @@
       ]
     },
     {
+      "name": "marked-text",
+      "type": "registry:ui",
+      "title": "marked-text",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/marked-text.ts",
+          "type": "registry:ui",
+          "target": "@ui/marked-text.ts"
+        }
+      ]
+    },
+    {
       "name": "marker",
       "type": "registry:ui",
       "title": "Marker",
@@ -2109,6 +2124,7 @@
         "fang2hou/mochi/header-room",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/inline-field",
+        "fang2hou/mochi/marked-text",
         "fang2hou/mochi/part",
         "fang2hou/mochi/skeleton",
         "fang2hou/mochi/theme",
