@@ -27,6 +27,7 @@ Files: `questionnaire.tsx`, `questionnaire.css`. Comes with: `button`, `changing
 import { Questionnaire } from "./questionnaire";
 
 <Questionnaire
+  style={{ width: 560 }}
   questions={[
     {
       id: "format",
@@ -39,6 +40,6 @@ import { Questionnaire } from "./questionnaire";
       ],
     },
   ]}
-  onSubmit={() => undefined}
+  onSubmit={(answers) => console.log(answers)}
 />;
 ```

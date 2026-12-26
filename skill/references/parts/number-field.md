@@ -26,12 +26,5 @@ Files: `number-field.tsx`, `number-field.css`. Comes with: `field-box`, `icon`, 
 ```tsx
 import { NumberField } from "./number-field";
 
-<NumberField
-  label="Percent"
-  defaultValue={0.35}
-  min={0}
-  max={1}
-  step={0.05}
-  format={{ style: "percent" }}
-/>;
+<NumberField label="People" defaultValue={1} style={{ width: 184 }} />;
 ```

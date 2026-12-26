@@ -41,5 +41,6 @@ import { ToolCall } from "./tool-call";
     ["Department", "Purchasing"],
   ]}
   output="Your contact in purchasing is Helen Marsh. She is easiest to reach by phone after ten."
+  style={{ width: 560 }}
 />;
 ```

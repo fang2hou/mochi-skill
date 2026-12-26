@@ -24,5 +24,24 @@ Files: `plan.tsx`, `plan.css`. Comes with: `collapsible`, `icon`, `part`, `press
 ```tsx
 import { Plan } from "./plan";
 
-<Plan title="First day of the new colleagues" steps={useSteps(-1)} />;
+<Plan
+  style={{ width: 560 }}
+  steps={[
+    {
+      id: "check",
+      state: "waiting",
+      text: "Check which teams the three of them join",
+    },
+    {
+      id: "order",
+      state: "waiting",
+      text: "Order laptops and door passes from the office team",
+    },
+    {
+      id: "account",
+      state: "waiting",
+      text: "Set up their accounts for our systems",
+    },
+  ]}
+/>;
 ```

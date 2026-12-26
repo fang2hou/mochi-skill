@@ -25,11 +25,11 @@ Files: `model-picker.tsx`, `model-picker.css`. Comes with: `icon`, `menu`, `part
 import { ModelPicker } from "./model-picker";
 
 <ModelPicker
-  models={models}
-  model={model}
-  onModelChange={setModel}
-  efforts={efforts}
-  effort={effort}
-  onEffortChange={setEffort}
+  disabled
+  models={[{ value: "standard", label: "Standard" }]}
+  model="standard"
+  onModelChange={() => undefined}
+  efforts={[{ value: "medium", label: "Normal" }]}
+  effort="medium"
 />;
 ```

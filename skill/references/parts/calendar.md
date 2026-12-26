@@ -26,5 +26,5 @@ Files: `calendar.tsx`, `calendar.css`. Comes with: `button`, `calendar-days`, `i
 ```tsx
 import { Calendar } from "./calendar";
 
-<Calendar value={value} onChange={setValue} />;
+<Calendar value={date} onChange={setDate} />;
 ```

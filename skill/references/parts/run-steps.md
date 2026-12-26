@@ -25,7 +25,27 @@ Files: `run-steps.tsx`, `run-steps.css`. Comes with: `part`, `run-line`, `run-st
 ## Sample
 
 ```tsx
-import { RunSteps } from "./run-steps";
+import { RunStepList } from "./run-steps";
 
-<RunSteps steps={useSteps(3, 3)} tookMs={24_600} />;
+<RunStepList
+  style={{ width: 560 }}
+  steps={[
+    {
+      id: "export",
+      state: "done",
+      text: "Took the November invoices out",
+      tookMs: 6200,
+    },
+    {
+      id: "compare",
+      state: "running",
+      text: "Comparing each one with the payments we received",
+    },
+    {
+      id: "draft",
+      state: "waiting",
+      text: "Draft an email asking for payment",
+    },
+  ]}
+/>;
 ```

@@ -1,15 +1,14 @@
 import { Columns3, LayoutGrid, List } from "lucide-react";
 import { useState } from "react";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
-import type { SegmentedSize } from "../../registry/ui/segmented";
 import {
-  DemoRow,
-  DemoSection,
   type DemoMeta,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
+  Variants,
 } from "../src/demo";
-import "./segmented-control.css";
 
 export const meta: DemoMeta = {
   title: { ja: "セグメント切り替え", zh: "分段选择", en: "Segmented control" },
@@ -19,8 +18,19 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
+    basicNote: "選択の下地がすべって移り、進む側の端が先に届きます。",
     sizes: "サイズ",
-    sizesNote: "選択の下地がすべって移り、進む側の端が先に届きます。",
+    sizesNote: "高さは 40、36、32 px です。",
+    icons: "アイコンと文字",
+    iconOnly: "アイコンだけ",
+    counts: "件数",
+    loading: "件数の読み込み中",
+    disabled: "無効",
+    option: "一部だけ無効",
+    fill: "幅いっぱいに",
+    fillNote: "右下の角を引くと幅が変わります。",
+    scene: "一覧の絞り込み",
     period: "期間",
     day: "日",
     week: "週",
@@ -31,25 +41,28 @@ const texts = defineTexts({
     grid: "カード",
     board: "ボード",
     state: "状態",
+    filter: "状態で絞り込む",
     all: "すべて",
     open: "準備中",
     done: "終了",
-    icons: "アイコンと件数",
-    iconText: "アイコンと文字",
-    iconOnlyLabel: "アイコンだけ",
-    loadingLabel: "読み込み中",
-    disabled: "無効",
-    fill: "幅いっぱいに",
-    fillNote: "右下の角を引くと幅が変わります。",
-    scene: "一覧の絞り込み",
-    filter: "状態で絞り込む",
     m1: "四半期の振り返り",
     m2: "新サービスの打ち合わせ",
     m3: "採用面談",
   },
   zh: {
+    basic: "基本用法",
+    basicNote: "底色滑到新位置，前沿先到。",
     sizes: "尺寸",
-    sizesNote: "底色滑到新位置，前沿先到。",
+    sizesNote: "高度为 40、36、32 px。",
+    icons: "图标加文字",
+    iconOnly: "只有图标",
+    counts: "带数量",
+    loading: "数量加载中",
+    disabled: "禁用",
+    option: "禁用其中一项",
+    fill: "占满整行",
+    fillNote: "拖动右下角改变宽度。",
+    scene: "筛选列表",
     period: "时间范围",
     day: "日",
     week: "周",
@@ -60,25 +73,28 @@ const texts = defineTexts({
     grid: "卡片",
     board: "看板",
     state: "状态",
+    filter: "按状态筛选",
     all: "全部",
     open: "准备中",
     done: "已结束",
-    icons: "图标与数量",
-    iconText: "图标加文字",
-    iconOnlyLabel: "只有图标",
-    loadingLabel: "加载中",
-    disabled: "禁用",
-    fill: "占满整行",
-    fillNote: "拖动右下角改变宽度。",
-    scene: "筛选列表",
-    filter: "按状态筛选",
     m1: "季度回顾",
     m2: "新服务讨论会",
     m3: "招聘面试",
   },
   en: {
+    basic: "Basic",
+    basicNote: "The ground slides to the new choice, its leading edge first.",
     sizes: "Sizes",
-    sizesNote: "The ground slides to the new choice, its leading edge first.",
+    sizesNote: "40, 36 and 32 px high.",
+    icons: "Icon and text",
+    iconOnly: "Icon only",
+    counts: "With counts",
+    loading: "Counts loading",
+    disabled: "Disabled",
+    option: "One option disabled",
+    fill: "Across the whole width",
+    fillNote: "Drag the lower right corner to change the width.",
+    scene: "Filtering a list",
     period: "Period",
     day: "Day",
     week: "Week",
@@ -89,141 +105,255 @@ const texts = defineTexts({
     grid: "Cards",
     board: "Board",
     state: "Status",
+    filter: "Filter by status",
     all: "All",
     open: "Preparing",
     done: "Finished",
-    icons: "Icons and counts",
-    iconText: "Icon and text",
-    iconOnlyLabel: "Icon only",
-    loadingLabel: "Loading",
-    disabled: "Disabled",
-    fill: "Across the whole width",
-    fillNote: "Drag the lower right corner to change the width.",
-    scene: "Filtering a list",
-    filter: "Filter by status",
     m1: "Quarterly review",
     m2: "Meeting on the new service",
     m3: "Job interview",
   },
 });
 
-const sizes: readonly (readonly [SegmentedSize, string])[] = [
-  ["large", "40"],
-  ["regular", "36"],
-  ["compact", "32"],
-];
-
-type Period = "day" | "week" | "month" | "quarter";
-type View = "list" | "grid" | "board";
-type State = "all" | "open" | "done";
-
-export default function SegmentedControlDemo() {
+function Basic() {
   const t = useTexts(texts);
-  const periods = [
+  const [period, setPeriod] = useState("week");
+  return (
+    <SegmentedControl
+      label={t.period}
+      options={[
+        { value: "day", label: t.day },
+        { value: "week", label: t.week },
+        { value: "month", label: t.month },
+      ]}
+      value={period}
+      onValueChange={setPeriod}
+    />
+  );
+}
+
+function Sizes() {
+  const t = useTexts(texts);
+  const [period, setPeriod] = useState("week");
+  const options = [
     { value: "day", label: t.day },
     { value: "week", label: t.week },
     { value: "month", label: t.month },
     { value: "quarter", label: t.quarter },
-  ] as const;
-  const views = [
-    { value: "list", label: t.list, icon: List },
-    { value: "grid", label: t.grid, icon: LayoutGrid },
-    { value: "board", label: t.board, icon: Columns3 },
-  ] as const;
-  const states = [
-    { value: "all", label: t.all, count: 24 },
-    { value: "open", label: t.open, count: 6 },
-    { value: "done", label: t.done, count: 18 },
-  ] as const;
-  const loading = states.map((state) => ({
-    ...state,
-    count: "loading" as const,
-  }));
-  const titles: Readonly<Record<State, readonly string[]>> = {
-    all: [t.m1, t.m2, t.m3],
-    open: [t.m2],
-    done: [t.m1, t.m3],
-  };
-  const [period, setPeriod] = useState<Period>("week");
-  const [view, setView] = useState<View>("list");
-  const [state, setState] = useState<State>("all");
+  ];
   return (
-    <>
-      <DemoSection title={t.sizes} props={["size"]} note={t.sizesNote}>
-        {sizes.map(([size, height]) => (
-          <DemoRow key={size} name={size} measure={`${height} px`}>
-            <SegmentedControl
-              label={t.period}
-              size={size}
-              options={periods}
-              value={period}
-              onValueChange={setPeriod}
-            />
-          </DemoRow>
-        ))}
-      </DemoSection>
-      <DemoSection title={t.icons}>
-        <DemoRow label={t.iconText}>
-          <SegmentedControl
-            label={t.view}
-            options={views}
-            value={view}
-            onValueChange={setView}
-          />
-        </DemoRow>
-        <DemoRow label={t.iconOnlyLabel} name="iconOnly">
-          <SegmentedControl
-            label={t.view}
-            iconOnly
-            options={views}
-            value={view}
-            onValueChange={setView}
-          />
-        </DemoRow>
-        <DemoRow label={t.loadingLabel}>
-          <SegmentedControl
-            label={t.state}
-            options={loading}
-            value={state}
-            onValueChange={setState}
-          />
-        </DemoRow>
-        <DemoRow label={t.disabled}>
-          <SegmentedControl
-            label={t.period}
-            disabled
-            options={periods}
-            value={period}
-            onValueChange={setPeriod}
-          />
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.fill} props={["fill"]} note={t.fillNote}>
-        <div className="pv-segmented-resize">
-          <SegmentedControl
-            label={t.period}
-            fill
-            options={periods}
-            value={period}
-            onValueChange={setPeriod}
-          />
-        </div>
-      </DemoSection>
-      <DemoSection title={t.scene}>
-        <SegmentedControl
-          label={t.filter}
-          size="large"
-          className="pv-segmented-filter"
-          options={states}
-          value={state}
-          onValueChange={setState}
-        />
-        <ul className="pv-segmented-list">
-          {titles[state].map((title) => (
-            <li key={title}>{title}</li>
+    <Variants by="size" wide>
+      <SegmentedControl
+        size="large"
+        label={t.period}
+        options={options}
+        value={period}
+        onValueChange={setPeriod}
+      />
+      <SegmentedControl
+        size="regular"
+        label={t.period}
+        options={options}
+        value={period}
+        onValueChange={setPeriod}
+      />
+      <SegmentedControl
+        size="compact"
+        label={t.period}
+        options={options}
+        value={period}
+        onValueChange={setPeriod}
+      />
+    </Variants>
+  );
+}
+
+function WithIcons() {
+  const t = useTexts(texts);
+  const [view, setView] = useState("list");
+  return (
+    <SegmentedControl
+      label={t.view}
+      options={[
+        { value: "list", label: t.list, icon: List },
+        { value: "grid", label: t.grid, icon: LayoutGrid },
+        { value: "board", label: t.board, icon: Columns3 },
+      ]}
+      value={view}
+      onValueChange={setView}
+    />
+  );
+}
+
+function IconOnly() {
+  const t = useTexts(texts);
+  const [view, setView] = useState("list");
+  return (
+    <SegmentedControl
+      iconOnly
+      label={t.view}
+      options={[
+        { value: "list", label: t.list, icon: List },
+        { value: "grid", label: t.grid, icon: LayoutGrid },
+        { value: "board", label: t.board, icon: Columns3 },
+      ]}
+      value={view}
+      onValueChange={setView}
+    />
+  );
+}
+
+function Counts() {
+  const t = useTexts(texts);
+  const [state, setState] = useState("all");
+  return (
+    <SegmentedControl
+      label={t.state}
+      options={[
+        { value: "all", label: t.all, count: 24 },
+        { value: "open", label: t.open, count: 6 },
+        { value: "done", label: t.done, count: 18 },
+      ]}
+      value={state}
+      onValueChange={setState}
+    />
+  );
+}
+
+function Loading() {
+  const t = useTexts(texts);
+  const [state, setState] = useState("all");
+  return (
+    <SegmentedControl
+      label={t.state}
+      options={[
+        { value: "all", label: t.all, count: "loading" },
+        { value: "open", label: t.open, count: "loading" },
+        { value: "done", label: t.done, count: "loading" },
+      ]}
+      value={state}
+      onValueChange={setState}
+    />
+  );
+}
+
+function Disabled() {
+  const t = useTexts(texts);
+  return (
+    <SegmentedControl
+      disabled
+      label={t.period}
+      options={[
+        { value: "day", label: t.day },
+        { value: "week", label: t.week },
+        { value: "month", label: t.month },
+      ]}
+      value="week"
+      onValueChange={() => undefined}
+    />
+  );
+}
+
+function DisabledOption() {
+  const t = useTexts(texts);
+  const [period, setPeriod] = useState("day");
+  return (
+    <SegmentedControl
+      label={t.period}
+      options={[
+        { value: "day", label: t.day },
+        { value: "week", label: t.week },
+        { value: "month", label: t.month, disabled: true },
+      ]}
+      value={period}
+      onValueChange={setPeriod}
+    />
+  );
+}
+
+function Fill() {
+  const t = useTexts(texts);
+  const [period, setPeriod] = useState("week");
+  return (
+    <div
+      style={{
+        width: 420,
+        minWidth: 200,
+        paddingBottom: "var(--space-8)",
+        overflow: "hidden",
+        resize: "horizontal",
+      }}
+    >
+      <SegmentedControl
+        fill
+        label={t.period}
+        options={[
+          { value: "day", label: t.day },
+          { value: "week", label: t.week },
+          { value: "month", label: t.month },
+          { value: "quarter", label: t.quarter },
+        ]}
+        value={period}
+        onValueChange={setPeriod}
+      />
+    </div>
+  );
+}
+
+function Filtering() {
+  const t = useTexts(texts);
+  const [state, setState] = useState("all");
+  const meetings = [
+    { title: t.m1, state: "done" },
+    { title: t.m2, state: "open" },
+    { title: t.m3, state: "done" },
+  ];
+  return (
+    <div style={{ display: "grid", justifyItems: "start", width: 420 }}>
+      <SegmentedControl
+        size="large"
+        label={t.filter}
+        options={[
+          { value: "all", label: t.all, count: 24 },
+          { value: "open", label: t.open, count: 6 },
+          { value: "done", label: t.done, count: 18 },
+        ]}
+        value={state}
+        onValueChange={setState}
+      />
+      <ul
+        style={{
+          height: 108,
+          margin: 0,
+          padding: "0 var(--space-6)",
+          lineHeight: "36px",
+          listStyle: "none",
+        }}
+      >
+        {meetings
+          .filter((meeting) => state === "all" || meeting.state === state)
+          .map((meeting) => (
+            <li key={meeting.title}>{meeting.title}</li>
           ))}
-        </ul>
-      </DemoSection>
-    </>
+      </ul>
+    </div>
+  );
+}
+
+export default function SegmentedControlDemo() {
+  const t = useTexts(texts);
+  return (
+    <Examples>
+      <Example title={t.basic} note={t.basicNote} of={Basic} />
+      <Example title={t.icons} of={WithIcons} />
+      <Example title={t.iconOnly} of={IconOnly} />
+      <Example title={t.counts} of={Counts} />
+      <Example title={t.sizes} note={t.sizesNote} of={Sizes} />
+      <Example title={t.loading} of={Loading} />
+      <Example title={t.disabled} of={Disabled} />
+      <Example title={t.option} of={DisabledOption} />
+      <Example title={t.fill} note={t.fillNote} of={Fill} />
+      <Example title={t.scene} of={Filtering} />
+    </Examples>
   );
 }

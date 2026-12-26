@@ -24,7 +24,7 @@ Files: `surface.tsx`, `surface.css`. Comes with: `part`.
 ```tsx
 import { Surface } from "./surface";
 
-<Surface tone="surface">
-  <Invitation />
+<Surface outlined style={{ padding: "var(--space-12)", width: 360 }}>
+  Year-end mochi making
 </Surface>;
 ```
