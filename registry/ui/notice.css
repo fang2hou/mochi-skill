@@ -50,8 +50,14 @@
     font-weight: 700;
   }
 
+  /* Information, which one theme may want quieter than a card in its highlight. */
+  .ui-surface-area.ui-notice[data-tone="accent"] {
+    --surface-color: var(--color-info-tint);
+    --surface-line: var(--color-info-line);
+  }
+
   .ui-notice[data-tone="accent"] > .ui-notice__message > .ui-notice__icon {
-    color: var(--color-accent);
+    color: var(--color-info);
   }
 
   .ui-notice[data-tone="ai"] > .ui-notice__message > .ui-notice__icon {

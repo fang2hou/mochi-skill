@@ -69,13 +69,16 @@ const sheetItems: Readonly<
       "Maps the variables of stock shadcn components (--background, --primary, --radius, …) to the tokens.",
   },
   ...Object.fromEntries(
-    presetNames.map((name) => [
-      `theme-${name}.css`,
-      {
-        title: `Theme: ${presets[name].title}`,
-        description: `Colour theme, light and dark. ${presets[name].about} Import the sheet after tokens.css.`,
-      },
-    ]),
+    presetNames.map((name) => {
+      const { title, about, asTheyCome } = presets[name];
+      return [
+        `theme-${name}.css`,
+        {
+          title: `Theme: ${title}`,
+          description: `Colour theme, light and dark. ${about} ${asTheyCome ? "The tokens have it already; the sheet is only for a page or an element beside other themes." : "Import the sheet after tokens.css."}`,
+        },
+      ];
+    }),
   ),
 };
 

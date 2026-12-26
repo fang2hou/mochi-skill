@@ -22,12 +22,13 @@ async function formatted(path: string, text: string) {
 
 const sheets = await Promise.all(
   presetNames.map(async (name) => {
-    const { about, decisions, hand } = presets[name];
+    const { about, decisions, hand, asTheyCome } = presets[name];
     const path = `${folder}/theme-${name}.css`;
     const text = sheetOf(
       name,
       themeOf(template, decisions, hand),
       `${about} Written by \`mise run themes\`; do not edit.`,
+      !asTheyCome,
     );
     return [path, await formatted(path, text)] as const;
   }),

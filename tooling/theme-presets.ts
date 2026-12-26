@@ -18,6 +18,8 @@ export interface Preset {
   readonly title: string;
   readonly about: string;
   readonly decisions: Decisions;
+  // The colours of tokens.css themselves: a page has them without a sheet, and needs one only beside other themes.
+  readonly asTheyCome?: true;
   // What the eye has corrected after the calculation. The pairs are measured with it.
   readonly hand?: Hand;
 }
@@ -27,6 +29,7 @@ export const presets: Readonly<Record<PresetName, Preset>> = {
     title: "Ink and gold",
     about: "Sepia ink on warm paper, and gold for the next thing to look at.",
     decisions: inkAndGold,
+    asTheyCome: true,
   },
   technology: {
     title: "Technology",

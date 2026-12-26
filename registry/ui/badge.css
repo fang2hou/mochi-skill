@@ -36,8 +36,8 @@
   }
 
   .ui-badge--accent {
-    background: var(--color-accent-chip);
-    color: var(--color-on-accent-fill);
+    background: var(--color-info-fill);
+    color: var(--color-on-info-fill);
   }
 
   .ui-badge--warning {

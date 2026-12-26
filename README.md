@@ -252,7 +252,7 @@ Ink and gold, unless a project takes a [theme](#themes). Emphasis is sepia ink: 
 npx shadcn@latest add fang2hou/mochi/theme-matcha
 ```
 
-`theme-ink`, `theme-technology`, `theme-strawberry`, `theme-matcha` and `theme-sesame` are one sheet each. Import one after `tokens.css`; without one nothing changes. Each also has a class of its name, `ui-theme-matcha`, for `<html>` or any element, so several can stand on one page.
+`theme-technology`, `theme-strawberry`, `theme-matcha` and `theme-sesame` are one sheet each. Import one after `tokens.css`; without one nothing changes. `theme-ink` repeats the colours as they come, for a page or a part of it beside other themes. Each also has a class of its name, `ui-theme-matcha`, for `<html>` or any element, so several can stand on one page.
 
 A theme is made of three decisions, the main colour, the highlight and the warmth of the paper. The rest is calculated from `tokens.css` in OKLCH: danger, warning, success and AI keep out of the way of the main colour and of each other, and every pair of letters and ground stays readable, light and dark. Make one on the [tokens page](https://mochi.fang2hou.com/#/tokens) and copy its CSS, or write it with `skill/scripts/theme.ts`.
 

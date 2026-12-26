@@ -2,9 +2,6 @@
 
 /* Sepia ink on warm paper, and gold for the next thing to look at. Written by `mise run themes`; do not edit. */
 @layer theme {
-  :root,
-  .dark,
-  .light,
   .ui-theme-ink.ui-theme-ink,
   .ui-theme-ink
     :is(.dark, .light):where(
@@ -67,7 +64,7 @@
     --color-hit: light-dark(#ffe5aa, #b48a46);
     --color-hit-current: light-dark(#edc154, #f2c156);
     --color-code-comment: light-dark(#696259, #a9a094);
-    --color-code-keyword: light-dark(#442878, #c4b2f1);
+    --color-code-keyword: light-dark(#7a4312, #e6bb88);
     --color-code-string: light-dark(#236647, #98d4b1);
     --color-code-constant: light-dark(#005f98, #91c5ea);
     --color-code-name: light-dark(#003344, #b8dfec);
@@ -87,11 +84,26 @@
       var(--color-on-solid),
       var(--color-on-solid)
     );
+    --color-day-off: light-dark(var(--color-danger), var(--color-danger));
+    --color-info: light-dark(var(--color-accent), var(--color-accent));
+    --color-info-tint: light-dark(var(--color-accent-tint), #3b2a14);
+    --color-info-line: light-dark(
+      var(--color-accent-line),
+      var(--color-accent-line)
+    );
     --color-fill-quiet: light-dark(var(--color-subtle), #f8e7d112);
     --color-on-accent-tint: light-dark(var(--color-accent), #f7e6c3);
     --color-accent-chip: light-dark(var(--color-accent-tint), #ecbf5f);
     --color-on-accent-fill: light-dark(var(--color-accent), #291906);
     --color-on-hit: light-dark(var(--color-text-strong), #1f1307);
+    --color-info-fill: light-dark(
+      var(--color-accent-chip),
+      var(--color-accent-chip)
+    );
+    --color-on-info-fill: light-dark(
+      var(--color-on-accent-fill),
+      var(--color-on-accent-fill)
+    );
     --color-ink: light-dark(var(--color-accent), #362717);
     --color-on-ink: light-dark(var(--color-surface), #f3ecde);
     --color-tooltip: light-dark(var(--color-text), #4d4138);
@@ -111,7 +123,6 @@
     );
   }
 
-  :is(.ui-gold-ground, .ui-surface-area[data-tone="accent"]),
   .ui-theme-ink:is(.ui-gold-ground, .ui-surface-area[data-tone="accent"]),
   .ui-theme-ink
     :is(.ui-gold-ground, .ui-surface-area[data-tone="accent"]):where(

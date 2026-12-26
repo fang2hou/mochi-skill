@@ -67,7 +67,7 @@
     --color-hit: light-dark(#eae7e3, #95918e);
     --color-hit-current: light-dark(#cac7c0, #ccc8c2);
     --color-code-comment: light-dark(#656360, #a4a19d);
-    --color-code-keyword: light-dark(#442878, #c4b2f1);
+    --color-code-keyword: light-dark(#7a4312, #e6bb88);
     --color-code-string: light-dark(#236647, #98d4b1);
     --color-code-constant: light-dark(#005f98, #91c5ea);
     --color-code-name: light-dark(#003344, #b8dfec);
@@ -87,11 +87,26 @@
       var(--color-on-solid),
       var(--color-on-solid)
     );
+    --color-day-off: light-dark(var(--color-danger), var(--color-danger));
+    --color-info: light-dark(var(--color-accent), var(--color-accent));
+    --color-info-tint: light-dark(var(--color-accent-tint), #2f2d2c);
+    --color-info-line: light-dark(
+      var(--color-accent-line),
+      var(--color-accent-line)
+    );
     --color-fill-quiet: light-dark(var(--color-subtle), #eee9e212);
     --color-on-accent-tint: light-dark(var(--color-accent), #e9e7e5);
     --color-accent-chip: light-dark(var(--color-accent-tint), #c9c5c0);
     --color-on-accent-fill: light-dark(var(--color-accent), #1e1d1b);
     --color-on-hit: light-dark(var(--color-text-strong), #171615);
+    --color-info-fill: light-dark(
+      var(--color-accent-chip),
+      var(--color-accent-chip)
+    );
+    --color-on-info-fill: light-dark(
+      var(--color-on-accent-fill),
+      var(--color-on-accent-fill)
+    );
     --color-ink: light-dark(var(--color-accent), #2b2a29);
     --color-on-ink: light-dark(var(--color-surface), #eeece8);
     --color-tooltip: light-dark(var(--color-text), #464340);

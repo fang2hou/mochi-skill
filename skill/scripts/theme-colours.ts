@@ -101,6 +101,8 @@ const round = (hue: number) => ((hue % 360) + 360) % 360;
 // The short way from one hue to another.
 const turn = (from: number, to: number) => round(to - from + 180) - 180;
 export const apart = (one: number, other: number) => Math.abs(turn(one, other));
+const between = (from: number, to: number, share: number) =>
+  from + turn(from, to) * share;
 const clamp = (value: number, least: number, most: number) =>
   Math.min(Math.max(value, least), most);
 
@@ -222,6 +224,7 @@ export const letters: readonly Pair[] = [
   ["on-accent-tint", "accent-tint"],
   ["on-accent-fill", "accent-fill"],
   ["on-accent-fill", "accent-chip"],
+  ["on-info-fill", "info-fill"],
   ["on-hit", "hit"],
   ["on-hit", "hit-current"],
   ["on-ink", "ink"],
@@ -234,6 +237,8 @@ export const letters: readonly Pair[] = [
     ["text-2", `${role}-tint`],
   ]),
   ["danger", "danger-wash"],
+  ...across(["day-off"], ["surface", "popover"]),
+  ...across(["info", "text", "text-2"], ["info-tint"]),
   ...across(
     [
       "code-comment",
@@ -309,7 +314,7 @@ function familyOf(name: string, side: Side): Family {
   );
   if (role !== undefined) return role;
   if (/^accent(?:-pressed)?$/.test(name)) return "main";
-  if (/^(?:accent-|hit)/.test(name)) return "highlight";
+  if (/^(?:accent-|hit|info)/.test(name)) return "highlight";
   if (name.startsWith("code-") && name !== "code-comment") return "code";
   if (side === "dark" && name === "ink") return "main";
   if (side === "dark" && highlightAtNight.test(name)) return "highlight";
@@ -363,7 +368,13 @@ const seats: Readonly<Record<Role, Seat>> = {
     room: 50,
     fromMain: 44,
   },
-  ai: { home: 248, back: 48, ahead: 42, room: 46, fromMain: 46 },
+  ai: {
+    home: homeOf("#28567e"),
+    back: 48,
+    ahead: 42,
+    room: 46,
+    fromMain: 46,
+  },
 };
 
 // AI has the fewest places to go, so success, which has room among the greens, comes after it.
@@ -438,12 +449,7 @@ function planOf({ main: mainHex, highlight, warmth }: Decisions): Plan {
   };
 }
 
-const roleChroma: Readonly<Record<Role, number>> = {
-  danger: 1,
-  warning: 1,
-  success: 1,
-  ai: 0.6,
-};
+const coral = 24;
 
 const codeRoles: Readonly<Record<string, Role | "main">> = {
   "code-keyword": "main",
@@ -508,15 +514,21 @@ function dyed(
     }
     default: {
       const { hue, deeper } = plan.roles[family];
+      // The grounds of danger get the stronger, the redder the main colour is, for they lie beside its blush.
+      if (family === "danger" && /-(?:tint|fill|line|wash)$/.test(name))
+        return {
+          lightness: was.lightness + (side === "light" ? -0.04 : 0.06) * deeper,
+          chroma: was.chroma * (1 + 0.8 * deeper),
+          hue: between(was.hue, coral, deeper),
+        };
       const depth =
         side === "light"
           ? -0.075 * deeper * (was.lightness < 0.6 ? 1 : 0.5)
           : 0.03 * deeper * (was.lightness > 0.6 ? 1 : 0);
       return {
         lightness: was.lightness + depth,
-        chroma: was.chroma * roleChroma[family] * (1 - 0.25 * deeper),
-        hue:
-          hue + turn(seats[family].home, was.hue) * (family === "ai" ? 0 : 1),
+        chroma: was.chroma * (1 - 0.25 * deeper),
+        hue: hue + turn(seats[family].home, was.hue),
       };
     }
   }
@@ -622,6 +634,76 @@ function keepDangerApart(
   readable(page, "on-danger-solid", side, [[letters, leastForLetters]]);
 }
 
+// A red main colour, or a red highlight, takes the look of danger away from it. So information, which is blush in such a
+// theme, goes back to the paper, and the days off, which are red everywhere else, are told by a quieter ink.
+function quietBesideRed(
+  page: Map<string, Readonly<Record<Side, string>>>,
+  plan: Plan,
+  hand: Hand,
+): void {
+  const isRed = ({ hue, chroma }: Oklch, least: number) =>
+    chroma > least && apart(hue, seats.danger.home) < 26;
+  const set = (name: string, light: string, dark: string) =>
+    page.set(name, { light, dark, ...hand.page?.[name] });
+  if (isRed(plan.main, 0.09))
+    set("day-off", "var(--color-text-3)", "var(--color-text-3)");
+  if (!isRed(plan.main, 0.09) && !isRed(plan.highlight, 0.04)) return;
+  const hue = plan.paper.hue;
+  set(
+    "info-tint",
+    hexOfOklch({ lightness: 0.952, chroma: 0.008, hue }),
+    hexOfOklch({ lightness: 0.285, chroma: 0.01, hue }),
+  );
+  set(
+    "info-fill",
+    hexOfOklch({ lightness: 0.93, chroma: 0.012, hue }),
+    "var(--color-accent-chip)",
+  );
+  set("on-info-fill", "var(--color-accent)", "var(--color-on-accent-fill)");
+  set("info", "var(--color-text-2)", "var(--color-text-2)");
+  set("info-line", "var(--color-border-strong)", "var(--color-border-strong)");
+}
+
+const besideMain = 0.06;
+const furthest = 0.06;
+
+// Where hue tells nothing, for eyes that do not tell red from green, warning and success step aside in lightness, as far
+// as they can still be read and no further than the look bears.
+function stepAside(
+  page: Map<string, Readonly<Record<Side, string>>>,
+  role: "warning" | "success",
+  side: Side,
+  plan: Plan,
+  hand: Hand,
+): void {
+  const own = page.get(role);
+  if (own === undefined || hand.page?.[role]?.[side] !== undefined) return;
+  if (hueSeen(plan.main.chroma) === 0) return;
+  const main = colour(page, "accent", side);
+  const was = oklchOf(colour(page, role, side));
+  const pairs = letters.filter(([ink, on]) => ink === role || on === role);
+  let best = {
+    value: own[side],
+    apart: difference(main, colour(page, role, side)),
+  };
+  for (let step = 1; step * 0.005 <= furthest; step++)
+    for (const way of [-1, 1]) {
+      if (best.apart >= besideMain) break;
+      const value = hexOfOklch({
+        ...was,
+        lightness: was.lightness + way * step * 0.005,
+      });
+      const far = difference(main, rgbaOf(value));
+      page.set(role, { ...own, [side]: value });
+      if (
+        far > best.apart &&
+        pairs.every((pair) => ratioOf(page, pair, side) >= leastForLetters)
+      )
+        best = { value, apart: far };
+    }
+  page.set(role, { ...own, [side]: best.value });
+}
+
 const finer = 0.0025;
 
 // The lightness next to the wished one with which every pair of the token can be read.
@@ -673,11 +755,14 @@ const inOrder = [
   "knob",
   "switch",
   ...roles,
+  "day-off",
+  "info",
   "on-solid",
   "on-danger-solid",
   "on-thumb",
   "on-accent-tint",
   "on-accent-fill",
+  "on-info-fill",
   "on-hit",
   "on-ink",
   "on-tooltip",
@@ -702,7 +787,7 @@ export interface Hand {
   readonly gold?: Corrections;
 }
 
-// `template` is tokens.css: with the decisions of ink and gold it comes out again as it is, but for AI.
+// `template` is tokens.css: with the decisions of ink and gold it comes out again as it is.
 export function themeOf(
   template: Theme,
   decisions: Decisions,
@@ -727,6 +812,7 @@ export function themeOf(
       },
     ]),
   );
+  quietBesideRed(page, plan, hand);
   for (const side of sides)
     for (const name of inOrder)
       readable(page, name, side, [
@@ -734,7 +820,11 @@ export function themeOf(
         [edges, leastForEdges],
       ]);
 
-  for (const side of sides) keepDangerApart(page, side, plan, hand);
+  for (const side of sides) {
+    stepAside(page, "warning", side, plan, hand);
+    stepAside(page, "success", side, plan, hand);
+    keepDangerApart(page, side, plan, hand);
+  }
 
   const inGold = new Map(page);
   for (const [name, { dark }] of template.gold)
@@ -780,8 +870,14 @@ const written = (tokens: Tokens) =>
 export const themeClass = (name: string) => `ui-theme-${name}`;
 
 // The sheet of a theme. It holds for the whole page by itself, and with its class for one element among other themes.
-// Both sides are written anew wherever a side is chosen, as in tokens.css, but not in another theme further in.
-export function sheetOf(name: string, theme: Theme, about: string): string {
+// Both sides are written anew wherever a side is chosen, as in tokens.css, but not in another theme further in. One that
+// is not `forPages` holds with its class alone.
+export function sheetOf(
+  name: string,
+  theme: Theme,
+  about: string,
+  forPages = true,
+): string {
   const own = `.${themeClass(name)}`;
   const anyTheme = '[class*="ui-theme-"]';
   const mine = `:where(:not(${anyTheme}, ${own} ${anyTheme}:not(${own}) *))`;
@@ -792,9 +888,7 @@ export function sheetOf(name: string, theme: Theme, about: string): string {
 @layer theme {
 ${block(
   [
-    ":root",
-    ".dark",
-    ".light",
+    ...(forPages ? [":root", ".dark", ".light"] : []),
     `${own}${own}`,
     `${own} :is(.dark, .light)${mine}`,
   ],
@@ -805,7 +899,7 @@ ${block(
   ],
 )}
 
-${block([gold, `${own}${gold}`, `${own} ${gold}${mine}`], written(theme.gold))}
+${block([...(forPages ? [gold] : []), `${own}${gold}`, `${own} ${gold}${mine}`], written(theme.gold))}
 }
 `;
 }

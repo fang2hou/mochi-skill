@@ -3650,7 +3650,7 @@
       "name": "theme-ink",
       "type": "registry:ui",
       "title": "Theme: Ink and gold",
-      "description": "Colour theme, light and dark. Sepia ink on warm paper, and gold for the next thing to look at. Import the sheet after tokens.css.",
+      "description": "Colour theme, light and dark. Sepia ink on warm paper, and gold for the next thing to look at. The tokens have it already; the sheet is only for a page or an element beside other themes.",
       "registryDependencies": ["fang2hou/mochi/theme"],
       "files": [
         {

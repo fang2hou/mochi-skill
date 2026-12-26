@@ -113,7 +113,7 @@
 
   .ui-calendar__weekday[data-red],
   .ui-calendar__day[data-red] {
-    color: var(--color-danger);
+    color: var(--color-day-off);
   }
 
   @media (hover: hover) {

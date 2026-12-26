@@ -11,20 +11,18 @@ import {
   leastForEdges,
   leastForLetters,
   letters,
+  oklchOf,
   sides,
   themeOf,
   tooLow,
 } from "../skill/scripts/theme-colours";
 import { looks, plain } from "./token-colours";
 
-test("ink and gold come out as they are, but for AI", () => {
-  const { page, effects } = themeOf(plain, inkAndGold);
-  const changed = [...page].filter(([name, { light, dark }]) => {
-    const was = plain.page.get(name);
-    return was?.light !== light || was.dark !== dark;
-  });
-  expect(changed.length).toBeGreaterThan(0);
-  expect(changed.filter(([name]) => !/^ai(?:-|$)/.test(name))).toEqual([]);
+test("ink and gold come out as they are", () => {
+  const { page, gold, effects } = themeOf(plain, inkAndGold);
+  expect([...page]).toEqual([...plain.page]);
+  for (const [name, value] of plain.gold)
+    expect([name, gold.get(name)?.dark]).toEqual([name, value.dark]);
   expect(effects).toEqual(plain.effects);
 });
 
@@ -72,4 +70,19 @@ test("the button that deletes is not taken for a main button with a colour", () 
         ) >= leastDifference,
       ]).toEqual([name, side, true]);
   expect(coloured.length).toBe(7);
+});
+
+test("beside a red main colour information and days off leave red to danger", () => {
+  for (const main of ["#d02a47", "#c8102e", "#ff0000"]) {
+    const { page } = themeOf(plain, { main, warmth: 0.5 });
+    for (const side of sides) {
+      const [info, danger] = ["info-tint", "danger-tint"].map((name) =>
+        oklchOf(colour(page, name, side)),
+      );
+      expect((danger?.chroma ?? 0) / (info?.chroma ?? 1)).toBeGreaterThan(3);
+      expect(colour(page, "day-off", side)).toEqual(
+        colour(page, "text-3", side),
+      );
+    }
+  }
 });
