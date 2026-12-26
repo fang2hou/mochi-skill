@@ -465,6 +465,7 @@
   line-height: 20px;
 }
 
+.pv-codeblock [data-kind="keyword"],
 .pv-codeblock [data-kind="tag"] {
   color: var(--color-code-keyword);
 }

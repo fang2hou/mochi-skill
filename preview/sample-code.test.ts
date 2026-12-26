@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
-import { withSampleCode, withTextsWritten } from "./sample-code";
+import { withSampleCode } from "./sample-code";
+import { withTextsWritten } from "./source-text";
 
 const demo = `import { Button } from "../../registry/ui/button";
 import { DemoRow, DemoSection, defineTexts, useTexts } from "../src/demo";

@@ -1,5 +1,6 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { exampleCode } from "./example-code";
 import { demoFolder, previewIndex } from "./preview-index";
 import { sampleCode } from "./sample-code";
 
@@ -9,7 +10,12 @@ export default defineConfig({
   root: import.meta.dirname,
   base: "./",
   build: { license: { fileName: "licenses.md" } },
-  plugins: [sampleCode(demoFolder), react(), previewIndex()],
+  plugins: [
+    exampleCode(demoFolder),
+    sampleCode(demoFolder),
+    react(),
+    previewIndex(),
+  ],
   server: { port, strictPort: true, fs: { allow: [".."] } },
   preview: { port, strictPort: true },
 });

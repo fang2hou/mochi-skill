@@ -1,7 +1,7 @@
 import { Glob } from "bun";
 import { rmSync } from "node:fs";
 import { join } from "node:path";
-import { withTextsWritten } from "../preview/sample-code";
+import { withTextsWritten } from "../preview/source-text";
 import { contractProblems } from "./registry-contracts";
 import {
   buildItems,

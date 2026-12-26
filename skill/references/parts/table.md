@@ -30,33 +30,36 @@ Files: `table.tsx`, `table.css`. Comes with: `part`.
 import {
   Table,
   TableBody,
-  TableCaption,
   TableCell,
-  TableFooter,
   TableHead,
+  TableHeader,
   TableRow,
 } from "./table";
 
-<Table fixed>
-  <TableCaption>Tax included</TableCaption>
-  <Heads />
-  <TableBody>
-    {months.map(([month, count, minutes, cost], index) => (
-      <TableRow key={month} highlighted={index === 2}>
-        <TableHead scope="row">{month}</TableHead>
-        <TableCell numeric>{count}</TableCell>
-        <TableCell numeric>{minutes}</TableCell>
-        <TableCell numeric>{cost}</TableCell>
-      </TableRow>
-    ))}
-  </TableBody>
-  <TableFooter>
+<Table>
+  <TableHeader>
     <TableRow>
-      <TableHead scope="row">Total</TableHead>
-      <TableCell numeric>131</TableCell>
-      <TableCell numeric>5,805</TableCell>
-      <TableCell numeric>¥38,650</TableCell>
+      <TableHead>Name</TableHead>
+      <TableHead>Role</TableHead>
+      <TableHead>Based in</TableHead>
     </TableRow>
-  </TableFooter>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableHead scope="row">Maya Collins</TableHead>
+      <TableCell>Sales</TableCell>
+      <TableCell>London</TableCell>
+    </TableRow>
+    <TableRow>
+      <TableHead scope="row">James Porter</TableHead>
+      <TableCell>Engineering</TableCell>
+      <TableCell>Leeds</TableCell>
+    </TableRow>
+    <TableRow>
+      <TableHead scope="row">Priya Shah</TableHead>
+      <TableCell>Finance</TableCell>
+      <TableCell>Bristol</TableCell>
+    </TableRow>
+  </TableBody>
 </Table>;
 ```

@@ -65,7 +65,7 @@ function isThere(route: string): boolean {
     has(
       view === "props"
         ? ".pv-part, [data-broken]"
-        : ".pv-section, [data-broken]",
+        : ".pv-section, .pv-example, [data-broken]",
     )
   );
 }

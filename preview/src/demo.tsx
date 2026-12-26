@@ -14,6 +14,7 @@ import { CodeBlock } from "./code-block";
 import { useLanguage, useTexts, type Texts } from "./language";
 import { frameTexts } from "./texts";
 
+export { Advice, Example, Examples, Variants } from "./example";
 export type { DemoMeta } from "./demos";
 export { defineTexts, useLanguage, useTexts } from "./language";
 export type { Language, Texts } from "./language";

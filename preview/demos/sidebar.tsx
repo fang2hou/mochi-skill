@@ -1,11 +1,9 @@
 import {
   Archive,
-  BookOpen,
   CalendarDays,
   CircleUserRound,
   FileText,
   Inbox,
-  type LucideIcon,
   NotebookPen,
   Settings,
   Star,
@@ -25,8 +23,13 @@ import {
   SidebarSearch,
   SidebarTrigger,
 } from "../../registry/ui/sidebar";
-import { DemoSection, type DemoMeta, defineTexts, useTexts } from "../src/demo";
-import "./sidebar.css";
+import {
+  type DemoMeta,
+  defineTexts,
+  Example,
+  Examples,
+  useTexts,
+} from "../src/demo";
 
 export const meta: DemoMeta = {
   title: { ja: "サイドバー", zh: "侧边栏", en: "Sidebar" },
@@ -36,12 +39,17 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
-    whole: "アプリのサイドバー",
-    wholeNote:
-      "背景はポインターを追いかけ、選んだ項目には金色の背景が滑り込みます。文字の太さは背景の縁に沿って変わります。",
-    narrow: "幅の狭い画面",
+    basic: "基本",
+    basicNote: "current を付けた項目に、金色の背景が滑り込みます。",
+    grouped: "グループに分ける",
+    counted: "件数付き",
+    framed: "上と下に置くもの",
+    searched: "検索付き",
     narrowNote:
-      "画面が breakpoint より狭いとドロワーになります。項目を選ぶと閉じ、フォーカスはボタンに戻ります。",
+      "画面が breakpoint より狭いと、ボタンで開くドロワーになります。項目を選ぶと閉じ、フォーカスはボタンに戻ります。",
+    whole: "アプリの画面",
+    wholeNote: "900 px より狭い画面では、サイドバーがドロワーに変わります。",
+    narrow: "幅の狭い画面",
     navigation: "ノートの場所",
     notes: "ノート",
     search: "場所を探す",
@@ -56,19 +64,22 @@ const texts = defineTexts({
     drafts: "下書き",
     starred: "スター付き",
     minutes: "議事録",
-    documents: "資料",
-    knowledge: "ナレッジ",
     members: "メンバー",
     archive: "アーカイブ",
     settings: "設定",
   },
   zh: {
-    whole: "应用的侧边栏",
-    wholeNote:
-      "底色跟着指针移动，选中时金色底色会滑过去，文字的粗细沿着它的边缘变化。",
-    narrow: "窄屏",
+    basic: "基本用法",
+    basicNote: "金色底色会滑到带 current 的那一项。",
+    grouped: "分组",
+    counted: "带数量",
+    framed: "页眉与页脚",
+    searched: "带搜索",
     narrowNote:
-      "窗口窄于 breakpoint 时会变成抽屉。选中一项后自动关闭，焦点回到按钮。",
+      "窗口窄于 breakpoint 时会变成用按钮打开的抽屉。选中一项后自动关闭，焦点回到按钮。",
+    whole: "完整的应用界面",
+    wholeNote: "窗口窄于 900 px 时，侧边栏变成抽屉。",
+    narrow: "窄屏",
     navigation: "笔记位置",
     notes: "笔记",
     search: "查找位置",
@@ -83,19 +94,23 @@ const texts = defineTexts({
     drafts: "草稿",
     starred: "已加星标",
     minutes: "会议纪要",
-    documents: "资料",
-    knowledge: "知识库",
     members: "成员",
     archive: "归档",
     settings: "设置",
   },
   en: {
-    whole: "The sidebar of an app",
-    wholeNote:
-      "One background follows the pointer, a golden one slides to the chosen item, and the letters change weight along its edge.",
-    narrow: "In a narrow window",
+    basic: "Basic",
+    basicNote: "The golden background slides to the item with current.",
+    grouped: "In groups",
+    counted: "With counts",
+    framed: "Header and footer",
+    searched: "With a search",
     narrowNote:
-      "Below breakpoint it becomes a drawer. Choosing an item closes it, and the focus returns to the button.",
+      "Below breakpoint it becomes a drawer with a button to open it. Choosing an item closes it, and the focus returns to the button.",
+    whole: "The window of an app",
+    wholeNote:
+      "In a window narrower than 900 px the sidebar turns into a drawer.",
+    narrow: "In a narrow window",
     navigation: "Places for notes",
     notes: "Notes",
     search: "Find a place",
@@ -110,159 +125,247 @@ const texts = defineTexts({
     drafts: "Drafts",
     starred: "Starred",
     minutes: "Minutes",
-    documents: "Documents",
-    knowledge: "Knowledge",
     members: "Members",
     archive: "Archive",
     settings: "Settings",
   },
 });
 
-type Place =
-  | "inbox"
-  | "today"
-  | "drafts"
-  | "starred"
-  | "minutes"
-  | "documents"
-  | "knowledge"
-  | "members"
-  | "archive"
-  | "settings";
-
-interface Entry {
-  readonly place: Place;
-  readonly icon: LucideIcon;
-  readonly count?: number;
-}
-
-const groups: readonly {
-  readonly name: "mine" | "team" | "more";
-  readonly entries: readonly Entry[];
-}[] = [
-  {
-    name: "mine",
-    entries: [
-      { place: "inbox", icon: Inbox, count: 12 },
-      { place: "today", icon: CalendarDays, count: 3 },
-      { place: "drafts", icon: NotebookPen },
-      { place: "starred", icon: Star, count: 128 },
-    ],
-  },
-  {
-    name: "team",
-    entries: [
-      { place: "minutes", icon: FileText, count: 46 },
-      { place: "documents", icon: BookOpen },
-      { place: "members", icon: Users, count: 9 },
-    ],
-  },
-  {
-    name: "more",
-    entries: [
-      { place: "archive", icon: Archive },
-      { place: "settings", icon: Settings },
-    ],
-  },
-];
-
-interface PlacesProps {
-  readonly place: Place;
-  readonly onPlace: (place: Place) => void;
-}
-
-function Places({ place, onPlace }: PlacesProps) {
+function Basic() {
   const t = useTexts(texts);
-  const [word, setWord] = useState("");
-  const found = groups
-    .map(({ name, entries }) => ({
-      name,
-      entries: entries.filter((entry) =>
-        t[entry.place].toLowerCase().includes(word.trim().toLowerCase()),
-      ),
-    }))
-    .filter(({ entries }) => entries.length > 0);
+  const [place, setPlace] = useState("today");
   return (
-    <Sidebar label={t.navigation}>
-      <SidebarHeader>
-        <div className="pv-sidebar-brand">
-          <Icon icon={NotebookPen} size={20} />
-          {t.notes}
-        </div>
-      </SidebarHeader>
-      <SidebarSearch label={t.search} value={word} onValueChange={setWord} />
-      <SidebarContent>
-        {found.map(({ name, entries }) => (
-          <SidebarGroup key={name} heading={t[name]}>
-            {entries.map((entry) => (
-              <SidebarItem
-                key={entry.place}
-                icon={entry.icon}
-                trailing={entry.count}
-                current={entry.place === place}
-                onClick={() => onPlace(entry.place)}
-              >
-                {t[entry.place]}
-              </SidebarItem>
-            ))}
+    <SidebarProvider breakpoint={0}>
+      <Sidebar label={t.navigation}>
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarItem
+              icon={Inbox}
+              current={place === "inbox"}
+              onClick={() => setPlace("inbox")}
+            >
+              {t.inbox}
+            </SidebarItem>
+            <SidebarItem
+              icon={CalendarDays}
+              current={place === "today"}
+              onClick={() => setPlace("today")}
+            >
+              {t.today}
+            </SidebarItem>
+            <SidebarItem
+              icon={NotebookPen}
+              current={place === "drafts"}
+              onClick={() => setPlace("drafts")}
+            >
+              {t.drafts}
+            </SidebarItem>
           </SidebarGroup>
-        ))}
-        {found.length === 0 ? <SidebarNone>{t.none}</SidebarNone> : null}
-      </SidebarContent>
-      <SidebarFooter>
-        <div className="pv-sidebar-account">
-          <Icon icon={CircleUserRound} size={20} />
-          {t.person}
-        </div>
-      </SidebarFooter>
-    </Sidebar>
+        </SidebarContent>
+      </Sidebar>
+    </SidebarProvider>
   );
 }
 
-function Page({ place }: { readonly place: Place }) {
+function Groups() {
   const t = useTexts(texts);
   return (
-    <div className="pv-sidebar-page">
-      <h4>{t[place]}</h4>
-      <p>{t.page}</p>
-    </div>
+    <SidebarProvider breakpoint={0}>
+      <Sidebar label={t.navigation}>
+        <SidebarContent>
+          <SidebarGroup heading={t.mine}>
+            <SidebarItem icon={Inbox} current>
+              {t.inbox}
+            </SidebarItem>
+            <SidebarItem icon={Star}>{t.starred}</SidebarItem>
+          </SidebarGroup>
+          <SidebarGroup heading={t.team}>
+            <SidebarItem icon={FileText}>{t.minutes}</SidebarItem>
+            <SidebarItem icon={Users}>{t.members}</SidebarItem>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+    </SidebarProvider>
+  );
+}
+
+function WithCounts() {
+  const t = useTexts(texts);
+  return (
+    <SidebarProvider breakpoint={0}>
+      <Sidebar label={t.navigation}>
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarItem icon={Inbox} trailing={12} current>
+              {t.inbox}
+            </SidebarItem>
+            <SidebarItem icon={CalendarDays} trailing={3}>
+              {t.today}
+            </SidebarItem>
+            <SidebarItem icon={Star} trailing={128}>
+              {t.starred}
+            </SidebarItem>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+    </SidebarProvider>
+  );
+}
+
+function HeaderAndFooter() {
+  const t = useTexts(texts);
+  const line = {
+    display: "flex",
+    alignItems: "center",
+    gap: "var(--space-4)",
+    padding: "var(--space-2) var(--space-5)",
+  };
+  return (
+    <SidebarProvider breakpoint={0}>
+      <Sidebar label={t.navigation}>
+        <SidebarHeader>
+          <strong style={line}>
+            <Icon icon={NotebookPen} size={20} />
+            {t.notes}
+          </strong>
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarItem icon={Inbox} current>
+              {t.inbox}
+            </SidebarItem>
+            <SidebarItem icon={Star}>{t.starred}</SidebarItem>
+          </SidebarGroup>
+        </SidebarContent>
+        <SidebarFooter>
+          <div style={line}>
+            <Icon icon={CircleUserRound} size={20} />
+            {t.person}
+          </div>
+        </SidebarFooter>
+      </Sidebar>
+    </SidebarProvider>
+  );
+}
+
+function WithSearch() {
+  const t = useTexts(texts);
+  const [word, setWord] = useState("");
+  const places = [t.inbox, t.today, t.drafts, t.starred, t.minutes];
+  const found = places.filter((place) =>
+    place.toLowerCase().includes(word.trim().toLowerCase()),
+  );
+  return (
+    <SidebarProvider breakpoint={0}>
+      <Sidebar label={t.navigation} style={{ height: 260 }}>
+        <SidebarSearch label={t.search} value={word} onValueChange={setWord} />
+        <SidebarContent>
+          <SidebarGroup>
+            {found.map((place) => (
+              <SidebarItem key={place}>{place}</SidebarItem>
+            ))}
+            {found.length === 0 && <SidebarNone>{t.none}</SidebarNone>}
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+    </SidebarProvider>
+  );
+}
+
+function Narrow() {
+  const t = useTexts(texts);
+  return (
+    <SidebarProvider breakpoint={100_000}>
+      <header
+        style={{ display: "flex", alignItems: "center", gap: "var(--space-3)" }}
+      >
+        <SidebarTrigger />
+        <strong>{t.notes}</strong>
+      </header>
+      <Sidebar label={t.navigation}>
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarItem icon={Inbox} current>
+              {t.inbox}
+            </SidebarItem>
+            <SidebarItem icon={Star}>{t.starred}</SidebarItem>
+            <SidebarItem icon={Users}>{t.members}</SidebarItem>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+    </SidebarProvider>
+  );
+}
+
+function AppWindow() {
+  const t = useTexts(texts);
+  const [place, setPlace] = useState(t.today);
+  const item = (name: string) => ({
+    current: name === place,
+    onClick: () => setPlace(name),
+    children: name,
+  });
+  return (
+    <SidebarProvider>
+      <div
+        style={{
+          display: "flex",
+          height: 460,
+          paddingTop: "var(--space-10)",
+          background: "var(--color-desk)",
+        }}
+      >
+        <Sidebar label={t.navigation}>
+          <SidebarContent>
+            <SidebarGroup heading={t.mine}>
+              <SidebarItem icon={Inbox} trailing={12} {...item(t.inbox)} />
+              <SidebarItem
+                icon={CalendarDays}
+                trailing={3}
+                {...item(t.today)}
+              />
+              <SidebarItem icon={NotebookPen} {...item(t.drafts)} />
+            </SidebarGroup>
+            <SidebarGroup heading={t.team}>
+              <SidebarItem icon={FileText} trailing={46} {...item(t.minutes)} />
+              <SidebarItem icon={Users} trailing={9} {...item(t.members)} />
+            </SidebarGroup>
+            <SidebarGroup heading={t.more}>
+              <SidebarItem icon={Archive} {...item(t.archive)} />
+              <SidebarItem icon={Settings} {...item(t.settings)} />
+            </SidebarGroup>
+          </SidebarContent>
+        </Sidebar>
+        <main style={{ flex: 1, padding: "0 var(--space-8)" }}>
+          <header
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "var(--space-3)",
+              height: 40,
+            }}
+          >
+            <SidebarTrigger />
+            <strong>{place}</strong>
+          </header>
+          <p>{t.page}</p>
+        </main>
+      </div>
+    </SidebarProvider>
   );
 }
 
 export default function SidebarDemo() {
   const t = useTexts(texts);
-  const [place, setPlace] = useState<Place>("today");
-  const [narrowPlace, setNarrowPlace] = useState<Place>("members");
   return (
-    <>
-      <DemoSection
-        title={t.whole}
-        props={["current", "icon", "trailing", "heading"]}
-        note={t.wholeNote}
-      >
-        <SidebarProvider breakpoint={0}>
-          <div className="pv-sidebar-window">
-            <Places place={place} onPlace={setPlace} />
-            <Page place={place} />
-          </div>
-        </SidebarProvider>
-      </DemoSection>
-      <DemoSection
-        title={t.narrow}
-        props={["breakpoint", "SidebarTrigger"]}
-        note={t.narrowNote}
-      >
-        <SidebarProvider breakpoint={100_000}>
-          <div className="pv-sidebar-phone">
-            <header>
-              <SidebarTrigger />
-              {t.notes}
-            </header>
-            <Page place={narrowPlace} />
-          </div>
-          <Places place={narrowPlace} onPlace={setNarrowPlace} />
-        </SidebarProvider>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.basic} note={t.basicNote} ground="desk" of={Basic} />
+      <Example title={t.grouped} ground="desk" of={Groups} />
+      <Example title={t.counted} ground="desk" of={WithCounts} />
+      <Example title={t.framed} ground="desk" of={HeaderAndFooter} />
+      <Example title={t.searched} ground="desk" of={WithSearch} />
+      <Example title={t.narrow} note={t.narrowNote} of={Narrow} />
+      <Example title={t.whole} note={t.wholeNote} flush of={AppWindow} />
+    </Examples>
   );
 }

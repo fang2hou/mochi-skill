@@ -4,24 +4,25 @@ mochi: React 19 components on Base UI (`@base-ui/react`) with plain CSS, distrib
 
 ## Commands
 
-| Command                    | What it does                                                                                            |
-| -------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `mise run install`         | Install dependencies and turn on the pre-push hook                                                      |
-| `mise run dev`             | The preview with hot reload; `PORT=…` chooses the port                                                  |
-| `mise run serve`           | Build the preview and serve the static result                                                           |
-| `mise run check`           | `bun lint`, `bun fmt --check`, `bun check`, `bun test`, registry, design and `check:site`, side by side |
-| `mise run fonts`           | Write the Chinese and Korean font sheets and copy their files into the preview                          |
-| `mise run registry`        | Write `registry.json` and the catalogue of the skill from the files                                     |
-| `mise run review <folder>` | Look for breaches of the design in source                                                               |
-| `mise run check:site`      | Build the preview and open every page in every language in Chrome; `--webkit` takes Safari's engine     |
-| `mise run publish`         | `check:site` for `main`, then put it on the site; `--dry-run` does all but the push                     |
+| Command                    | What it does                                                                                                              |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `mise run install`         | Install dependencies and turn on the pre-push hook                                                                        |
+| `mise run dev`             | The preview with hot reload; `PORT=…` chooses the port                                                                    |
+| `mise run serve`           | Build the preview and serve the static result                                                                             |
+| `mise run check`           | `bun lint`, `bun fmt --check`, `bun check`, `bun test`, registry, design, `check:examples` and `check:site`, side by side |
+| `mise run fonts`           | Write the Chinese and Korean font sheets and copy their files into the preview                                            |
+| `mise run registry`        | Write `registry.json` and the catalogue of the skill from the files                                                       |
+| `mise run review <folder>` | Look for breaches of the design in source                                                                                 |
+| `mise run check:site`      | Build the preview and open every page in every language in Chrome; `--webkit` takes Safari's engine                       |
+| `mise run check:examples`  | Compile the code of every example as it is copied from the preview                                                        |
+| `mise run publish`         | `check:site` for `main`, then put it on the site; `--dry-run` does all but the push                                       |
 
 Bun only, with mise for commands. No pnpm, npm, eslint, prettier, oxlint or biome. No GitHub workflow, no tags, no releases. A tool's defaults stand; an override needs a one-sentence reason in the pull request.
 
 ## Layout
 
 - `registry/ui/`: one flat folder with every component, hook and helper, and `tokens.css`, `base.css`, `fonts.css`, `fonts-zh.css`, `fonts-ko.css`, `shadcn-bridge.css`.
-- `preview/`: the Vite app. `preview/demos/<name>.tsx` is one demo per component; `preview/src` is the frame.
+- `preview/`: the Vite app. `preview/demos/<name>.tsx` is one demo per component; `preview/src` is the frame, `preview/example-code.ts` makes the code of the examples.
 - `tooling/`: the registry generator and its contract check.
 - `brand/`: the letters of the name. They are outlines from the font Tokyo Matcha by Khurasan Studio, free for personal and commercial use; the font itself is neither here nor on the site. `mochi.vectorcraft` is the source, one artboard per ground, and the SVGs are its export: `vectorcraft-cli run --in brand/mochi.vectorcraft --cmd document.export --params '{"path":"brand/mochi.svg","range":"all","includeArtboardFill":false,"svg":{"decimals":2}}'`. `tooling/brand.ts` holds the paths of `mochi-letters.svg`; bring a change there by hand.
 - `fonts-zh.css` and `fonts-ko.css` are written by `mise run fonts` from the official packages, with their files copied into the preview. Never edit them by hand; the metrics are in `tooling/plex-fonts.ts`.
@@ -113,7 +114,14 @@ The registry check enforces the ones it can; the others hold all the same.
 
 **Demos and registry**
 
-- `preview/demos/<name>.tsx` exports `meta = { title, group, order }` and a default component that shows every size, tone and state, and the part in a realistic little scene. The title is given in `ja`, `zh` and `en`; the group is one of `basics`, `inputs`, `overlays`, `display`, `layout`, `time`, `motion`, `agents`. Sample text goes through `defineTexts` and `useTexts`. Use `DemoSection` and `DemoRow` from `../src/demo`; styles only a demo needs go into `preview/demos/<name>.css` with classes `pv-<name>-…`.
+- `preview/demos/<name>.tsx` exports `meta = { title, group, order }` and a default component. The title is given in `ja`, `zh` and `en`; the group is one of `basics`, `inputs`, `overlays`, `display`, `layout`, `time`, `motion`, `agents`. Texts go through `defineTexts` and `useTexts`.
+- The default component returns `<Examples>` with one `<Example title={t.disabled} of={Disabled} />` for each thing a reader would look for: a plain title of a few words, a `note` of one sentence only where the example does not say it itself. `button.tsx` is the model. Pages with `DemoSection` and `DemoRow` are still to be brought over; new ones do not use them.
+- The order: the most ordinary use, variants, states, sizes, scenes, and last `<Advice>` with `DemoDo` and `DemoDont`. Between them the examples show every size, tone and state.
+- An example is a function of its own in the demo file, and the build makes the code below it from exactly this function: imports from `./ui/…`, the texts written out in the language of the page, `export` before it, and any constant, type or function of the file it uses. So write it as one would in a project: state inside, values written out, no array and `.map` to save typing, no helper shared only for brevity, no `pv-` class, nothing from `../src` but `useTexts` and `Variants`. What it needs of layout is a short `style` with the tokens.
+- The name of the function is the address of the example and the name of its file: `WithIcon` is `#/button/with-icon` and `src/with-icon.tsx`. Links lead there, so a name stays.
+- Tones, sizes and the like stand in one `<Variants by="tone">`, one element after another, each with that prop written out: the page sets its value under it, the code has them in a plain row. `wide` is for fields.
+- The stage centres the example. `ground="desk"` is for what is a white surface itself, `flush` for what fills a window. A width is written as `style={{ width: 360 }}`; the page narrows it where there is less room.
+- `mise run check:examples` compiles the code of every example in every language as a new Vite project would, and names the one that does not stand on its own.
 - The preview speaks Japanese, Simplified Chinese and English, frame and samples alike. Each language is written natively, with its own names and dates, without markers that the content is made up.
 - The name, the mark, the install address and the address of the site live in `tooling/brand.ts`, the title and description of the page in `preview/src/head-texts.ts`.
 - The commands per agent live in `tooling/agent-setup.ts`, the prompt to hand over in `preview/src/agent-prompt.ts`. The README repeats both and a test compares them. A command stands there only after it was run, and an agent only when its own documentation agrees.

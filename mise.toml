@@ -37,7 +37,7 @@ description = "Look for breaches of the design in a folder: mise run review prev
 run = "bun skill/scripts/review.ts"
 
 [tasks.check]
-description = "Lint, format check, type check, tests, registry check, design check and every page of the built site, side by side"
+description = "Lint, format check, type check, tests, registry check, design check, the code of every example and every page of the built site, side by side"
 depends = ["check:*"]
 
 [tasks."check:lint"]
@@ -59,6 +59,10 @@ run = "bun test"
 [tasks."check:registry"]
 hide = true
 run = "bun tooling/registry.ts --check"
+
+[tasks."check:examples"]
+description = "Compile the code of every example as it is copied from the preview"
+run = "bun tooling/check-examples.ts"
 
 [tasks."check:design"]
 hide = true
