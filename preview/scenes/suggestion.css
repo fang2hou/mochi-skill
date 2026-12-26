@@ -21,8 +21,12 @@
     box-shadow 280ms var(--ease);
 }
 
+/* At rest its shadow alone lifts it, so that the gaps are even. */
 .pv-ways [data-lifted] {
   box-shadow: var(--shadow-compact);
+}
+
+.pv-scene--suggestion:not([data-beat="0"]) [data-lifted] {
   translate: 0 -4px;
 }
 

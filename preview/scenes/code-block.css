@@ -37,17 +37,22 @@
 
 @container pv-scene (width < 220px) {
   .pv-tea.ui-code-block {
-    inset-block-start: 14px;
-    inset-inline-start: 14px;
+    inset-block-start: 12px;
+    inset-inline-start: 12px;
     font-size: 13px;
-    line-height: 22px;
+    line-height: 20px;
   }
 
   .pv-tea .ui-code-block__head {
-    height: 34px;
+    height: 32px;
+    padding-inline-start: 12px;
   }
 
   .pv-tea .ui-code-block__code {
     padding-block: 4px;
+  }
+
+  .pv-tea code > span {
+    padding-inline: 12px;
   }
 }

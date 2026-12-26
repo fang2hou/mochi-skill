@@ -8,9 +8,9 @@ import "../../registry/ui/code-block.css";
 import "./code-block.css";
 
 const texts = defineTexts({
-  ja: { copy: "コピー", what: "お茶の時間", where: "3階のラウンジ" },
-  zh: { copy: "复制", what: "下午茶时间", where: "三楼休息区" },
-  en: { copy: "Copy", what: "Tea time", where: "Lounge, 3rd floor" },
+  ja: { copy: "コピー", what: "おやつ", where: "3階" },
+  zh: { copy: "复制", what: "下午茶", where: "三楼" },
+  en: { copy: "Copy", what: "Tea", where: "Lobby" },
 });
 
 export default function CodeBlockScene() {

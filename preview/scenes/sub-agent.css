@@ -64,8 +64,8 @@
   }
 
   .pv-sent-out > svg.lucide {
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
   }
 
   .pv-sent-out > svg:not(.lucide) {
@@ -73,7 +73,7 @@
   }
 
   .pv-sent-out .ui-run-line__row {
-    padding-inline: 28px 0;
+    padding-inline: 28px 8px;
     font-size: 12px;
   }
 

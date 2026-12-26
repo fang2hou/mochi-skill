@@ -14,30 +14,44 @@
 }
 
 .pv-levels__one {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
   padding: 0 14px;
-  border-radius: calc(12px * var(--squircle-extent));
-  corner-shape: squircle;
   color: var(--color-text);
   font-size: 16px;
   line-height: 34px;
   white-space: nowrap;
+  transition: color 320ms var(--ease);
+}
+
+.pv-levels__one::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1px -7px;
+  border-radius: calc(12px * var(--squircle-extent));
+  corner-shape: squircle;
+  background: var(--color-accent-chip);
+  box-shadow: var(--shadow-floating);
+  opacity: 0;
+  scale: 0.95;
   transition:
-    background-color 320ms var(--ease),
-    color 320ms var(--ease),
-    box-shadow 320ms var(--ease),
+    opacity 320ms var(--ease),
     scale 420ms var(--spring-gentle);
 }
 
-/* The chosen one stands a little higher than the others, over the edge of the list. */
+/* The chosen one stands a little higher than the others: its ground goes over the edge of the list, its words stay in line. */
 .pv-levels__one[data-chosen] {
-  background: var(--color-accent-chip);
   color: var(--color-on-accent-fill);
-  box-shadow: var(--shadow-floating);
-  scale: 1.05;
+}
+
+.pv-levels__one[data-chosen]::before {
+  opacity: 1;
+  scale: 1;
 }
 
 .pv-levels__one > .ui-model-picker__note {
