@@ -28,7 +28,7 @@ Ground rules
 - Look at the project first and follow the way it is written.
 - Ask me before you overwrite, replace or delete a file or setting that is already there, and before you change anything outside this project.
 - Never use --overwrite. If the CLI asks whether to overwrite a file, answer no and show me the difference.
-- The commands are written for npm. If the lock file of the project belongs to another package manager, that one goes first: use its form instead, which is npx, pnpm dlx, yarn dlx (yarn dlx -q for the MCP server) or bunx. Yarn 1 has no dlx, so use npx there.
+- The commands are written for npm. If the lock file of the project belongs to another package manager, that one goes first: use its own form instead, such as npx, pnpm dlx or bunx.
 - git has to be installed.
 - Do not commit.
 
@@ -112,13 +112,10 @@ Finish with the files you created or changed, what you left alone and what is le
 
 Or set it up yourself. The commands here use `npx`; with another package manager only the beginning differs. The [site](https://mochi.fang2hou.com/) writes every command for the one you choose.
 
-| Package manager | In place of `npx shadcn@latest …` | As the MCP server               |
-| --------------- | --------------------------------- | ------------------------------- |
-| pnpm            | `pnpm dlx shadcn@latest …`        | `pnpm dlx shadcn@latest mcp`    |
-| Yarn 2 or later | `yarn dlx shadcn@latest …`        | `yarn dlx -q shadcn@latest mcp` |
-| Bun             | `bunx shadcn@latest …`            | `bunx shadcn@latest mcp`        |
-
-Yarn 1 has no `dlx`; use `npx` there.
+| Package manager | In place of `npx shadcn@latest …` | As the MCP server            |
+| --------------- | --------------------------------- | ---------------------------- |
+| pnpm            | `pnpm dlx shadcn@latest …`        | `pnpm dlx shadcn@latest mcp` |
+| Bun             | `bunx shadcn@latest …`            | `bunx shadcn@latest mcp`     |
 
 ### The skill
 

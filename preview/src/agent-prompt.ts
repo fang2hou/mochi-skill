@@ -36,7 +36,7 @@ mochi は、Base UI と素の CSS でできた React 19 のコンポーネント
 - 先にプロジェクトの構成を調べ、既存の書き方に合わせてください。
 - すでにあるファイルや設定の上書き、置き換え、削除と、プロジェクトの外への変更は、必ず事前に私に確認してください。
 - --overwrite は使わないでください。既存ファイルを上書きするか CLI に聞かれたら「いいえ」と答え、差分を私に見せてください。
-- コマンドは ${manager} 用に書いています。プロジェクトのロックファイルが別のパッケージマネージャーのものなら、そちらを優先し、npx、pnpm dlx、yarn dlx（MCP サーバーでは yarn dlx -q）、bunx のうち対応するものに読み替えてください。Yarn 1 には dlx がないので、npx を使います。
+- コマンドは ${manager} 用に書いています。プロジェクトのロックファイルが別のパッケージマネージャーのものなら、そちらを優先し、npx、pnpm dlx、bunx など、対応する書き方に読み替えてください。
 - git も必要です。
 - コミットはしないでください。
 
@@ -94,7 +94,7 @@ mochi 是一套基于 Base UI 和纯 CSS 的 React 19 组件，通过 shadcn CLI
 - 先了解项目现状，沿用已有的写法。
 - 凡是要覆盖、替换或删除已有的文件和设置，或者改动项目以外的内容，都要先问我。
 - 不要使用 --overwrite。如果 CLI 询问是否覆盖已有文件，选“否”，再把差异给我看。
-- 下面的命令按 ${manager} 来写。如果项目的锁文件属于另一种包管理器，以项目为准，换成对应的写法：npx、pnpm dlx、yarn dlx（MCP 服务器用 yarn dlx -q）或 bunx。Yarn 1 没有 dlx，请改用 npx。
+- 下面的命令按 ${manager} 来写。如果项目的锁文件属于另一种包管理器，以项目为准，换成它对应的写法，例如 npx、pnpm dlx 或 bunx。
 - 另外需要装有 git。
 - 不要提交代码。
 
@@ -152,7 +152,7 @@ Ground rules
 - Look at the project first and follow the way it is written.
 - Ask me before you overwrite, replace or delete a file or setting that is already there, and before you change anything outside this project.
 - Never use --overwrite. If the CLI asks whether to overwrite a file, answer no and show me the difference.
-- The commands are written for ${manager}. If the lock file of the project belongs to another package manager, that one goes first: use its form instead, which is npx, pnpm dlx, yarn dlx (yarn dlx -q for the MCP server) or bunx. Yarn 1 has no dlx, so use npx there.
+- The commands are written for ${manager}. If the lock file of the project belongs to another package manager, that one goes first: use its own form instead, such as npx, pnpm dlx or bunx.
 - git has to be installed.
 - Do not commit.
 

@@ -20,12 +20,11 @@ test("every package manager has its form of a command", () => {
   ).toEqual([
     "npx shadcn@latest add fang2hou/mochi/button",
     "pnpm dlx shadcn@latest add fang2hou/mochi/button",
-    "yarn dlx shadcn@latest add fang2hou/mochi/button",
     "bunx shadcn@latest add fang2hou/mochi/button",
   ]);
 });
 
-test("the MCP server is started by the package manager, and quietly", () => {
+test("the MCP server is started by the package manager", () => {
   const servers = packageManagers.map((manager) => {
     const { claude, other } = agentCommands(manager);
     const configuration = JSON.parse(other.mcp) as {
@@ -38,7 +37,6 @@ test("the MCP server is started by the package manager, and quietly", () => {
   expect(servers).toEqual([
     ["npx", ["shadcn@latest", "mcp"]],
     ["pnpm", ["dlx", "shadcn@latest", "mcp"]],
-    ["yarn", ["dlx", "-q", "shadcn@latest", "mcp"]],
     ["bunx", ["shadcn@latest", "mcp"]],
   ]);
 });

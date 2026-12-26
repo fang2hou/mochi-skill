@@ -261,7 +261,7 @@
 }
 
 /* The names are centred in columns as wide as `pnpm`, which has one `p` more than `npm`. Half of it less at the sides
-   puts the first letter of `npm` over that of the command, whatever the font and its size. */
+   puts the mark of `npm` over the first letter of the command, whatever the font and its size. */
 .pv-command__head .ui-segmented__item {
   padding-inline: calc(var(--space-8) - var(--inset) - 0.3em);
 }
