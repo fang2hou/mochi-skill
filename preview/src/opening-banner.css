@@ -1,11 +1,25 @@
+/* Lies still behind what scrolls: pulled past an end, the page shows the ground of the banner above it and its own
+   below. */
+.pv-main--opening {
+  background: linear-gradient(var(--pv-night) 50%, var(--color-surface) 50%);
+}
+
 /* The banner reaches the edge of the sheet; the scrollbar lies over it. */
 .pv-main--opening > .ui-scroll-area__viewport {
   margin-inline-end: 0;
   padding-inline-end: 0;
 }
 
+/* The page below covers that ground from edge to edge, and by a pixel under the banner, so no seam shows it. */
+.pv-main--opening .pv-opening {
+  border-image: linear-gradient(var(--color-surface) 0 0) fill 0 / 0 / 1px 100vw
+    0;
+}
+
+/* Over the fade of the scroll area, which has the colour of the page. */
 .pv-banner {
   position: relative;
+  z-index: 3;
   overflow: clip;
   container-type: inline-size;
 }
