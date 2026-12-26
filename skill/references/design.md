@@ -152,7 +152,7 @@ A finger is not a pointer that hovers: after a tap `:hover` stays on what was ta
 - Right: `<Input onEnter={send} />`
 - Wrong: `if (event.key === "Enter") send();`
 
-A page feels cheap when its own headings can be marked like a text. The parts take care of theirs. In what you build around them, the names that lead or operate (the heading of a group, a label, the name of a column, a step) take the class `ui-chrome`, which holds for all that is in the element, and what somebody may want to copy (messages, values, errors, titles of documents) stays as it is. Inside a name `ui-content` gives it back. Do not put `ui-chrome` around a whole page.
+What one presses is interface, with everything in it, and so are the names that lead: the heading of a group, a label, the name of a column, a step. Nobody can mark them, or the page feels cheap. The parts take care of theirs, and `base.css` of every `button`, `label` and pressed link; a name of your own takes the class `ui-chrome`, which holds for all that is in the element. All else (messages, values, errors, titles of documents) is content and stays as it is. A field, a link in running text and a title edited in place are pressed and still content. Do not put `ui-chrome` around a whole page; inside a shell `ui-content` gives a text back.
 
 - Right: `<h2 className="my-group ui-chrome">今日</h2>`
 - Wrong: `user-select: none` on `body`, or on a card with an error in it.

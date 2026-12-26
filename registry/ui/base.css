@@ -123,8 +123,8 @@
     }
   }
 
-  /* What is pressed is named, and nobody marks a name; see `ui-chrome`. A field in it is written in all the same, also
-     in Safari, which would take no letter there. */
+  /* What one presses is interface, with everything in it; see `ui-chrome`. A field in it is written in all the same,
+     also in Safari, which would take no letter there. */
   :where(
     button,
     summary,
@@ -167,10 +167,10 @@
 }
 
 @layer components {
-  /* Every text is interface or content. `ui-chrome` is interface, with all that is in it: names that lead or operate,
-     which nobody marks and no copy brings along. `ui-word` is the same as long as it stands alone, such as a badge or a
-     key cap, but in a sentence, a cell or a message it is a word of it. `ui-content` is what somebody may want to take
-     along, and gives it back inside a name. The pointer follows by itself: the arrow or the text bar. */
+  /* Every text is interface or content. `ui-chrome` is interface, with all that is in it: what one presses and the
+     names that lead, which nobody marks and no copy brings along. `ui-word` is the same as long as it stands alone, such
+     as a badge or a key cap, but in a sentence, a cell or a message it is a word of it. `ui-content` gives a text back
+     inside a shell. The pointer follows by itself: the arrow or the text bar. */
   :where(
     .ui-chrome,
     .ui-word,

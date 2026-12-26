@@ -680,7 +680,6 @@
       "description": "The label, the description and the card around a check box, radio or switch.",
       "dependencies": [],
       "registryDependencies": [
-        "fang2hou/mochi/marked-text",
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
         "fang2hou/mochi/theme"

@@ -174,7 +174,7 @@ export function Attachment({
       className={classes(
         "ui-attachment ui-lined ui-holder",
         `ui-attachment--${size}`,
-        onOpen !== undefined && `ui-attachment--opens ${pressClass}`,
+        onOpen !== undefined && `ui-attachment--opens ui-chrome ${pressClass}`,
         className,
       )}
       data-state={hasFailed ? "failed" : uploading ? "uploading" : "ready"}

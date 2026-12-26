@@ -4,7 +4,7 @@ import { type MouseEvent, useRef } from "react";
 
 const dragPx = 3;
 
-// For words that can be marked inside something that is pressed: tells the end of a drag over them from a press. The
+// For words that are pressed and can be marked all the same, such as a title edited in place: tells the end of a drag over them from a press. The
 // marks alone do not say it, for a press on marked words takes them away only after its click.
 export function useMarking() {
   const from = useRef({ x: 0, y: 0 });

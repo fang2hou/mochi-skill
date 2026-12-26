@@ -1,7 +1,4 @@
-"use client";
-
-import { type ReactNode, useRef } from "react";
-import { useMarking } from "./marked-text";
+import type { ReactNode } from "react";
 import { classes } from "./part";
 import { pressClass } from "./press";
 import "./choice.css";
@@ -27,8 +24,6 @@ export function Choice({
   controlAtEnd = false,
   className,
 }: ChoiceProps) {
-  const words = useRef<HTMLSpanElement>(null);
-  const { noteStart, hasMarked } = useMarking();
   return (
     <label
       className={classes(
@@ -37,23 +32,12 @@ export function Choice({
         controlAtEnd && "ui-choice--end",
         className,
       )}
-      onPointerDown={noteStart}
-      onClick={(event) => {
-        // Who drags over the description takes its words along and chooses nothing.
-        if (
-          words.current?.contains(event.target as Node) === true &&
-          hasMarked(event, words.current)
-        )
-          event.preventDefault();
-      }}
     >
       <span className="ui-choice__control">{control}</span>
       <span className="ui-choice__text">
         <span className="ui-choice__label">{children}</span>
         {description !== undefined && (
-          <span ref={words} className="ui-choice__description ui-content">
-            {description}
-          </span>
+          <span className="ui-choice__description">{description}</span>
         )}
       </span>
     </label>

@@ -4,7 +4,7 @@ import { join } from "node:path";
 const read = (file: string) =>
   Bun.file(join(import.meta.dir, "../registry/ui", file)).text();
 
-// The parts that lead through a page or operate it, as a whole, and the content that stands inside something pressed.
+// The parts that lead through a page or operate it, as a whole, and the content among them.
 const marked = {
   "sidebar.tsx": ["ui-sidebar ui-chrome"],
   "menu.tsx": ["ui-menu ui-chrome"],
@@ -19,7 +19,6 @@ const marked = {
   "list.tsx": ["ui-list-head ui-chrome", "ui-list-label ui-chrome"],
   "badge.tsx": ["ui-badge ui-word"],
   "kbd.tsx": ["ui-kbd ui-word"],
-  "choice.tsx": ["ui-choice__description ui-content"],
   "message.tsx": ["ui-message__content ui-content"],
 } as const;
 
