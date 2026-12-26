@@ -1,0 +1,16 @@
+/* The line comes from above: more has been done than is seen. */
+.pv-scene--run-steps .ui-run-steps__list {
+  position: absolute;
+  inset-block-end: 30px;
+  inset-inline-start: 20px;
+  white-space: nowrap;
+  zoom: 1.5;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--run-steps .ui-run-steps__list {
+    inset-block-end: 30px;
+    inset-inline-start: 6px;
+    zoom: 1;
+  }
+}

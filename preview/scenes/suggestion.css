@@ -1,0 +1,48 @@
+.pv-ways.ui-suggestion-list {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 8px;
+  zoom: 1.2;
+}
+
+/* Like steps to the side, none before another. */
+.pv-ways > :nth-child(2) {
+  margin-inline-start: 34px;
+}
+
+.pv-ways > :nth-child(3) {
+  margin-inline-start: 68px;
+}
+
+.pv-ways .ui-suggestion {
+  white-space: nowrap;
+  transition:
+    translate 420ms var(--spring-gentle),
+    box-shadow 280ms var(--ease);
+}
+
+/* At rest its shadow alone lifts it, so that the gaps are even. */
+.pv-ways [data-lifted] {
+  box-shadow: var(--shadow-compact);
+}
+
+.pv-scene--suggestion:not([data-beat="0"]) [data-lifted] {
+  translate: 0 -4px;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-ways.ui-suggestion-list {
+    justify-self: start;
+    margin-inline-start: 12px;
+    gap: 6px;
+    zoom: 0.94;
+  }
+
+  .pv-ways > :nth-child(2) {
+    margin-inline-start: 14px;
+  }
+
+  .pv-ways > :nth-child(3) {
+    margin-inline-start: 28px;
+  }
+}

@@ -1,0 +1,36 @@
+.pv-said {
+  position: relative;
+}
+
+.pv-said .ui-message__content {
+  max-width: none;
+  padding: 18px 26px;
+  border-radius: calc(22px * var(--squircle-extent));
+  background: var(--color-surface);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 36px;
+  white-space: nowrap;
+}
+
+.pv-said > .ui-icon-button {
+  position: absolute;
+  inset-block-start: calc(100% - 14px);
+  inset-inline-end: -10px;
+  width: 44px;
+  height: 44px;
+  transition:
+    scale 420ms var(--spring-lively),
+    rotate 420ms var(--spring-lively);
+}
+
+.pv-scene--message[data-beat="1"] .ui-icon-button {
+  rotate: -12deg;
+  scale: 1.18;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-said {
+    zoom: 0.62;
+  }
+}

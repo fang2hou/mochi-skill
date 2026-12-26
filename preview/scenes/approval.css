@@ -1,0 +1,37 @@
+.pv-scene--approval .ui-approval {
+  width: 236px;
+  padding: 16px;
+  gap: 14px;
+  box-shadow: var(--shadow-floating);
+  white-space: nowrap;
+  zoom: 1.12;
+}
+
+.pv-scene--approval .ui-approval__buttons {
+  justify-self: stretch;
+}
+
+.pv-scene--approval[data-beat="1"] .ui-button--primary {
+  --press-shade: var(--button-pressed);
+  scale: 0.95;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--approval .ui-approval {
+    width: calc(100% - 20px);
+    padding: 12px;
+    gap: 8px;
+    zoom: 1;
+  }
+
+  .pv-scene--approval .ui-approval__request {
+    margin-inline: -4px;
+    padding: 0;
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .pv-scene--approval .ui-button--quiet {
+    display: none;
+  }
+}

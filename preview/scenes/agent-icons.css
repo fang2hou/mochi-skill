@@ -1,0 +1,31 @@
+.pv-two-of-them {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  color: var(--color-text-strong);
+}
+
+/* Both stand on one ground, however much air their squares have below them. */
+.pv-two-of-them > :first-child {
+  margin-block-end: -20px;
+}
+
+.pv-two-of-them > * > :nth-child(2) {
+  transition: translate 360ms var(--spring-gentle);
+}
+
+/* The big one looks down at the little one, which looks up. */
+.pv-scene--agent-icons[data-beat="1"] :first-child > :nth-child(2) {
+  translate: 2.4px 1.6px;
+}
+
+.pv-scene--agent-icons[data-beat="1"] :last-child > :nth-child(2) {
+  translate: -1.6px -1.8px;
+  transition-delay: 160ms;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-two-of-them {
+    zoom: 0.62;
+  }
+}

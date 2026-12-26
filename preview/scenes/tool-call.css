@@ -1,0 +1,53 @@
+.pv-scene--tool-call .ui-tool-call {
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline: 14px;
+  white-space: nowrap;
+  zoom: 1.2;
+}
+
+.pv-scene--tool-call .ui-run-line__row {
+  color: var(--color-text-strong);
+  font-weight: 700;
+}
+
+.pv-scene--tool-call .ui-tool-call__detail {
+  background: light-dark(var(--color-surface), var(--color-popover));
+}
+
+.pv-weather {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.pv-weather > strong {
+  color: var(--color-text-strong);
+  font-size: 18px;
+  line-height: 26px;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--tool-call .ui-tool-call {
+    inset-block-start: 10px;
+    inset-inline: 6px;
+    zoom: 1;
+  }
+
+  .pv-scene--tool-call .ui-run-line__row {
+    padding-inline-end: 0;
+  }
+
+  .pv-scene--tool-call .ui-run-line__detail > .ui-collapsible__content {
+    padding-inline: 6px;
+  }
+
+  .pv-scene--tool-call .ui-run-line__chevron,
+  .pv-scene--tool-call .ui-label {
+    display: none;
+  }
+
+  .pv-weather {
+    flex-direction: column;
+  }
+}

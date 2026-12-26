@@ -1,0 +1,63 @@
+.pv-rewritten.ui-field-box {
+  --line-color: var(--color-accent);
+  --line-width: 1.5px;
+  --holder-radius: calc(20px * var(--squircle-extent));
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  width: calc(100% - 44px);
+  max-width: 340px;
+  height: auto;
+  padding: 18px 10px 10px;
+}
+
+.pv-rewritten > p {
+  margin: 0;
+  padding-inline: 12px;
+  color: var(--color-text-strong);
+  font-size: 24px;
+  line-height: 36px;
+  white-space: nowrap;
+}
+
+.pv-rewritten .ui-changing-text {
+  isolation: isolate;
+  margin-inline: 8px;
+  color: var(--color-on-selection);
+  font-weight: 700;
+}
+
+/* The word that is being replaced is marked, as one marks it to write over it. */
+.pv-rewritten .ui-changing-text::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -5px;
+  border-radius: calc(var(--radius-tag) * var(--squircle-extent));
+  corner-shape: squircle;
+  background: var(--color-selection);
+}
+
+.pv-rewritten > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-rewritten.ui-field-box {
+    gap: 8px;
+    width: calc(100% - 24px);
+    padding: 10px 8px 8px;
+  }
+
+  .pv-rewritten > p {
+    padding-inline: 8px;
+    font-size: 15px;
+    line-height: 28px;
+  }
+
+  .pv-rewritten .ui-button--plain {
+    display: none;
+  }
+}

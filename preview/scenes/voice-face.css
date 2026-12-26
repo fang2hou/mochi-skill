@@ -1,0 +1,13 @@
+/* It looks over the edge of the tile, as if it had just come up behind it. */
+.pv-scene--voice-face .ui-voice-face {
+  --face-size: min(300px, 92cqi);
+  align-self: start;
+  margin-block-start: 34px;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--voice-face .ui-voice-face {
+    --face-size: 180px;
+    margin-block-start: 24px;
+  }
+}

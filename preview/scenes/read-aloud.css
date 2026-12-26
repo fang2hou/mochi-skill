@@ -1,0 +1,91 @@
+.pv-read {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 18px;
+  width: calc(100% - 48px);
+  max-width: 340px;
+}
+
+.pv-read > .ui-icon {
+  width: 36px;
+  height: 36px;
+  margin-block-start: 4px;
+  color: var(--color-accent);
+}
+
+.pv-read > p {
+  isolation: isolate;
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 44px;
+}
+
+.pv-read span {
+  position: relative;
+  display: inline-block;
+  color: var(--color-text-muted);
+  white-space: pre;
+  transition: color 240ms var(--ease);
+}
+
+.pv-read span::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2px -2px 2px -6px;
+  border-radius: calc(8px * var(--squircle-extent));
+  corner-shape: squircle;
+  background: var(--color-accent-tint);
+  opacity: 0;
+  transition: opacity 240ms var(--ease);
+}
+
+.pv-read [data-said] {
+  color: inherit;
+}
+
+.pv-read [data-now]::before {
+  opacity: 1;
+}
+
+/* The loudspeaker goes on speaking: its waves come and go. */
+.pv-read > .ui-icon > :not(:first-child) {
+  animation: pv-aloud 1400ms var(--ease-in-out) infinite alternate;
+}
+
+.pv-read > .ui-icon > :last-child {
+  animation-delay: 260ms;
+}
+
+@keyframes pv-aloud {
+  from {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-read > .ui-icon > :not(:first-child) {
+    animation: none;
+  }
+}
+
+@container pv-scene (width < 220px) {
+  .pv-read {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    width: calc(100% - 32px);
+  }
+
+  .pv-read > .ui-icon {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+  }
+
+  .pv-read > p {
+    font-size: 18px;
+    line-height: 30px;
+  }
+}

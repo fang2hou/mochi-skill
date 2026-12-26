@@ -1,0 +1,99 @@
+/* The talk hangs from the foot of the tile, and what is old leaves it at the top. */
+.pv-rainy {
+  position: absolute;
+  inset-block-end: -2px;
+  inset-inline: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  white-space: nowrap;
+  transition: translate 480ms var(--ease-in-out);
+}
+
+.pv-rainy .ui-message {
+  font-size: 17px;
+}
+
+.pv-rainy .ui-message__content {
+  max-width: none;
+  white-space: nowrap;
+}
+
+.pv-rainy .ui-message[data-from="agent"] {
+  color: var(--color-text-3);
+}
+
+.pv-rainy__answer {
+  color: var(--color-text-strong);
+  font-size: 17px;
+  line-height: 28px;
+}
+
+.pv-rainy__answer > p {
+  margin: 0;
+}
+
+.pv-rainy__answer > :last-child {
+  opacity: 0;
+  transition: opacity 320ms var(--ease);
+}
+
+.pv-scene--chat-thread:not([data-beat="0"]) .pv-rainy {
+  translate: 0 -30px;
+}
+
+.pv-scene--chat-thread[data-beat="2"] .pv-rainy__answer > :last-child {
+  opacity: 1;
+}
+
+/* Where the next word will stand. */
+.pv-rainy__answer i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-inline-start: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  animation: pv-next-word 1200ms var(--ease-in-out) infinite alternate;
+}
+
+.pv-scene--chat-thread:not([data-beat="0"])
+  .pv-rainy__answer
+  > :first-child
+  > i {
+  display: none;
+}
+
+@keyframes pv-next-word {
+  from {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-rainy__answer i {
+    animation: none;
+  }
+}
+
+/* As in the thread: what leaves at the top fades. */
+.pv-scene--chat-thread::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 40px;
+  background: linear-gradient(var(--surface-color), transparent);
+}
+
+@container pv-scene (width < 220px) {
+  .pv-rainy {
+    inset-inline: 14px;
+    gap: 10px;
+  }
+
+  .pv-rainy .ui-message,
+  .pv-rainy__answer {
+    font-size: 14px;
+    line-height: 22px;
+  }
+}

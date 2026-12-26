@@ -1,0 +1,34 @@
+.pv-papers {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 196px;
+  zoom: 1.2;
+}
+
+/* Laid down in passing; somebody who cares puts them straight. */
+.pv-papers > .ui-attachment {
+  width: 100%;
+  box-shadow: var(--shadow-raised);
+  transition:
+    rotate 520ms var(--spring-gentle),
+    translate 520ms var(--spring-gentle);
+}
+
+.pv-scene--attachment[data-beat="0"] .ui-attachment:first-child {
+  rotate: -5deg;
+  translate: -12px 3px;
+}
+
+.pv-scene--attachment[data-beat="0"] .ui-attachment:last-child {
+  rotate: 3deg;
+  translate: 14px -1px;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-papers {
+    justify-self: start;
+    margin-inline-start: 18px;
+    zoom: 0.88;
+  }
+}

@@ -1,0 +1,72 @@
+.pv-next-day {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.pv-next-day .ui-message {
+  margin-inline: 24px;
+  font-size: 18px;
+}
+
+.pv-next-day .ui-message__content {
+  max-width: none;
+  white-space: nowrap;
+}
+
+.pv-next-day > .ui-message:first-child {
+  align-items: flex-start;
+}
+
+.pv-next-day > .ui-marker {
+  font-size: 14px;
+}
+
+/* A new day: its line is drawn from the middle, and then somebody says good morning. */
+.pv-next-day > .ui-marker::before,
+.pv-next-day > .ui-marker::after {
+  transition: scale 520ms var(--ease-out);
+}
+
+.pv-next-day > .ui-marker::before {
+  transform-origin: 100% 50%;
+}
+
+.pv-next-day > .ui-marker::after {
+  transform-origin: 0 50%;
+}
+
+.pv-next-day > .ui-message:last-child {
+  transition:
+    opacity 280ms var(--ease),
+    translate 420ms var(--ease-out);
+}
+
+.pv-scene--marker[data-beat="1"] {
+  .ui-marker::before,
+  .ui-marker::after {
+    scale: 0 1;
+  }
+
+  .ui-message:last-child {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@container pv-scene (width < 220px) {
+  .pv-next-day {
+    gap: 6px;
+  }
+
+  .pv-next-day .ui-message {
+    margin-inline: 14px;
+    font-size: 14px;
+  }
+
+  .pv-next-day .ui-message__content {
+    padding: 4px 14px;
+  }
+}
