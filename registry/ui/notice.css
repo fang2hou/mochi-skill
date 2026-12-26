@@ -2,6 +2,10 @@
 
 @layer components {
   .ui-notice {
+    --holder-height: 40px;
+    --holder-radius: var(--surface-radius-control);
+    --holder-inset: var(--space-3);
+
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -10,6 +14,11 @@
     color: var(--color-text);
     font-size: var(--text-sm);
     line-height: 20px;
+  }
+
+  /* That of one line, however many there are, so the buttons stay parallel to it. */
+  .ui-surface-area.ui-notice[data-radius] {
+    border-radius: var(--holder-corner);
   }
 
   .ui-notice__message {
@@ -71,6 +80,7 @@
   }
 
   .ui-notice__actions > .ui-press {
+    border-radius: var(--inner-radius);
     --touch-inline: calc(var(--space-3) / -2 - var(--press-edge, 0px));
   }
 }

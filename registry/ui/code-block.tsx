@@ -101,7 +101,7 @@ export function CodeCommand({
       role="group"
       aria-label={text.label}
       {...rest}
-      className={classes("ui-code-command ui-lined", className)}
+      className={classes("ui-code-command ui-lined ui-holder", className)}
     >
       <ScrollArea horizontal className="ui-code-command__scroll">
         <code className="ui-code-command__text" translate="no">

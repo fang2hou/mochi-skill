@@ -221,26 +221,31 @@
   }
 }
 
+/* However high the box is, its corner is that of its first row, so the names and the button in it stay parallel to it. */
 .pv-command {
   --ground: var(--color-subtle);
   --height: 36px;
+  --inset: calc((var(--height) - 28px) / 2);
+  --holder-height: var(--height);
+  --holder-radius: var(--radius-button-group);
+  --holder-inset: var(--inset);
   display: flex;
   align-items: flex-start;
   gap: var(--space-2);
-  padding: 0 var(--space-2) 0 var(--space-5);
-  border-radius: var(--radius-button-group);
+  padding: 0 var(--inset) 0 var(--space-5);
+  border-radius: var(--holder-corner);
   corner-shape: squircle;
   background: var(--ground);
 }
 
 .pv-command .pv-copy-icon {
   flex: none;
-  margin-block: calc((var(--height) - 28px) / 2);
+  margin-block: var(--inset);
+  border-radius: var(--inner-radius);
 }
 
 /* The names lie on the ground of the box itself: their row has no track, and its inset is that of the box. */
 .pv-command--choice {
-  --inset: calc((var(--height) - 28px) / 2);
   flex-direction: column;
   align-items: stretch;
   gap: 0;
@@ -257,7 +262,7 @@
   --color-track: transparent;
   --control-inset: var(--inset);
   --segment-track: var(--height);
-  --holder-radius: var(--radius-button-group);
+  --holder-radius: inherit;
 }
 
 /* The names are centred in columns as wide as `pnpm`, which has one `p` more than `npm`. Half of it less at the sides
@@ -485,6 +490,9 @@
 }
 
 .pv-codeblock {
+  --inner-radius: calc(
+    var(--surface-radius-control) - var(--space-3) * var(--squircle-offset)
+  );
   position: relative;
   max-height: 420px;
   overflow: clip;
@@ -532,9 +540,13 @@
   z-index: 3;
   top: var(--space-3);
   right: var(--space-3);
-  border-radius: var(--radius-button-compact);
+  border-radius: var(--inner-radius);
   corner-shape: squircle;
   background: var(--color-subtle);
+}
+
+.pv-codeblock__copy > .ui-button {
+  border-radius: inherit;
 }
 
 .pv-part {
@@ -643,8 +655,11 @@
   }
 
   .pv-top__tools .ui-button,
-  .pv-codeblock__copy .ui-button {
+  .pv-codeblock__copy > .ui-button {
     height: 40px;
+  }
+
+  .pv-top__tools .ui-button {
     border-radius: var(--radius-button);
   }
 
@@ -654,21 +669,12 @@
     border-radius: var(--radius-button);
   }
 
-  .pv-codeblock__copy {
-    border-radius: var(--radius-button);
-  }
-
   .pv-codeblock pre {
     padding-top: 52px;
   }
 
   .pv-command {
     --height: 40px;
-    padding-inline-end: var(--space-3);
-  }
-
-  .pv-command--choice {
-    padding-inline-end: 0;
   }
 
   .pv-command--block {

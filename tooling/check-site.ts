@@ -5,6 +5,7 @@ import { chromium, type Page, webkit } from "playwright-core";
 import { serveSite } from "./built-site";
 import { offCentre } from "./ink-centre";
 import { markedNames } from "./marked-names";
+import { unparallelCorners } from "./parallel-corners";
 
 // Opens every page of the built preview in every language and names whatever goes wrong there.
 const root = join(import.meta.dir, "..");
@@ -120,6 +121,7 @@ async function visit(language: (typeof languages)[number], tab: number) {
       for (const lines of await page.evaluate(offCentre, inkSamples[language]))
         report(lines);
       for (const name of await page.evaluate(markedNames)) report(name);
+      for (const pair of await page.evaluate(unparallelCorners)) report(pair);
     } catch {
       report("The page does not appear");
     }

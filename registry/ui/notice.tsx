@@ -50,7 +50,7 @@ export function Notice({
       role={tone === "warning" || tone === "danger" ? "alert" : "status"}
       tone={tone === "neutral" ? "subtle" : tone}
       radius="control"
-      className={classes("ui-notice", className)}
+      className={classes("ui-notice ui-holder", className)}
       {...rest}
     >
       <div className="ui-notice__message">

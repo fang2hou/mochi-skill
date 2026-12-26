@@ -11,6 +11,7 @@ import {
   Strikethrough,
   Undo2,
 } from "lucide-react";
+import type { CSSProperties } from "react";
 import { Button, IconButton } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
 import {
@@ -281,6 +282,9 @@ function Disabled() {
 }
 
 const box = {
+  "--holder-height": "52px",
+  "--holder-radius": "var(--surface-radius-control)",
+  "--holder-inset": "8px",
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
@@ -290,25 +294,32 @@ const box = {
   padding: "0 var(--space-4) 0 var(--space-7)",
   overflow: "hidden",
   border: "1px solid var(--color-border)",
-  borderRadius: "var(--surface-radius-control)",
+  borderRadius: "var(--holder-corner)",
   cornerShape: "squircle",
   background: "var(--color-subtle)",
-} as const;
+} as CSSProperties;
 
 function NeverCutOff() {
   const t = useTexts(texts);
   return (
     <div style={{ display: "grid", gap: "var(--space-6)" }}>
-      <div style={box}>
+      <div className="ui-holder" style={box}>
         <strong>{t.weekly}</strong>
-        <IconButton label={t.moreActions}>
+        <IconButton
+          label={t.moreActions}
+          style={{ borderRadius: "var(--inner-radius)" }}
+        >
           <Icon icon={MoreHorizontal} size={20} />
         </IconButton>
       </div>
-      <div style={box}>
+      <div className="ui-holder" style={box}>
         <strong>{t.weekly}</strong>
         <Tooltip label={t.moreActions}>
-          <IconButton label={t.moreActions} tooltip={false}>
+          <IconButton
+            label={t.moreActions}
+            tooltip={false}
+            style={{ borderRadius: "var(--inner-radius)" }}
+          >
             <Icon icon={MoreHorizontal} size={20} />
           </IconButton>
         </Tooltip>
@@ -339,7 +350,12 @@ function Tool({
 }) {
   return (
     <Tooltip label={label} shortcut={shortcut}>
-      <IconButton label={label} tooltip={false} size="small">
+      <IconButton
+        label={label}
+        tooltip={false}
+        size="small"
+        style={{ borderRadius: "var(--inner-radius)" }}
+      >
         <Icon icon={icon} />
       </IconButton>
     </Tooltip>
@@ -353,17 +369,23 @@ function EditorToolbar() {
       <div
         role="toolbar"
         aria-label={t.format}
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "var(--control-gap)",
-          padding: "var(--space-2)",
-          border: "1px solid var(--color-border)",
-          borderRadius: "var(--radius-button-group)",
-          cornerShape: "squircle",
-          background: "var(--color-surface)",
-          boxShadow: "var(--shadow-raised)",
-        }}
+        className="ui-holder"
+        style={
+          {
+            "--holder-height": "42px",
+            "--holder-radius": "var(--radius-button-group)",
+            "--holder-inset": "5px",
+            display: "flex",
+            alignItems: "center",
+            gap: "var(--control-gap)",
+            padding: "var(--space-2)",
+            border: "1px solid var(--color-border)",
+            borderRadius: "var(--holder-corner)",
+            cornerShape: "squircle",
+            background: "var(--color-surface)",
+            boxShadow: "var(--shadow-raised)",
+          } as CSSProperties
+        }
       >
         <Tool icon={Bold} label={t.bold} shortcut="⌘B" />
         <Tool icon={Italic} label={t.italic} shortcut="⌘I" />

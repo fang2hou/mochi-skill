@@ -77,11 +77,19 @@
   }
 
   .ui-code-command {
+    --holder-height: 40px;
+    --holder-radius: var(--surface-radius-control);
+    --holder-inset: 6px;
+
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    height: 40px;
-    padding-inline: var(--space-6) 6px;
+    height: var(--holder-height);
+    padding-inline: var(--space-6) var(--holder-inset);
+  }
+
+  .ui-code-command > .ui-button {
+    border-radius: var(--inner-radius);
   }
 
   /* One line has no room for a bar: only the fades tell that there is more. */
