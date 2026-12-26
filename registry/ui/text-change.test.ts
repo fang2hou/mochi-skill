@@ -40,6 +40,10 @@ test("a letter of several signs is one", () => {
 
 test("no chance letter flies across a word", () => {
   expect(marked("四半期の振り返り", "採用の面談")).toBe("[採用の面談]");
+  expect(marked("¥33,000", "¥0")).toBe("¥[0]");
+  expect(marked("Approved.", "Not yet needed here.")).toBe(
+    "[Not yet needed here.]",
+  );
 });
 
 test("a figure says whether it rises", () => {

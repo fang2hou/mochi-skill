@@ -85,6 +85,10 @@ export function textChange(
       old[b - end - 1] === next[d - end - 1]
     )
       end++;
+    // A full stop or a last digit alone would fly far behind what changes before it.
+    const oldRest = b - a - start - end;
+    const nextRest = d - c - start - end;
+    if (oldRest !== nextRest && end < Math.max(oldRest, nextRest) / 4) end = 0;
     const oldSpan: Span = [a + start, b - end];
     const nextSpan: Span = [c + start, d - end];
     const block = commonBlock(old.slice(...oldSpan), next.slice(...nextSpan));
