@@ -37,6 +37,7 @@ import { ClaudeMark, CodexMark } from "./agent-marks";
 import { agentPrompt } from "./agent-prompt";
 import { agentSetupTexts } from "./agent-setup-texts";
 import { CopyCommand } from "./copy-command";
+import { JointedText } from "./jointed-text";
 import { useLanguage, useTexts } from "./language";
 import { PackageManagerControl, usePackageManager } from "./package-manager";
 import { frameTexts } from "./texts";
@@ -144,7 +145,9 @@ export function AgentSetup() {
   return (
     <section className="pv-opening__section pv-agents">
       <div className="pv-agents__lead">
-        <h2 className="ui-chrome">{t.title}</h2>
+        <h2 className="ui-chrome">
+          <JointedText text={t.title} />
+        </h2>
         <p>{t.lead}</p>
         <div className="pv-agents__actions">
           <CopyPromptButton tone="primary">{t.copy}</CopyPromptButton>
