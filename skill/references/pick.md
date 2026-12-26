@@ -54,7 +54,7 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 
 ## Frames of pages
 
-- **A screen of an app**: `Page` holds a `PageHeader` (`PageTitle`, `PageHeaderNav`, `PageHeaderActions`) and a `PageBody` with `columns`. Each column scrolls by itself: a `ScrollArea` around a `PageColumn` of `Card`s.
+- **A screen of an app**: `Page` holds a `PageHeader` (`PageTitle`, `PageHeaderNav`, `PageHeaderActions`) and a `PageBody` with `columns`. Each column scrolls by itself: a `ScrollArea` around a `PageColumn` of `Card`s. Where a column would get less than `leastColumn`, they stand one under the other and scroll as one.
 - **Settings**: one column, one `Card` for each subject. In a card, a `Field` for each value, and a `Choice` with `controlAtEnd` for each `Switch`. Settings that take effect at once have no save button; the others share one `FeedbackButton` at the end of their card. Put it into a row of its own at the right; the buttons of a `CardFooter` share the whole width, which suits a small card.
 - **Fields under each other** have no part: a `div` with `display: flex; flex-direction: column; gap: var(--space-8)`.
 - **Sign-in, not found, broken**: `EntryPage` with one `Card size="large"`.

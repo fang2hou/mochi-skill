@@ -2,11 +2,12 @@
 
 @layer components {
   .ui-page-header {
-    display: grid;
+    display: flex;
     flex: none;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    flex-wrap: wrap;
+    align-content: center;
     align-items: center;
-    gap: var(--space-8);
+    gap: var(--space-4) var(--space-8);
     /* 76 px with the padding; the line under it is not part of them, so the content stays on whole pixels. */
     box-sizing: content-box;
     min-height: 60px;
@@ -15,15 +16,29 @@
   }
 
   .ui-page-header__nav {
-    grid-column: 2;
     min-width: 0;
+    margin-inline-start: auto;
+  }
+
+  .ui-page-header[data-middle="title"] > .ui-page-header__nav,
+  .ui-page-header[data-middle="below"] > .ui-page-header__nav {
+    margin-inline-start: 0;
   }
 
   .ui-page-header__actions {
     display: flex;
-    grid-column: 3;
     justify-content: flex-end;
     gap: var(--space-4);
+    margin-inline-start: auto;
+  }
+
+  .ui-page-header__nav + .ui-page-header__actions {
+    margin-inline-start: 0;
+  }
+
+  .ui-page-header:is([data-middle="title"], [data-middle="below"])
+    > .ui-page-header__actions {
+    margin-inline-start: auto;
   }
 
   .ui-page-title {
@@ -31,6 +46,48 @@
     align-items: center;
     gap: var(--space-6);
     min-width: 0;
+  }
+
+  /* As wide as its text wherever there is room. Where its basis, or all of a shorter
+     title, does not fit beside the rest, the rest goes into the next line. */
+  .ui-page-header > .ui-page-title {
+    flex: 1 1 max(220px, 50%);
+    max-width: max-content;
+    /* As high as the actions, so that two lines stand as far from the top as from the bottom. */
+    min-height: 36px;
+  }
+
+  .ui-page-header[data-middle="below"] > .ui-page-title {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+
+  .ui-page-header[data-middle="centre"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  /* In HTML from a server nothing is measured yet. */
+  @media (width >= 720px) {
+    .ui-page-header:not([data-middle], [data-measuring]):has(
+        > .ui-page-title + .ui-page-header__nav
+      ) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+  }
+
+  /* Under reduced motion everything has a transition, if a short one, and would be measured at its beginning. */
+  .ui-page-header
+    > :is(.ui-page-title, .ui-page-header__nav, .ui-page-header__actions) {
+    transition-property: none;
+  }
+
+  .ui-page-header[data-measuring]
+    > :is(.ui-page-title, .ui-page-header__nav, .ui-page-header__actions) {
+    flex: none;
+    width: max-content;
+    max-width: none;
   }
 
   .ui-page-title__icon {
@@ -122,10 +179,8 @@
   }
 
   @media (width < 720px) {
-    /* The middle gives up its place, so the title has what the buttons leave. */
     .ui-page-header {
-      grid-template-columns: minmax(0, 1fr) auto auto;
-      gap: var(--space-4);
+      column-gap: var(--space-4);
       padding-inline: var(--space-8);
     }
   }

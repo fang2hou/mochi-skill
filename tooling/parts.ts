@@ -174,6 +174,12 @@ const id = toast.add({
   "letter-passage": {
     use: "Draws the letters of `changing-text` on their way, while the text itself stays whole in the page.",
   },
+  "header-room": {
+    use: "Finds the place of the navigation in a `page-header`, from the widths of what stands there.",
+  },
+  "segment-room": {
+    use: "Finds the places of the names in a row of `tabs` or a `segmented-control` that has little room, and keeps the chosen one in view.",
+  },
   "stable-text": {
     use: "A text that changes in place among a known few, at the width of the longest. Its letters pass as in `changing-text`.",
     not: "a free text or a figure (`changing-text`).",

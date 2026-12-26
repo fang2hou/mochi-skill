@@ -67,6 +67,7 @@
         "fang2hou/mochi/following-plate",
         "fang2hou/mochi/glide",
         "fang2hou/mochi/ground-arrival",
+        "fang2hou/mochi/header-room",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/inline-field",
         "fang2hou/mochi/input",
@@ -111,6 +112,7 @@
         "fang2hou/mochi/run-steps",
         "fang2hou/mochi/scroll-area",
         "fang2hou/mochi/search-field",
+        "fang2hou/mochi/segment-room",
         "fang2hou/mochi/segmented",
         "fang2hou/mochi/segmented-control",
         "fang2hou/mochi/select",
@@ -1562,6 +1564,21 @@
       ]
     },
     {
+      "name": "header-room",
+      "type": "registry:ui",
+      "title": "header-room",
+      "description": "Finds the place of the navigation in a page-header, from the widths of what stands there.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/header-room.ts",
+          "type": "registry:ui",
+          "target": "@ui/header-room.ts"
+        }
+      ]
+    },
+    {
       "name": "icon",
       "type": "registry:ui",
       "title": "Icon",
@@ -2083,9 +2100,10 @@
       "title": "Page header",
       "description": "The bar over a screen: where one is, its name, its actions.",
       "categories": ["layout"],
-      "dependencies": ["lucide-react@^1.91.0"],
+      "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
+        "fang2hou/mochi/header-room",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/inline-field",
         "fang2hou/mochi/part",
@@ -2603,6 +2621,21 @@
       ]
     },
     {
+      "name": "segment-room",
+      "type": "registry:ui",
+      "title": "segment-room",
+      "description": "Finds the places of the names in a row of tabs or a segmented-control that has little room, and keeps the chosen one in view.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/glide", "fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/segment-room.ts",
+          "type": "registry:ui",
+          "target": "@ui/segment-room.ts"
+        }
+      ]
+    },
+    {
       "name": "segmented",
       "type": "registry:ui",
       "title": "segmented",
@@ -2703,6 +2736,7 @@
         "fang2hou/mochi/ground-arrival",
         "fang2hou/mochi/plate-motion",
         "fang2hou/mochi/press",
+        "fang2hou/mochi/segment-room",
         "fang2hou/mochi/sliding-ground",
         "fang2hou/mochi/theme"
       ],

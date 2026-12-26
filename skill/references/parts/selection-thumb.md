@@ -8,7 +8,7 @@ Not for: `tabs` and `segmented-control`; they have it.
 bunx shadcn@latest add fang2hou/mochi/selection-thumb
 ```
 
-Files: `selection-thumb.tsx`, `selection-thumb.css`. Comes with: `ground-arrival`, `plate-motion`, `press`, `sliding-ground`.
+Files: `selection-thumb.tsx`, `selection-thumb.css`. Comes with: `ground-arrival`, `plate-motion`, `press`, `segment-room`, `sliding-ground`.
 
 ## Components
 

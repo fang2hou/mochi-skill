@@ -1,8 +1,16 @@
 "use client";
 
+import { useRender } from "@base-ui/react/use-render";
 import { type LucideIcon, Pencil } from "lucide-react";
-import { type ComponentProps, type ReactNode, useState } from "react";
+import {
+  type ComponentProps,
+  type ReactNode,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { IconButton } from "./button";
+import { headerMiddle } from "./header-room";
 import { Icon } from "./icon";
 import { InlineField } from "./inline-field";
 import { classes } from "./part";
@@ -18,9 +26,82 @@ const texts: UiTexts<"rename" | "name"> = {
   en: { rename: "Rename", name: "Name" },
 };
 
-// One line of constant height: where the user is, the way around, and the buttons every screen has, each in its place.
-export function PageHeader({ className, ...rest }: ComponentProps<"header">) {
-  return <header className={classes("ui-page-header", className)} {...rest} />;
+const lengthOf = (value: string) => Number.parseFloat(value) || 0;
+
+// A sheet cannot compare the title with the buttons, so it is told where the way around goes.
+function middleOf(header: HTMLElement): string | undefined {
+  const nav = header.querySelector(":scope > .ui-page-header__nav");
+  const title = header.querySelector(":scope > .ui-page-title");
+  if (nav === null || title === null) return undefined;
+  const actions = header.querySelector(":scope > .ui-page-header__actions");
+  const widthOf = (element: Element | null) =>
+    element === null ? 0 : lengthOf(getComputedStyle(element).width);
+  const before = header.dataset["middle"];
+  header.removeAttribute("data-middle");
+  header.setAttribute("data-measuring", "");
+  const [start, middle, end] = [title, nav, actions].map(widthOf) as [
+    number,
+    number,
+    number,
+  ];
+  header.removeAttribute("data-measuring");
+  const { width, columnGap } = getComputedStyle(header);
+  if (before !== undefined) header.dataset["middle"] = before;
+  const line = lengthOf(width);
+  // Nothing to measure while the screen lies under another page.
+  if (line === 0) return before;
+  return headerMiddle(start, middle, end, line, lengthOf(columnGap));
+}
+
+// Where the user is, the way around, and the buttons every screen has, each in its place on one line. What has no room
+// beside a readable title goes into a second one.
+export function PageHeader({
+  className,
+  ref,
+  ...rest
+}: ComponentProps<"header">) {
+  const root = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const header = root.current;
+    if (header === null) return undefined;
+    let frame = 0;
+    const place = () => {
+      const middle = middleOf(header);
+      const changes = middle !== header.dataset["middle"];
+      if (middle === undefined) delete header.dataset["middle"];
+      else header.dataset["middle"] = middle;
+      return changes;
+    };
+    const observe = () => {
+      resize.observe(header);
+      for (const child of header.children) resize.observe(child);
+    };
+    // A new place changes the sizes that are watched, which must not call back within the same frame.
+    const resize = new ResizeObserver(() => {
+      if (!place()) return;
+      resize.disconnect();
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(observe);
+    });
+    const changes = new MutationObserver(() => {
+      resize.disconnect();
+      place();
+      observe();
+    });
+    changes.observe(header, { childList: true });
+    place();
+    observe();
+    return () => {
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+      changes.disconnect();
+    };
+  }, []);
+  return useRender({
+    defaultTagName: "header",
+    ref: ref === undefined ? root : [ref, root],
+    props: { ...rest, className: classes("ui-page-header", className) },
+  });
 }
 
 export function PageHeaderNav({ className, ...rest }: ComponentProps<"nav">) {

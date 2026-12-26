@@ -2,6 +2,7 @@
 
 @layer components {
   .ui-voice-level {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -26,10 +27,13 @@
   }
 
   .ui-voice-level__bar {
+    position: absolute;
+    inset: 0;
     display: none;
     width: 100%;
     max-width: 160px;
     height: 6px;
+    margin: auto;
     overflow: hidden;
     border-radius: var(--radius-bar);
     background: var(--color-track);
@@ -49,8 +53,9 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    /* Unseen they still say how wide the voice is. */
     .ui-voice-level__lines {
-      display: none;
+      visibility: hidden;
     }
 
     .ui-voice-level__bar {
