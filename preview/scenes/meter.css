@@ -1,0 +1,50 @@
+/* A vessel rather than a line: `progress-bar` next to it is the line. */
+.pv-scene--meter .ui-meter {
+  gap: 14px 10px;
+  width: calc(100% - 48px);
+  max-width: 360px;
+  white-space: nowrap;
+}
+
+.pv-scene--meter .ui-meter__track {
+  height: 56px;
+  border-radius: calc(16px * var(--squircle-extent));
+  corner-shape: squircle;
+}
+
+.pv-scene--meter .ui-meter__fill {
+  border-radius: 0;
+  transition:
+    width 900ms var(--ease-in-out),
+    background-color 480ms var(--ease) 240ms;
+}
+
+.pv-scene--meter .ui-meter__label {
+  color: var(--color-text-strong);
+  font-size: 18px;
+  line-height: 26px;
+}
+
+.pv-scene--meter .ui-meter__value {
+  font-size: 15px;
+  line-height: 22px;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--meter .ui-meter {
+    width: calc(100% - 32px);
+  }
+
+  .pv-scene--meter .ui-meter__track {
+    height: 44px;
+    border-radius: calc(12px * var(--squircle-extent));
+  }
+
+  .pv-scene--meter .ui-meter__label {
+    display: none;
+  }
+
+  .pv-scene--meter .ui-meter__value {
+    grid-column: 1;
+  }
+}

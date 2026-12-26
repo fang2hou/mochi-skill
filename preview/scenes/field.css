@@ -1,0 +1,15 @@
+.pv-scene--field .ui-field {
+  width: 176px;
+  zoom: 1.45;
+}
+
+.pv-scene--field .ui-field__message {
+  white-space: nowrap;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--field .ui-field {
+    width: calc(100% - 28px);
+    zoom: 1;
+  }
+}

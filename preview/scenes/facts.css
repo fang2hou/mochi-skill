@@ -1,0 +1,40 @@
+.pv-scene--facts .ui-fact-list {
+  gap: 10px 24px;
+  color: var(--color-text-strong);
+  font-size: 22px;
+  line-height: 34px;
+  white-space: nowrap;
+}
+
+.pv-scene--facts dd {
+  font-weight: 700;
+}
+
+.pv-scene--facts .ui-changing-text {
+  isolation: isolate;
+}
+
+/* What has just changed lies on gold for a moment. */
+.pv-scene--facts .ui-changing-text::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -8px;
+  border-radius: calc(8px * var(--squircle-extent));
+  corner-shape: squircle;
+  background: var(--color-accent-tint);
+  opacity: 0;
+  transition: opacity 320ms var(--ease);
+}
+
+.pv-scene--facts[data-beat="1"] .ui-changing-text::before {
+  opacity: 1;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--facts .ui-fact-list {
+    gap: 6px 10px;
+    font-size: 14px;
+    line-height: 24px;
+  }
+}

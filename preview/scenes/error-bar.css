@@ -1,0 +1,55 @@
+.pv-mail {
+  position: absolute;
+  inset-block-start: 20px;
+  inset-inline: 20px;
+  color: var(--color-text-2);
+  font-size: 18px;
+  line-height: 32px;
+  white-space: nowrap;
+}
+
+.pv-mail > p {
+  margin: 0;
+  padding-inline: 6px;
+}
+
+.pv-mail > .ui-error-bar {
+  margin-block-end: 16px;
+  transition:
+    opacity 240ms var(--ease),
+    translate 420ms var(--ease-out);
+}
+
+.pv-mail [data-held] {
+  --press-scale: 0.92;
+  --press-shade: var(--button-pressed);
+}
+
+/* The second try goes through. */
+.pv-scene--error-bar[data-beat="2"] .ui-error-bar {
+  opacity: 0;
+  translate: 0 -16px;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-mail {
+    inset-block-start: 12px;
+    inset-inline: 12px;
+    font-size: 14px;
+    line-height: 24px;
+  }
+
+  .pv-mail > .ui-error-bar {
+    margin-block-end: 10px;
+    gap: 4px;
+    padding: 6px 6px 6px 10px;
+  }
+
+  .pv-mail .ui-badge {
+    display: none;
+  }
+
+  .pv-mail .ui-button {
+    padding-inline: 10px;
+  }
+}

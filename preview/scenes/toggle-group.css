@@ -1,0 +1,46 @@
+.pv-style {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.pv-style > strong {
+  color: var(--color-text-strong);
+  font-size: 32px;
+  line-height: 44px;
+  white-space: nowrap;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 3px
+    no-repeat;
+  transition: background-size 320ms var(--ease-out);
+}
+
+.pv-scene--toggle-group:is([data-beat="2"], [data-beat="3"])
+  .pv-style
+  > strong {
+  background-size: 0 3px;
+}
+
+.pv-style > .ui-toggle-group {
+  zoom: 1.5;
+}
+
+.pv-scene--toggle-group:is([data-beat="1"], [data-beat="3"])
+  .ui-toggle:last-child {
+  scale: 0.92;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-style {
+    gap: 10px;
+  }
+
+  .pv-style > strong {
+    font-size: 22px;
+    line-height: 32px;
+  }
+
+  .pv-style > .ui-toggle-group {
+    zoom: 1;
+  }
+}

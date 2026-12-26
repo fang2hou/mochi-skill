@@ -1,0 +1,29 @@
+/* The third way is only hinted at. */
+.pv-scene--radio-group .ui-radio-group {
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline: 17px;
+  white-space: nowrap;
+  zoom: 1.05;
+}
+
+.pv-scene--radio-group .ui-choice {
+  overflow: hidden;
+}
+
+.pv-scene--radio-group .ui-choice__label {
+  color: var(--color-text-strong);
+  font-weight: 700;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--radio-group .ui-radio-group {
+    inset-block-start: 12px;
+    inset-inline: 12px;
+    zoom: 1;
+  }
+
+  .pv-scene--radio-group .ui-choice__description {
+    display: none;
+  }
+}

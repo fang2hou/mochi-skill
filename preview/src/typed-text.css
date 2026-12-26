@@ -1,0 +1,14 @@
+.pv-typed.ui-field-box__control {
+  height: auto;
+  color: var(--color-text-strong);
+  white-space: pre;
+}
+
+.pv-typed__caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 1.3em;
+  margin-inline: 1px;
+  background: var(--color-text-strong);
+  vertical-align: -0.25em;
+}

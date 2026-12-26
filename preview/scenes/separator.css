@@ -1,0 +1,48 @@
+.pv-lunch {
+  width: calc(100% - 72px);
+  max-width: 300px;
+  color: var(--color-text-2);
+  font-size: 17px;
+  line-height: 28px;
+  white-space: nowrap;
+}
+
+.pv-lunch > p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+}
+
+.pv-lunch strong {
+  color: var(--color-text-strong);
+}
+
+.pv-lunch > .ui-separator {
+  margin-block: 18px;
+  border-color: var(--color-border-hold);
+  transition: scale 640ms var(--ease-out);
+}
+
+/* The line is drawn anew from its middle. */
+.pv-scene--separator[data-beat="1"] .ui-separator {
+  scale: 0 1;
+  transition-duration: 260ms;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-lunch {
+    width: calc(100% - 36px);
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .pv-lunch > p > span {
+    display: none;
+  }
+
+  .pv-lunch > .ui-separator {
+    margin-block: 12px;
+  }
+}

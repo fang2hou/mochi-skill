@@ -1,0 +1,17 @@
+.pv-scene--segmented-control .ui-segmented {
+  width: 172px;
+  zoom: 1.6;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--segmented-control .ui-segmented {
+    width: 144px;
+    font-size: 14px;
+    zoom: 1;
+  }
+
+  .pv-scene--segmented-control .ui-segmented:lang(en) {
+    width: 148px;
+    font-size: 12px;
+  }
+}

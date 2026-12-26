@@ -1,0 +1,50 @@
+.pv-post {
+  position: relative;
+  width: 148px;
+  height: 100px;
+  transition: translate 420ms var(--spring-gentle);
+}
+
+.pv-post > svg {
+  display: block;
+  filter: drop-shadow(var(--shadow-floating));
+}
+
+.pv-post rect {
+  fill: var(--color-knob);
+}
+
+.pv-post path {
+  fill: none;
+  stroke: var(--color-accent-line);
+  stroke-width: 3px;
+  stroke-linecap: round;
+}
+
+.pv-post > .ui-badge {
+  position: absolute;
+  inset-block-start: -18px;
+  inset-inline-end: -20px;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: calc(13px * var(--squircle-extent));
+  font-size: 26px;
+  line-height: 44px;
+  transition: scale 420ms var(--spring-gentle);
+}
+
+.pv-scene--badge[data-beat="1"] .pv-post {
+  translate: 0 -4px;
+}
+
+.pv-scene--badge[data-beat="1"] .ui-badge {
+  scale: 1.1;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-post {
+    zoom: 0.7;
+  }
+}
