@@ -21,7 +21,7 @@ Each rule can be answered with yes or no. **P** marks what `scripts/review.ts` f
 
 A control inside another one, such as a button in a field, keeps the same room above, below and at the end: at least `--control-inset` (4 px). Inside one holder with a ground, such as a toolbar, a joined `ToggleGroup` or a `SegmentedControl`, the gap between the controls equals that inset (`--control-gap`). Neighbours of one group without a shared ground, such as chips, badges, names and plain buttons in a row, stand at least `--group-gap` (6 px) apart, and two groups at least twice as far. The parts do it; put such a button into `leading` or `trailing` instead of placing it by hand.
 
-**4. Only tokens paint (P).** No colour, shadow or font size is written by hand. Letters take a token for letters, never that of a ground: `--color-surface` turns dark with the page. On a solid fill they are `--color-on-solid`, on the thumb of a selection `--color-on-thumb`.
+**4. Only tokens paint (P).** No colour, shadow or font size is written by hand. Letters take a token for letters, never that of a ground: `--color-surface` turns dark with the page. On a solid fill they are `--color-on-solid`, on that of the button that deletes `--color-on-danger-solid`, on the thumb of a selection `--color-on-thumb`.
 
 - Right: `color: var(--color-text-2);`; `background: var(--color-accent); color: var(--color-on-solid);`
 - Wrong: `color: #666;`, `text-gray-500`; `color: var(--color-surface);`
@@ -60,7 +60,9 @@ Text of different sizes in one line stands on one baseline: a figure and its uni
 - Right: 保存 `primary`, the others `ghost`, `quiet` or `plain`.
 - Wrong: a `primary` button in each card of a page.
 
-**10. Gold is light only (P in part).** `--color-accent-tint`, `--color-accent-fill` and `--color-accent-line` are the ground and the line behind what is selected or pressed, not the look of a button at rest. Text, icons and solid fills are ink, `--color-accent`, which is the cream of paper in the dark. The light that passes over words at work (`ShimmerText`) is white, never gold.
+A button that deletes says so by its word and an icon, `Trash2` in `leading`, and not by its red alone: a theme may have a red main colour, and not every eye tells red from green.
+
+**10. Gold is light only (P in part).** Gold is the highlight of the colours as they come; in another [theme](themes.md) the rule is the same for its highlight. `--color-accent-tint`, `--color-accent-fill` and `--color-accent-line` are the ground and the line behind what is selected or pressed, not the look of a button at rest. Text, icons and solid fills are ink, `--color-accent`, which is the cream of paper in the dark. The light that passes over words at work (`ShimmerText`) is white, never gold.
 
 Gold has two strengths in the dark. Small things shine and have dark letters: `--color-accent-fill` and `--color-accent-chip` with `--color-on-accent-fill`. Wide grounds are deep and have light letters: `--color-accent-tint` with `--color-on-accent-tint`. On a wide gold ground the controls stay in its family, never neutral grey; `Surface tone="accent"` does it, and a ground of your own takes the class `ui-gold-ground`.
 

@@ -12,6 +12,7 @@ import { useTexts } from "./language";
 import { Wordmark } from "./mark";
 import { usePackageManager } from "./package-manager";
 import { paintMochi, type Painting } from "./mochi-painter";
+import { useLookVersion } from "./look-passage";
 import { useIsDark } from "./side";
 import { openingTexts } from "./texts";
 import "./opening-banner.css";
@@ -22,6 +23,7 @@ export function OpeningBanner() {
   const t = useTexts(openingTexts);
   const manager = usePackageManager();
   const atNight = useIsDark();
+  const look = useLookVersion();
   const ground = useRef<HTMLDivElement>(null);
   const mochi = useRef<HTMLDivElement>(null);
   const painting = useRef<Painting>(null);
@@ -35,7 +37,7 @@ export function OpeningBanner() {
     };
   }, []);
   // In the same step as the page, so that both are in one picture when they pass over.
-  useLayoutEffect(() => painting.current?.dye(atNight), [atNight]);
+  useLayoutEffect(() => painting.current?.dye(atNight), [atNight, look]);
   return (
     <header className="pv-banner">
       <div ref={ground} className="pv-banner__ground" aria-hidden />

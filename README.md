@@ -244,7 +244,17 @@ Changes worth having everywhere belong in this repository, as an issue or a pull
 
 ## The colours
 
-Ink and gold. Emphasis is sepia ink: the main button, a selection and a link are dark, never a hue. Gold is light only, the tint and the line behind what is selected or pressed, never text or a solid fill. Accent, danger, warning, success and AI stand on one ladder of lightness (ink for text and solid fills, tint and fill for grounds, line for outlines), so a role can change without the contrast changing. The tokens page of the preview shows each colour with its contrast.
+Ink and gold, unless a project takes a [theme](#themes). Emphasis is sepia ink: the main button, a selection and a link are dark, never a hue. Gold is light only, the tint and the line behind what is selected or pressed, never text or a solid fill. Accent, danger, warning, success and AI stand on one ladder of lightness (ink for text and solid fills, tint and fill for grounds, line for outlines), so a role can change without the contrast changing. The tokens page of the preview shows each colour with its contrast.
+
+## Themes
+
+```sh
+npx shadcn@latest add fang2hou/mochi/theme-matcha
+```
+
+`theme-technology`, `theme-strawberry`, `theme-matcha` and `theme-sesame` are one sheet each. Import one after `tokens.css`; without one nothing changes. `theme-ink` repeats the colours as they come, for a page or a part of it beside other themes. Each also has a class of its name, `ui-theme-matcha`, for `<html>` or any element, so several can stand on one page.
+
+A theme is made of three decisions, the main colour, the highlight and the warmth of the paper. The rest is calculated from `tokens.css` in OKLCH: danger, warning, success and AI keep out of the way of the main colour and of each other, and every pair of letters and ground stays readable, light and dark. Make one on the [tokens page](https://mochi.fang2hou.com/#/tokens) and copy its CSS, or write it with `skill/scripts/theme.ts`.
 
 ## Working on the library
 
@@ -256,6 +266,7 @@ mise run dev        # the preview, PORT=… to choose the port
 mise run serve      # the preview as it is published, built and served
 mise run check      # lint, format, types, tests, registry, the code of every example, every page of the built site in Chrome; the pre-push hook runs it
 mise run registry   # write registry.json and the catalogue of the skill again after a change in registry/ui or preview/demos
+mise run themes     # write the sheets of the themes again after a change in tokens.css, tooling/theme-presets.ts or the calculation
 mise run review preview   # look for breaches of the design in a folder
 mise run publish    # build the preview of main and put it on the site; --dry-run does all but the push
 ```

@@ -2,6 +2,7 @@ import { brand } from "./brand";
 import { partNotes } from "./parts";
 import { type PlexFont, plexFonts } from "./plex-fonts";
 import { importsOf, resolveSibling } from "./registry-contracts";
+import { presetNames, presets } from "./theme-presets";
 
 const { repository } = brand;
 
@@ -67,6 +68,18 @@ const sheetItems: Readonly<
     description:
       "Maps the variables of stock shadcn components (--background, --primary, --radius, …) to the tokens.",
   },
+  ...Object.fromEntries(
+    presetNames.map((name) => {
+      const { title, about, asTheyCome } = presets[name];
+      return [
+        `theme-${name}.css`,
+        {
+          title: `Theme: ${title}`,
+          description: `Colour theme, light and dark. ${about} ${asTheyCome ? "The tokens have it already; the sheet is only for a page or an element beside other themes." : "Import the sheet after tokens.css."}`,
+        },
+      ];
+    }),
+  ),
 };
 
 const themeSheets = ["tokens.css", "base.css"];

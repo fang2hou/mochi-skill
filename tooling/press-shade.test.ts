@@ -1,9 +1,17 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { luminance, over, type Rgba } from "../preview/src/colour";
+import {
+  colour,
+  luminance,
+  over,
+  type Rgba,
+  type Side,
+  sides,
+  type Tokens,
+} from "../skill/scripts/theme-colours";
 import { rulesOf } from "./registry-contracts";
-import { colour, onPage, type Side, sides } from "./token-colours";
+import { looks } from "./token-colours";
 
 const rules = rulesOf(
   readFileSync(join(import.meta.dirname, "../registry/ui/button.css"), "utf8"),
@@ -19,13 +27,13 @@ const share = (body: string, property: string) =>
 const filled = rules.filter(
   ({ selector, body }) =>
     /^\.ui-(?:icon-)?button--[\w-]+$/.test(selector) &&
-    token(body, "color") === "on-solid",
+    /^on-(?:danger-)?solid$/.test(token(body, "color")),
 );
 
 const steps = 20;
 
 // What the browser shows while the shade fades from one state to the next.
-function way(body: string, side: Side): readonly number[] {
+function way(onPage: Tokens, body: string, side: Side): readonly number[] {
   const ground = colour(onPage, token(body, "background"), side);
   const [red, green, blue] = colour(onPage, token(body, "--press-ink"), side);
   const stops = [
@@ -54,19 +62,20 @@ test("every filled button is found", () => {
 
 for (const side of sides)
   test(`a filled button changes its shade in one direction, ${side}`, () => {
-    for (const { selector, body } of filled) {
-      const there = way(body, side);
-      const sorted = there.toSorted((a, b) =>
-        side === "light" ? b - a : a - b,
-      );
-      expect([selector, there]).toEqual([selector, sorted]);
-      const [rest = 0, hover = 0, pressed = 0] = [
-        there[0],
-        there[steps],
-        there.at(-1),
-      ];
-      expect(new Set([rest, hover, pressed]).size).toBe(3);
-    }
+    for (const { name, onPage } of looks)
+      for (const { selector, body } of filled) {
+        const there = way(onPage, body, side);
+        const sorted = there.toSorted((a, b) =>
+          side === "light" ? b - a : a - b,
+        );
+        expect([name, selector, there]).toEqual([name, selector, sorted]);
+        const [rest = 0, hover = 0, pressed = 0] = [
+          there[0],
+          there[steps],
+          there.at(-1),
+        ];
+        expect(new Set([rest, hover, pressed]).size).toBe(3);
+      }
   });
 
 test("the states of a button move its shade alone", () => {

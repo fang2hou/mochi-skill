@@ -7,6 +7,7 @@ import { AgentSetup } from "./agent-setup";
 import { CodeBlock } from "./code-block";
 import { CopyCommandWithChoice } from "./copy-command";
 import { demos, groupNames, groups, type Demo } from "./demos";
+import { Flavours } from "./flavours";
 import { useLanguage, useTexts } from "./language";
 import { OpeningBanner } from "./opening-banner";
 import { OpeningWall } from "./opening-wall";
@@ -111,6 +112,7 @@ export function OpeningPage() {
       <OpeningBanner />
       <div ref={page} className="pv-opening">
         <AgentSetup />
+        <Flavours />
         <OpeningWall key={language} onArranged={keepPlace} />
         <section className="pv-opening__section">
           <h2 className="ui-chrome">{t.start}</h2>

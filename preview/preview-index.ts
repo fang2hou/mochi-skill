@@ -97,13 +97,16 @@ const colourSheets = [
   join(import.meta.dirname, "src/mark.css"),
 ];
 
+// A colour of the look the site begins with. A token of the preview may be named after one of the library.
 function colourOf(token: string, side: "light" | "dark" = "light"): string {
   const pattern = new RegExp(
-    `${token}: light-dark\\((?<light>#\\w+), (?<dark>#\\w+)\\);`,
+    `${token}: light-dark\\(\\s*(?<light>#\\w+|var\\([\\w-]+\\)),\\s*(?<dark>#\\w+)?`,
   );
   for (const sheet of colourSheets) {
     const colour = pattern.exec(readFileSync(sheet, "utf8"))?.groups?.[side];
-    if (colour !== undefined) return colour;
+    if (colour === undefined) continue;
+    const other = /^var\((.+)\)$/.exec(colour)?.[1];
+    return other === undefined ? colour : colourOf(other, side);
   }
   throw new Error(`There is no token ${token}`);
 }
@@ -166,6 +169,7 @@ export function previewIndex(): Plugin {
         attrs: {
           name: "theme-color",
           media: `(prefers-color-scheme: ${side})`,
+          "data-side": side,
           content: colourOf("--color-desk", side),
         },
       })),

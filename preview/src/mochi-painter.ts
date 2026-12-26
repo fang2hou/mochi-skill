@@ -143,6 +143,7 @@ function painterOf(canvas: HTMLCanvasElement): Painter | undefined {
         ["dough", "--pv-mochi"],
         ["page", "--color-surface"],
         ["night", "--pv-night"],
+        ["glimmer", "--pv-glimmer"],
       ] as const) {
         const [red, green, blue] = colourOf(token, canvas);
         gl.uniform3f(uniform(name), red / 255, green / 255, blue / 255);
