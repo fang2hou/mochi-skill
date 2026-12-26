@@ -223,6 +223,14 @@ function SeveralFiles() {
         width: 520,
       }}
     >
+      <Button
+        tone="quiet"
+        size="compact"
+        onClick={() => setFiles(chosen)}
+        style={{ justifySelf: "center" }}
+      >
+        {t.restore}
+      </Button>
       <AttachmentList>
         {files.map(({ name, progress }) => (
           <Attachment
@@ -236,14 +244,6 @@ function SeveralFiles() {
           />
         ))}
       </AttachmentList>
-      <Button
-        tone="quiet"
-        size="compact"
-        onClick={() => setFiles(chosen)}
-        style={{ justifySelf: "center" }}
-      >
-        {t.restore}
-      </Button>
     </div>
   );
 }

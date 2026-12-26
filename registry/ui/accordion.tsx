@@ -16,10 +16,13 @@ type Part<T extends React.ElementType> = Omit<
 interface AccordionProps extends Part<typeof Primitive.Root> {
   // Each item on a surface of its own, or rows with lines between them inside a card.
   readonly variant?: "surfaces" | "lines";
+  // Any number stays open. With `false` opening one closes the other, and what stands below that one moves.
+  readonly multiple?: boolean;
 }
 
 export function Accordion({
   variant = "surfaces",
+  multiple = true,
   className,
   ...rest
 }: AccordionProps) {
@@ -27,6 +30,7 @@ export function Accordion({
     <Primitive.Root
       className={classes("ui-accordion", className)}
       data-variant={variant}
+      multiple={multiple}
       {...rest}
     />
   );

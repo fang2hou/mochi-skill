@@ -29,7 +29,7 @@ const texts = defineTexts({
     scene: "設定の一覧",
     surfacesNote: "開くのは一度に一つで、開いても角の形は変わりません。",
     linesNote:
-      "カードの中に置く形です。multiple を付けると、いくつでも同時に開けます。",
+      "カードの中に置く形です。multiple={false} にすると、開くのは一つだけになります。",
     lines: "線で区切る",
     q1: "招待したメンバーは何ができますか",
     a1: "共有された文書の閲覧とコメントができます。編集を許可するには、メンバーの一覧で権限を変更してください。",
@@ -54,7 +54,7 @@ const texts = defineTexts({
     disabled: "禁用",
     scene: "设置列表",
     surfacesNote: "一次只展开一项，展开时圆角保持不变。",
-    linesNote: "用于卡片内部。加上 multiple 就能同时展开多项。",
+    linesNote: "用于卡片内部。设为 multiple={false} 时只展开一项。",
     lines: "分隔线",
     q1: "受邀成员可以做什么",
     a1: "可以查看共享文档并发表评论。如需允许编辑，请在成员列表中更改权限。",
@@ -81,7 +81,7 @@ const texts = defineTexts({
     surfacesNote:
       "Only one is open at a time, and the corners hold as it opens.",
     linesNote:
-      "For the inside of a card. With multiple, any number can be open.",
+      "For the inside of a card. With multiple={false}, only one stays open.",
     lines: "With lines",
     q1: "What can invited members do",
     a1: "They can read shared documents and comment on them. To let them edit, change their role in the list of members.",
@@ -128,7 +128,7 @@ function Lines() {
   const t = useTexts(texts);
   return (
     <Card style={{ width: 560 }}>
-      <Accordion variant="lines" multiple>
+      <Accordion variant="lines">
         <AccordionItem value="invite">
           <AccordionTrigger>{t.q1}</AccordionTrigger>
           <AccordionPanel>{t.a1}</AccordionPanel>
@@ -165,7 +165,7 @@ function Settings() {
       <CardHeader>
         <CardTitle>{t.workspace}</CardTitle>
       </CardHeader>
-      <Accordion variant="lines" multiple>
+      <Accordion variant="lines">
         <AccordionItem value="members">
           <AccordionTrigger
             leading={<Icon icon={Users} />}

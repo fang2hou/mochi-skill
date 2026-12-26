@@ -85,7 +85,7 @@ const texts = defineTexts({
 function Basic() {
   const t = useTexts(texts);
   return (
-    <Tabs defaultValue="digest">
+    <Tabs defaultValue="digest" style={{ width: 420 }}>
       <TabsList label={t.switch}>
         <TabsTab value="list">{t.list}</TabsTab>
         <TabsTab value="digest">{t.digest}</TabsTab>
@@ -129,7 +129,7 @@ function Sizes() {
 function Disabled() {
   const t = useTexts(texts);
   return (
-    <Tabs defaultValue="list">
+    <Tabs defaultValue="list" style={{ width: 420 }}>
       <TabsList label={t.switch} size="compact">
         <TabsTab value="list">{t.list}</TabsTab>
         <TabsTab value="digest">{t.digest}</TabsTab>

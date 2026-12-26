@@ -155,6 +155,9 @@ function AtWork() {
         width: 560,
       }}
     >
+      <Button tone="quiet" size="compact" onClick={() => setDone(0)}>
+        {t.again}
+      </Button>
       <Plan
         title={t.title}
         style={{ justifySelf: "stretch" }}
@@ -164,9 +167,6 @@ function AtWork() {
           state: index < done ? "done" : index === done ? "running" : "waiting",
         }))}
       />
-      <Button tone="quiet" size="compact" onClick={() => setDone(0)}>
-        {t.again}
-      </Button>
     </div>
   );
 }

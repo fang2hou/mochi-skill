@@ -151,7 +151,7 @@ function Words() {
   const replies = t.states;
   const [reply, setReply] = useState(0);
   return (
-    <div style={row}>
+    <div style={{ ...row, justifyContent: "space-between", width: 280 }}>
       <ChangingText text={replies[reply % replies.length] ?? ""} />
       <Button tone="secondary" onClick={() => setReply(reply + 1)}>
         {t.next}

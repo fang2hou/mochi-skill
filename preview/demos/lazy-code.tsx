@@ -7,6 +7,7 @@ import {
   useLazyCode,
 } from "../../registry/ui/lazy-code";
 import { Skeleton } from "../../registry/ui/skeleton";
+import { StableText } from "../../registry/ui/stable-text";
 import {
   type DemoMeta,
   defineTexts,
@@ -81,9 +82,6 @@ function WhenNeeded() {
         gap: "var(--space-8)",
       }}
     >
-      <Card style={{ width: 420, maxWidth: "100%" }}>
-        {open ? <LazyEditor code={code} /> : t.closed}
-      </Card>
       <Button
         tone="ghost"
         onPointerEnter={() => void code.preload()}
@@ -92,8 +90,15 @@ function WhenNeeded() {
           setOpen(!open);
         }}
       >
-        {open ? t.close : t.edit}
+        <StableText
+          current={open ? t.close : t.edit}
+          variants={[t.close, t.edit]}
+          align="center"
+        />
       </Button>
+      <Card style={{ width: 420, maxWidth: "100%" }}>
+        {open ? <LazyEditor code={code} /> : t.closed}
+      </Card>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Button } from "../../registry/ui/button";
+import { ChatThread, ChatThreadItem } from "../../registry/ui/chat-thread";
 import { Composer } from "../../registry/ui/composer";
 import { Questionnaire } from "../../registry/ui/questionnaire";
 import {
@@ -330,40 +331,13 @@ function AnsweredBelow() {
   return (
     <div
       style={{
-        display: "grid",
-        gap: "var(--space-6)",
-        justifyItems: "start",
-        width: 560,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        width: 592,
+        height: 560,
       }}
     >
-      <Questionnaire
-        key={round}
-        style={{ justifySelf: "stretch" }}
-        closed={closed}
-        questions={[
-          {
-            id: "transport",
-            question: t.transport,
-            note: t.transportNote,
-            kind: "single",
-            options: [
-              { value: "morning", label: t.morning, note: t.morningNote },
-              { value: "evening", label: t.evening, note: t.eveningNote },
-              { value: "plane", label: t.plane },
-            ],
-          },
-        ]}
-        onSubmit={(answers) => console.log(answers)}
-      />
-      <Composer
-        style={{ justifySelf: "stretch" }}
-        value={message}
-        onValueChange={setMessage}
-        onSend={() => {
-          setClosed(true);
-          setMessage("");
-        }}
-      />
       <Button
         tone="quiet"
         size="compact"
@@ -375,6 +349,40 @@ function AnsweredBelow() {
       >
         {t.again}
       </Button>
+      <ChatThread
+        style={{ alignSelf: "stretch" }}
+        foot={
+          <Composer
+            value={message}
+            onValueChange={setMessage}
+            onSend={() => {
+              setClosed(true);
+              setMessage("");
+            }}
+          />
+        }
+      >
+        <ChatThreadItem message="questions">
+          <Questionnaire
+            key={round}
+            closed={closed}
+            questions={[
+              {
+                id: "transport",
+                question: t.transport,
+                note: t.transportNote,
+                kind: "single",
+                options: [
+                  { value: "morning", label: t.morning, note: t.morningNote },
+                  { value: "evening", label: t.evening, note: t.eveningNote },
+                  { value: "plane", label: t.plane },
+                ],
+              },
+            ]}
+            onSubmit={(answers) => console.log(answers)}
+          />
+        </ChatThreadItem>
+      </ChatThread>
     </div>
   );
 }

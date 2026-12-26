@@ -35,7 +35,6 @@ const texts = defineTexts({
     withTools: "ツールを並べる",
     toolsNote: "tools に渡したものが、入力欄の下の段に並びます。",
     file1: "見積書_東和設備.pdf",
-    file2: "見積書_みなと工業_改訂2.pdf",
     standard: "標準",
     standardNote: "ふだんの仕事に向いています",
     fast: "高速",
@@ -98,7 +97,6 @@ const texts = defineTexts({
     withTools: "放工具按钮",
     toolsNote: "传给 tools 的内容排在输入框下面一行。",
     file1: "报价单_东和设备.pdf",
-    file2: "报价单_海港工业_第2版.pdf",
     standard: "标准",
     standardNote: "适合日常工作",
     fast: "快速",
@@ -155,7 +153,6 @@ const texts = defineTexts({
     withTools: "With tools",
     toolsNote: "What you pass as tools stands in the row below the text.",
     file1: "Quote Harbour Works.pdf",
-    file2: "Quote Towa Facilities rev 2.pdf",
     standard: "Standard",
     standardNote: "For everyday work",
     fast: "Fast",
@@ -280,7 +277,6 @@ function WithFiles() {
   const chooser = useRef<HTMLInputElement>(null);
   const [files, setFiles] = useState<readonly SentFile[]>([
     { name: t.file1, bytes: 184_000 },
-    { name: t.file2, bytes: 275_000 },
   ]);
   const pictures = useRef<string[]>([]);
   useEffect(
@@ -300,7 +296,14 @@ function WithFiles() {
     setFiles([...files, ...shown]);
   };
   return (
-    <>
+    <div
+      style={{
+        display: "grid",
+        alignContent: "end",
+        width: 640,
+        minHeight: 131,
+      }}
+    >
       <input
         ref={chooser}
         type="file"
@@ -340,9 +343,8 @@ function WithFiles() {
             <Icon icon={Paperclip} />
           </IconButton>
         }
-        style={{ width: 640 }}
       />
-    </>
+    </div>
   );
 }
 
@@ -390,12 +392,20 @@ function WithModel() {
 function LongText() {
   const t = useTexts(texts);
   return (
-    <Composer
-      maxRows={5}
-      defaultValue={t.long}
-      onSend={(text) => console.log(text)}
-      style={{ width: 640 }}
-    />
+    <div
+      style={{
+        display: "grid",
+        alignContent: "end",
+        width: 640,
+        minHeight: 171,
+      }}
+    >
+      <Composer
+        maxRows={5}
+        defaultValue={t.long}
+        onSend={(text) => console.log(text)}
+      />
+    </div>
   );
 }
 
@@ -421,7 +431,15 @@ function WithQueue() {
   const remove = (id: string) =>
     setQueue(queue.filter((each) => each.id !== id));
   return (
-    <div style={{ width: 640 }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "flex-end",
+        width: 640,
+        minHeight: 176,
+      }}
+    >
       <MessageQueue
         messages={queue}
         onEdit={(id, text) =>

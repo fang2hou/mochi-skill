@@ -162,6 +162,7 @@ function SavingState() {
         <strong>{t.title}</strong>
         <Chip
           tone={state === 2 ? "success" : "quiet"}
+          style={{ justifyContent: "center", minWidth: 120 }}
           leading={state === 2 ? <DrawnCheck size={16} /> : undefined}
         >
           {state === 0 && t.editing}

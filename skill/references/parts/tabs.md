@@ -1,6 +1,6 @@
 # tabs
 
-Panels of one subject of which one is shown.
+Panels of one subject of which one is shown. A panel never decides the width: in a parent that shrinks to its content the row of tabs does, or the `width` you set.
 
 Not for: a value (`segmented-control`), the pages of an app (links).
 
@@ -27,7 +27,7 @@ Files: `tabs.tsx`, `tabs.css`. Comes with: `exchange`, `exchange-layers`, `optio
 ```tsx
 import { Tabs, TabsList, TabsPanel, TabsTab } from "./tabs";
 
-<Tabs defaultValue="digest">
+<Tabs defaultValue="digest" style={{ width: 420 }}>
   <TabsList label="Switch the view">
     <TabsTab value="list">Checklist</TabsTab>
     <TabsTab value="digest">Key points</TabsTab>

@@ -116,6 +116,8 @@
   }
 
   .ui-accordion__panel {
+    /* What it opens never decides how wide the part is, so the trigger keeps its width and its place. */
+    contain: inline-size;
     height: var(--accordion-panel-height);
     overflow: hidden;
     transition:

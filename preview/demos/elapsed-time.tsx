@@ -141,7 +141,10 @@ function Recording() {
       style={{ display: "flex", alignItems: "center", gap: "var(--space-5)" }}
     >
       <Badge tone={paused ? "neutral" : "danger"} size="row">
-        {paused ? t.paused : t.recording}{" "}
+        <StableText
+          current={paused ? t.paused : t.recording}
+          variants={[t.paused, t.recording]}
+        />{" "}
         <ElapsedTime since={since} until={pausedAt} />
       </Badge>
       <Button

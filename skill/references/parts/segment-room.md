@@ -8,4 +8,4 @@ bunx shadcn@latest add fang2hou/mochi/segment-room
 
 Files: `segment-room.ts`. Comes with: `glide`.
 
-Also exports: `segmentPlaces( widths: readonly number[], gap: number, room: number, ): readonly SegmentPlace[]`, `fitSegments( track: HTMLElement, items: readonly HTMLElement[], ): void`, `showSegment( track: HTMLElement, { start, end }: { readonly start: number; readonly end: number }, glides: boolean, ): void`.
+Also exports: `segmentPlaces( widths: readonly number[], gap: number, room: number, ): readonly SegmentPlace[]`, `fitSegments( track: HTMLElement, items: readonly HTMLElement[], ): void`, `scrollToSegment( { start, end }: { readonly start: number; readonly end: number }, at: number, room: number, hidden: number, ): number`, `showSegment( track: HTMLElement, place: { readonly start: number; readonly end: number }, glides: boolean, ): void`.

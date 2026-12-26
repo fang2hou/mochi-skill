@@ -139,7 +139,6 @@ function Sizes() {
     { value: "day", label: t.day },
     { value: "week", label: t.week },
     { value: "month", label: t.month },
-    { value: "quarter", label: t.quarter },
   ];
   return (
     <Variants by="size" wide>

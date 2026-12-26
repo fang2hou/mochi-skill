@@ -195,6 +195,16 @@ function Lookup() {
         width: 560,
       }}
     >
+      <Button
+        tone="quiet"
+        size="compact"
+        onClick={() => {
+          setDone(false);
+          setSince(Date.now());
+        }}
+      >
+        {t.again}
+      </Button>
       <ToolCall
         key={since}
         icon={CalendarSearch}
@@ -210,16 +220,6 @@ function Lookup() {
         output={done ? t.free : undefined}
         style={{ justifySelf: "stretch" }}
       />
-      <Button
-        tone="quiet"
-        size="compact"
-        onClick={() => {
-          setDone(false);
-          setSince(Date.now());
-        }}
-      >
-        {t.again}
-      </Button>
     </div>
   );
 }
