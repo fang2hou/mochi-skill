@@ -33,7 +33,7 @@ Text of different sizes in one line stands on one baseline: a figure and its uni
 
 ## Icons and gaps
 
-**5. An icon goes through `Icon`**, 14 or 16 beside text, 20 in a title, 12 only in a control of 20 px. It is never put on a tinted tile, and an emoji is not an icon.
+**5. An icon goes through `Icon`**, 14 or 16 beside text, 20 in a title, 12 only in a control of 20 px. It is never put on a tinted tile, and an emoji is not an icon. One place differs: the mark at the head of a `preview-card`, where an `Avatar` around the icon stands in for a picture.
 
 - Right: `<Icon icon={Bell} />`
 - Wrong: `<span className="icon-tile"><Bell /></span>`

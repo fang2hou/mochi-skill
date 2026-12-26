@@ -16,6 +16,10 @@ import {
   PreviewCard,
   PreviewCardContent,
   type PreviewCardContentProps,
+  PreviewCardDetail,
+  PreviewCardHead,
+  PreviewCardText,
+  PreviewCardTitle,
   PreviewCardTrigger,
 } from "./preview-card";
 import { useUiLocale, useUiText } from "./ui-text";
@@ -102,18 +106,14 @@ export function ContextMeter({
         align={align}
         className="ui-context-meter__card"
       >
-        <span className="ui-context-meter__head">
-          <span className="ui-context-meter__title">{text.label}</span>
-          <span className="ui-context-meter__sum ui-tabular">
-            {usedText(used, limit, locale)}
-          </span>
-        </span>
-        <Meter
-          value={share * 100}
-          label={text.label}
-          tone={tones[level]}
-          className="ui-context-meter__bar"
-        />
+        <PreviewCardHead>
+          <PreviewCardTitle>{text.label}</PreviewCardTitle>
+          <PreviewCardDetail
+            className="ui-tabular"
+            items={[usedText(used, limit, locale)]}
+          />
+        </PreviewCardHead>
+        <Meter value={share * 100} label={text.label} tone={tones[level]} />
         {parts.length > 0 && (
           <FactList
             className="ui-context-meter__parts ui-tabular"
@@ -124,7 +124,7 @@ export function ContextMeter({
           />
         )}
         {note !== undefined && (
-          <span className="ui-context-meter__note">{note}</span>
+          <PreviewCardText render={<div />}>{note}</PreviewCardText>
         )}
       </PreviewCardContent>
     </PreviewCard>

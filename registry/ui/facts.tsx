@@ -8,12 +8,17 @@ import "./facts.css";
 
 export interface FactsProps extends Omit<ComponentProps<"span">, "children"> {
   readonly items: readonly ReactNode[];
+  // None leads: all in one weight, as in the quiet line below a title.
+  readonly even?: boolean;
 }
 
 // Facts that stand side by side: the first leads in bold, the others follow lighter.
-export function Facts({ items, className, ...rest }: FactsProps) {
+export function Facts({ items, even, className, ...rest }: FactsProps) {
   return (
-    <span className={classes("ui-facts", className)} {...rest}>
+    <span
+      className={classes("ui-facts", even && "ui-facts--even", className)}
+      {...rest}
+    >
       {items.map((item, index) => (
         <Fragment key={index}>
           {index > 0 && " "}

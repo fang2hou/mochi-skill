@@ -1,7 +1,8 @@
 "use client";
 
 import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
+import { Facts, type FactsProps } from "./facts";
 import { viewportMargin } from "./floating-placement";
 import {
   type PortalContainer,
@@ -11,8 +12,8 @@ import {
   useTriggerRef,
 } from "./portal-host";
 import { popMotion } from "./presence";
+import { classes, type PartProps, usePart } from "./part";
 import "./preview-card.css";
-import { classes } from "./part";
 
 export type PreviewCardProps = Readonly<
   ComponentProps<typeof BasePreviewCard.Root>
@@ -89,4 +90,47 @@ export function PreviewCardContent({
       </BasePreviewCard.Positioner>
     </BasePreviewCard.Portal>
   );
+}
+
+export interface PreviewCardHeadProps extends ComponentProps<"div"> {
+  // What kind of thing it is, at a glance: an `Avatar`, of the person or around an icon and named after the kind.
+  readonly mark?: ReactNode;
+}
+
+// The title with its quiet line, beside the mark.
+export function PreviewCardHead({
+  mark,
+  className,
+  children,
+  ...rest
+}: PreviewCardHeadProps) {
+  return (
+    <div {...rest} className={classes("ui-preview-card__head", className)}>
+      {mark}
+      <div className="ui-preview-card__lines">{children}</div>
+    </div>
+  );
+}
+
+export function PreviewCardTitle(props: PartProps<"div">) {
+  return usePart("p", "ui-preview-card__title", props);
+}
+
+// The one or two facts one looks for first, all in one weight.
+export function PreviewCardDetail({
+  className,
+  ...rest
+}: Omit<FactsProps, "even">) {
+  return (
+    <Facts
+      even
+      className={classes("ui-preview-card__detail", className)}
+      {...rest}
+    />
+  );
+}
+
+// A few lines; what is longer ends in an ellipsis and stands behind the link.
+export function PreviewCardText(props: PartProps<"div">) {
+  return usePart("p", "ui-preview-card__text", props);
 }

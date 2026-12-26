@@ -7,7 +7,7 @@ export const partNotes: Readonly<Record<string, PartNote>> = {
   },
   icon: {
     use: "Every Lucide icon, at one of five sizes with a stroke that fits.",
-    not: "an icon on a tinted tile; there is none in this design.",
+    not: "an icon on a tinted tile; the one exception is the mark of a `preview-card`.",
   },
   "ui-text": {
     use: "The language of the texts the parts bring (Japanese, Chinese, Korean, English; any other reads English) and the locale of the dates: `UiTextProvider`, or `<html lang>` alone.",
@@ -106,8 +106,32 @@ export const partNotes: Readonly<Record<string, PartNote>> = {
     not: "the only way to a command; put it into a `menu` too.",
   },
   "preview-card": {
-    use: "A look at what lies behind a link, on hover.",
-    not: "anything one has to press or cannot find elsewhere (`popover`).",
+    use: "A look at what lies behind a link, on hover: a mark that tells the kind, the title with one quiet line, a short text, then facts (`FactList`). Each is optional, and the card keeps the distances.",
+    not: "anything one has to press or cannot find elsewhere (`popover`); a `badge` for the kind, which the mark tells.",
+    sample: `<PreviewCard>
+  <PreviewCardTrigger href="/notes/42">Notes on the new prices</PreviewCardTrigger>
+  <PreviewCardContent>
+    <PreviewCardHead
+      mark={
+        <Avatar name="Document">
+          <Icon icon={FileText} size={20} />
+        </Avatar>
+      }
+    >
+      <PreviewCardTitle>Notes on the new prices</PreviewCardTitle>
+      <PreviewCardDetail items={["Updated 19 Dec", "4 pages"]} />
+    </PreviewCardHead>
+    <PreviewCardText>
+      Compares three options for the yearly discount.
+    </PreviewCardText>
+    <FactList
+      items={[
+        ["Author", "Maya Reed"],
+        ["Comments", "2 open"],
+      ]}
+    />
+  </PreviewCardContent>
+</PreviewCard>`,
   },
   toast: {
     use: "News of something that happened elsewhere or can be undone.",

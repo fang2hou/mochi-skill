@@ -7,6 +7,10 @@ import {
   PreviewCard,
   PreviewCardContent,
   type PreviewCardContentProps,
+  PreviewCardDetail,
+  PreviewCardHead,
+  PreviewCardText,
+  PreviewCardTitle,
   PreviewCardTrigger,
 } from "./preview-card";
 import { useUiText } from "./ui-text";
@@ -84,11 +88,15 @@ export function SourceMark({
         >
           {number}
         </PreviewCardTrigger>
-        <PreviewCardContent side={side} className="ui-source-card">
-          <span className="ui-source-card__title">{title}</span>
-          <span className="ui-source-card__place">{place}</span>
+        <PreviewCardContent side={side}>
+          <PreviewCardHead>
+            <PreviewCardTitle>{title}</PreviewCardTitle>
+            <PreviewCardDetail items={[place]} />
+          </PreviewCardHead>
           {excerpt !== undefined && (
-            <span className="ui-source-card__excerpt">{excerpt}</span>
+            <PreviewCardText className="ui-source-excerpt">
+              {excerpt}
+            </PreviewCardText>
           )}
         </PreviewCardContent>
       </PreviewCard>
