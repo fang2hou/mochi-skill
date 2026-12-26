@@ -305,7 +305,7 @@ const id = toast.add({
 </ResizablePanelGroup>`,
   },
   sidebar: {
-    use: "The pages of an app or a site beside the content, in groups, with search; `SidebarProvider` around the page, `SidebarTrigger` in its header. With `collapsible` the button and Cmd or Ctrl with B hide it, and while it is hidden it comes in over the page when the pointer goes to its edge. With `resizable` its width is drawn at the edge. `storageKey` remembers both, and in a narrow window it is a drawer by itself.",
+    use: "The pages of an app or a site beside the content, in groups, with search; `SidebarProvider` around the page, `SidebarTrigger` in its header. With `collapsible` the button and Cmd or Ctrl with B hide it, and while it is hidden it comes in over the page when the pointer goes to its edge. With `resizable` its width is drawn at the edge. `storageKey` remembers both, and in a narrow window it is a drawer by itself. `SidebarPage` is the page beside it: a long one is laid out once while the sidebar goes or comes, and not in every frame.",
     sample: `<SidebarProvider collapsible resizable storageKey="app-sidebar">
   <header>
     <SidebarTrigger />

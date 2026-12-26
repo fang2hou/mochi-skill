@@ -24,6 +24,17 @@
   transition: box-shadow var(--fade-out);
 }
 
+.pv-tile__stage[data-far] {
+  content-visibility: hidden;
+}
+
+/* Without a sidebar the page keeps its width, and to hide a tile once more would only cost a phone time in scrolling. */
+@media (width < 900px) {
+  .pv-tile__stage[data-met] {
+    content-visibility: visible;
+  }
+}
+
 .pv-tile__stage::after {
   content: "";
   position: absolute;
@@ -124,33 +135,29 @@
   }
 }
 
-@container (width < 820px) {
-  .pv-tile {
-    grid-column: span var(--of-two);
-  }
+:where(.pv-opening[data-below~="820"]) .pv-tile {
+  grid-column: span var(--of-two);
 }
 
-@container (width < 480px) {
-  .pv-tile__stage {
-    height: 132px;
-  }
+:where(.pv-opening[data-below~="480"]) .pv-tile__stage {
+  height: 132px;
+}
 
-  .pv-tile__zoom {
-    padding: var(--space-12);
-    zoom: 0.46;
-  }
+:where(.pv-opening[data-below~="480"]) .pv-tile__zoom {
+  padding: var(--space-12);
+  zoom: 0.46;
+}
 
-  .pv-tile__name {
-    flex-wrap: wrap;
-    gap: 0;
-    line-height: 20px;
-  }
+:where(.pv-opening[data-below~="480"]) .pv-tile__name {
+  flex-wrap: wrap;
+  gap: 0;
+  line-height: 20px;
+}
 
-  .pv-tile__name :is(strong, code) {
-    flex: 1 0 100%;
-  }
+:where(.pv-opening[data-below~="480"]) .pv-tile__name :is(strong, code) {
+  flex: 1 0 100%;
+}
 
-  .pv-tile__name .ui-icon {
-    display: none;
-  }
+:where(.pv-opening[data-below~="480"]) .pv-tile__name .ui-icon {
+  display: none;
 }

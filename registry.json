@@ -131,6 +131,7 @@
         "fang2hou/mochi/separator",
         "fang2hou/mochi/shimmer-text",
         "fang2hou/mochi/sidebar",
+        "fang2hou/mochi/sidebar-page",
         "fang2hou/mochi/sidebar-peek",
         "fang2hou/mochi/skeleton",
         "fang2hou/mochi/skeleton-shape",
@@ -161,6 +162,7 @@
         "fang2hou/mochi/time-range-picker",
         "fang2hou/mochi/time-slots",
         "fang2hou/mochi/toast",
+        "fang2hou/mochi/together",
         "fang2hou/mochi/toggle",
         "fang2hou/mochi/toggle-group",
         "fang2hou/mochi/tool-call",
@@ -1509,7 +1511,8 @@
       "registryDependencies": [
         "fang2hou/mochi/soft-ground",
         "fang2hou/mochi/soft-plates",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together"
       ],
       "files": [
         {
@@ -2244,7 +2247,8 @@
         "fang2hou/mochi/panel-line",
         "fang2hou/mochi/panel-sizes",
         "fang2hou/mochi/remembered",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together"
       ],
       "files": [
         {
@@ -2768,7 +2772,8 @@
       "registryDependencies": [
         "fang2hou/mochi/part",
         "fang2hou/mochi/scroll-fade",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together"
       ],
       "files": [
         {
@@ -2833,7 +2838,11 @@
       "title": "segment-room",
       "description": "Finds the places of the names in a row of tabs or a segmented-control that has little room, and keeps the chosen one in view.",
       "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi/glide", "fang2hou/mochi/theme"],
+      "registryDependencies": [
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together"
+      ],
       "files": [
         {
           "path": "registry/ui/segment-room.ts",
@@ -2946,7 +2955,8 @@
         "fang2hou/mochi/press",
         "fang2hou/mochi/segment-room",
         "fang2hou/mochi/sliding-ground",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together"
       ],
       "files": [
         {
@@ -3021,7 +3031,7 @@
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
-      "description": "The pages of an app or a site beside the content, in groups, with search; SidebarProvider around the page, SidebarTrigger in its header. With collapsible the button and Cmd or Ctrl with B hide it, and while it is hidden it comes in over the page when the pointer goes to its edge. With resizable its width is drawn at the edge. storageKey remembers both, and in a narrow window it is a drawer by itself.",
+      "description": "The pages of an app or a site beside the content, in groups, with search; SidebarProvider around the page, SidebarTrigger in its header. With collapsible the button and Cmd or Ctrl with B hide it, and while it is hidden it comes in over the page when the pointer goes to its edge. With resizable its width is drawn at the edge. storageKey remembers both, and in a narrow window it is a drawer by itself. SidebarPage is the page beside it: a long one is laid out once while the sidebar goes or comes, and not in every frame.",
       "categories": ["layout"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -3041,6 +3051,7 @@
         "fang2hou/mochi/remembered",
         "fang2hou/mochi/scroll-area",
         "fang2hou/mochi/search-field",
+        "fang2hou/mochi/sidebar-page",
         "fang2hou/mochi/sidebar-peek",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/tooltip",
@@ -3056,6 +3067,20 @@
           "path": "registry/ui/sidebar.css",
           "type": "registry:ui",
           "target": "@ui/sidebar.css"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-page",
+      "type": "registry:ui",
+      "title": "sidebar-page",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/glide", "fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/sidebar-page.ts",
+          "type": "registry:ui",
+          "target": "@ui/sidebar-page.ts"
         }
       ]
     },
@@ -3718,6 +3743,20 @@
           "path": "registry/ui/toast.css",
           "type": "registry:ui",
           "target": "@ui/toast.css"
+        }
+      ]
+    },
+    {
+      "name": "together",
+      "type": "registry:ui",
+      "title": "together",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/together.ts",
+          "type": "registry:ui",
+          "target": "@ui/together.ts"
         }
       ]
     },

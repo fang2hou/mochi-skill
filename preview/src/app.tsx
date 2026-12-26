@@ -26,6 +26,7 @@ import {
   SidebarGroup,
   SidebarItem,
   SidebarNone,
+  SidebarPage,
   SidebarProvider,
   SidebarSearch,
   SidebarTrigger,
@@ -309,7 +310,7 @@ export function App() {
             ) : (
               <>
                 <Navigation />
-                <main className="pv-sheet">
+                <SidebarPage className="pv-sheet">
                   <Exchange
                     value={
                       current ? "part" : name === "tokens" ? name : "opening"
@@ -328,7 +329,7 @@ export function App() {
                       <OpeningPage />
                     )}
                   </Exchange>
-                </main>
+                </SidebarPage>
               </>
             )}
           </div>

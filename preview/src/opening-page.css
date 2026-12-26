@@ -1,11 +1,21 @@
+/* Blocks and no flexible columns, for these measure all of a long page before they lay it out. */
 .pv-opening {
-  display: flex;
-  flex-direction: column;
-  gap: 56px;
+  --between: 56px;
   max-width: 1136px;
   margin: 0 auto;
   padding: var(--space-16) var(--space-16) 96px;
-  container-type: inline-size;
+}
+
+/* The page keeps its own place (`same-place`), and two would do it twice. */
+.pv-main--opening > .ui-scroll-area__viewport {
+  overflow-anchor: none;
+}
+
+/* As long as the page is laid out for the sidebar, what is out of view waits. Its height is written down, so nothing else
+   moves meanwhile. */
+.pv-sheet:is([data-moving="wider"], .ui-sidebar-place[data-drawn] + *)
+  :is(.pv-wall[data-far], .pv-tile__stage:not([data-live])) {
+  content-visibility: hidden;
 }
 
 .pv-start h3 {
@@ -22,10 +32,16 @@
   line-height: 20px;
 }
 
+.pv-opening > :not(:first-child) {
+  margin-top: var(--between);
+}
+
 .pv-opening__section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
+  display: flow-root;
+}
+
+.pv-opening__section > :not(:first-child) {
+  margin-top: var(--space-8);
 }
 
 .pv-opening__section > h2 {
@@ -60,22 +76,18 @@
   gap: var(--space-10);
 }
 
-@container (width < 480px) {
-  .pv-tiles {
-    gap: var(--space-8) var(--space-6);
-  }
+:where(.pv-opening[data-below~="480"]) .pv-tiles {
+  gap: var(--space-8) var(--space-6);
 }
 
-@container (width < 760px) {
-  .pv-start li {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-6);
-  }
+:where(.pv-opening[data-below~="760"]) .pv-start li {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
 }
 
 @media (width < 900px) {
   .pv-opening {
-    gap: 40px;
+    --between: 40px;
     padding: var(--space-16) max(var(--space-10), env(safe-area-inset-right))
       calc(var(--space-16) * 2 + env(safe-area-inset-bottom))
       max(var(--space-10), env(safe-area-inset-left));

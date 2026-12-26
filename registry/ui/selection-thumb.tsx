@@ -11,8 +11,14 @@ import {
 } from "./ground-arrival";
 import { thumbFeel } from "./plate-motion";
 import { pressScale } from "./press";
-import { fitSegments, segmentRowClass, showSegment } from "./segment-room";
+import {
+  type FittedSegment,
+  segmentRow,
+  segmentRowClass,
+  showSegment,
+} from "./segment-room";
 import { GroundRide, SlidingGround } from "./sliding-ground";
+import { type Step, together, watchSize } from "./together";
 import "./selection-thumb.css";
 
 // Tracks that stand for each other on different screens share one, so the background glides from screen to screen.
@@ -74,8 +80,22 @@ function measure(track: HTMLElement, items: readonly HTMLElement[]) {
   return places;
 }
 
+function fittedPlace(
+  { top, height }: Place,
+  { start, end, letters }: FittedSegment,
+): Place {
+  const middle = (start + end) / 2;
+  return {
+    stretch: { start, end },
+    letters: { start: middle - letters / 2, end: middle + letters / 2 },
+    top,
+    height,
+  };
+}
+
 function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
   const ground = new SlidingGround(thumb, ride);
+  const row = segmentRow(track);
   let places: ReadonlyMap<HTMLElement, Place> = new Map();
   let chosen: HTMLElement | null = null;
   let target: Stretch | undefined;
@@ -131,17 +151,32 @@ function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
     inkAtRest();
   };
 
-  const measureItems = () => {
+  // Gives the items their room, finds where they are, and writes what `done` has to write.
+  const measureItems = (isRenamed: boolean, done: () => void): Step => {
     const items = [...track.children].filter(
       (child): child is HTMLElement =>
         child instanceof HTMLElement &&
         child !== thumb &&
         !(child instanceof HTMLInputElement),
     );
-    fitSegments(track, items);
-    const measured = measure(track, items);
-    // Nothing to measure while the screen lies under another page.
-    if (measured.size > 0) places = measured;
+    return row.fit(items, isRenamed, (fitted) => {
+      const known = items.flatMap((item, index) => {
+        const [before, now] = [places.get(item), fitted?.[index]];
+        return before && now ? [[item, fittedPlace(before, now)] as const] : [];
+      });
+      if (known.length === items.length && known.length > 0) {
+        places = new Map(known);
+        done();
+        return undefined;
+      }
+      const measured = measure(track, items);
+      // Nothing to measure while the screen lies under another page.
+      if (measured.size > 0) places = measured;
+      return () => {
+        done();
+        return undefined;
+      };
+    });
   };
 
   const keepInView = (glides: boolean) => {
@@ -150,24 +185,29 @@ function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
   };
 
   // In a window of another width the thumb stands in its new place at once.
-  const layOut = () => {
+  const layOutStep = (isRenamed: boolean): Step => {
     const turned = viewWidth !== window.innerWidth;
     viewWidth = window.innerWidth;
-    measureItems();
-    const at = chosen === null ? undefined : places.get(chosen);
-    if (!at || !target || !near(target, at.stretch))
-      place(ride.moving && !turned);
-    keepInView(false);
+    return measureItems(isRenamed, () => {
+      const at = chosen === null ? undefined : places.get(chosen);
+      if (!at || !target || !near(target, at.stretch))
+        place(ride.moving && !turned);
+      keepInView(false);
+    });
   };
+  const layOut = () => together([layOutStep(true)]);
 
   const choose = () => {
     const next = track.querySelector<HTMLElement>(selectedItem);
     if (next === chosen) return;
     const appears = thumb.hidden;
     chosen = next;
-    measureItems();
-    place(!appears);
-    keepInView(!appears);
+    together([
+      measureItems(true, () => {
+        place(!appears);
+        keepInView(!appears);
+      }),
+    ]);
   };
 
   const press = () =>
@@ -176,7 +216,7 @@ function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
       !ride.moving && chosen !== null && chosen.hasAttribute("data-held"),
     );
 
-  const resize = new ResizeObserver(layOut);
+  const resize = watchSize(() => layOutStep(false)());
   // The items of a fitted row have the width it gave them, so a new name shows in its text, before the next paint.
   const names = new MutationObserver(layOut);
   // A font that arrives shows in the size of a label alone. In the next frame, for they are larger than what has just

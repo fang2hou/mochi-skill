@@ -57,6 +57,7 @@ import {
   SidebarGroup,
   SidebarItem,
   SidebarNone,
+  SidebarPage,
   SidebarSearch,
 } from "../../registry/ui/sidebar";
 import { Spinner } from "../../registry/ui/spinner";
@@ -678,7 +679,7 @@ function Chats() {
         onOpen={(id) => setOpened(opened(id))}
         onCreate={create}
       />
-      <main className="pv-sheet">
+      <SidebarPage className="pv-sheet">
         <div className="pv-talk">
           <header className="pv-talk__head">
             <ChangingText
@@ -709,7 +710,7 @@ function Chats() {
             />
           </Exchange>
         </div>
-      </main>
+      </SidebarPage>
     </>
   );
 }

@@ -1,19 +1,16 @@
 .pv-wall {
   --gap: var(--space-8);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-flow: dense;
-  grid-auto-rows: 1px;
+  --columns: 3;
+  --column-width: calc((100% + var(--gap)) / var(--columns) - var(--gap));
+  position: relative;
   column-gap: var(--gap);
-  margin-bottom: calc(var(--gap) * -1);
 }
 
 .pv-piece {
-  --rows: 200;
-  grid-row: span var(--rows);
-  grid-column: 1;
-  min-width: 0;
-  padding-bottom: var(--gap);
+  --column: 1;
+  position: absolute;
+  left: calc((var(--column) - 1) * (var(--column-width) + var(--gap)));
+  width: var(--column-width);
 }
 
 .pv-piece:is(
@@ -21,48 +18,48 @@
   [data-piece="create"],
   [data-piece="figures"]
 ) {
-  grid-column: 2;
+  --column: 2;
 }
 
 .pv-piece:is([data-piece="run"], [data-piece="event"]),
 .pv-piece:is([data-piece="members"], [data-piece="skill"]) {
-  grid-column: 3;
+  --column: 3;
 }
 
-@container (width < 960px) {
-  .pv-wall {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+:where(.pv-opening[data-below~="960"]) .pv-wall {
+  --columns: 2;
+}
 
-  .pv-piece[data-piece] {
-    grid-column: 2;
-  }
+:where(.pv-opening[data-below~="960"]) .pv-piece[data-piece] {
+  --column: 2;
+}
 
+:where(.pv-opening[data-below~="960"])
   .pv-piece:is(
     [data-piece="basics"],
     [data-piece="run"],
     [data-piece="create"]
   ),
+:where(.pv-opening[data-below~="960"])
   .pv-piece:is([data-piece="figures"], [data-piece="members"]) {
-    grid-column: 1;
-  }
+  --column: 1;
 }
 
 /* One column holds only what is worth the way down. */
-@container (width < 640px) {
-  .pv-wall {
-    grid-template-columns: minmax(0, 1fr);
-  }
+:where(.pv-opening[data-below~="640"]) .pv-wall {
+  --columns: 1;
+}
 
-  .pv-piece[data-piece] {
-    grid-column: 1;
-  }
+:where(.pv-opening[data-below~="640"]) .pv-piece[data-piece] {
+  --column: 1;
+}
 
+:where(.pv-opening[data-below~="640"])
   .pv-piece:is([data-piece="create"], [data-piece="claims"]),
+:where(.pv-opening[data-below~="640"])
   .pv-piece:is([data-piece="figures"], [data-piece="members"]),
-  .pv-piece[data-piece="settings"] {
-    display: none;
-  }
+:where(.pv-opening[data-below~="640"]) .pv-piece[data-piece="settings"] {
+  display: none;
 }
 
 .pv-piece__card {
@@ -170,10 +167,8 @@
   height: 446px;
 }
 
-@container (width < 640px) {
-  .pv-chat {
-    height: 484px;
-  }
+:where(.pv-opening[data-below~="640"]) .pv-chat {
+  height: 484px;
 }
 
 .pv-chat__turns {

@@ -61,7 +61,7 @@ function watch(page: Page, report: (problem: string) => void) {
 function isThere(route: string): boolean {
   const [part = "", view] = route.split("/");
   const leaves = document.querySelector(
-    ":is(.pv-frame__body, .pv-sheet > *, .pv-part-page__view):is([data-exchanging], :has(> [data-skeleton]))",
+    ":is(.pv-frame__body, .ui-sidebar-page__content > *, .pv-part-page__view):is([data-exchanging], :has(> [data-skeleton]))",
   );
   if (leaves !== null) return false;
   const has = (selector: string) => document.querySelector(selector) !== null;

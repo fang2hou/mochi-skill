@@ -1,7 +1,8 @@
-import type { CSSProperties } from "react";
+import { type CSSProperties, useLayoutEffect, useRef, useState } from "react";
 import { componentsJson, themeImports } from "../../tooling/agent-setup";
 import { installCommand } from "../../tooling/brand";
 import { ScrollArea } from "../../registry/ui/scroll-area";
+import { type Step, watchSize } from "../../registry/ui/together";
 import { AgentSetup } from "./agent-setup";
 import { CodeBlock } from "./code-block";
 import { CopyCommandWithChoice } from "./copy-command";
@@ -10,7 +11,9 @@ import { useLanguage, useTexts } from "./language";
 import { OpeningBanner } from "./opening-banner";
 import { OpeningWall } from "./opening-wall";
 import { usePackageManager } from "./package-manager";
+import { useRoom } from "./room";
 import { fullRows } from "./row-sums";
+import { samePlace } from "./same-place";
 import { openingTexts } from "./texts";
 import { Tile } from "./tile";
 import "./opening-page.css";
@@ -86,15 +89,29 @@ function Tiles({ demos: shown }: { readonly demos: readonly Demo[] }) {
   );
 }
 
+// Where the sheets of what stands on the page change.
+const widths = [960, 820, 760, 640, 480, 320] as const;
+
 export function OpeningPage() {
   const t = useTexts(openingTexts);
   const language = useLanguage();
+  const page = useRef<HTMLDivElement>(null);
+  useRoom(page, widths);
+  const place = useRef<Step>(undefined);
+  const [keepPlace] = useState<Step>(() => () => place.current?.());
+  useLayoutEffect(() => {
+    if (page.current === null) return undefined;
+    place.current = samePlace(page.current, ":is(section, h2, .pv-tile)");
+    const watch = watchSize(keepPlace);
+    for (const part of page.current.children) watch.observe(part);
+    return watch.disconnect;
+  }, [keepPlace]);
   return (
     <ScrollArea className="pv-main pv-main--opening">
       <OpeningBanner />
-      <div className="pv-opening">
+      <div ref={page} className="pv-opening">
         <AgentSetup />
-        <OpeningWall key={language} />
+        <OpeningWall key={language} onArranged={keepPlace} />
         <section className="pv-opening__section">
           <h2 className="ui-chrome">{t.start}</h2>
           <Start />

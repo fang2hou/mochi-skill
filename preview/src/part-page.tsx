@@ -180,7 +180,9 @@ export function PartPage({ demo, view, Samples }: PartPageProps) {
         : SamplesSkeleton;
   return (
     <div className="pv-main pv-part-page">
-      <PartHead demo={demo} view={view} />
+      <div className="pv-part-page__head">
+        <PartHead demo={demo} view={view} />
+      </div>
       <Exchange
         value={`${demo.name} ${view}`}
         loading={

@@ -1,3 +1,4 @@
+import type { Step } from "../../registry/ui/together";
 import { Wall } from "./wall";
 import {
   ApprovalPiece,
@@ -15,9 +16,9 @@ import {
 } from "./wall-records";
 
 // In the order in which they are read on the wall, from the top down and from left to right.
-export function OpeningWall() {
+export function OpeningWall({ onArranged }: { readonly onArranged: Step }) {
   return (
-    <Wall>
+    <Wall onArranged={onArranged}>
       <BasicsPiece />
       <ChatPiece />
       <RunPiece />

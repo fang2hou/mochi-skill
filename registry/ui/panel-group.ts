@@ -12,6 +12,7 @@ import {
   wishesAfter,
 } from "./panel-sizes";
 import { recall, remember } from "./remembered";
+import { type Step, together, watchSize } from "./together";
 
 export interface PanelOptions {
   // In pixels, or as a share of the group such as "30%". Without one the panel takes what the others leave.
@@ -129,9 +130,9 @@ export class PanelGroup {
       panel.wish = { ...panel.wish, ...own, size: own.size };
     }
     // Called after the layout and before the paint, so the panels never lag behind the window.
-    const resize = new ResizeObserver(() => this.#layOut());
+    const resize = watchSize(this.#layOut);
     resize.observe(root);
-    this.#layOut();
+    together([this.#layOut]);
     return () => {
       resize.disconnect();
       for (const { hand } of this.#lines.values()) hand.stop();
@@ -239,10 +240,10 @@ export class PanelGroup {
     );
   }
 
-  #sizes(): ReadonlyMap<Panel, number> {
+  #sizes(room = this.#room()): ReadonlyMap<Panel, number> {
     const panels = this.#ordered();
     const sizes = sizesIn(
-      this.#room(),
+      room,
       panels.map(({ wish }) => wish),
     );
     return new Map(
@@ -277,25 +278,29 @@ export class PanelGroup {
     this.#due = true;
     queueMicrotask(() => {
       this.#due = false;
-      this.#layOut();
+      together([this.#layOut]);
     });
   }
 
-  #layOut() {
+  readonly #layOut: Step = () => {
     const room = this.#room();
-    if (this.#root === undefined || room <= 0) return;
-    for (const { hand } of this.#lines.values()) hand.stop();
-    for (const [panel, size] of this.#sizes()) {
-      const { least } = boundsOf(panel.wish, room);
-      panel.opening = panel.wish.folded;
-      if (panel.wish.folded) panel.held = Math.max(panel.held, least);
-      else panel.held = Math.min(least, size);
-      this.#lay(panel, size);
-      this.#mark(panel);
-      panel.told = Math.round(size);
-    }
-    this.#say();
-  }
+    if (this.#root === undefined || room <= 0) return undefined;
+    return () => {
+      for (const { hand } of this.#lines.values()) hand.stop();
+      const sizes = this.#sizes(room);
+      for (const [panel, size] of sizes) {
+        const { least } = boundsOf(panel.wish, room);
+        panel.opening = panel.wish.folded;
+        if (panel.wish.folded) panel.held = Math.max(panel.held, least);
+        else panel.held = Math.min(least, size);
+        this.#lay(panel, size);
+        this.#mark(panel);
+        panel.told = Math.round(size);
+      }
+      this.#say(room, sizes);
+      return undefined;
+    };
+  };
 
   #lay({ box, held }: Panel, size: number) {
     box.style.flex = `0 0 ${size}px`;
@@ -310,34 +315,41 @@ export class PanelGroup {
     box.toggleAttribute("data-collapsed", wish.folded);
   }
 
-  #say() {
+  #say(room = this.#room(), sizes = this.#sizes(room)) {
     for (const element of this.#lines.keys()) {
       const pair = this.#pairAt(element);
       if (pair === undefined) continue;
       element.setAttribute("aria-controls", pair[0].box.id);
-      sayPlace(element, this.#limitsOf(pair), this.#placeOf(pair));
+      sayPlace(
+        element,
+        this.#limitsOf(pair, room, sizes),
+        this.#placeOf(pair, sizes),
+      );
     }
   }
 
-  #limitsOf(pair: Pair): LineLimits {
-    const room = this.#room();
+  #limitsOf(
+    pair: Pair,
+    room = this.#room(),
+    sizes = this.#sizes(room),
+  ): LineLimits {
     const [before, after] = pair.map((panel) => ({
       ...boundsOf(panel.wish, room),
       folds: panel.options().collapsible === true,
     }));
-    const whole = this.#sizeOf(pair[0]) + this.#sizeOf(pair[1]);
+    const whole = (sizes.get(pair[0]) ?? 0) + (sizes.get(pair[1]) ?? 0);
     return before && after
       ? limitsBetween(whole, before, after)
       : { least: 0, most: whole };
   }
 
-  #placeOf([before, after]: Pair): LinePlace {
+  #placeOf([before, after]: Pair, sizes = this.#sizes()): LinePlace {
     const folded: Folded = before.wish.folded
       ? "before"
       : after.wish.folded
         ? "after"
         : undefined;
-    return { size: this.#sizeOf(before), folded };
+    return { size: sizes.get(before) ?? 0, folded };
   }
 
   #tell(panel: Panel, size: number, call: "onSizeChange" | "onSizeCommitted") {

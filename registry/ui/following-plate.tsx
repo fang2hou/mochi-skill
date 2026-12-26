@@ -4,6 +4,7 @@ import { cancelFrame, frame } from "motion/react";
 import { useLayoutEffect, useRef } from "react";
 import { rowAt } from "./soft-ground";
 import { type Row, softPlates } from "./soft-plates";
+import { type Step, together, watchSize } from "./together";
 import "./following-plate.css";
 
 const rowSelector = ".ui-plate-row";
@@ -95,10 +96,9 @@ function followRows(track: HTMLElement, hover: HTMLElement) {
 
   // Where the rows themselves are new or moved, and in a window of another width, the backgrounds stand in their new
   // places at once; one that is on its way or gets another row still slides.
-  const layOut = () => {
+  const place = (next: ReturnType<typeof measure>) => {
     const turned = viewWidth !== window.innerWidth;
     viewWidth = window.innerWidth;
-    const next = measure(track);
     if (!turned && same(rows, next)) {
       select();
       return;
@@ -117,6 +117,14 @@ function followRows(track: HTMLElement, hover: HTMLElement) {
     }
     plates.layOut(rows, row, pointed(), glides);
     look();
+  };
+
+  const layOut: Step = () => {
+    const next = measure(track);
+    return () => {
+      place(next);
+      return undefined;
+    };
   };
 
   const press = () => {
@@ -140,12 +148,12 @@ function followRows(track: HTMLElement, hover: HTMLElement) {
     if (pointer !== undefined) frame.read(look);
   };
 
-  const resize = new ResizeObserver(layOut);
+  const resize = watchSize(layOut);
   // Its callback runs before the next paint, so the plate never lags a frame behind the rows.
   const changes = new MutationObserver((records) => {
     if (records.some(({ attributeName }) => attributeName === "data-held"))
       press();
-    if (records.some(({ type }) => type === "childList")) layOut();
+    if (records.some(({ type }) => type === "childList")) together([layOut]);
     else select();
   });
   const listening = new AbortController();
@@ -173,7 +181,7 @@ function followRows(track: HTMLElement, hover: HTMLElement) {
     capture: true,
     passive: true,
   });
-  layOut();
+  together([layOut]);
 
   return () => {
     listening.abort();

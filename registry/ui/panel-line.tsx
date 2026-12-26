@@ -41,6 +41,14 @@ function followHand(
   const listening = new AbortController();
   const options = { signal: listening.signal };
   let veil: HTMLElement | undefined;
+  let by = 0;
+  let frame = 0;
+  // Once in a frame: a pointer says more often where it is, and Safari lays the page out each time to find what is
+  // below it.
+  const draw = () => {
+    frame = 0;
+    hold.draw(by * sign);
+  };
   line.setPointerCapture(pointerId);
   line.setAttribute("data-drawn", "");
   onHeldChange?.(true);
@@ -48,16 +56,20 @@ function followHand(
     "pointermove",
     (moved) => {
       if (moved.pointerId !== pointerId) return;
-      const by = (across ? moved.clientX : moved.clientY) - start;
+      by = (across ? moved.clientX : moved.clientY) - start;
       if (Math.abs(by) > movedPx)
         veil ??= layVeil(line.ownerDocument, orientation);
-      hold.draw(by * sign);
+      if (frame === 0) frame = requestAnimationFrame(draw);
     },
     options,
   );
   const drop = (ended: globalThis.PointerEvent) => {
     if (ended.pointerId !== pointerId) return;
     listening.abort();
+    if (frame !== 0) {
+      cancelAnimationFrame(frame);
+      draw();
+    }
     veil?.remove();
     line.removeAttribute("data-drawn");
     hold.drop();

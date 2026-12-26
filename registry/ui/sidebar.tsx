@@ -42,6 +42,7 @@ import { pressClass } from "./press";
 import { useRemembered } from "./remembered";
 import { ScrollArea } from "./scroll-area";
 import { SearchField, type SearchFieldProps } from "./search-field";
+import { type PageMove, pageMove } from "./sidebar-page";
 import { type PeekHand, watchPeek } from "./sidebar-peek";
 import { Tooltip } from "./tooltip";
 import { type UiTexts, useUiText } from "./ui-text";
@@ -486,7 +487,9 @@ function useWidth(place: RefObject<HTMLElement | null>) {
   const placeNow = () => ({ size: latest.current.width, folded: undefined });
   const write = (width: number) => {
     for (const each of latest.current.places)
-      each.style.setProperty("--sidebar-width", `${width}px`);
+      for (const part of [each, each.firstElementChild])
+        if (part instanceof HTMLElement)
+          part.style.setProperty("--sidebar-size", `${width}px`);
   };
 
   const handNow = () => {
@@ -591,7 +594,7 @@ function SidebarBeside({ label, className, ...rest }: SidebarProps) {
   const place = useRef<HTMLDivElement>(null);
   const { line, hand, hold } = useWidth(place);
   const [firstWidth] = useState(
-    () => ({ "--sidebar-width": `${width}px` }) as CSSProperties,
+    () => ({ "--sidebar-size": `${width}px` }) as CSSProperties,
   );
   const id = useId();
   const [held, setHeld] = useState(false);
@@ -606,6 +609,7 @@ function SidebarBeside({ label, className, ...rest }: SidebarProps) {
     >
       <div
         className="ui-sidebar-sheet ui-lined"
+        style={firstWidth}
         inert={stand === "hidden" && !held}
       >
         <nav
@@ -629,6 +633,51 @@ function SidebarBeside({ label, className, ...rest }: SidebarProps) {
         )}
       </div>
     </div>
+  );
+}
+
+export type SidebarPageProps = ComponentProps<"main">;
+
+// The page beside a sidebar that hides or is drawn, next to it in a row and as wide as the sidebar leaves it. However long
+// it is, it goes along without being laid out in every frame.
+export function SidebarPage({
+  className,
+  children,
+  ref,
+  ...rest
+}: SidebarPageProps) {
+  const { stand, places } = useFrame();
+  const page = useRef<HTMLElement>(null);
+  const content = useRef<HTMLDivElement>(null);
+  const move = useRef<PageMove>(undefined);
+  useLayoutEffect(() => {
+    if (page.current === null || content.current === null) return undefined;
+    const made = pageMove(page.current, content.current, places);
+    move.current = made;
+    return made.stop;
+  }, [places]);
+  const isBeside = stand === "beside";
+  const wasBeside = useRef(isBeside);
+  useLayoutEffect(() => {
+    if (wasBeside.current === isBeside) return;
+    wasBeside.current = isBeside;
+    move.current?.turn();
+  }, [isBeside]);
+  return (
+    <main
+      ref={(element) => {
+        page.current = element;
+        if (typeof ref === "function") return ref(element);
+        if (ref) ref.current = element;
+        return undefined;
+      }}
+      className={classes("ui-sidebar-page", className)}
+      {...rest}
+    >
+      <div ref={content} className="ui-sidebar-page__content">
+        {children}
+      </div>
+    </main>
   );
 }
 
