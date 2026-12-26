@@ -1,36 +1,73 @@
 @layer theme, base, components, utilities;
 
-@property --ground-shift {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
+/* How much of a row lies on the ground of the current one. */
+@property --plate-cover {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
 }
 
-@property --ground-stretch {
+/* How much of its own colour the ground under the pointer has left while the other one covers it, and how much of it is
+   seen at all. */
+@property --plate-own {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --plate-seen {
   syntax: "<number>";
   inherits: false;
   initial-value: 1;
 }
 
 @layer components {
-  /* It keeps its layer at rest: Safari on a phone may show nothing while it makes one. */
+  /* Each keeps its layer at rest, the spare ones too, and is only moved and faded: Safari on a phone may show nothing
+     while it makes one. */
   .ui-following-plate {
-    --following-radius: var(--plate-radius, var(--radius-button));
-
     position: absolute;
     top: 0;
     right: 0;
     left: 0;
-    transform: translateY(var(--ground-shift)) scaleY(var(--ground-stretch));
-    border-radius: var(--following-radius) /
-      calc(var(--following-radius) / var(--ground-stretch));
+    border-radius: var(--plate-radius, var(--radius-button));
     corner-shape: squircle;
     background: var(--plate-current, var(--color-accent-tint));
     pointer-events: none;
     transition:
       scale var(--duration-release) var(--spring-release),
+      opacity 0s;
+    will-change: transform, opacity;
+  }
+
+  .ui-following-plate:is([data-away], .ui-following-plate--spare) {
+    opacity: 0;
+  }
+
+  .ui-following-plate--hover {
+    --plate-dyed: color-mix(
+      in srgb,
+      var(--plate-hover, var(--color-control-hover))
+        calc(var(--plate-own) * 100%),
+      var(--plate-current, var(--color-accent-tint))
+    );
+
+    background: color-mix(
+      in srgb,
+      var(--plate-dyed) calc(var(--plate-seen) * 100%),
+      transparent
+    );
+    opacity: 0;
+    transition:
+      scale var(--duration-release) var(--spring-release),
       opacity var(--fade-out);
-    will-change: transform;
+  }
+
+  .ui-following-plate--hover[data-shown] {
+    opacity: 1;
+  }
+
+  .ui-following-plate--hover[data-covered] {
+    --plate-seen: 0;
   }
 
   .ui-following-plate[data-pressed] {
@@ -42,34 +79,24 @@
     }
   }
 
-  .ui-following-plate--hover {
-    background: var(--plate-hover, var(--color-control-hover));
-    opacity: 0;
-  }
-
-  .ui-following-plate--hover[data-shown] {
-    opacity: 1;
-  }
-
-  .ui-following-plate[data-away] {
-    visibility: hidden;
-  }
-
+  /* A row is readable on either ground, and its ink is as far on its way as the ground under it. */
   .ui-plate-row {
     position: relative;
     --touch-block: calc(var(--menu-gap) / -2);
     --touch-inline: 0px;
-    /* The ink fades for as long as the plate is on its way. */
-    --plate-fade: 380ms var(--ease);
-    --press-also: color var(--plate-fade);
+    --press-also: color 0s;
+    color: color-mix(
+      in srgb,
+      var(--plate-current-ink, var(--color-on-accent-tint)) var(--plate-cover),
+      var(--plate-row-ink, var(--color-text))
+    );
   }
 
   .ui-plate-row:is(
     [aria-current]:not([aria-current="false"]),
     [data-selected]
   ) {
-    --plate-quiet-ink: var(--plate-current-ink, var(--color-on-accent-tint));
-    color: var(--plate-quiet-ink);
+    --plate-cover: 100%;
     font-weight: 700;
   }
 }

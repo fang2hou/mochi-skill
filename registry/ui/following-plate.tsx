@@ -2,10 +2,8 @@
 
 import { cancelFrame, frame } from "motion/react";
 import { useLayoutEffect, useRef } from "react";
-import type { Stretch } from "./ground-arrival";
-import { hoverFeel, rowAt, selectionFeel, type Span } from "./plate-motion";
-import { pressClass, pressScale } from "./press";
-import { GroundRide, plainUntilArrival, SlidingGround } from "./sliding-ground";
+import { rowAt } from "./soft-ground";
+import { type Row, softPlates } from "./soft-plates";
 import "./following-plate.css";
 
 const rowSelector = ".ui-plate-row";
@@ -14,18 +12,6 @@ const chosen =
 
 // How long the background waits on a heading for the next row before it fades.
 const waitMs = 240;
-
-// A hidden plate waits here; further down it would keep a list that has become shorter as long as it was.
-const nowhere: Stretch = { start: 0, end: 1 };
-
-const stretchOf = ({ top, bottom }: Span): Stretch => ({
-  start: top,
-  end: bottom,
-});
-
-interface Row extends Span {
-  readonly element: HTMLElement;
-}
 
 function measure(track: HTMLElement): readonly Row[] {
   return [...track.querySelectorAll<HTMLElement>(rowSelector)].flatMap(
@@ -44,44 +30,45 @@ function measure(track: HTMLElement): readonly Row[] {
   );
 }
 
-function followRows(
-  track: HTMLElement,
-  hoverPlate: HTMLElement,
-  currentPlate: HTMLElement,
-) {
-  const hoverRide = new GroundRide(hoverFeel);
-  const currentRide = new GroundRide(selectionFeel);
-  const hover = new SlidingGround(hoverPlate, "Y", hoverRide, "browser");
-  const current = new SlidingGround(currentPlate, "Y", currentRide, "browser");
+const same = (one: readonly Row[], other: readonly Row[]) =>
+  one.length === other.length &&
+  one.every(({ element, top, bottom }, index) => {
+    const twin = other[index];
+    return (
+      element === twin?.element && top === twin.top && bottom === twin.bottom
+    );
+  });
+
+function followRows(track: HTMLElement, hover: HTMLElement) {
+  const { nextElementSibling: current } = hover;
+  if (!(current instanceof HTMLElement)) return undefined;
+  const spare = [
+    ...track.querySelectorAll<HTMLElement>(
+      ":scope > .ui-following-plate--spare",
+    ),
+  ];
+  const plates = softPlates(track, { current, hover, spare });
   let viewWidth = window.innerWidth;
   let rows: readonly Row[] = [];
   let hovered: HTMLElement | undefined;
+  let held: HTMLElement | undefined;
   let selected: HTMLElement | undefined;
   let pointer: number | undefined;
+  let finger = false;
   let wait = 0;
 
-  const rowOf = (element: HTMLElement | undefined) =>
+  const rowOf = (element: HTMLElement | null | undefined) =>
     rows.find((row) => row.element === element);
+  // A finger has no hover: under it the background is there for as long as it presses.
+  const pointed = () => rowOf(hovered ?? (finger ? held : undefined));
+  const chosenRow = () =>
+    rowOf(track.querySelector<HTMLElement>(`${rowSelector}${chosen}`));
 
   const leave = () => {
     window.clearTimeout(wait);
     wait = 0;
     hovered = undefined;
-    hoverPlate.removeAttribute("data-shown");
-    hoverPlate.removeAttribute("data-pressed");
-  };
-
-  // Back within the fade and close by, the plate goes on from where it is; anywhere else it appears in its place.
-  const resumes = (row: Row) => {
-    if (Number(getComputedStyle(hoverPlate).opacity) < 0.05) return false;
-    const near =
-      Math.abs(hoverRide.place.start - row.top) < 2 * (row.bottom - row.top);
-    if (!near) {
-      hoverPlate.style.transition = "none";
-      void hoverPlate.offsetHeight;
-      hoverPlate.style.transition = "";
-    }
-    return near;
+    plates.point(pointed());
   };
 
   const look = () => {
@@ -95,47 +82,49 @@ function followRows(
     }
     window.clearTimeout(wait);
     wait = 0;
-    if (row.element === hovered) return;
-    const glides = hovered?.isConnected ?? resumes(row);
     hovered = row.element;
-    hover.place(stretchOf(row), glides);
-    hoverPlate.setAttribute("data-shown", "");
+    plates.point(row);
   };
 
-  // Slides when another row is chosen, and is simply in its place when the rows themselves are new or moved.
-  const select = (turned = false) => {
-    const next = track.querySelector<HTMLElement>(`${rowSelector}${chosen}`);
-    const row = rowOf(next ?? undefined);
-    const glides =
-      !turned &&
-      rowOf(selected) !== undefined &&
-      (row?.element !== selected || currentRide.moving);
+  const select = () => {
+    const row = chosenRow();
+    if (row?.element === selected) return;
     selected = row?.element;
-    currentPlate.toggleAttribute("data-away", row === undefined);
-    if (row === undefined) {
-      current.place(nowhere, false);
-      return;
-    }
-    const place = stretchOf(row);
-    const other = rows.find(({ element }) => element !== row.element)?.element;
-    current.place(place, glides, (course) =>
-      plainUntilArrival(row.element, other, place, course),
-    );
+    plates.choose(row);
   };
 
-  // In a window of another width the plates stand in their new places at once.
+  // Where the rows themselves are new or moved, and in a window of another width, the backgrounds stand in their new
+  // places at once; one that is on its way or gets another row still slides.
   const layOut = () => {
     const turned = viewWidth !== window.innerWidth;
     viewWidth = window.innerWidth;
-    rows = measure(track);
-    const row = rowOf(hovered);
-    if (row === undefined) leave();
-    hover.place(
-      row === undefined ? nowhere : stretchOf(row),
-      row !== undefined && hoverRide.moving && !turned,
-    );
-    select(turned);
+    const next = measure(track);
+    if (!turned && same(rows, next)) {
+      select();
+      return;
+    }
+    rows = next;
+    const row = chosenRow();
+    const glides =
+      !turned &&
+      rowOf(selected) !== undefined &&
+      (row?.element !== selected || plates.moving());
+    selected = row?.element;
+    if (rowOf(hovered) === undefined) {
+      window.clearTimeout(wait);
+      wait = 0;
+      hovered = undefined;
+    }
+    plates.layOut(rows, row, pointed(), glides);
     look();
+  };
+
+  const press = () => {
+    const next = track.querySelector<HTMLElement>(`${rowSelector}[data-held]`);
+    if (next === (held ?? null)) return;
+    held = next ?? undefined;
+    plates.press(rowOf(held));
+    plates.point(pointed());
   };
 
   const onMove = (event: PointerEvent) => {
@@ -150,27 +139,12 @@ function followRows(
   const onScroll = () => {
     if (pointer !== undefined) frame.read(look);
   };
-  const onDown = (event: PointerEvent) => {
-    if (event.button !== 0 || !(event.target instanceof Element)) return;
-    const row = event.target.closest<HTMLElement>(
-      `${rowSelector}.${pressClass}`,
-    );
-    if (row === null) return;
-    const scale = pressScale(row.offsetWidth, row.offsetHeight);
-    const plates = row === selected ? [currentPlate, hoverPlate] : [hoverPlate];
-    for (const plate of plates) {
-      plate.style.setProperty("--press-scale", scale.toFixed(4));
-      plate.setAttribute("data-pressed", "");
-    }
-  };
-  const onUp = () => {
-    hoverPlate.removeAttribute("data-pressed");
-    currentPlate.removeAttribute("data-pressed");
-  };
 
   const resize = new ResizeObserver(layOut);
   // Its callback runs before the next paint, so the plate never lags a frame behind the rows.
   const changes = new MutationObserver((records) => {
+    if (records.some(({ attributeName }) => attributeName === "data-held"))
+      press();
     if (records.some(({ type }) => type === "childList")) layOut();
     else select();
   });
@@ -181,14 +155,19 @@ function followRows(
   changes.observe(track, {
     childList: true,
     subtree: true,
-    attributeFilter: ["aria-current", "data-selected"],
+    attributeFilter: ["aria-current", "data-selected", "data-held"],
   });
+  // On the window, to know it before the press is marked.
+  window.addEventListener(
+    "pointerdown",
+    ({ pointerType }) => {
+      finger = pointerType === "touch";
+    },
+    { signal, capture: true, passive: true },
+  );
   track.addEventListener("pointermove", onMove, { signal });
   track.addEventListener("pointerleave", onLeave, { signal });
   track.addEventListener("pointercancel", onLeave, { signal });
-  track.addEventListener("pointerdown", onDown, { signal });
-  window.addEventListener("pointerup", onUp, { signal });
-  window.addEventListener("pointercancel", onUp, { signal });
   document.addEventListener("scroll", onScroll, {
     signal,
     capture: true,
@@ -202,36 +181,40 @@ function followRows(
     changes.disconnect();
     window.clearTimeout(wait);
     cancelFrame(look);
-    hoverRide.stop();
-    currentRide.stop();
+    plates.stop();
   };
 }
 
-// The backgrounds of a column of rows: one that follows the pointer and one that slides to the current row. Put it
-// first in the column, which is positioned; it finds the rows of the class `ui-plate-row` and the one with
-// `aria-current` or `data-selected` by itself.
+// The backgrounds of a column of rows: one that follows the pointer and one that goes to the current row. Put it first in
+// the column, which is positioned and has 4 px free at its sides; it finds the rows of the class `ui-plate-row` and the
+// one with `aria-current` or `data-selected` by itself.
 export function FollowingPlate() {
   const hover = useRef<HTMLSpanElement>(null);
-  const current = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
-    const track = current.current?.parentElement;
-    if (!track || hover.current === null || current.current === null)
-      return undefined;
-    return followRows(track, hover.current, current.current);
+    const track = hover.current?.parentElement;
+    if (!track || hover.current === null) return undefined;
+    return followRows(track, hover.current);
   }, []);
   return (
     <>
+      <span
+        className="ui-following-plate ui-following-plate--spare"
+        aria-hidden
+      />
+      <span
+        className="ui-following-plate ui-following-plate--spare"
+        aria-hidden
+      />
+      <span
+        className="ui-following-plate ui-following-plate--spare"
+        aria-hidden
+      />
       <span
         ref={hover}
         className="ui-following-plate ui-following-plate--hover"
         aria-hidden
       />
-      <span
-        ref={current}
-        className="ui-following-plate"
-        aria-hidden
-        data-away
-      />
+      <span className="ui-following-plate" aria-hidden data-away />
     </>
   );
 }

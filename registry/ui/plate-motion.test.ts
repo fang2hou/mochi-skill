@@ -1,29 +1,8 @@
 import { expect, test } from "bun:test";
-import { hoverFeel, PlateMotion, rowAt } from "./plate-motion";
-
-const rows = [
-  { top: 0, bottom: 32 },
-  { top: 34, bottom: 66 },
-  { top: 100, bottom: 132 },
-];
-
-test("the row under the pointer is the target, and a small gap belongs to the nearer one", () => {
-  expect(rowAt(rows, 0)).toBe(0);
-  expect(rowAt(rows, 32.5)).toBe(0);
-  expect(rowAt(rows, 33.5)).toBe(1);
-  expect(rowAt(rows, 65)).toBe(1);
-  expect(rowAt(rows, 100)).toBe(2);
-});
-
-test("a heading and the room around the list have no target", () => {
-  expect(rowAt(rows, 80)).toBeUndefined();
-  expect(rowAt(rows, -1)).toBeUndefined();
-  expect(rowAt(rows, 132)).toBeUndefined();
-  expect(rowAt([], 10)).toBeUndefined();
-});
+import { PlateMotion, thumbFeel } from "./plate-motion";
 
 test("a plate sent elsewhere halfway keeps its place and its speed", () => {
-  const plate = new PlateMotion(hoverFeel);
+  const plate = new PlateMotion(thumbFeel);
   plate.jump({ top: 0, bottom: 32 });
   plate.aim({ top: 100, bottom: 132 }, 0);
   plate.advance(59);
@@ -41,7 +20,7 @@ test("a plate sent elsewhere halfway keeps its place and its speed", () => {
 });
 
 test("the course known ahead is the way the plate takes", () => {
-  const plate = new PlateMotion(hoverFeel);
+  const plate = new PlateMotion(thumbFeel);
   plate.jump({ top: 0, bottom: 32 });
   plate.aim({ top: 100, bottom: 132 });
   const course = plate.course();

@@ -8,4 +8,4 @@ bunx shadcn@latest add fang2hou/mochi/ground-arrival
 
 Files: `ground-arrival.ts`.
 
-Also exports: `courseFrames({ ms, at }: Course): readonly Stretch[]`, `arrivalMs(course: Course, place: Stretch): number`, `coverOf(ground: Stretch, letters: Stretch): number`.
+Also exports: `courseFrames({ ms, at }: Course): readonly Stretch[]`, `arrivalMs(course: Course, place: Stretch): number`, `coverOf(ground: Stretch, letters: Stretch): number`, `plainUntilArrival( item: HTMLElement, other: HTMLElement | undefined, ms: number, ): readonly Animation[]`.

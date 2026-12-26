@@ -92,7 +92,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `caret`: The drawn text cursor in an editor of your own.
 - `changing-text`: A short text, a figure, a title or a command that changes in its place: the letters both have stay as they are, the others pass each other, and what follows glides along. Not for: a label among a known few that must keep its width (`stable-text`), larger content (`exchange`), text that is being written, a clock that ticks (`elapsed-time`).
 - `exchange`: Content that is exchanged in one place: it fades over, the room glides to the new height, and what takes time shows its `skeleton`, neither too early nor too briefly. Not for: panels under tabs (`tabs`; they have it), a word, a figure or a command (`changing-text`), a label among a known few (`stable-text`), text that is being written.
-- `following-plate`: The ground that follows the pointer and the one that slides to the current row, in a column of rows of your own. A row takes the ink while the plate is on its way and turns bold once it lies under it; `ui-bold-room` with `data-text` keeps the room of a bold name. Not for: `sidebar`; it has it. A row of segments or tabs (`selection-thumb`).
+- `following-plate`: The ground that follows the pointer and the soft one that goes to the current row, in a column of rows of your own. Put it first in the column, which is positioned and has 4 px free at its sides. A row takes the ink as far as the ground lies under it and turns bold once it has arrived; `--plate-row-ink` is the ink of the other rows, and `ui-bold-room` with `data-text` keeps the room of a bold name. Not for: `sidebar`; it has it. A row of segments or tabs (`selection-thumb`).
 - `lazy-code`: A heavy part loaded on hover or in idle time, without a flash.
 - `presence`: Fading and moving out of an element the parts do not cover. Not for: overlays; each brings its motion.
 - `selection-thumb`: The ground that slides to the selected item in a control of your own. Put it first in the track. Give the items `color: var(--ground-ink, var(--color-text-2))` and a radius, say another ink of theirs, such as that of a hover, in `--track-ink`, give the track `isolation: isolate`, and write the bold look for `[data-selected]`: the part holds it back until the ground is there. Not for: `tabs` and `segmented-control`; they have it.
@@ -151,13 +151,15 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `letter-passage`: Draws the letters of `changing-text` on their way, while the text itself stays whole in the page.
 - `light-room`: How far the light of `confirm-glow` may shine on each side of a control.
 - `minutes-since`: The whole minutes since a moment, kept up to date.
-- `plate-motion`: The springs of a plate that can be sent elsewhere at any moment, and the row under the pointer.
+- `plate-motion`: The springs of a ground that slides along a row and can be sent elsewhere at any moment.
 - `press`: Which class makes a control of your own give way under a press (`pressClass`), how far (`pressScale`), and which makes a label and the control in it one press (`pressWholeClass`). Not for: `button`, `toggle`, `menu`, `list` and the other parts, which do it already.
 - `questionnaire-state`: When a question counts as answered, what is sent of the form, the answer in words, and which question comes next.
 - `run-line`: The one shape of everything an agent does: icon, sentence, time and what lies behind it. `run-steps`, `reasoning`, `tool-call`, `terminal-run` and `sub-agent` are built on it.
 - `run-state`: Whether a run of steps goes on, is done or has failed.
 - `segment-room`: Finds the places of the names in a row of `tabs` or a `segmented-control` that has little room, and keeps the chosen one in view.
-- `sliding-ground`: One element that slides to a place of any length by its transform, keeps its corners, and goes on from its place and at its speed when it is sent elsewhere.
+- `sliding-ground`: One element that slides along a row to a place of any length by its transform, keeps its corners, and goes on from its place and at its speed when it is sent elsewhere.
+- `soft-ground`: The way of the grounds of a list, known before it begins: the soft one of the current row, the one under the pointer that it covers, and the row at a height.
+- `soft-plates`: The plates of a list, moved by the browser alone along the way that `soft-ground` works out.
 - `soft-shape`: Closed curves without a corner, as the `d` of a path: the outline of the mochi and what lies at one distance around it, and ovals whose halves move on their own.
 - `spoken-text`: Text that comes with a voice: settled words in full ink, uncertain ones or those still to be said quieter.
 - `text-change`: Which letters two texts share, and the way of each letter from the one to the other, from any moment of an earlier change.

@@ -2,15 +2,17 @@
 
 import { useLayoutEffect, useRef } from "react";
 import {
+  arrivalMs,
   type Course,
   courseFrames,
   coverOf,
+  plainUntilArrival,
   type Stretch,
 } from "./ground-arrival";
 import { thumbFeel } from "./plate-motion";
 import { pressScale } from "./press";
 import { fitSegments, showSegment } from "./segment-room";
-import { GroundRide, plainUntilArrival, SlidingGround } from "./sliding-ground";
+import { GroundRide, SlidingGround } from "./sliding-ground";
 import "./selection-thumb.css";
 
 // Tracks that stand for each other on different screens share one, so the background glides from screen to screen.
@@ -73,7 +75,7 @@ function measure(track: HTMLElement, items: readonly HTMLElement[]) {
 }
 
 function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
-  const ground = new SlidingGround(thumb, "X", ride, "page");
+  const ground = new SlidingGround(thumb, ride);
   let places: ReadonlyMap<HTMLElement, Place> = new Map();
   let chosen: HTMLElement | null = null;
   let target: Stretch | undefined;
@@ -123,8 +125,7 @@ function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
       ...plainUntilArrival(
         item,
         [...places.keys()].find((other) => other !== item),
-        stretch,
-        course,
+        arrivalMs(course, stretch),
       ),
     ]);
     inkAtRest();

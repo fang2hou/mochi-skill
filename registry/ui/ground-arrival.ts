@@ -52,3 +52,14 @@ export function coverOf(ground: Stretch, letters: Stretch): number {
   const length = letters.end - letters.start;
   return length > 0 ? Math.min(Math.max(under / length, 0), 1) : 0;
 }
+
+// The chosen item is bold from the start; until the ground lies under it, it keeps the weight of the others.
+export function plainUntilArrival(
+  item: HTMLElement,
+  other: HTMLElement | undefined,
+  ms: number,
+): readonly Animation[] {
+  if (other === undefined || ms <= 0) return [];
+  const { fontWeight } = getComputedStyle(other);
+  return [item.animate([{ fontWeight }, { fontWeight }], { duration: ms })];
+}
