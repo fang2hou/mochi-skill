@@ -135,6 +135,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `chat-follow`: Where the view of a `chat-thread` belongs, worked out from its sizes.
 - `chat-scroll`: Moves the view of a `chat-thread`: follows, lets go, keeps the place.
 - `choice`: The label, the description and the card around a check box, radio or switch.
+- `column-room`: Finds how many columns of a `list` can be read in the room it has. The title stays, and the last columns go first.
 - `composer-keys`: Whether a key press sends a message: Enter alone, and never while an input method converts.
 - `confirm-glow`: One soft light from the edge of a control of your own, once its check is drawn: call `confirmGlow(control, { after })` in the handler of the press. `--glow-color`, `--glow-spread` and `--glow-duration` set it. Not for: `feedback`, `check-box` and `toast`, which do it already; a value that changed by itself, a first render, an error, decoration.
 - `context-use`: The share of a conversation's room that is used, when it runs low, and large amounts as each language writes them.

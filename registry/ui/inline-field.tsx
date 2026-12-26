@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  type CSSProperties,
   type KeyboardEvent,
   type Ref,
   useCallback,
@@ -24,6 +25,7 @@ export interface InlineFieldProps {
   readonly singleLine?: boolean;
   readonly saveOnBlur?: boolean;
   readonly className?: string;
+  readonly style?: CSSProperties;
   readonly ref?: Ref<HTMLTextAreaElement>;
   readonly onValueChange?: (value: string) => void;
   readonly onSave?: (value: string) => void;
@@ -129,6 +131,7 @@ export function InlineField({
   singleLine = false,
   saveOnBlur = true,
   className,
+  style,
   ref,
   onValueChange,
   onSave,
@@ -252,6 +255,7 @@ export function InlineField({
         singleLine && "ui-inline-field--single",
         className,
       )}
+      style={style}
     >
       <span ref={marks} className="ui-inline-field__marks" aria-hidden />
       <span

@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { Copy } from "lucide-react";
 import { FeedbackButton, useFeedback } from "./feedback";
 import { Icon } from "./icon";
@@ -18,6 +19,7 @@ export interface CopyButtonProps {
   readonly copyingLabel?: string;
   readonly copiedLabel?: string;
   readonly className?: string;
+  readonly style?: CSSProperties;
 }
 
 export function CopyButton({
@@ -28,6 +30,7 @@ export function CopyButton({
   copyingLabel,
   copiedLabel,
   className,
+  style,
 }: CopyButtonProps) {
   const words = useUiText(
     {
@@ -45,6 +48,7 @@ export function CopyButton({
       tone={tone}
       size="compact"
       className={classes(!labelled && "ui-copy-button", className)}
+      style={style}
       aria-label={labelled ? undefined : words.label}
       feedback={state}
       workingLabel={words.copying}

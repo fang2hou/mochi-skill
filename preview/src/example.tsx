@@ -266,15 +266,19 @@ export function Variants({ by, wide = false, children }: VariantsProps) {
   return (
     <div className="pv-variants" data-wide={wide || undefined}>
       {Children.map(children, (child) => {
-        const name = isValidElement<Readonly<Record<string, unknown>>>(child)
+        const value = isValidElement<Readonly<Record<string, unknown>>>(child)
           ? child.props[by]
           : undefined;
-        if (typeof name !== "string")
+        if (
+          typeof value !== "string" &&
+          typeof value !== "number" &&
+          value !== null
+        )
           throw new Error(`Every one of the variants needs its \`${by}\``);
         return (
           <div className="pv-variant">
             <div className="pv-variant__sample">{child}</div>
-            <code className="ui-chrome">{name}</code>
+            <code className="ui-chrome">{String(value)}</code>
           </div>
         );
       })}

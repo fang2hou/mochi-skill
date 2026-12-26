@@ -18,7 +18,7 @@ Files: `message.tsx`, `message.css`. Comes with: `announcement`, `button`, `copy
   - `speaker`: Who speaks, for a screen reader.
 - `MessageContent`: plus the props of `<div>`
 - `MessageActions`: plus the props of `<div>`
-- `MessageCopy`: `tone?: "plain" | "quiet"`, `labelled?: boolean`, `label?: string`, `copyingLabel?: string`, `copiedLabel?: string`, `className?: string`, `text?: CopyButtonProps["text"]`
+- `MessageCopy`: `tone?: "plain" | "quiet"`, `labelled?: boolean`, `label?: string`, `copyingLabel?: string`, `copiedLabel?: string`, `className?: string`, `style?: CSSProperties`, `text?: CopyButtonProps["text"]`
   - `labelled`: Shows the word beside the icon.
   - `text`: Without it the words of the message are copied as they stand.
 - `MessageRetry`: `label?: string`; plus the props of Base UI `IconButton`
@@ -28,7 +28,7 @@ Files: `message.tsx`, `message.css`. Comes with: `announcement`, `button`, `copy
 ## Types
 
 - `MessageFrom`: `"user" | "agent"`
-- `CopyButtonProps`: `{ text: string | (() => string); tone?: "plain" | "quiet"; labelled?: boolean; label?: string; copyingLabel?: string; copiedLabel?: string; className?: string }`
+- `CopyButtonProps`: `{ text: string | (() => string); tone?: "plain" | "quiet"; labelled?: boolean; label?: string; copyingLabel?: string; copiedLabel?: string; className?: string; style?: CSSProperties }`
 - `Rating`: `"good" | "bad"`
 
 ## Sample

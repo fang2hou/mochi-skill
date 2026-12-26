@@ -12,7 +12,7 @@ Files: `floating-panel.tsx`. Comes with: `part`, `popover`, `portal-host`. npm: 
 
 ## Components
 
-- `FloatingPanel`: `open: boolean`, `anchor: RefObject<Reference>`, `onClose: () => void`, `children: ReactNode`, `className?: string`, `id?: string`, `role?: string`, `label?: string`, `placement?: Placement`, `gap?: number`, `holdsDraft?: boolean`, `takesFocus?: boolean`, `holdSide?: boolean`, `container?: PortalContainer`
+- `FloatingPanel`: `open: boolean`, `anchor: RefObject<Reference>`, `onClose: () => void`, `children: ReactNode`, `className?: string`, `style?: CSSProperties`, `id?: string`, `role?: string`, `label?: string`, `placement?: Placement`, `gap?: number`, `holdsDraft?: boolean`, `takesFocus?: boolean`, `holdSide?: boolean`, `container?: PortalContainer`
   - `anchor`: An element, or a virtual one for a place in a text.
   - `holdsDraft`: A press outside does not close it, so what was typed is not lost.
   - `takesFocus`: For a panel opened from a menu, whose focus would otherwise go back to the button.

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { classes } from "./part";
 import { pressClass } from "./press";
 import "./choice.css";
@@ -13,6 +13,7 @@ export interface ChoiceProps {
   // Puts the control behind the text, at the end of the line.
   readonly controlAtEnd?: boolean;
   readonly className?: string;
+  readonly style?: CSSProperties;
 }
 
 // A control with its text; a press on either of them works it.
@@ -23,6 +24,7 @@ export function Choice({
   card = false,
   controlAtEnd = false,
   className,
+  style,
 }: ChoiceProps) {
   return (
     <label
@@ -32,6 +34,7 @@ export function Choice({
         controlAtEnd && "ui-choice--end",
         className,
       )}
+      style={style}
     >
       <span className="ui-choice__control">{control}</span>
       <span className="ui-choice__text">

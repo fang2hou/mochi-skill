@@ -1,7 +1,13 @@
 "use client";
 
 import type { Placement, VirtualElement } from "@floating-ui/dom";
-import { type ReactNode, type RefObject, useEffect, useRef } from "react";
+import {
+  type CSSProperties,
+  type ReactNode,
+  type RefObject,
+  useEffect,
+  useRef,
+} from "react";
 import { classes } from "./part";
 import { Popover, PopoverContent } from "./popover";
 import { foreignBody, type PortalContainer } from "./portal-host";
@@ -15,6 +21,7 @@ export interface FloatingPanelProps {
   readonly onClose: () => void;
   readonly children: ReactNode;
   readonly className?: string;
+  readonly style?: CSSProperties;
   readonly id?: string;
   readonly role?: string;
   readonly label?: string;
@@ -61,6 +68,7 @@ export function FloatingPanel({
   onClose,
   children,
   className,
+  style,
   id,
   role,
   label,
@@ -104,6 +112,7 @@ export function FloatingPanel({
         role={role ?? "dialog"}
         aria-label={label}
         className={classes("ui-floating-panel", className)}
+        style={style}
         container={container ?? hostOf(anchor.current)}
         anchor={() => anchor.current}
         side={side}

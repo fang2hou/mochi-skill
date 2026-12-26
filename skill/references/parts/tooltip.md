@@ -17,7 +17,7 @@ Files: `tooltip.tsx`, `tooltip.css`. Comes with: `floating-placement`, `part`, `
 - `TooltipTrigger`: `className?: string`; plus the props of Base UI `Tooltip.Trigger`
 - `TooltipContent`: `className?: string`, `side?: TooltipSide`, `align?: TooltipAlign`, `sideOffset?: PositionerProps["sideOffset"]`, `alignOffset?: PositionerProps["alignOffset"]`, `anchor?: PositionerProps["anchor"]`, `container?: PortalContainer | null`; plus the props of Base UI `Tooltip.Popup`
 - `TooltipShortcut`: plus the props of `<span>`
-- `Tooltip`: `label: ReactNode`, `children: ReactElement<Record<string, unknown>>`, `shortcut?: ReactNode`, `side?: TooltipSide`, `align?: TooltipAlign`, `delay?: number`, `disabled?: boolean`, `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: TooltipRootProps["onOpenChange"]`, `className?: string`, `container?: PortalContainer | null`
+- `Tooltip`: `label: ReactNode`, `children: ReactElement<Record<string, unknown>>`, `shortcut?: ReactNode`, `side?: TooltipSide`, `align?: TooltipAlign`, `delay?: number`, `disabled?: boolean`, `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: TooltipRootProps["onOpenChange"]`, `className?: string`, `style?: CSSProperties`, `container?: PortalContainer | null`
   - `children`: The element the tooltip describes; it becomes the trigger and keeps its own props.
 
 ## Types

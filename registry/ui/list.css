@@ -184,6 +184,34 @@
     gap: var(--list-gap, var(--space-12));
   }
 
+  /* So many columns have room; the ones behind them are gone from the head and from every row. */
+  :is(.ui-list, .ui-list-head)[data-columns="1"]
+    .ui-list__cells
+    > :nth-child(n + 2),
+  :is(.ui-list, .ui-list-head)[data-columns="2"]
+    .ui-list__cells
+    > :nth-child(n + 3),
+  :is(.ui-list, .ui-list-head)[data-columns="3"]
+    .ui-list__cells
+    > :nth-child(n + 4),
+  :is(.ui-list, .ui-list-head)[data-columns="4"]
+    .ui-list__cells
+    > :nth-child(n + 5),
+  :is(.ui-list, .ui-list-head)[data-columns="5"]
+    .ui-list__cells
+    > :nth-child(n + 6),
+  :is(.ui-list, .ui-list-head)[data-columns="6"]
+    .ui-list__cells
+    > :nth-child(n + 7),
+  :is(.ui-list, .ui-list-head)[data-columns="7"]
+    .ui-list__cells
+    > :nth-child(n + 8),
+  :is(.ui-list, .ui-list-head)[data-columns="8"]
+    .ui-list__cells
+    > :nth-child(n + 9) {
+    display: none;
+  }
+
   /* Every mark takes the room of the longest one in the list. */
   .ui-list:has(.ui-list__cells > .ui-avatar[data-letters="2"]) {
     --list-letters: 2;

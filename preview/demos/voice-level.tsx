@@ -8,6 +8,7 @@ import {
   Example,
   Examples,
   useTexts,
+  Variants,
 } from "../src/demo";
 
 export const meta: DemoMeta = {
@@ -63,15 +64,27 @@ function Basic() {
 }
 
 function Silent() {
-  return <VoiceLevel level={0} style={{ width: 160 }} />;
+  return (
+    <Variants by="level">
+      <VoiceLevel level={0} style={{ width: 160 }} />
+    </Variants>
+  );
 }
 
 function Quiet() {
-  return <VoiceLevel level={0.3} style={{ width: 160 }} />;
+  return (
+    <Variants by="level">
+      <VoiceLevel level={0.3} style={{ width: 160 }} />
+    </Variants>
+  );
 }
 
 function Loud() {
-  return <VoiceLevel level={1} style={{ width: 160 }} />;
+  return (
+    <Variants by="level">
+      <VoiceLevel level={1} style={{ width: 160 }} />
+    </Variants>
+  );
 }
 
 function WithSlider() {

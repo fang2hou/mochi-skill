@@ -1,15 +1,4 @@
-import {
-  Calendar,
-  Check,
-  ChevronDown,
-  Mic,
-  Pencil,
-  Search,
-  Settings,
-  Sparkles,
-  Trash2,
-  X,
-} from "lucide-react";
+import { ChevronDown, Mic, Search, Settings, X } from "lucide-react";
 import { Button, IconButton } from "../../registry/ui/button";
 import { Icon, PauseGlyph, StopGlyph } from "../../registry/ui/icon";
 import {
@@ -18,6 +7,7 @@ import {
   Example,
   Examples,
   useTexts,
+  Variants,
 } from "../src/demo";
 
 export const meta: DemoMeta = {
@@ -89,48 +79,13 @@ function Basic() {
 
 function Sizes() {
   return (
-    <div style={{ display: "grid", gap: "var(--space-6)" }}>
-      <div style={{ display: "flex", gap: "var(--space-6)" }}>
-        <Icon icon={Search} size={14} />
-        <Icon icon={Calendar} size={14} />
-        <Icon icon={Settings} size={14} />
-        <Icon icon={Pencil} size={14} />
-        <Icon icon={Trash2} size={14} />
-        <Icon icon={Sparkles} size={14} />
-        <Icon icon={Check} size={14} />
-        <Icon icon={X} size={14} />
-      </div>
-      <div style={{ display: "flex", gap: "var(--space-6)" }}>
-        <Icon icon={Search} size={16} />
-        <Icon icon={Calendar} size={16} />
-        <Icon icon={Settings} size={16} />
-        <Icon icon={Pencil} size={16} />
-        <Icon icon={Trash2} size={16} />
-        <Icon icon={Sparkles} size={16} />
-        <Icon icon={Check} size={16} />
-        <Icon icon={X} size={16} />
-      </div>
-      <div style={{ display: "flex", gap: "var(--space-6)" }}>
-        <Icon icon={Search} size={20} />
-        <Icon icon={Calendar} size={20} />
-        <Icon icon={Settings} size={20} />
-        <Icon icon={Pencil} size={20} />
-        <Icon icon={Trash2} size={20} />
-        <Icon icon={Sparkles} size={20} />
-        <Icon icon={Check} size={20} />
-        <Icon icon={X} size={20} />
-      </div>
-      <div style={{ display: "flex", gap: "var(--space-6)" }}>
-        <Icon icon={Search} size={24} />
-        <Icon icon={Calendar} size={24} />
-        <Icon icon={Settings} size={24} />
-        <Icon icon={Pencil} size={24} />
-        <Icon icon={Trash2} size={24} />
-        <Icon icon={Sparkles} size={24} />
-        <Icon icon={Check} size={24} />
-        <Icon icon={X} size={24} />
-      </div>
-    </div>
+    <Variants by="size">
+      <Icon icon={Settings} size={12} />
+      <Icon icon={Settings} size={14} />
+      <Icon icon={Settings} size={16} />
+      <Icon icon={Settings} size={20} />
+      <Icon icon={Settings} size={24} />
+    </Variants>
   );
 }
 
@@ -161,18 +116,12 @@ function OpticalSize() {
 
 function OwnShapes() {
   return (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        gap: "var(--space-6)",
-      }}
-    >
+    <Variants by="size">
       <PauseGlyph size={16} />
       <PauseGlyph size={20} />
       <PauseGlyph size={24} />
-      <StopGlyph />
-    </div>
+      <StopGlyph size={20} />
+    </Variants>
   );
 }
 

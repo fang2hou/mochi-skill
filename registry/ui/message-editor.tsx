@@ -3,6 +3,7 @@
 import { ChevronLeft, ChevronRight, Pencil } from "lucide-react";
 import {
   type ComponentProps,
+  type CSSProperties,
   type KeyboardEvent,
   useEffect,
   useRef,
@@ -30,6 +31,7 @@ export interface MessageEditorProps {
   readonly sendLabel?: string;
   readonly cancelLabel?: string;
   readonly className?: string;
+  readonly style?: CSSProperties;
 }
 
 // A message in a field, in the place where it stood.
@@ -41,6 +43,7 @@ export function MessageEditor({
   sendLabel,
   cancelLabel,
   className,
+  style,
 }: MessageEditorProps) {
   const text = useUiText(
     {
@@ -76,6 +79,7 @@ export function MessageEditor({
     <Textarea
       ref={field}
       className={classes("ui-message-editor", className)}
+      style={style}
       aria-label={text.label}
       enterKeyHint="send"
       minRows={1}

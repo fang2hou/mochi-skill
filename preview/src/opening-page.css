@@ -137,11 +137,6 @@
   max-width: 100%;
 }
 
-.pv-tile__zoom
-  :is(.pv-desk:not(:has(.pv-empty-state)), .pv-page-window, .pv-header-frame) {
-  zoom: 0.74;
-}
-
 .pv-tile__name {
   display: flex;
   align-items: baseline;

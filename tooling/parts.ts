@@ -177,6 +177,9 @@ const id = toast.add({
   "header-room": {
     use: "Finds the place of the navigation in a `page-header`, from the widths of what stands there.",
   },
+  "column-room": {
+    use: "Finds how many columns of a `list` can be read in the room it has. The title stays, and the last columns go first.",
+  },
   "segment-room": {
     use: "Finds the places of the names in a row of `tabs` or a `segmented-control` that has little room, and keeps the chosen one in view.",
   },

@@ -3,6 +3,7 @@
 import { Radio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
 import type { LucideIcon } from "lucide-react";
+import type { CSSProperties } from "react";
 import { Icon } from "./icon";
 import { segmentClass, segmentedClass, type SegmentedSize } from "./segmented";
 import { SelectionThumb } from "./selection-thumb";
@@ -28,6 +29,7 @@ export interface SegmentedControlProps<Value extends string> {
   readonly iconOnly?: boolean;
   readonly disabled?: boolean;
   readonly className?: string;
+  readonly style?: CSSProperties;
 }
 
 export function SegmentedControl<Value extends string>({
@@ -40,10 +42,12 @@ export function SegmentedControl<Value extends string>({
   iconOnly = false,
   disabled = false,
   className,
+  style,
 }: SegmentedControlProps<Value>) {
   return (
     <RadioGroup<Value | null>
       className={segmentedClass({ size, fill, className })}
+      style={style}
       aria-label={label}
       value={value ?? null}
       disabled={disabled}

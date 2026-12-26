@@ -12,7 +12,7 @@ Files: `segmented-control.tsx`. Comes with: `icon`, `segmented`, `selection-thum
 
 ## Components
 
-- `SegmentedControl`: `label: string`, `options: readonly SegmentedOption<Value>[]`, `value: Value | undefined`, `onValueChange: (value: Value) => void`, `size?: SegmentedSize`, `fill?: boolean`, `iconOnly?: boolean`, `disabled?: boolean`, `className?: string`
+- `SegmentedControl`: `label: string`, `options: readonly SegmentedOption<Value>[]`, `value: Value | undefined`, `onValueChange: (value: Value) => void`, `size?: SegmentedSize`, `fill?: boolean`, `iconOnly?: boolean`, `disabled?: boolean`, `className?: string`, `style?: CSSProperties`
   - `fill`: Takes the whole width instead of what the labels need.
 
 ## Types

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { type CSSProperties, useRef } from "react";
 import type { LucideIcon } from "lucide-react";
 import { Badge } from "./badge";
 import type { FieldSize } from "./field-box";
@@ -43,6 +43,7 @@ export interface SelectMenuProps<Value extends string> {
   readonly sideOffset?: number;
   readonly disabled?: boolean;
   readonly className?: string;
+  readonly style?: CSSProperties;
   readonly menuClassName?: string;
 }
 
@@ -60,6 +61,7 @@ export function SelectMenu<Value extends string>({
   sideOffset,
   disabled = false,
   className,
+  style,
   menuClassName,
 }: SelectMenuProps<Value>) {
   const reported = useRef(false);
@@ -88,6 +90,7 @@ export function SelectMenu<Value extends string>({
         aria-label={label}
         size={size}
         className={className}
+        style={style}
         disabled={disabled || options.length === 0}
       >
         <SelectValue>{current?.label ?? placeholder}</SelectValue>

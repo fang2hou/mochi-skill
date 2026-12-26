@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useState } from "react";
+import { type CSSProperties, type ReactNode, useState } from "react";
 import {
   type ContextLevel,
   contextLevelOf,
@@ -36,6 +36,7 @@ export interface ContextMeterProps {
   readonly side?: PreviewCardContentProps["side"];
   readonly align?: PreviewCardContentProps["align"];
   readonly className?: string;
+  readonly style?: CSSProperties;
 }
 
 const tones: Readonly<Record<ContextLevel, MeterTone>> = {
@@ -54,6 +55,7 @@ export function ContextMeter({
   side = "top",
   align = "end",
   className,
+  style,
 }: ContextMeterProps) {
   const locale = useUiLocale();
   const text = useUiText(
@@ -81,6 +83,7 @@ export function ContextMeter({
           pressClass,
           className,
         )}
+        style={style}
         data-level={level}
       >
         <svg

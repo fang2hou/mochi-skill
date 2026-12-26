@@ -6,9 +6,9 @@ import { Button, type ButtonTone } from "../../registry/ui/button";
 import { Example, Examples, defineTexts, useTexts, Variants } from "../src/demo";
 
 const texts = defineTexts({
-  ja: { title: "例", save: "保存", left: (count: number) => \`残り\${count}件\` },
-  zh: { title: "示例", save: "保存", left: (count: number) => \`还剩 \${count} 条\` },
-  en: { title: "Example", save: "Save", left: (count: number) => \`\${count} left\` },
+  ja: { title: "例", save: "保存", steps: ["読む", "書く"], left: (count: number) => \`残り\${count}件\` },
+  zh: { title: "示例", save: "保存", steps: ["读", "写"], left: (count: number) => \`还剩 \${count} 条\` },
+  en: { title: "Example", save: "Save", steps: ["Read", "Write"], left: (count: number) => \`\${count} left\` },
 });
 
 const quiet: ButtonTone = "quiet";
@@ -97,4 +97,50 @@ test("a text that takes a value not yet known keeps its letters", async () => {
   );
   expect(example?.code.ja).toContain("残り");
   expect(example?.code.zh).toContain("还剩");
+});
+
+test("a method of a text or a list stays behind the value written out", async () => {
+  const code = await english(`function WithCount() {
+  const t = useTexts(texts);
+  return <Button aria-label={t.save.slice(0, 2)}>{t.steps.join(", ")}</Button>;
+}`);
+  expect(code).toContain('aria-label={"Save".slice(0, 2)}');
+  expect(code).toContain('{["Read", "Write"].join(", ")}');
+});
+
+test("a text that cannot be written out is named with its line", async () => {
+  const failure = english(`function WithCount() {
+  const t = useTexts(texts);
+  return <Button>{Object.values(t)}</Button>;
+}`);
+  await expect(failure).rejects.toThrow(
+    "the example WithCount uses its texts in line 15 in a way",
+  );
+});
+
+test("a constant does not come along for its type", async () => {
+  const code = await english(`function WithCount() {
+  const tone: ButtonTone = "primary";
+  return <Button tone={tone} />;
+}`);
+  expect(code).toContain("type ButtonTone");
+  expect(code).not.toContain("quiet");
+});
+
+test("a sheet comes along where one of its classes is used", async () => {
+  const sheet = 'import "../../registry/ui/surface.css";\n';
+  const using = async (name: string) => {
+    const source = demo(`function WithCount() {
+  return <div className="${name}" />;
+}`);
+    const [example] = await examplesOf(
+      `${import.meta.dir}/demos/demo.tsx`,
+      sheet + source,
+    );
+    return example?.code.en;
+  };
+  expect(await using("ui-surface-area")).toContain(
+    'import "./ui/surface.css";',
+  );
+  expect(await using("ui-label")).not.toContain("surface.css");
 });
