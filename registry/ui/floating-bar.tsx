@@ -17,7 +17,7 @@ export function FloatingBar({
 }: FloatingBarProps) {
   return (
     <div
-      className={classes("ui-floating-bar", className)}
+      className={classes("ui-floating-bar", framed && "ui-holder", className)}
       data-open={open || undefined}
       data-framed={framed || undefined}
       inert={!open}

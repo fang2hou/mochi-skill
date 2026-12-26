@@ -47,9 +47,12 @@
   }
 
   .ui-combobox-chips {
+    --chip-radius: var(--inner-radius);
+
     height: auto;
     min-height: var(--field-height);
-    padding: 6px;
+    padding: var(--holder-inset);
+    border-radius: var(--holder-corner);
   }
 
   .ui-combobox-chips__row {
@@ -81,7 +84,7 @@
     display: inline-flex;
     align-items: center;
     --holder-height: 28px;
-    --holder-radius: var(--radius-button-compact);
+    --holder-radius: var(--chip-radius);
     --holder-inset: var(--control-inset);
     gap: var(--control-gap);
     max-width: 100%;

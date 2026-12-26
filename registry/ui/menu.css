@@ -6,6 +6,11 @@
   }
 
   .ui-menu {
+    /* The height with one item. */
+    --holder-height: 46px;
+    --holder-radius: var(--radius-button-group);
+    --holder-inset: calc(var(--space-2) + 1px);
+
     display: flex;
     flex-direction: column;
     gap: var(--menu-gap);
@@ -14,7 +19,7 @@
     max-height: var(--available-height);
     padding: var(--space-2);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-button-group);
+    border-radius: var(--holder-radius);
     corner-shape: squircle;
     --surface-color: var(--color-popover);
     background: var(--surface-color);
@@ -58,6 +63,11 @@
     white-space: nowrap;
     cursor: pointer;
     outline: none;
+  }
+
+  /* Around one item alone the panel is too low for its whole corner. */
+  .ui-menu > .ui-menu__item:only-child:not(.ui-menu__item--choice) {
+    border-radius: var(--inner-radius);
   }
 
   .ui-menu__item > svg {

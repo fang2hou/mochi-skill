@@ -44,12 +44,15 @@
   }
 
   .ui-floating-bar[data-framed] {
+    --holder-height: 42px;
+    --holder-radius: var(--radius-button-group);
+    --holder-inset: calc(var(--space-2) + 1px);
     --group-gap: var(--space-2);
 
     gap: var(--group-gap);
     padding: var(--space-2);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-button-group);
+    border-radius: var(--holder-corner);
     corner-shape: squircle;
     background: var(--color-popover);
     box-shadow: var(--shadow-popover);
@@ -59,6 +62,7 @@
   }
 
   .ui-floating-bar[data-framed] > .ui-press {
+    border-radius: var(--inner-radius);
     --touch-inline: calc(var(--group-gap) / -2 - var(--press-edge, 0px));
   }
 

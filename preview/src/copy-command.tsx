@@ -58,7 +58,7 @@ function CommandText({ command }: CopyCommandProps) {
 
 export function CopyCommand({ command }: CopyCommandProps) {
   return (
-    <div className="pv-command">
+    <div className="pv-command ui-holder">
       <CommandText command={command} />
       <CopyButton text={command} iconOnly />
     </div>
@@ -77,7 +77,7 @@ export function CopyCommandWithChoice({
 }: CopyCommandWithChoiceProps) {
   return (
     <div
-      className={`pv-command pv-command--choice${block ? " pv-command--block" : ""}`}
+      className={`pv-command pv-command--choice ui-holder${block ? " pv-command--block" : ""}`}
     >
       <div className="pv-command__head">
         <PackageManagerControl size="compact" />

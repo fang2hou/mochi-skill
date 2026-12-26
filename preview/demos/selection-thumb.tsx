@@ -1,5 +1,5 @@
 import { BookOpen, Calendar, type LucideIcon, Settings } from "lucide-react";
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 import { Button } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
 import { pressClass } from "../../registry/ui/press";
@@ -62,16 +62,19 @@ const texts = defineTexts({
 });
 
 const track = {
+  "--holder-height": "40px",
+  "--holder-radius": "var(--radius-button-group)",
+  "--segment-radius": "var(--inner-radius)",
   position: "relative",
   isolation: "isolate",
   display: "flex",
   flexWrap: "wrap",
   gap: "var(--control-gap)",
   padding: "var(--space-2)",
-  borderRadius: "var(--radius-button-group)",
+  borderRadius: "var(--holder-corner)",
   cornerShape: "squircle",
   background: "var(--color-track)",
-} as const;
+} as CSSProperties;
 
 function Item({
   icon,
@@ -99,7 +102,7 @@ function Item({
         height: 32,
         padding: "0 var(--space-7)",
         border: 0,
-        borderRadius: "var(--radius-button)",
+        borderRadius: "var(--inner-radius)",
         cornerShape: "squircle",
         background: "none",
         color: "var(--ground-ink, var(--color-text-2))",
@@ -119,7 +122,7 @@ function OwnRow() {
   const t = useTexts(texts);
   const [place, setPlace] = useState("meetings");
   return (
-    <nav style={track} aria-label={t.switch}>
+    <nav className="ui-holder" style={track} aria-label={t.switch}>
       <SelectionThumb />
       <Item
         icon={Calendar}
@@ -152,7 +155,7 @@ function Screen({
 }) {
   const t = useTexts(texts);
   return (
-    <nav style={track} aria-label={t.switch}>
+    <nav className="ui-holder" style={track} aria-label={t.switch}>
       <SelectionThumb group="pages" />
       <Item
         icon={Calendar}
@@ -189,7 +192,7 @@ function NothingChosen() {
     <div
       style={{ display: "grid", justifyItems: "start", gap: "var(--space-5)" }}
     >
-      <nav style={track} aria-label={t.switch}>
+      <nav className="ui-holder" style={track} aria-label={t.switch}>
         <SelectionThumb />
         <Item
           icon={Calendar}

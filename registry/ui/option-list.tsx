@@ -10,7 +10,7 @@ export type OptionSide = "top" | "bottom" | "left" | "right";
 export type OptionAlign = "start" | "center" | "end";
 
 export const optionPopupClass = (className?: string) =>
-  classes("ui-option-popup ui-chrome", popMotion, className);
+  classes("ui-option-popup ui-chrome ui-holder", popMotion, className);
 
 export const optionClass = (className?: string) =>
   classes("ui-option ui-hover-fade ui-touch", className);
