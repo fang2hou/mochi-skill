@@ -18,22 +18,19 @@
   transition-duration: 420ms;
 }
 
-/* The answers are too long there, and run out over the edge with the rows. */
 @container pv-scene (width < 220px) {
   .pv-questions {
-    inset: 10px auto auto 10px;
-    width: 280px;
+    inset: 10px 10px auto;
   }
 
   .pv-questions .ui-accordion__trigger {
+    gap: 6px;
+    padding-inline: 8px;
     font-size: 14px;
   }
 
-  .pv-questions .ui-accordion__chevron {
-    order: -1;
-  }
-
   .pv-questions .ui-accordion__content {
-    padding-inline-start: 38px;
+    padding-inline: 8px;
+    font-size: 13px;
   }
 }

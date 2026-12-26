@@ -8,7 +8,7 @@ import "./list.css";
 const texts = defineTexts({
   ja: [
     ["来期の事業計画", "佐藤さんが今朝更新"],
-    ["オフィス移転の進め方", "昨日"],
+    ["オフィスの移転", "昨日"],
     ["研修の資料", "12月5日"],
     ["席替えの案", "12月1日"],
   ],
@@ -19,7 +19,7 @@ const texts = defineTexts({
     ["座位调整方案", "12 月 1 日"],
   ],
   en: [
-    ["Plans for next year", "Emma, this morning"],
+    ["Next year’s plan", "Emma, this morning"],
     ["The office move", "Yesterday"],
     ["Training handouts", "5 December"],
     ["New seating plan", "1 December"],

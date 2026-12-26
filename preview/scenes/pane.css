@@ -1,7 +1,7 @@
 /* One pane has failed and says so in its own frame; the one beside it does not notice. */
 .pv-panes {
   display: grid;
-  grid-template-columns: 1fr 1.25fr;
+  grid-template-columns: 1.9fr 1fr;
   gap: 10px;
   width: calc(100% - 36px);
   max-width: 340px;
@@ -27,13 +27,12 @@
 
 .pv-panes .ui-error-bar {
   position: absolute;
-  inset: 8px;
+  inset: 0;
   flex-direction: column;
   justify-content: center;
   gap: 12px;
-  border-radius: calc(
-    20px * var(--squircle-extent) - 8px * var(--squircle-offset)
-  );
+  border: 0;
+  background: none;
   transition: opacity 320ms var(--ease);
 }
 
@@ -48,7 +47,7 @@
 .pv-panes__chart {
   display: flex;
   align-items: flex-end;
-  gap: 10px;
+  gap: 6px;
   height: 100%;
 }
 

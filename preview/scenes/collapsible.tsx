@@ -9,21 +9,21 @@ import "./collapsible.css";
 
 const texts = defineTexts({
   ja: {
-    first: "先日はお越しいただき、\nありがとうございました。",
+    first: "先日はありがとう\nございました。",
     more: "続きを読む",
-    rest: "おみやげのお菓子は、\nその日のうちになくなりました。",
+    rest: "お菓子はその日に\nなくなりました。",
     last: "またお会いできる日を楽しみに。",
   },
   zh: {
-    first: "上次您远道而来，\n我们都很高兴。",
+    first: "谢谢您上次\n远道而来。",
     more: "展开全文",
-    rest: "您带来的点心，\n当天下午就被抢光了。",
+    rest: "点心当天下午\n就被抢光了。",
     last: "盼着下次再见。",
   },
   en: {
-    first: "Thank you for coming\nall this way last week.",
+    first: "Thank you for\ncoming by.",
     more: "Read on",
-    rest: "The biscuits you brought\nwere gone by the afternoon.",
+    rest: "The biscuits\nare all gone.",
     last: "We hope to see you soon.",
   },
 });

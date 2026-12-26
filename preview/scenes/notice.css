@@ -47,8 +47,8 @@
 
 @container pv-scene (width < 220px) {
   .pv-power.ui-notice {
-    max-width: calc(100% - 20px);
-    padding: 12px 14px 12px 12px;
+    width: calc(100% - 28px);
+    padding: 12px;
   }
 
   .pv-power .ui-notice__message {
