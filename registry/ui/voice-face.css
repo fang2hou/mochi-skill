@@ -119,12 +119,12 @@
     transition: fill var(--dough-change);
   }
 
-  .ui-voice-face__run stop {
+  .ui-voice-face__tones stop {
     stop-color: var(--dough-shade);
     transition: stop-color var(--dough-change);
   }
 
-  .ui-voice-face__run stop:first-child {
+  .ui-voice-face__tones stop:first-child {
     stop-color: var(--dough-shade-high);
   }
 
@@ -132,7 +132,7 @@
     stroke-width: 0;
   }
 
-  .ui-voice-face__cast {
+  .ui-voice-face__shadow ellipse {
     fill: var(--dough-cast);
     transition: fill var(--dough-change);
   }
@@ -162,8 +162,7 @@
     stroke-dashoffset: -81.2;
   }
 
-  /* The smaller it is, the broader the shade is around it, or the white would run into a white page. */
-  /* The smaller it is, the broader the shade is around it, or it would look like a line. */
+  /* The smaller it is, the broader the shade is around it: a narrow one would look like a line. */
   @container (width <= 60px) {
     .ui-voice-face__shade {
       stroke-width: 3.4;

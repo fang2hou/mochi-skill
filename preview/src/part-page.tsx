@@ -32,14 +32,12 @@ import {
 import { useRoute } from "./route";
 import { frameTexts } from "./texts";
 
-export type PartView = "samples" | "props" | "proposals";
+export type PartView = "samples" | "props";
 
 export const viewOf = (part: string | undefined): PartView =>
-  part === "props" || part === "proposals" ? part : "samples";
+  part === "props" ? "props" : "samples";
 
 export const propsCode = pageCode(() => import("./props-view"));
-const proposalsCode = pageCode(() => import("./gold-dough/gold-dough"));
-const hasProposals = "voice-face";
 
 function Install({ demo }: { readonly demo: Demo }) {
   const t = useTexts(frameTexts);
@@ -150,13 +148,10 @@ function PartHead({ demo, view }: PartHeadProps) {
               options={[
                 { value: "samples", label: t.samples },
                 { value: "props", label: t.props },
-                ...(demo.name === hasProposals
-                  ? [{ value: "proposals" as const, label: t.proposals }]
-                  : []),
               ]}
               value={asked}
               onValueChange={(next) => {
-                location.hash = `#/${demo.name}${next === "samples" ? "" : `/${next}`}`;
+                location.hash = `#/${demo.name}${next === "props" ? "/props" : ""}`;
               }}
               {...loadsAhead(propsCode)}
             />
@@ -177,11 +172,6 @@ interface PartPageProps extends PartHeadProps {
 export function PartPage({ demo, view, Samples }: PartPageProps) {
   const language = useLanguage();
   const Props = useLazyCode(view === "props" ? propsCode : nothingToLoad);
-  const Proposals = useLazyCode(
-    view === "proposals" && demo.name === hasProposals
-      ? proposalsCode
-      : nothingToLoad,
-  );
   const Waiting =
     view === "props"
       ? PropsSkeleton
@@ -196,9 +186,7 @@ export function PartPage({ demo, view, Samples }: PartPageProps) {
       <Exchange
         value={`${demo.name} ${view}`}
         loading={
-          Samples === undefined ||
-          (view === "props" && Props === undefined) ||
-          (view === "proposals" && Proposals === undefined)
+          Samples === undefined || (view === "props" && Props === undefined)
         }
         skeleton={
           <ScrollArea className="pv-fill">
@@ -210,9 +198,9 @@ export function PartPage({ demo, view, Samples }: PartPageProps) {
         <ScrollArea className="pv-fill">
           <article className="pv-page">
             <DemoBoundary name={demo.name}>
-              {view === "samples" && Samples && <Samples key={language} />}
-              {view === "props" && Props && <Props name={demo.name} />}
-              {view === "proposals" && Proposals && <Proposals />}
+              {view === "samples"
+                ? Samples && <Samples key={language} />
+                : Props && <Props name={demo.name} />}
             </DemoBoundary>
           </article>
         </ScrollArea>

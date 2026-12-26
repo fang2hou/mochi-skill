@@ -47,9 +47,7 @@ const haloFadesMs = 400;
 const box = `0 0 ${mochiWidth} ${mochiHeight}`;
 const bodyPieces = 40;
 const bodyPath = pathOf(mochi(), bodyPieces);
-const pathInside = (distance: number) =>
-  pathOf(mochi({ wide: 1, tall: 1, out: -distance }), bodyPieces);
-const glossPath = pathInside(5.8);
+const glossPath = pathOf(mochi({ wide: 1, tall: 1, out: -5.8 }), bodyPieces);
 // Everything but a smaller mochi that sits a little to the left and above the foot, so the shade stays close to the edge
 // and is widest at the foot.
 const shadeAtFoot = 6;
@@ -230,13 +228,7 @@ export function VoiceFace({
           viewBox={box}
           style={{ transform: drawn.shadow(first) }}
         >
-          <ellipse
-            className="ui-voice-face__cast"
-            cx="52"
-            cy="66"
-            rx="38.7"
-            ry="4.3"
-          />
+          <ellipse cx="52" cy="66" rx="38.7" ry="4.3" />
         </svg>
         <span
           ref={body}
@@ -249,7 +241,7 @@ export function VoiceFace({
             </clipPath>
             <linearGradient
               id={`${id}shade`}
-              className="ui-voice-face__run"
+              className="ui-voice-face__tones"
               gradientUnits="userSpaceOnUse"
               x1="0"
               y1="0"
