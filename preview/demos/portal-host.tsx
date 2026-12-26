@@ -4,7 +4,7 @@ import {
   Pencil,
   PictureInPicture2,
 } from "lucide-react";
-import { type ReactNode, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Button, IconButton } from "../../registry/ui/button";
 import {
@@ -35,13 +35,12 @@ import {
 import { PortalHost } from "../../registry/ui/portal-host";
 import { Tooltip } from "../../registry/ui/tooltip";
 import {
-  DemoRow,
-  DemoSection,
-  type DemoMeta,
+  Example,
+  Examples,
   defineTexts,
+  type DemoMeta,
   useTexts,
 } from "../src/demo";
-import "./portal-host.css";
 
 export const meta: DemoMeta = {
   title: { ja: "別ウィンドウ", zh: "另一个窗口", en: "Portal host" },
@@ -51,6 +50,7 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    pip: "小窓に開く",
     follows: "ボタンのある文書に開く",
     followsNote:
       "下は iframe です。中の重なる部品はすべて、設定なしでその文書の中に描かれます。",
@@ -71,6 +71,7 @@ const texts = defineTexts({
     openPip: "小窓で開く",
   },
   zh: {
+    pip: "在小窗中",
     follows: "跟随触发器所在的文档",
     followsNote:
       "下面是一个 iframe，里面的浮层都渲染在它自己的文档里，无需任何设置。",
@@ -91,6 +92,7 @@ const texts = defineTexts({
     openPip: "在小窗中打开",
   },
   en: {
+    pip: "In a small window",
     follows: "In the document of its button",
     followsNote:
       "Below is an iframe. Everything that opens in it is drawn in its own document, with nothing to set up.",
@@ -113,11 +115,6 @@ const texts = defineTexts({
   },
 });
 
-const pictureInPicture = () =>
-  "documentPictureInPicture" in window
-    ? window.documentPictureInPicture
-    : undefined;
-
 function dress(target: Document) {
   target.documentElement.lang = document.documentElement.lang;
   for (const sheet of document.querySelectorAll(
@@ -126,11 +123,18 @@ function dress(target: Document) {
     target.head.append(sheet.cloneNode(true));
 }
 
-function Scene() {
+function Overlays() {
   const t = useTexts(texts);
-
   return (
-    <div className="pv-portal-scene">
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        gap: "var(--space-4)",
+        padding: "var(--space-8)",
+      }}
+    >
       <Popover>
         <PopoverTrigger render={<Button tone="secondary" />}>
           {t.elapsed}
@@ -184,9 +188,8 @@ function Scene() {
   );
 }
 
-function Frame({ children }: { readonly children: ReactNode }) {
+function InAFrame() {
   const t = useTexts(texts);
-
   const [frame, setFrame] = useState<HTMLIFrameElement | null>(null);
   const [body, setBody] = useState<HTMLElement>();
   useEffect(() => {
@@ -196,17 +199,30 @@ function Frame({ children }: { readonly children: ReactNode }) {
     setBody(inner.body);
   }, [frame]);
   return (
-    <iframe ref={setFrame} className="pv-portal-frame" title={t.other}>
-      {body && createPortal(children, body)}
+    <iframe
+      ref={setFrame}
+      title={t.other}
+      style={{
+        width: 560,
+        maxWidth: "100%",
+        height: 300,
+        border: "1px solid var(--color-border)",
+        borderRadius: "var(--surface-radius-control)",
+        cornerShape: "squircle",
+      }}
+    >
+      {body && createPortal(<Overlays />, body)}
     </iframe>
   );
 }
 
-function Pip() {
+function PictureInPictureWindow() {
   const t = useTexts(texts);
-
   const [body, setBody] = useState<HTMLElement>();
-  const api = pictureInPicture();
+  const api =
+    "documentPictureInPicture" in window
+      ? window.documentPictureInPicture
+      : undefined;
   const open = async () => {
     if (api === undefined) return;
     const pip = await api.requestWindow({ width: 420, height: 320 });
@@ -227,7 +243,7 @@ function Pip() {
       {body &&
         createPortal(
           <PortalHost container={body}>
-            <Scene />
+            <Overlays />
           </PortalHost>,
           body,
         )}
@@ -237,25 +253,10 @@ function Pip() {
 
 export default function PortalHostDemo() {
   const t = useTexts(texts);
-
   return (
-    <>
-      <DemoSection title={t.follows} note={t.followsNote}>
-        <DemoRow>
-          <Frame>
-            <Scene />
-          </Frame>
-        </DemoRow>
-      </DemoSection>
-      <DemoSection
-        title="Document Picture-in-Picture"
-        props={["PortalHost"]}
-        note={t.pipNote}
-      >
-        <DemoRow>
-          <Pip />
-        </DemoRow>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.follows} note={t.followsNote} of={InAFrame} />
+      <Example title={t.pip} note={t.pipNote} of={PictureInPictureWindow} />
+    </Examples>
   );
 }

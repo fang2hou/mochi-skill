@@ -29,6 +29,10 @@ import { ContextMeter } from "./context-meter";
   align="start"
   used={84_000}
   limit={200_000}
-  parts={partsOf(46_000, 32_000)}
+  parts={[
+    ["The conversation so far", 46_000],
+    ["Attached files", 32_000],
+    ["Standing instructions", 6000],
+  ]}
 />;
 ```

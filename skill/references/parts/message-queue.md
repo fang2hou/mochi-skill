@@ -31,9 +31,7 @@ import { MessageQueue } from "./message-queue";
     setQueue((all) => all.map((each) => (each.id === id ? { id, text } : each)))
   }
   onRemove={remove}
-  onSendNow={(id) => {
-    setSent(queue.find((each) => each.id === id)?.text);
-    remove(id);
-  }}
+  onSendNow={remove}
+  style={{ width: 640 }}
 />;
 ```

@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import { Attachment, AttachmentList } from "../../registry/ui/attachment";
 import { Button } from "../../registry/ui/button";
 import {
-  type DemoMeta,
-  DemoRow,
-  DemoSection,
+  Example,
+  Examples,
+  Variants,
   defineTexts,
+  type DemoMeta,
   useTexts,
 } from "../src/demo";
 
@@ -17,12 +18,13 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
+    longName: "長いファイル名",
+    retry: "送り直せる失敗",
     sizes: "大きさ",
     sizesNote:
       "長い名前は途中を省きます。末尾の版数や日付と拡張子は必ず残ります。",
     picture: "画像",
-    states: "状態",
-    ready: "添付済み",
     uploading: "アップロード中",
     preparing: "準備中",
     failed: "失敗",
@@ -38,11 +40,12 @@ const texts = defineTexts({
     archive: "過去3年分の請求書.zip",
   },
   zh: {
+    basic: "基本用法",
+    longName: "很长的文件名",
+    retry: "可以重试",
     sizes: "尺寸",
     sizesNote: "名称过长时省略中间，末尾的版本、日期和扩展名始终保留。",
     picture: "图片",
-    states: "状态",
-    ready: "已添加",
     uploading: "正在上传",
     preparing: "准备中",
     failed: "失败",
@@ -58,12 +61,13 @@ const texts = defineTexts({
     archive: "近三年的发票.zip",
   },
   en: {
+    basic: "Basic",
+    longName: "A long name",
+    retry: "Failed, with retry",
     sizes: "Sizes",
     sizesNote:
       "A long name gives way in the middle, so the version, the date and the extension at its end stay.",
     picture: "Picture",
-    states: "States",
-    ready: "Attached",
     uploading: "Uploading",
     preparing: "Getting ready",
     failed: "Failed",
@@ -85,143 +89,178 @@ const picture = `data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#8fa3b0" d="M0 0h64v64H0z"/><path fill="#f7f5ef" d="M6 10h52v36H6z"/><path fill="#f2c94c" d="M12 16h11v11H12z"/><path fill="#e88a7d" d="M27 20h11v11H27z"/><path fill="#7fb69a" d="M42 15h11v11H42z"/><path stroke="#5b6b75" stroke-width="2" d="M12 36h30M12 41h20"/><path fill="#6b5a4a" d="M0 52h64v12H0z"/></svg>',
 )}`;
 
-const files = ["expenses", "slides", "recording"] as const;
-
-function Uploads() {
+function Basic() {
   const t = useTexts(texts);
-  const [shown, setShown] = useState<readonly string[]>(files);
-  const [progress, setProgress] = useState(8);
+  return (
+    <Attachment
+      name={t.contract}
+      bytes={842_000}
+      onOpen={() => console.log("open")}
+    />
+  );
+}
+
+function LongName() {
+  const t = useTexts(texts);
+  return <Attachment name={t.expenses} bytes={2_440_000} />;
+}
+
+function Sizes() {
+  const t = useTexts(texts);
+  return (
+    <Variants by="size" wide>
+      <Attachment size="regular" name={t.contract} bytes={842_000} />
+      <Attachment size="compact" name={t.contract} bytes={842_000} />
+    </Variants>
+  );
+}
+
+function Picture() {
+  const t = useTexts(texts);
+  return (
+    <Variants by="size" wide>
+      <Attachment
+        size="regular"
+        name={t.photo}
+        bytes={4_100_000}
+        thumbnail={picture}
+        onOpen={() => console.log("open")}
+      />
+      <Attachment
+        size="compact"
+        name={t.photo}
+        bytes={4_100_000}
+        thumbnail={picture}
+        onRemove={() => console.log("remove")}
+      />
+    </Variants>
+  );
+}
+
+function Uploading() {
+  const t = useTexts(texts);
+  return (
+    <Variants by="size" wide>
+      <Attachment
+        size="regular"
+        name={t.slides}
+        progress={64}
+        onRemove={() => console.log("remove")}
+      />
+      <Attachment
+        size="compact"
+        name={t.slides}
+        progress={64}
+        onRemove={() => console.log("remove")}
+      />
+    </Variants>
+  );
+}
+
+function Preparing() {
+  const t = useTexts(texts);
+  return (
+    <Attachment
+      name={t.recording}
+      progress={null}
+      onRemove={() => console.log("remove")}
+    />
+  );
+}
+
+function TooLarge() {
+  const t = useTexts(texts);
+  return (
+    <Attachment
+      name={t.archive}
+      failed={t.tooLarge}
+      onRemove={() => console.log("remove")}
+    />
+  );
+}
+
+function Retry() {
+  const t = useTexts(texts);
+  const [failed, setFailed] = useState(true);
+  return (
+    <Attachment
+      name={t.contract}
+      failed={failed}
+      progress={failed ? undefined : null}
+      onRetry={() => setFailed(false)}
+      onRemove={() => setFailed(true)}
+    />
+  );
+}
+
+function SeveralFiles() {
+  const t = useTexts(texts);
+  const chosen = [
+    { name: t.expenses, progress: 12 },
+    { name: t.slides, progress: 9 },
+    { name: t.recording, progress: 6 },
+  ];
+  const [files, setFiles] = useState(chosen);
   useEffect(() => {
     const timer = window.setInterval(
-      () => setProgress((value) => Math.min(100, value + 7)),
+      () =>
+        setFiles((all) =>
+          all.map((file) => ({
+            ...file,
+            progress: Math.min(100, file.progress + 7),
+          })),
+        ),
       400,
     );
     return () => window.clearInterval(timer);
   }, []);
   return (
-    <>
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "minmax(0, 1fr)",
+        gap: "var(--space-6)",
+        width: 520,
+      }}
+    >
       <AttachmentList>
-        {files
-          .filter((file) => shown.includes(file))
-          .map((file, index) => {
-            const share = progress * (1.6 - index * 0.3);
-            return (
-              <Attachment
-                key={file}
-                name={t[file]}
-                bytes={3_240_000}
-                progress={share < 100 ? share : undefined}
-                onRemove={() =>
-                  setShown((list) => list.filter((each) => each !== file))
-                }
-              />
-            );
-          })}
+        {files.map(({ name, progress }) => (
+          <Attachment
+            key={name}
+            name={name}
+            bytes={3_240_000}
+            progress={progress < 100 ? progress : undefined}
+            onRemove={() =>
+              setFiles((all) => all.filter((file) => file.name !== name))
+            }
+          />
+        ))}
       </AttachmentList>
-      <DemoRow>
-        <Button
-          tone="quiet"
-          size="compact"
-          onClick={() => {
-            setShown(files);
-            setProgress(8);
-          }}
-        >
-          {t.restore}
-        </Button>
-      </DemoRow>
-    </>
+      <Button
+        tone="quiet"
+        size="compact"
+        onClick={() => setFiles(chosen)}
+        style={{ justifySelf: "center" }}
+      >
+        {t.restore}
+      </Button>
+    </div>
   );
 }
 
 export default function AttachmentDemo() {
   const t = useTexts(texts);
   return (
-    <>
-      <DemoSection title={t.sizes} props={["size"]} note={t.sizesNote}>
-        <DemoRow name="regular" measure="56px">
-          <Attachment name={t.contract} bytes={842_000} />
-          <Attachment name={t.expenses} bytes={2_440_000} />
-        </DemoRow>
-        <DemoRow name="compact" measure="40px">
-          <Attachment size="compact" name={t.contract} bytes={842_000} />
-          <Attachment size="compact" name={t.expenses} bytes={2_440_000} />
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.picture} props={["thumbnail"]}>
-        <DemoRow>
-          <Attachment
-            name={t.photo}
-            bytes={4_100_000}
-            thumbnail={picture}
-            onOpen={() => undefined}
-          />
-          <Attachment
-            size="compact"
-            name={t.photo}
-            bytes={4_100_000}
-            thumbnail={picture}
-            onRemove={() => undefined}
-          />
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.states} props={["progress", "failed"]}>
-        <DemoRow label={t.ready}>
-          <Attachment
-            name={t.photo}
-            bytes={4_100_000}
-            onOpen={() => undefined}
-            onRemove={() => undefined}
-          />
-          <Attachment
-            size="compact"
-            name={t.photo}
-            bytes={4_100_000}
-            onOpen={() => undefined}
-            onRemove={() => undefined}
-          />
-        </DemoRow>
-        <DemoRow label={t.uploading}>
-          <Attachment
-            name={t.slides}
-            progress={64}
-            onRemove={() => undefined}
-          />
-          <Attachment
-            size="compact"
-            name={t.slides}
-            progress={64}
-            onRemove={() => undefined}
-          />
-        </DemoRow>
-        <DemoRow label={t.preparing}>
-          <Attachment
-            name={t.recording}
-            progress={null}
-            onRemove={() => undefined}
-          />
-        </DemoRow>
-        <DemoRow label={t.failed}>
-          <Attachment
-            name={t.archive}
-            failed={t.tooLarge}
-            onRemove={() => undefined}
-          />
-          <Attachment
-            name={t.contract}
-            failed
-            onRetry={() => undefined}
-            onRemove={() => undefined}
-          />
-        </DemoRow>
-      </DemoSection>
-      <DemoSection
-        title={t.scene}
-        props={["AttachmentList", "onRemove"]}
-        note={t.sceneNote}
-      >
-        <Uploads />
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.basic} of={Basic} />
+      <Example title={t.longName} note={t.sizesNote} of={LongName} />
+      <Example title={t.sizes} of={Sizes} />
+      <Example title={t.picture} of={Picture} />
+      <Example title={t.uploading} of={Uploading} />
+      <Example title={t.preparing} of={Preparing} />
+      <Example title={t.failed} of={TooLarge} />
+      <Example title={t.retry} of={Retry} />
+      <Example title={t.scene} note={t.sceneNote} of={SeveralFiles} />
+    </Examples>
   );
 }

@@ -27,6 +27,6 @@ Also exports: `foreignBody( element: Element | null | undefined, ): HTMLElement 
 import { PortalHost } from "./portal-host";
 
 <PortalHost container={body}>
-  <Scene />
+  <Overlays />
 </PortalHost>;
 ```

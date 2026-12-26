@@ -1,7 +1,13 @@
 import { useState } from "react";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "../../registry/ui/tabs";
-import { DemoSection, type DemoMeta, defineTexts, useTexts } from "../src/demo";
-import "./tabs.css";
+import {
+  Example,
+  Examples,
+  Variants,
+  defineTexts,
+  type DemoMeta,
+  useTexts,
+} from "../src/demo";
 
 export const meta: DemoMeta = {
   title: { ja: "タブ", zh: "标签页", en: "Tabs" },
@@ -11,6 +17,7 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    sizes: "サイズ",
     basic: "基本",
     basicNote:
       "左右キーで切り替えます。Tab キーで止まるのは全体で一度だけです。",
@@ -32,6 +39,7 @@ const texts = defineTexts({
     later: "要点は会議のあとに届きます。",
   },
   zh: {
+    sizes: "尺寸",
     basic: "平常",
     basicNote: "左右键切换，整组只占一个 Tab 位。",
     switch: "切换视图",
@@ -51,6 +59,7 @@ const texts = defineTexts({
     later: "要点会在会后送达。",
   },
   en: {
+    sizes: "Sizes",
     basic: "Basic",
     basicNote: "The arrow keys switch; Tab stops only once for the whole row.",
     switch: "Switch the view",
@@ -73,78 +82,108 @@ const texts = defineTexts({
   },
 });
 
-type Page = "list" | "digest" | "talk" | "memo";
+function Basic() {
+  const t = useTexts(texts);
+  return (
+    <Tabs defaultValue="digest">
+      <TabsList label={t.switch}>
+        <TabsTab value="list">{t.list}</TabsTab>
+        <TabsTab value="digest">{t.digest}</TabsTab>
+        <TabsTab value="talk">{t.talk}</TabsTab>
+        <TabsTab value="memo">{t.memo}</TabsTab>
+      </TabsList>
+      <TabsPanel value="list">{t.listText}</TabsPanel>
+      <TabsPanel value="digest">{t.digestText}</TabsPanel>
+      <TabsPanel value="talk">{t.talkText}</TabsPanel>
+      <TabsPanel value="memo">{t.memoText}</TabsPanel>
+    </Tabs>
+  );
+}
 
+function SizedTabs({
+  size,
+}: {
+  readonly size: "large" | "regular" | "compact";
+}) {
+  const t = useTexts(texts);
+  return (
+    <Tabs defaultValue="list">
+      <TabsList label={t.switch} size={size}>
+        <TabsTab value="list">{t.list}</TabsTab>
+        <TabsTab value="digest">{t.digest}</TabsTab>
+      </TabsList>
+    </Tabs>
+  );
+}
+
+function Sizes() {
+  return (
+    <Variants by="size" wide>
+      <SizedTabs size="large" />
+      <SizedTabs size="regular" />
+      <SizedTabs size="compact" />
+    </Variants>
+  );
+}
+
+function Disabled() {
+  const t = useTexts(texts);
+  return (
+    <Tabs defaultValue="list">
+      <TabsList label={t.switch} size="compact">
+        <TabsTab value="list">{t.list}</TabsTab>
+        <TabsTab value="digest">{t.digest}</TabsTab>
+        <TabsTab value="talk" disabled>
+          {t.talk}
+        </TabsTab>
+      </TabsList>
+      <TabsPanel value="list">{t.three}</TabsPanel>
+      <TabsPanel value="digest">{t.later}</TabsPanel>
+    </Tabs>
+  );
+}
+
+function SidePanel() {
+  const t = useTexts(texts);
+  const [page, setPage] = useState("digest");
+  return (
+    <div
+      style={{
+        width: 400,
+        minWidth: 320,
+        maxWidth: "100%",
+        height: 160,
+        padding: "var(--space-7)",
+        borderRadius: "var(--surface-radius-section)",
+        cornerShape: "squircle",
+        boxShadow: "inset 0 0 0 1px var(--color-border)",
+        overflow: "hidden",
+        resize: "horizontal",
+      }}
+    >
+      <Tabs value={page} onValueChange={setPage}>
+        <TabsList label={t.info} fill>
+          <TabsTab value="list">{t.list}</TabsTab>
+          <TabsTab value="digest">{t.digest}</TabsTab>
+          <TabsTab value="talk">{t.talk}</TabsTab>
+          <TabsTab value="memo">{t.memo}</TabsTab>
+        </TabsList>
+        <TabsPanel value="list">{t.listText}</TabsPanel>
+        <TabsPanel value="digest">{t.digestText}</TabsPanel>
+        <TabsPanel value="talk">{t.talkText}</TabsPanel>
+        <TabsPanel value="memo">{t.memoText}</TabsPanel>
+      </Tabs>
+    </div>
+  );
+}
 export default function TabsDemo() {
   const t = useTexts(texts);
-  const pages = [
-    {
-      id: "list",
-      name: t.list,
-      text: t.listText,
-    },
-    {
-      id: "digest",
-      name: t.digest,
-      text: t.digestText,
-    },
-    {
-      id: "talk",
-      name: t.talk,
-      text: t.talkText,
-    },
-    { id: "memo", name: t.memo, text: t.memoText },
-  ] as const;
-  const [page, setPage] = useState<Page>("digest");
   return (
-    <>
-      <DemoSection title={t.basic} note={t.basicNote}>
-        <Tabs defaultValue="digest">
-          <TabsList label={t.switch}>
-            {pages.map(({ id, name }) => (
-              <TabsTab key={id} value={id}>
-                {name}
-              </TabsTab>
-            ))}
-          </TabsList>
-          {pages.map(({ id, text }) => (
-            <TabsPanel key={id} value={id}>
-              {text}
-            </TabsPanel>
-          ))}
-        </Tabs>
-      </DemoSection>
-      <DemoSection title={t.withDisabled}>
-        <Tabs defaultValue="list">
-          <TabsList label={t.switch} size="compact">
-            <TabsTab value="list">{t.list}</TabsTab>
-            <TabsTab value="digest">{t.digest}</TabsTab>
-            <TabsTab value="talk" disabled>
-              {t.talk}
-            </TabsTab>
-          </TabsList>
-          <TabsPanel value="list">{t.three}</TabsPanel>
-          <TabsPanel value="digest">{t.later}</TabsPanel>
-        </Tabs>
-      </DemoSection>
-      <DemoSection title={t.scene} note={t.sceneNote}>
-        <div className="pv-tabs-side">
-          <Tabs value={page} onValueChange={setPage}>
-            <TabsList label={t.info} fill>
-              {pages.map(({ id, name }) => (
-                <TabsTab key={id} value={id}>
-                  {name}
-                </TabsTab>
-              ))}
-            </TabsList>
-            {pages.map(({ id, text }) => (
-              <TabsPanel key={id} value={id}>
-                {text}
-              </TabsPanel>
-            ))}
-          </Tabs>
-        </div>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.basic} note={t.basicNote} of={Basic} />
+      <Example title={t.sizes} of={Sizes} />
+      <Example title={t.withDisabled} of={Disabled} />
+      <Example title={t.scene} note={t.sceneNote} of={SidePanel} />
+    </Examples>
   );
 }

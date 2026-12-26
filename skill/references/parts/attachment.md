@@ -30,5 +30,9 @@ Files: `attachment.tsx`, `attachment.css`. Comes with: `button`, `file-name`, `i
 ```tsx
 import { Attachment } from "./attachment";
 
-<Attachment name="Service agreement.pdf" bytes={842_000} />;
+<Attachment
+  name="Service agreement.pdf"
+  bytes={842_000}
+  onOpen={() => console.log("open")}
+/>;
 ```

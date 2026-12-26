@@ -1,6 +1,7 @@
 import {
   Archive,
   Copy,
+  ExternalLink,
   FileDown,
   FileText,
   FolderInput,
@@ -22,6 +23,7 @@ import {
   MenuGroup,
   MenuItem,
   MenuLabel,
+  MenuLinkItem,
   MenuRadioGroup,
   MenuRadioItem,
   MenuSeparator,
@@ -32,13 +34,12 @@ import {
   MenuTrigger,
 } from "../../registry/ui/menu";
 import {
-  DemoRow,
-  DemoSection,
-  type DemoMeta,
+  Example,
+  Examples,
   defineTexts,
+  type DemoMeta,
   useTexts,
 } from "../src/demo";
-import "./menu.css";
 
 export const meta: DemoMeta = {
   title: { ja: "メニュー", zh: "菜单", en: "Menu" },
@@ -48,8 +49,13 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
-    items: "操作の項目",
-    byButton: "ボタンから",
+    basic: "基本",
+    shortcuts: "ショートカット",
+    disabled: "無効な項目",
+    danger: "削除する項目",
+    links: "リンクの項目",
+    help: "ヘルプ",
+    viewOptions: "表示の設定",
     create: "新規作成",
     blank: "空のノート",
     fromFile: "ファイルから読み込む",
@@ -62,7 +68,6 @@ const texts = defineTexts({
     moreActions: "その他の操作",
     share: "共有",
     copyLink: "リンクをコピー",
-    choosing: "選択の項目",
     single: "一つだけ選ぶ",
     order: "並び順",
     orders: {
@@ -78,7 +83,6 @@ const texts = defineTexts({
     columns: "表示する項目",
     owner: "担当者",
     updatedAt: "更新日時",
-    sub: "下の階層と外からの開閉",
     subRow: "下の階層",
     exportIt: "書き出す",
     asFile: "ファイルとして保存",
@@ -94,7 +98,7 @@ const texts = defineTexts({
     at1: "今日 14:20",
     at2: "昨日",
     at3: "12月18日",
-    actionsOf: (title: string) => `${title}の操作`,
+    ofActions: "の操作",
     rename: "名前を変更",
     move: "移動",
     meetings: "会議",
@@ -102,8 +106,13 @@ const texts = defineTexts({
     hiring: "採用",
   },
   zh: {
-    items: "操作项",
-    byButton: "按钮触发",
+    basic: "基本用法",
+    shortcuts: "快捷键",
+    disabled: "禁用项",
+    danger: "删除项",
+    links: "链接项",
+    help: "帮助",
+    viewOptions: "显示设置",
     create: "新建",
     blank: "空白笔记",
     fromFile: "从文件导入",
@@ -116,7 +125,6 @@ const texts = defineTexts({
     moreActions: "更多操作",
     share: "分享",
     copyLink: "复制链接",
-    choosing: "选择",
     single: "单选",
     order: "排序方式",
     orders: { updated: "最近更新", created: "最近创建", title: "按标题" },
@@ -128,7 +136,6 @@ const texts = defineTexts({
     columns: "显示的项目",
     owner: "负责人",
     updatedAt: "更新时间",
-    sub: "子菜单与受控",
     subRow: "子菜单",
     exportIt: "导出",
     asFile: "保存为文件",
@@ -144,7 +151,7 @@ const texts = defineTexts({
     at1: "今天 14:20",
     at2: "昨天",
     at3: "12 月 18 日",
-    actionsOf: (title: string) => `${title}的操作`,
+    ofActions: "的操作",
     rename: "重命名",
     move: "移动",
     meetings: "会议",
@@ -152,8 +159,13 @@ const texts = defineTexts({
     hiring: "招聘",
   },
   en: {
-    items: "Items",
-    byButton: "From a button",
+    basic: "Basic",
+    shortcuts: "With shortcuts",
+    disabled: "Disabled item",
+    danger: "Destructive item",
+    links: "Links",
+    help: "Help",
+    viewOptions: "View options",
     create: "New",
     blank: "Blank note",
     fromFile: "Import from a file",
@@ -166,7 +178,6 @@ const texts = defineTexts({
     moreActions: "More actions",
     share: "Share",
     copyLink: "Copy link",
-    choosing: "Choices",
     single: "One of several",
     order: "Sort by",
     orders: {
@@ -182,7 +193,6 @@ const texts = defineTexts({
     columns: "Columns",
     owner: "Owner",
     updatedAt: "Updated",
-    sub: "Submenus and control from outside",
     subRow: "Submenu",
     exportIt: "Export",
     asFile: "Save as a file",
@@ -198,7 +208,7 @@ const texts = defineTexts({
     at1: "Today 14:20",
     at2: "Yesterday",
     at3: "18 Dec",
-    actionsOf: (title: string) => `Actions for ${title}`,
+    ofActions: " actions",
     rename: "Rename",
     move: "Move",
     meetings: "Meetings",
@@ -207,21 +217,246 @@ const texts = defineTexts({
   },
 });
 
-type Order = "updated" | "created" | "title";
-
-function RowMenu({ title }: { readonly title: string }) {
+function Basic() {
   const t = useTexts(texts);
+  return (
+    <Menu>
+      <MenuTrigger
+        render={<Button tone="primary" leading={<Icon icon={Plus} />} />}
+      >
+        {t.create}
+      </MenuTrigger>
+      <MenuContent align="start">
+        <MenuItem>
+          <Icon icon={FileText} />
+          {t.blank}
+        </MenuItem>
+        <MenuItem>
+          <Icon icon={FileDown} />
+          {t.fromFile}
+        </MenuItem>
+      </MenuContent>
+    </Menu>
+  );
+}
 
+function FromIcon() {
+  const t = useTexts(texts);
   return (
     <Menu>
       <MenuTrigger
         render={
-          <IconButton label={t.actionsOf(title)} size="small">
+          <IconButton label={t.moreActions}>
+            <Icon icon={MoreHorizontal} size={20} />
+          </IconButton>
+        }
+      />
+      <MenuContent label={t.moreActions}>
+        <MenuItem>
+          <Icon icon={Share2} />
+          {t.share}
+        </MenuItem>
+        <MenuItem>
+          <Icon icon={Link} />
+          {t.copyLink}
+        </MenuItem>
+      </MenuContent>
+    </Menu>
+  );
+}
+
+function Shortcuts() {
+  const t = useTexts(texts);
+  return (
+    <Menu>
+      <MenuTrigger render={<Button tone="secondary" />}>
+        {t.actions}
+      </MenuTrigger>
+      <MenuContent align="start">
+        <MenuItem>
+          <Icon icon={Pencil} />
+          {t.edit}
+          <MenuShortcut>⌘E</MenuShortcut>
+        </MenuItem>
+        <MenuItem>
+          <Icon icon={Copy} />
+          {t.duplicate}
+          <MenuShortcut>⌘D</MenuShortcut>
+        </MenuItem>
+      </MenuContent>
+    </Menu>
+  );
+}
+
+function Disabled() {
+  const t = useTexts(texts);
+  return (
+    <Menu>
+      <MenuTrigger render={<Button tone="secondary" />}>
+        {t.actions}
+      </MenuTrigger>
+      <MenuContent align="start">
+        <MenuItem>
+          <Icon icon={Pencil} />
+          {t.edit}
+        </MenuItem>
+        <MenuItem disabled>
+          <Icon icon={Archive} />
+          {t.archive}
+        </MenuItem>
+      </MenuContent>
+    </Menu>
+  );
+}
+
+function Destructive() {
+  const t = useTexts(texts);
+  return (
+    <Menu>
+      <MenuTrigger render={<Button tone="secondary" />}>
+        {t.actions}
+      </MenuTrigger>
+      <MenuContent align="start">
+        <MenuItem>
+          <Icon icon={Copy} />
+          {t.duplicate}
+        </MenuItem>
+        <MenuSeparator />
+        <MenuItem tone="danger">
+          <Icon icon={Trash2} />
+          {t.remove}
+          <MenuShortcut>⌫</MenuShortcut>
+        </MenuItem>
+      </MenuContent>
+    </Menu>
+  );
+}
+
+function Links() {
+  const t = useTexts(texts);
+  return (
+    <Menu>
+      <MenuTrigger render={<Button tone="secondary" />}>{t.help}</MenuTrigger>
+      <MenuContent align="start">
+        <MenuLinkItem href="https://base-ui.com" target="_blank">
+          <Icon icon={ExternalLink} />
+          Base UI
+        </MenuLinkItem>
+      </MenuContent>
+    </Menu>
+  );
+}
+
+function OneOfSeveral() {
+  const t = useTexts(texts);
+  const [order, setOrder] = useState("updated");
+  return (
+    <Menu>
+      <MenuTrigger render={<Button tone="secondary" />}>{t.order}</MenuTrigger>
+      <MenuContent align="start">
+        <MenuChoices
+          label={t.order}
+          value={order}
+          options={[
+            { value: "updated", label: t.orders.updated },
+            { value: "created", label: t.orders.created },
+            { value: "title", label: t.orders.title },
+          ]}
+          onChange={setOrder}
+        />
+      </MenuContent>
+    </Menu>
+  );
+}
+
+function ViewOptions() {
+  const t = useTexts(texts);
+  const [density, setDensity] = useState("regular");
+  const [showOwner, setShowOwner] = useState(true);
+  const [showUpdated, setShowUpdated] = useState(false);
+  return (
+    <Menu>
+      <MenuTrigger render={<Button tone="secondary" />}>{t.view}</MenuTrigger>
+      <MenuContent align="start">
+        <MenuRadioGroup value={density} onValueChange={setDensity}>
+          <MenuLabel>{t.rowHeight}</MenuLabel>
+          <MenuRadioItem value="compact">{t.compact}</MenuRadioItem>
+          <MenuRadioItem value="regular">{t.regular}</MenuRadioItem>
+          <MenuRadioItem value="relaxed">{t.relaxed}</MenuRadioItem>
+        </MenuRadioGroup>
+        <MenuSeparator />
+        <MenuGroup>
+          <MenuLabel>{t.columns}</MenuLabel>
+          <MenuCheckboxItem checked={showOwner} onCheckedChange={setShowOwner}>
+            {t.owner}
+          </MenuCheckboxItem>
+          <MenuCheckboxItem
+            checked={showUpdated}
+            onCheckedChange={setShowUpdated}
+          >
+            {t.updatedAt}
+          </MenuCheckboxItem>
+        </MenuGroup>
+      </MenuContent>
+    </Menu>
+  );
+}
+
+function Submenu() {
+  const t = useTexts(texts);
+  return (
+    <Menu>
+      <MenuTrigger render={<Button tone="secondary" />}>
+        {t.exportIt}
+      </MenuTrigger>
+      <MenuContent align="start">
+        <MenuItem>
+          <Icon icon={Link} />
+          {t.copyLink}
+        </MenuItem>
+        <MenuSub>
+          <MenuSubTrigger>
+            <Icon icon={FileDown} />
+            {t.asFile}
+          </MenuSubTrigger>
+          <MenuSubContent>
+            <MenuItem>Markdown</MenuItem>
+            <MenuItem>PDF</MenuItem>
+            <MenuItem>Word</MenuItem>
+          </MenuSubContent>
+        </MenuSub>
+      </MenuContent>
+    </Menu>
+  );
+}
+
+function Controlled() {
+  const t = useTexts(texts);
+  const [open, setOpen] = useState(false);
+  return (
+    <Menu open={open} onOpenChange={setOpen}>
+      <MenuTrigger render={<Button tone="ghost" />}>
+        {open ? t.isOpen : t.isClosed}
+      </MenuTrigger>
+      <MenuContent align="start">
+        <MenuItem onClick={() => setOpen(false)}>{t.close}</MenuItem>
+      </MenuContent>
+    </Menu>
+  );
+}
+
+function RowMenu({ title }: { readonly title: string }) {
+  const t = useTexts(texts);
+  return (
+    <Menu>
+      <MenuTrigger
+        render={
+          <IconButton label={title + t.ofActions} size="small">
             <Icon icon={MoreHorizontal} />
           </IconButton>
         }
       />
-      <MenuContent label={t.actionsOf(title)}>
+      <MenuContent label={title + t.ofActions}>
         <MenuItem>
           <Icon icon={Pencil} />
           {t.rename}
@@ -251,194 +486,72 @@ function RowMenu({ title }: { readonly title: string }) {
   );
 }
 
-export default function MenuDemo() {
+function InAList() {
   const t = useTexts(texts);
-  const orders: readonly { readonly value: Order; readonly label: string }[] = [
-    { value: "updated", label: t.orders.updated },
-    { value: "created", label: t.orders.created },
-    { value: "title", label: t.orders.title },
-  ];
   const notes = [
     { title: t.note1, updated: t.at1 },
     { title: t.note2, updated: t.at2 },
     { title: t.note3, updated: t.at3 },
-  ] as const;
-  const [order, setOrder] = useState<Order>("updated");
-  const [density, setDensity] = useState("regular");
-  const [showOwner, setShowOwner] = useState(true);
-  const [showUpdated, setShowUpdated] = useState(false);
-  const [open, setOpen] = useState(false);
+  ];
   return (
-    <>
-      <DemoSection title={t.items} props={["MenuItem", "tone", "disabled"]}>
-        <DemoRow label={t.byButton}>
-          <Menu>
-            <MenuTrigger
-              render={<Button tone="primary" leading={<Icon icon={Plus} />} />}
-            >
-              {t.create}
-            </MenuTrigger>
-            <MenuContent align="start">
-              <MenuItem>
-                <Icon icon={FileText} />
-                {t.blank}
-              </MenuItem>
-              <MenuItem>
-                <Icon icon={FileDown} />
-                {t.fromFile}
-              </MenuItem>
-            </MenuContent>
-          </Menu>
-          <Menu>
-            <MenuTrigger render={<Button tone="secondary" />}>
-              {t.actions}
-            </MenuTrigger>
-            <MenuContent align="start">
-              <MenuItem>
-                <Icon icon={Pencil} />
-                {t.edit}
-                <MenuShortcut>⌘E</MenuShortcut>
-              </MenuItem>
-              <MenuItem>
-                <Icon icon={Copy} />
-                {t.duplicate}
-                <MenuShortcut>⌘D</MenuShortcut>
-              </MenuItem>
-              <MenuItem disabled>
-                <Icon icon={Archive} />
-                {t.archive}
-              </MenuItem>
-              <MenuSeparator />
-              <MenuItem tone="danger">
-                <Icon icon={Trash2} />
-                {t.remove}
-                <MenuShortcut>⌫</MenuShortcut>
-              </MenuItem>
-            </MenuContent>
-          </Menu>
-        </DemoRow>
-        <DemoRow label={t.byIcon}>
-          <Menu>
-            <MenuTrigger
-              render={
-                <IconButton label={t.moreActions}>
-                  <Icon icon={MoreHorizontal} size={20} />
-                </IconButton>
-              }
-            />
-            <MenuContent label={t.moreActions}>
-              <MenuItem>
-                <Icon icon={Share2} />
-                {t.share}
-              </MenuItem>
-              <MenuItem>
-                <Icon icon={Link} />
-                {t.copyLink}
-              </MenuItem>
-            </MenuContent>
-          </Menu>
-        </DemoRow>
-      </DemoSection>
+    <ul
+      style={{
+        width: 520,
+        margin: 0,
+        padding: "var(--space-2)",
+        border: "1px solid var(--color-border)",
+        borderRadius: "var(--surface-radius-control)",
+        cornerShape: "squircle",
+        listStyle: "none",
+      }}
+    >
+      {notes.map((note, index) => (
+        <li
+          key={note.title}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "var(--space-5)",
+            height: 45,
+            padding: "0 var(--space-3) 0 var(--space-5)",
+            borderTop: index > 0 ? "1px solid var(--color-border)" : undefined,
+          }}
+        >
+          <Icon icon={FileText} size={20} />
+          <span style={{ flex: 1, minWidth: 0, fontWeight: 500 }}>
+            {note.title}
+          </span>
+          <span
+            className="ui-tabular"
+            style={{
+              color: "var(--color-text-3)",
+              fontSize: "var(--text-xs)",
+            }}
+          >
+            {note.updated}
+          </span>
+          <RowMenu title={note.title} />
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-      <DemoSection
-        title={t.choosing}
-        props={["MenuChoices", "MenuRadioItem", "MenuCheckboxItem"]}
-      >
-        <DemoRow label={t.single}>
-          <Menu>
-            <MenuTrigger render={<Button tone="secondary" />}>
-              {t.order}
-            </MenuTrigger>
-            <MenuContent align="start">
-              <MenuChoices
-                label={t.order}
-                value={order}
-                options={orders}
-                onChange={setOrder}
-              />
-            </MenuContent>
-          </Menu>
-          <Menu>
-            <MenuTrigger render={<Button tone="secondary" />}>
-              {t.view}
-            </MenuTrigger>
-            <MenuContent align="start">
-              <MenuRadioGroup value={density} onValueChange={setDensity}>
-                <MenuLabel>{t.rowHeight}</MenuLabel>
-                <MenuRadioItem value="compact">{t.compact}</MenuRadioItem>
-                <MenuRadioItem value="regular">{t.regular}</MenuRadioItem>
-                <MenuRadioItem value="relaxed">{t.relaxed}</MenuRadioItem>
-              </MenuRadioGroup>
-              <MenuSeparator />
-              <MenuGroup>
-                <MenuLabel>{t.columns}</MenuLabel>
-                <MenuCheckboxItem
-                  checked={showOwner}
-                  onCheckedChange={setShowOwner}
-                >
-                  {t.owner}
-                </MenuCheckboxItem>
-                <MenuCheckboxItem
-                  checked={showUpdated}
-                  onCheckedChange={setShowUpdated}
-                >
-                  {t.updatedAt}
-                </MenuCheckboxItem>
-              </MenuGroup>
-            </MenuContent>
-          </Menu>
-        </DemoRow>
-      </DemoSection>
-
-      <DemoSection title={t.sub} props={["MenuSub", "open"]}>
-        <DemoRow label={t.subRow}>
-          <Menu>
-            <MenuTrigger render={<Button tone="secondary" />}>
-              {t.exportIt}
-            </MenuTrigger>
-            <MenuContent align="start">
-              <MenuItem>
-                <Icon icon={Link} />
-                {t.copyLink}
-              </MenuItem>
-              <MenuSub>
-                <MenuSubTrigger>
-                  <Icon icon={FileDown} />
-                  {t.asFile}
-                </MenuSubTrigger>
-                <MenuSubContent>
-                  <MenuItem>Markdown</MenuItem>
-                  <MenuItem>PDF</MenuItem>
-                  <MenuItem>Word</MenuItem>
-                </MenuSubContent>
-              </MenuSub>
-            </MenuContent>
-          </Menu>
-        </DemoRow>
-        <DemoRow label={t.controlled}>
-          <Menu open={open} onOpenChange={setOpen}>
-            <MenuTrigger render={<Button tone="ghost" />}>
-              {open ? t.isOpen : t.isClosed}
-            </MenuTrigger>
-            <MenuContent align="start">
-              <MenuItem onClick={() => setOpen(false)}>{t.close}</MenuItem>
-            </MenuContent>
-          </Menu>
-        </DemoRow>
-      </DemoSection>
-
-      <DemoSection title={t.scene} note={t.sceneNote}>
-        <ul className="pv-menu-list">
-          {notes.map((note) => (
-            <li key={note.title} className="pv-menu-list__row">
-              <Icon icon={FileText} size={20} />
-              <span className="pv-menu-list__title">{note.title}</span>
-              <span className="pv-menu-list__time">{note.updated}</span>
-              <RowMenu title={note.title} />
-            </li>
-          ))}
-        </ul>
-      </DemoSection>
-    </>
+export default function MenuDemo() {
+  const t = useTexts(texts);
+  return (
+    <Examples>
+      <Example title={t.basic} of={Basic} />
+      <Example title={t.byIcon} of={FromIcon} />
+      <Example title={t.shortcuts} of={Shortcuts} />
+      <Example title={t.disabled} of={Disabled} />
+      <Example title={t.danger} of={Destructive} />
+      <Example title={t.links} of={Links} />
+      <Example title={t.single} of={OneOfSeveral} />
+      <Example title={t.viewOptions} of={ViewOptions} />
+      <Example title={t.subRow} of={Submenu} />
+      <Example title={t.controlled} of={Controlled} />
+      <Example title={t.scene} note={t.sceneNote} of={InAList} />
+    </Examples>
   );
 }

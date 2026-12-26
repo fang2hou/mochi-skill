@@ -17,8 +17,13 @@ import {
   MessageContent,
 } from "../../registry/ui/message";
 import { Spinner } from "../../registry/ui/spinner";
-import { type DemoMeta, DemoSection, defineTexts, useTexts } from "../src/demo";
-import "./marker.css";
+import {
+  Example,
+  Examples,
+  defineTexts,
+  type DemoMeta,
+  useTexts,
+} from "../src/demo";
 
 export const meta: DemoMeta = {
   title: { ja: "会話の区切り", zh: "对话标记", en: "Marker" },
@@ -28,9 +33,12 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
-    notes: "出来事と状態",
-    notesNote:
-      "誰の発言でもない一行です。作業中の言葉には光が通り、読み上げでも伝わります。",
+    basic: "基本",
+    busy: "作業中",
+    action: "ボタン付き",
+    notes: "アイコンと回る印",
+    notesNote: "誰の発言でもない一行です。",
+    busyNote: "作業中の言葉には光が通り、読み上げでも伝わります。",
     read: "ファイルを3つ読みました",
     joined: "佐藤さんがこの会話に加わりました",
     working: "予定表を確認しています",
@@ -48,9 +56,12 @@ const texts = defineTexts({
       "大きい会議室は埋まっていますが、2階の会議室が14時から16時まで空いています。",
   },
   zh: {
-    notes: "事件与状态",
-    notesNote:
-      "不属于任何人发言的一行。正在进行的事会有光经过，屏幕朗读也会念出来。",
+    basic: "基本用法",
+    busy: "进行中",
+    action: "带按钮",
+    notes: "图标与转圈",
+    notesNote: "不属于任何人发言的一行。",
+    busyNote: "正在进行的事会有光经过，屏幕朗读也会念出来。",
     read: "已阅读 3 个文件",
     joined: "林晓雯加入了对话",
     working: "正在查看日程表",
@@ -67,9 +78,13 @@ const texts = defineTexts({
     answer: "大会议室已被预订，二楼的会议室下午两点到四点有空。",
   },
   en: {
-    notes: "Events and states",
-    notesNote:
-      "A line that nobody has said. Light passes over what is still going on, and a screen reader says it too.",
+    basic: "Basic",
+    busy: "Still going on",
+    action: "With a button",
+    notes: "Icon or spinner",
+    notesNote: "A line that nobody has said.",
+    busyNote:
+      "Light passes over what is still going on, and a screen reader says it too.",
     read: "Read 3 files",
     joined: "Emma joined the conversation",
     working: "Checking the calendar",
@@ -88,71 +103,75 @@ const texts = defineTexts({
   },
 });
 
-const day = new Date(2026, 11, 24).getTime();
-const checksMs = 4200;
+function Basic() {
+  const t = useTexts(texts);
+  return <Marker icon={FileText}>{t.read}</Marker>;
+}
 
-export default function MarkerDemo() {
+function WithIcon() {
   const t = useTexts(texts);
   return (
-    <>
-      <DemoSection
-        title={t.notes}
-        props={["icon", "leading", "working", "action"]}
-        note={t.notesNote}
-      >
-        <div className="pv-marker">
-          <Marker icon={FileText}>{t.read}</Marker>
-          <Marker icon={UserRound}>{t.joined}</Marker>
-          <Marker working>{t.working}</Marker>
-          <Marker leading={<Spinner />} role="status">
-            {t.condensing}
-          </Marker>
-          <Marker
-            icon={CircleStop}
-            action={
-              <Button
-                tone="quiet"
-                size="tiny"
-                leading={<Icon icon={RotateCcw} size={14} />}
-              >
-                {t.again}
-              </Button>
-            }
-          >
-            {t.stopped}
-          </Marker>
-        </div>
-      </DemoSection>
-      <DemoSection title={t.lines} props={["line"]}>
-        <div className="pv-marker">
-          <Marker line>
-            <DayLabel at={day} size="small" />
-          </Marker>
-          <Marker line>{t.unread}</Marker>
-          <Marker line icon={Bookmark}>
-            {t.saved}
-          </Marker>
-        </div>
-      </DemoSection>
-      <DemoSection title={t.scene}>
-        <Scene />
-      </DemoSection>
-    </>
+    <div style={{ display: "grid", gap: "var(--space-8)" }}>
+      <Marker icon={UserRound}>{t.joined}</Marker>
+      <Marker leading={<Spinner />} role="status">
+        {t.condensing}
+      </Marker>
+    </div>
   );
 }
 
-function Scene() {
+function Working() {
+  const t = useTexts(texts);
+  return <Marker working>{t.working}</Marker>;
+}
+
+function WithAction() {
+  const t = useTexts(texts);
+  return (
+    <Marker
+      icon={CircleStop}
+      action={
+        <Button
+          tone="quiet"
+          size="tiny"
+          leading={<Icon icon={RotateCcw} size={14} />}
+        >
+          {t.again}
+        </Button>
+      }
+    >
+      {t.stopped}
+    </Marker>
+  );
+}
+
+function Lines() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "grid", gap: "var(--space-8)", width: 560 }}>
+      <Marker line>
+        <DayLabel at={new Date(2026, 11, 24).getTime()} size="small" />
+      </Marker>
+      <Marker line>{t.unread}</Marker>
+      <Marker line icon={Bookmark}>
+        {t.saved}
+      </Marker>
+    </div>
+  );
+}
+
+function InAConversation() {
   const t = useTexts(texts);
   const [round, setRound] = useState(0);
   const [checking, setChecking] = useState(true);
   useEffect(() => {
-    const timer = window.setTimeout(() => setChecking(false), checksMs);
+    const timer = window.setTimeout(() => setChecking(false), 4200);
     return () => window.clearTimeout(timer);
   }, [round]);
   return (
-    <Conversation className="pv-marker">
+    <Conversation style={{ width: 560 }}>
       <Marker line>
-        <DayLabel at={day} size="small" />
+        <DayLabel at={new Date(2026, 11, 24).getTime()} size="small" />
       </Marker>
       <Message from="user">
         <MessageContent>{t.question}</MessageContent>
@@ -184,5 +203,19 @@ function Scene() {
         </Message>
       )}
     </Conversation>
+  );
+}
+
+export default function MarkerDemo() {
+  const t = useTexts(texts);
+  return (
+    <Examples>
+      <Example title={t.basic} note={t.notesNote} of={Basic} />
+      <Example title={t.notes} of={WithIcon} />
+      <Example title={t.busy} note={t.busyNote} of={Working} />
+      <Example title={t.action} of={WithAction} />
+      <Example title={t.lines} of={Lines} />
+      <Example title={t.scene} of={InAConversation} />
+    </Examples>
   );
 }

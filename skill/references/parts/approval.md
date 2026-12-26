@@ -32,9 +32,14 @@ Files: `approval.tsx`, `approval.css`. Comes with: `announcement`, `button`, `co
 
 ```tsx
 import { Approval } from "./approval";
+import { CodeCommand } from "./code-block";
 
 <Approval
-  request="I’d like to record this meeting so that I can write the minutes."
-  withoutWords
-/>;
+  request="To bring the sales summary up to date, I need to run this command."
+  offersAlways
+  insteadPlaceholder="For example, only this month"
+  style={{ width: 560 }}
+>
+  <CodeCommand command="make sales-summary PERIOD=2026-12 REGION=all --no-print-directory" />
+</Approval>;
 ```

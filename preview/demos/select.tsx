@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { BookOpen, Calendar, FileText, Globe, Lock, Users } from "lucide-react";
 import { Badge } from "../../registry/ui/badge";
 import type { FieldSize } from "../../registry/ui/field-box";
@@ -13,13 +14,13 @@ import {
   SelectValue,
 } from "../../registry/ui/select";
 import {
-  DemoRow,
-  DemoSection,
-  type DemoMeta,
+  Example,
+  Examples,
+  Variants,
   defineTexts,
+  type DemoMeta,
   useTexts,
 } from "../src/demo";
-import "./select.css";
 
 export const meta: DemoMeta = {
   title: { ja: "セレクト", zh: "选择框", en: "Select" },
@@ -29,6 +30,11 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
+    placeholder: "未選択",
+    invalid: "エラー",
+    disabled: "無効",
+    tag: "目印を付ける",
     sizes: "サイズ",
     views: {
       week: "週ごと",
@@ -38,8 +44,6 @@ const texts = defineTexts({
     },
     period: "表示する期間",
     choosePeriod: "期間を選択",
-    invalidDisabled: "エラーと無効",
-    content: "選択肢の中身",
     iconText: "アイコンと説明",
     mine: "自分だけ",
     mineNote: "ほかの人には表示されません",
@@ -71,7 +75,7 @@ const texts = defineTexts({
     losangeles: "ロサンゼルス、バンクーバー",
     many: "多くの選択肢",
     startTime: "開始時刻",
-    hour: (hour: number) => `${hour}時`,
+    oclock: "時",
     scene: "種類で絞り込む",
     sceneNote: "複数選べるときは、選んでも閉じません。",
     filter: "種類で絞り込む",
@@ -82,12 +86,15 @@ const texts = defineTexts({
     note: "ノート",
   },
   zh: {
+    basic: "基本用法",
+    placeholder: "尚未选择",
+    invalid: "出错",
+    disabled: "禁用",
+    tag: "带标记",
     sizes: "尺寸",
     views: { week: "按周", month: "按月", quarter: "按季度", year: "按年" },
     period: "显示周期",
     choosePeriod: "选择周期",
-    invalidDisabled: "出错与禁用",
-    content: "选项的内容",
     iconText: "图标与说明",
     mine: "仅自己",
     mineNote: "其他人看不到",
@@ -118,7 +125,7 @@ const texts = defineTexts({
     losangeles: "洛杉矶、温哥华",
     many: "很多选项",
     startTime: "开始时间",
-    hour: (hour: number) => `${hour} 点`,
+    oclock: " 点",
     scene: "按种类筛选",
     sceneNote: "可多选时，选完不会关闭。",
     filter: "按种类筛选",
@@ -129,6 +136,11 @@ const texts = defineTexts({
     note: "笔记",
   },
   en: {
+    basic: "Basic",
+    placeholder: "Nothing chosen yet",
+    invalid: "Invalid",
+    disabled: "Disabled",
+    tag: "With a tag",
     sizes: "Sizes",
     views: {
       week: "Weekly",
@@ -138,8 +150,6 @@ const texts = defineTexts({
     },
     period: "Period shown",
     choosePeriod: "Choose a period",
-    invalidDisabled: "Invalid and disabled",
-    content: "What an option holds",
     iconText: "Icon and description",
     mine: "Only me",
     mineNote: "Nobody else sees it",
@@ -171,7 +181,7 @@ const texts = defineTexts({
     losangeles: "Los Angeles, Vancouver",
     many: "Many options",
     startTime: "Start time",
-    hour: (hour: number) => `${hour}:00`,
+    oclock: ":00",
     scene: "Filtering by kind",
     sceneNote: "When several can be chosen, it stays open.",
     filter: "Filter by kind",
@@ -183,220 +193,289 @@ const texts = defineTexts({
   },
 });
 
-const sizes: readonly FieldSize[] = ["large", "regular", "small", "compact"];
-
-export default function SelectDemo() {
+function Basic() {
   const t = useTexts(texts);
-  const views = {
-    week: t.views.week,
-    month: t.views.month,
-    quarter: t.views.quarter,
-    year: t.views.year,
-  };
-  const scopes = {
-    private: t.mine,
-    team: t.team,
-    public: t.link,
-  };
-  const zones = {
-    tokyo: t.tokyo,
-    seoul: t.seoul,
-    shanghai: t.shanghai,
-    singapore: t.singapore,
-    london: t.london,
-    paris: t.paris,
-    newyork: t.newyork,
-    losangeles: t.losangeles,
-  };
-  const templates = {
-    minutes: t.minutes,
-    plan: t.plan,
-    report: t.report,
-    long: t.longReport,
-  };
-  const kinds = { document: t.document, event: t.event, note: t.note };
+  return (
+    <Select
+      items={{ week: t.views.week, month: t.views.month }}
+      defaultValue="month"
+    >
+      <SelectTrigger aria-label={t.period} style={{ width: 180 }}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="week">{t.views.week}</SelectItem>
+        <SelectItem value="month">{t.views.month}</SelectItem>
+      </SelectContent>
+    </Select>
+  );
+}
+
+function Placeholder() {
+  const t = useTexts(texts);
+  return (
+    <Select items={{ week: t.views.week, month: t.views.month }}>
+      <SelectTrigger aria-label={t.period} style={{ width: 180 }}>
+        <SelectValue placeholder={t.choosePeriod} />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="week">{t.views.week}</SelectItem>
+        <SelectItem value="month">{t.views.month}</SelectItem>
+      </SelectContent>
+    </Select>
+  );
+}
+
+function PeriodSelect({ size }: { readonly size: FieldSize }) {
+  const t = useTexts(texts);
+  return (
+    <Select
+      items={{ week: t.views.week, month: t.views.month }}
+      defaultValue="month"
+    >
+      <SelectTrigger size={size} aria-label={t.period} style={{ width: 132 }}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="week">{t.views.week}</SelectItem>
+        <SelectItem value="month">{t.views.month}</SelectItem>
+      </SelectContent>
+    </Select>
+  );
+}
+
+function Sizes() {
+  return (
+    <Variants by="size">
+      <PeriodSelect size="large" />
+      <PeriodSelect size="regular" />
+      <PeriodSelect size="small" />
+      <PeriodSelect size="compact" />
+    </Variants>
+  );
+}
+
+function Invalid() {
+  const t = useTexts(texts);
+  return (
+    <Select items={{ week: t.views.week, month: t.views.month }}>
+      <SelectTrigger
+        aria-label={t.period}
+        data-invalid=""
+        style={{ width: 180 }}
+      >
+        <SelectValue placeholder={t.choosePeriod} />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="week">{t.views.week}</SelectItem>
+        <SelectItem value="month">{t.views.month}</SelectItem>
+      </SelectContent>
+    </Select>
+  );
+}
+
+function Disabled() {
+  const t = useTexts(texts);
+  return (
+    <Select
+      items={{ week: t.views.week, month: t.views.month }}
+      defaultValue="week"
+      disabled
+    >
+      <SelectTrigger aria-label={t.period} style={{ width: 180 }}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="week">{t.views.week}</SelectItem>
+        <SelectItem value="month">{t.views.month}</SelectItem>
+      </SelectContent>
+    </Select>
+  );
+}
+
+function Descriptions() {
+  const t = useTexts(texts);
+  return (
+    <Select
+      items={{ private: t.mine, team: t.team, public: t.link }}
+      defaultValue="team"
+    >
+      <SelectTrigger aria-label={t.scope} style={{ width: 280 }}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="private" icon={Lock} description={t.mineNote}>
+          {t.mine}
+        </SelectItem>
+        <SelectItem value="team" icon={Users} description={t.teamNote}>
+          {t.team}
+        </SelectItem>
+        <SelectItem
+          value="public"
+          icon={Globe}
+          description={t.linkNote}
+          disabled
+        >
+          {t.link}
+        </SelectItem>
+      </SelectContent>
+    </Select>
+  );
+}
+
+function WithTag() {
+  const t = useTexts(texts);
+  return (
+    <Select
+      items={{ minutes: t.minutes, plan: t.plan, report: t.report }}
+      defaultValue="minutes"
+    >
+      <SelectTrigger aria-label={t.template} style={{ width: 280 }}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="minutes" tag={<Badge>{t.usual}</Badge>}>
+          {t.minutes}
+        </SelectItem>
+        <SelectItem value="plan">{t.plan}</SelectItem>
+        <SelectItem value="report">{t.report}</SelectItem>
+      </SelectContent>
+    </Select>
+  );
+}
+
+function LongOption() {
+  const t = useTexts(texts);
+  return (
+    <Select
+      items={{ report: t.report, long: t.longReport }}
+      defaultValue="long"
+    >
+      <SelectTrigger aria-label={t.template} style={{ width: 280 }}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="report">{t.report}</SelectItem>
+        <SelectItem value="long">{t.longReport}</SelectItem>
+      </SelectContent>
+    </Select>
+  );
+}
+
+function Groups() {
+  const t = useTexts(texts);
+  return (
+    <Select
+      items={{
+        tokyo: t.tokyo,
+        seoul: t.seoul,
+        shanghai: t.shanghai,
+        singapore: t.singapore,
+        london: t.london,
+        paris: t.paris,
+        newyork: t.newyork,
+        losangeles: t.losangeles,
+      }}
+      defaultValue="tokyo"
+    >
+      <SelectTrigger aria-label={t.zone} style={{ width: 280 }}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectGroup>
+          <SelectGroupLabel>{t.asia}</SelectGroupLabel>
+          <SelectItem value="tokyo">{t.tokyo}</SelectItem>
+          <SelectItem value="seoul">{t.seoul}</SelectItem>
+          <SelectItem value="shanghai">{t.shanghai}</SelectItem>
+          <SelectItem value="singapore">{t.singapore}</SelectItem>
+        </SelectGroup>
+        <SelectSeparator />
+        <SelectGroup>
+          <SelectGroupLabel>{t.europe}</SelectGroupLabel>
+          <SelectItem value="london">{t.london}</SelectItem>
+          <SelectItem value="paris">{t.paris}</SelectItem>
+        </SelectGroup>
+        <SelectSeparator />
+        <SelectGroup>
+          <SelectGroupLabel>{t.america}</SelectGroupLabel>
+          <SelectItem value="newyork">{t.newyork}</SelectItem>
+          <SelectItem value="losangeles">{t.losangeles}</SelectItem>
+        </SelectGroup>
+      </SelectContent>
+    </Select>
+  );
+}
+
+function ManyOptions() {
+  const t = useTexts(texts);
   const hours = Object.fromEntries(
-    Array.from({ length: 24 }, (_, hour) => [`h${hour}`, t.hour(hour)]),
+    Array.from({ length: 24 }, (_, hour) => [`h${hour}`, hour + t.oclock]),
   );
   return (
-    <>
-      <DemoSection title={t.sizes}>
-        {sizes.map((size) => (
-          <DemoRow key={size} name={size}>
-            <Select items={views} defaultValue="month">
-              <SelectTrigger
-                size={size}
-                className="pv-select"
-                aria-label={t.period}
-              >
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {Object.entries(views).map(([value, label]) => (
-                  <SelectItem key={value} value={value}>
-                    {label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <Select items={views}>
-              <SelectTrigger
-                size={size}
-                className="pv-select"
-                aria-label={t.period}
-              >
-                <SelectValue placeholder={t.choosePeriod} />
-              </SelectTrigger>
-              <SelectContent>
-                {Object.entries(views).map(([value, label]) => (
-                  <SelectItem key={value} value={value}>
-                    {label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </DemoRow>
+    <Select items={hours} defaultValue="h9">
+      <SelectTrigger aria-label={t.startTime} style={{ width: 180 }}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent
+        style={{ "--option-popup-height": "260px" } as CSSProperties}
+      >
+        {Object.entries(hours).map(([value, label]) => (
+          <SelectItem key={value} value={value}>
+            {label}
+          </SelectItem>
         ))}
-        <DemoRow label={t.invalidDisabled}>
-          <Select items={views}>
-            <SelectTrigger
-              className="pv-select"
-              aria-label={t.period}
-              data-invalid=""
-            >
-              <SelectValue placeholder={t.choosePeriod} />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="week">{t.views.week}</SelectItem>
-            </SelectContent>
-          </Select>
-          <Select items={views} defaultValue="week" disabled>
-            <SelectTrigger className="pv-select" aria-label={t.period}>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="week">{t.views.week}</SelectItem>
-            </SelectContent>
-          </Select>
-        </DemoRow>
-      </DemoSection>
+      </SelectContent>
+    </Select>
+  );
+}
 
-      <DemoSection title={t.content}>
-        <DemoRow label={t.iconText}>
-          <Select items={scopes} defaultValue="team">
-            <SelectTrigger className="pv-select--wide" aria-label={t.scope}>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="private" icon={Lock} description={t.mineNote}>
-                {t.mine}
-              </SelectItem>
-              <SelectItem value="team" icon={Users} description={t.teamNote}>
-                {t.team}
-              </SelectItem>
-              <SelectItem
-                value="public"
-                icon={Globe}
-                description={t.linkNote}
-                disabled
-              >
-                {t.link}
-              </SelectItem>
-            </SelectContent>
-          </Select>
-        </DemoRow>
-        <DemoRow label={t.long}>
-          <Select items={templates} defaultValue="long">
-            <SelectTrigger className="pv-select--wide" aria-label={t.template}>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {Object.entries(templates).map(([value, label]) => (
-                <SelectItem
-                  key={value}
-                  value={value}
-                  tag={
-                    value === "minutes" ? <Badge>{t.usual}</Badge> : undefined
-                  }
-                >
-                  {label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </DemoRow>
-        <DemoRow label={t.groups}>
-          <Select items={zones} defaultValue="tokyo">
-            <SelectTrigger className="pv-select--wide" aria-label={t.zone}>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                <SelectGroupLabel>{t.asia}</SelectGroupLabel>
-                <SelectItem value="tokyo">{t.tokyo}</SelectItem>
-                <SelectItem value="seoul">{t.seoul}</SelectItem>
-                <SelectItem value="shanghai">{t.shanghai}</SelectItem>
-                <SelectItem value="singapore">{t.singapore}</SelectItem>
-              </SelectGroup>
-              <SelectSeparator />
-              <SelectGroup>
-                <SelectGroupLabel>{t.europe}</SelectGroupLabel>
-                <SelectItem value="london">{t.london}</SelectItem>
-                <SelectItem value="paris">{t.paris}</SelectItem>
-              </SelectGroup>
-              <SelectSeparator />
-              <SelectGroup>
-                <SelectGroupLabel>{t.america}</SelectGroupLabel>
-                <SelectItem value="newyork">{t.newyork}</SelectItem>
-                <SelectItem value="losangeles">{t.losangeles}</SelectItem>
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-        </DemoRow>
-        <DemoRow label={t.many}>
-          <Select items={hours} defaultValue="h9">
-            <SelectTrigger className="pv-select" aria-label={t.startTime}>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="pv-select__short">
-              {Object.entries(hours).map(([value, label]) => (
-                <SelectItem key={value} value={value}>
-                  {label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </DemoRow>
-      </DemoSection>
-
-      <DemoSection title={t.scene} note={t.sceneNote}>
-        <Select multiple defaultValue={["document", "event"]} items={kinds}>
-          <SelectTrigger
-            className="pv-select--wide"
-            aria-label={t.filter}
-            leading={<Icon icon={FileText} />}
-          >
-            <SelectValue>
-              {(chosen: readonly ("document" | "event" | "note")[]) =>
-                chosen.length === 0
-                  ? t.all
-                  : chosen.map((kind) => kinds[kind]).join(t.comma)
-              }
-            </SelectValue>
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="document" icon={FileText}>
-              {t.document}
-            </SelectItem>
-            <SelectItem value="event" icon={Calendar}>
-              {t.event}
-            </SelectItem>
-            <SelectItem value="note" icon={BookOpen}>
-              {t.note}
-            </SelectItem>
-          </SelectContent>
-        </Select>
-      </DemoSection>
-    </>
+function Multiple() {
+  const t = useTexts(texts);
+  const kinds = { document: t.document, event: t.event, note: t.note };
+  return (
+    <Select multiple defaultValue={["document", "event"]} items={kinds}>
+      <SelectTrigger
+        aria-label={t.filter}
+        leading={<Icon icon={FileText} />}
+        style={{ width: 280 }}
+      >
+        <SelectValue>
+          {(chosen: readonly (keyof typeof kinds)[]) =>
+            chosen.length === 0
+              ? t.all
+              : chosen.map((kind) => kinds[kind]).join(t.comma)
+          }
+        </SelectValue>
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="document" icon={FileText}>
+          {t.document}
+        </SelectItem>
+        <SelectItem value="event" icon={Calendar}>
+          {t.event}
+        </SelectItem>
+        <SelectItem value="note" icon={BookOpen}>
+          {t.note}
+        </SelectItem>
+      </SelectContent>
+    </Select>
+  );
+}
+export default function SelectDemo() {
+  const t = useTexts(texts);
+  return (
+    <Examples>
+      <Example title={t.basic} of={Basic} />
+      <Example title={t.placeholder} of={Placeholder} />
+      <Example title={t.sizes} of={Sizes} />
+      <Example title={t.invalid} of={Invalid} />
+      <Example title={t.disabled} of={Disabled} />
+      <Example title={t.iconText} of={Descriptions} />
+      <Example title={t.tag} of={WithTag} />
+      <Example title={t.long} of={LongOption} />
+      <Example title={t.groups} of={Groups} />
+      <Example title={t.many} of={ManyOptions} />
+      <Example title={t.scene} note={t.sceneNote} of={Multiple} />
+    </Examples>
   );
 }

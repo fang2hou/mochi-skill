@@ -1,8 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { attachTextareaCaret } from "../../registry/ui/caret";
 import { useAutoHeight } from "../../registry/ui/use-auto-height";
-import { type DemoMeta, DemoSection, defineTexts, useTexts } from "../src/demo";
-import "./caret.css";
+import {
+  Example,
+  Examples,
+  defineTexts,
+  type DemoMeta,
+  useTexts,
+} from "../src/demo";
 
 export const meta: DemoMeta = {
   title: { ja: "文字カーソル", zh: "文字光标", en: "Caret" },
@@ -31,31 +36,61 @@ const texts = defineTexts({
   },
 });
 
-export default function CaretDemo() {
+function Basic() {
   const t = useTexts(texts);
   const field = useRef<HTMLTextAreaElement>(null);
   const [value, setValue] = useState(t.start);
+  const [focused, setFocused] = useState(false);
   useAutoHeight(field, value);
   useEffect(() => {
     const element = field.current;
     return element === null ? undefined : attachTextareaCaret(element);
   }, []);
   return (
-    <DemoSection
-      title={t.caret}
-      props={["attachTextareaCaret", "useAutoHeight"]}
-      note={t.caretNote}
+    <div
+      style={{
+        position: "relative",
+        width: 420,
+        maxWidth: "100%",
+        padding: "var(--space-6) var(--space-7)",
+        borderRadius: "var(--surface-radius-control)",
+        cornerShape: "squircle",
+        boxShadow: focused
+          ? "inset 0 0 0 1.5px var(--color-accent)"
+          : "inset 0 0 0 1px var(--color-border-strong)",
+      }}
     >
-      <div className="pv-caret">
-        <textarea
-          ref={field}
-          className="pv-caret__field"
-          aria-label={t.memo}
-          rows={1}
-          value={value}
-          onChange={(event) => setValue(event.target.value)}
-        />
-      </div>
-    </DemoSection>
+      <textarea
+        ref={field}
+        aria-label={t.memo}
+        rows={1}
+        value={value}
+        onChange={(event) => setValue(event.target.value)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        style={{
+          display: "block",
+          width: "100%",
+          padding: 0,
+          border: 0,
+          background: "none",
+          color: "inherit",
+          caretColor: "transparent",
+          font: "inherit",
+          lineHeight: "24px",
+          outline: "none",
+          resize: "none",
+        }}
+      />
+    </div>
+  );
+}
+
+export default function CaretDemo() {
+  const t = useTexts(texts);
+  return (
+    <Examples>
+      <Example title={t.caret} note={t.caretNote} of={Basic} />
+    </Examples>
   );
 }
