@@ -290,16 +290,9 @@ export function passageTo(seen: Passage, next: readonly Letter[]): Passage {
         ink: 0,
       },
     });
-  const comes = (at: number, way: number) => {
+  const comes = (at: number, way: number, back?: Letter) => {
     const letter = next[at];
     if (letter === undefined) return;
-    const turned = leaving.findIndex(
-      ({ text, from }) =>
-        text === letter.text &&
-        from.ink < 1 &&
-        Math.hypot(from.x - letter.to.x, from.y - letter.to.y) < letter.height,
-    );
-    const [back] = turned < 0 ? [] : leaving.splice(turned, 1);
     letters[at] = {
       ...letter,
       from: back?.from ?? {
@@ -308,6 +301,22 @@ export function passageTo(seen: Passage, next: readonly Letter[]): Passage {
         ink: 0,
       },
     };
+  };
+  // Only all of them together: a single letter would be torn out of another sentence that is still to be seen.
+  const turnsRound = (wanted: readonly Letter[]): readonly Letter[] => {
+    const start = leaving.findIndex((_, at) =>
+      wanted.every((letter, index) => {
+        const going = leaving[at + index];
+        return (
+          going !== undefined &&
+          going.text === letter.text &&
+          going.from.ink < 1 &&
+          Math.hypot(going.from.x - letter.to.x, going.from.y - letter.to.y) <
+            letter.height
+        );
+      }),
+    );
+    return start < 0 ? [] : leaving.splice(start, wanted.length);
   };
   for (const [old, at] of kept) {
     const was = seen.letters[old];
@@ -322,7 +331,9 @@ export function passageTo(seen: Passage, next: readonly Letter[]): Passage {
   for (const { old, next: span, rises } of gaps) {
     const way = rises ? 1 : -1;
     for (const letter of seen.letters.slice(...old)) goes(letter, way);
-    for (let at = span[0]; at < span[1]; at++) comes(at, way);
+    const back = turnsRound(next.slice(...span));
+    for (let at = span[0]; at < span[1]; at++)
+      comes(at, way, back[at - span[0]]);
   }
   return { letters, leaving };
 }

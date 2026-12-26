@@ -113,3 +113,22 @@ test("pressed at any moment, no place loses ink and no letter jumps", () => {
     }
   }
 });
+
+test("an interrupted sentence goes or returns whole", () => {
+  const [first, second, third] = [
+    "Written to .mcp.json. Approve shadcn the next time.",
+    "For tools that read mcpServers; Pi has a file for it.",
+    "Restart Codex afterwards, then ask it for a part.",
+  ];
+  const read = (all: readonly Letter[]) => all.map(({ text }) => text).join("");
+  const between = seenAt(
+    0.5,
+    passageTo({ letters: written(first), leaving: [] }, written(second)),
+  );
+  const on = passageTo(between, written(third));
+  expect(read(on.leaving)).toBe(first + second);
+  expect(on.letters.every(({ from }) => from.ink === 0)).toBe(true);
+  const back = passageTo(between, written(first));
+  expect(read(back.leaving)).toBe(second);
+  expect(back.letters.every(({ from }) => from.ink === 0.5)).toBe(true);
+});
