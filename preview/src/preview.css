@@ -29,7 +29,7 @@
 .pv-below {
   display: grid;
   grid-template-rows: minmax(0, 1fr);
-  grid-template-columns: 256px minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
   height: 100%;
 }
 
@@ -140,6 +140,20 @@
   box-shadow: var(--shadow-raised);
 }
 
+/* Below the head of the page the sheet lies on that of the page, edge on edge. */
+.ui-sidebar-place {
+  --sidebar-gap-above: 0px;
+}
+
+/* It takes the room of the sidebar and gives it back in the same movement. */
+.ui-sidebar-place + .pv-sheet {
+  transition: margin var(--duration-screen) var(--ease-in-out);
+}
+
+.ui-sidebar-place:not([data-stand="beside"]) + .pv-sheet {
+  margin-inline-start: var(--space-4);
+}
+
 .pv-main {
   height: 100%;
 }
@@ -166,7 +180,10 @@
   justify-content: space-between;
   gap: var(--space-8);
   height: 72px;
-  padding: 0 var(--space-12) 0 var(--space-16);
+  /* In line with the page below it, which stands in the middle of a wide window without the room of the bar. */
+  --side: max(0px, (100% - 16px - 1120px) / 2);
+  padding: 0 calc(var(--side) + var(--space-12)) 0
+    calc(var(--side) + var(--space-16));
 }
 
 .pv-top__text,

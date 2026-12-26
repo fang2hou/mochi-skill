@@ -78,6 +78,7 @@
         "fang2hou/mochi/lazy-code",
         "fang2hou/mochi/letter-passage",
         "fang2hou/mochi/light-room",
+        "fang2hou/mochi/line-hand",
         "fang2hou/mochi/list",
         "fang2hou/mochi/locale",
         "fang2hou/mochi/marked-text",
@@ -95,6 +96,9 @@
         "fang2hou/mochi/page",
         "fang2hou/mochi/page-header",
         "fang2hou/mochi/pane",
+        "fang2hou/mochi/panel-group",
+        "fang2hou/mochi/panel-line",
+        "fang2hou/mochi/panel-sizes",
         "fang2hou/mochi/part",
         "fang2hou/mochi/plan",
         "fang2hou/mochi/plate-motion",
@@ -109,6 +113,8 @@
         "fang2hou/mochi/radio-group",
         "fang2hou/mochi/read-aloud",
         "fang2hou/mochi/reasoning",
+        "fang2hou/mochi/remembered",
+        "fang2hou/mochi/resizable",
         "fang2hou/mochi/run-in-background",
         "fang2hou/mochi/run-line",
         "fang2hou/mochi/run-state",
@@ -125,6 +131,7 @@
         "fang2hou/mochi/separator",
         "fang2hou/mochi/shimmer-text",
         "fang2hou/mochi/sidebar",
+        "fang2hou/mochi/sidebar-peek",
         "fang2hou/mochi/skeleton",
         "fang2hou/mochi/skeleton-shape",
         "fang2hou/mochi/slider",
@@ -1777,6 +1784,24 @@
       ]
     },
     {
+      "name": "line-hand",
+      "type": "registry:ui",
+      "title": "line-hand",
+      "dependencies": ["motion@^14.14.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/panel-sizes",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/line-hand.ts",
+          "type": "registry:ui",
+          "target": "@ui/line-hand.ts"
+        }
+      ]
+    },
+    {
       "name": "list",
       "type": "registry:ui",
       "title": "List",
@@ -2210,6 +2235,64 @@
       ]
     },
     {
+      "name": "panel-group",
+      "type": "registry:ui",
+      "title": "panel-group",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/line-hand",
+        "fang2hou/mochi/panel-line",
+        "fang2hou/mochi/panel-sizes",
+        "fang2hou/mochi/remembered",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/panel-group.ts",
+          "type": "registry:ui",
+          "target": "@ui/panel-group.ts"
+        }
+      ]
+    },
+    {
+      "name": "panel-line",
+      "type": "registry:ui",
+      "title": "panel-line",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/line-hand",
+        "fang2hou/mochi/panel-sizes",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/panel-line.tsx",
+          "type": "registry:ui",
+          "target": "@ui/panel-line.tsx"
+        },
+        {
+          "path": "registry/ui/panel-line.css",
+          "type": "registry:ui",
+          "target": "@ui/panel-line.css"
+        }
+      ]
+    },
+    {
+      "name": "panel-sizes",
+      "type": "registry:ui",
+      "title": "panel-sizes",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/panel-sizes.ts",
+          "type": "registry:ui",
+          "target": "@ui/panel-sizes.ts"
+        }
+      ]
+    },
+    {
       "name": "part",
       "type": "registry:ui",
       "title": "part",
@@ -2533,6 +2616,48 @@
           "path": "registry/ui/reasoning.css",
           "type": "registry:ui",
           "target": "@ui/reasoning.css"
+        }
+      ]
+    },
+    {
+      "name": "remembered",
+      "type": "registry:ui",
+      "title": "remembered",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/remembered.ts",
+          "type": "registry:ui",
+          "target": "@ui/remembered.ts"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable panels",
+      "description": "Panels side by side or above each other whose line is drawn by hand and by key, such as a list and its letter: ResizablePanelGroup, ResizablePanel with its sizes in pixels or as a share, ResizableHandle between them. collapsible lets a panel go to nothing, storageKey remembers the sizes.",
+      "categories": ["layout"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/panel-group",
+        "fang2hou/mochi/panel-line",
+        "fang2hou/mochi/panel-sizes",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/resizable.tsx",
+          "type": "registry:ui",
+          "target": "@ui/resizable.tsx"
+        },
+        {
+          "path": "registry/ui/resizable.css",
+          "type": "registry:ui",
+          "target": "@ui/resizable.css"
         }
       ]
     },
@@ -2893,7 +3018,7 @@
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
-      "description": "The pages of an app or a site beside the content, in groups, with search; a drawer by itself in a narrow window (SidebarProvider around the page, SidebarTrigger in its header).",
+      "description": "The pages of an app or a site beside the content, in groups, with search; SidebarProvider around the page, SidebarTrigger in its header. With collapsible the button and Cmd or Ctrl with B hide it, and while it is hidden it comes in over the page when the pointer goes to its edge. With resizable its width is drawn at the edge. storageKey remembers both, and in a narrow window it is a drawer by itself.",
       "categories": ["layout"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -2902,12 +3027,20 @@
         "fang2hou/mochi/following-plate",
         "fang2hou/mochi/glide",
         "fang2hou/mochi/icon",
+        "fang2hou/mochi/kbd",
+        "fang2hou/mochi/line-hand",
         "fang2hou/mochi/option-list",
+        "fang2hou/mochi/panel-line",
+        "fang2hou/mochi/panel-sizes",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/portal-host",
         "fang2hou/mochi/press",
+        "fang2hou/mochi/remembered",
         "fang2hou/mochi/scroll-area",
         "fang2hou/mochi/search-field",
+        "fang2hou/mochi/sidebar-peek",
         "fang2hou/mochi/theme",
+        "fang2hou/mochi/tooltip",
         "fang2hou/mochi/ui-text"
       ],
       "files": [
@@ -2920,6 +3053,20 @@
           "path": "registry/ui/sidebar.css",
           "type": "registry:ui",
           "target": "@ui/sidebar.css"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-peek",
+      "type": "registry:ui",
+      "title": "sidebar-peek",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/sidebar-peek.ts",
+          "type": "registry:ui",
+          "target": "@ui/sidebar-peek.ts"
         }
       ]
     },
