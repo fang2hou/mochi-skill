@@ -13,6 +13,7 @@ import { CopyCommandWithChoice } from "./copy-command";
 import { DemoBoundary } from "./demo-boundary";
 import { demos, groupNames, groups, type Demo } from "./demos";
 import { ExamplesAlone } from "./example";
+import { JointedText } from "./jointed-text";
 import { useLanguage, useTexts } from "./language";
 import { nothingToLoad } from "./loading";
 import { OpeningBanner } from "./opening-banner";
@@ -119,7 +120,9 @@ function Tile({ demo, style }: TileProps) {
         </div>
       </div>
       <a className="pv-tile__name ui-chrome" href={`#/${demo.name}`}>
-        <strong>{demo.title[language]}</strong>
+        <strong>
+          <JointedText text={demo.title[language]} />
+        </strong>
         <code>{demo.name}</code>
         <Icon icon={ArrowRight} size={16} />
       </a>

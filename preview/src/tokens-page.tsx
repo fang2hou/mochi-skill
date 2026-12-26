@@ -16,6 +16,7 @@ import {
 } from "../../registry/ui/table";
 import type { UiLanguage } from "../../registry/ui/ui-text";
 import { colourOf, contrast, grade, hexOf, over, parseColour } from "./colour";
+import { timeInMs } from "./css-time";
 import {
   Code,
   Wide,
@@ -537,7 +538,7 @@ function Motion({ tokens }: TokensProps) {
             options={withPrefix(tokens, "--duration-").map(([name, value]) => ({
               value: name,
               label: name.replace("--duration-", ""),
-              count: Number.parseInt(value, 10),
+              count: timeInMs(value),
             }))}
             value={duration}
             onValueChange={setDuration}
