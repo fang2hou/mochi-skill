@@ -30,7 +30,10 @@ export const mark: readonly Piece[] = [
   },
 ];
 
-export const installCommand = (item: string) =>
-  `bunx shadcn@latest add ${brand.repository}/${item}`;
+export const installCommand = (...items: readonly string[]) =>
+  [
+    "bunx shadcn@latest add",
+    ...items.map((item) => `${brand.repository}/${item}`),
+  ].join(" ");
 
 export const skillCommand = `bunx skills add ${brand.repository}`;

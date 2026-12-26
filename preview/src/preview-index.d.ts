@@ -8,6 +8,8 @@ declare module "virtual:preview-index" {
     };
     readonly group: string;
     readonly order: number;
+    // Its samples are examples in frames, each with its code.
+    readonly inFrames: boolean;
   }
   export interface ItemEntry {
     readonly name: string;

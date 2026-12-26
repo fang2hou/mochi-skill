@@ -4,6 +4,8 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { promisify } from "node:util";
 import type { Plugin } from "vite";
+import type { RegistryItem } from "../tooling/registry-items";
+import { missingParts } from "./missing-parts";
 import {
   declared,
   dedent,
@@ -233,27 +235,39 @@ export async function examplesOf(
   }));
 }
 
-// Gives every Example its name in the address and its code in each language.
+// Gives every Example its name in the address, its code in each language and the parts it needs besides those of the page.
 export async function withExampleCode(
   file: string,
   source: string,
+  items: readonly RegistryItem[],
 ): Promise<string> {
   let result = source;
   const examples = await examplesOf(file, source);
-  for (const { id, at, code } of examples.toSorted((a, b) => b.at - a.at))
-    result = `${result.slice(0, at)} id="${id}" code={${JSON.stringify(code)}}${result.slice(at)}`;
+  for (const { id, at, code } of examples.toSorted((a, b) => b.at - a.at)) {
+    const needs = missingParts(code.en, basename(file, ".tsx"), items);
+    result = `${result.slice(0, at)} id="${id}" code={${JSON.stringify(code)}} needs={${JSON.stringify(needs)}}${result.slice(at)}`;
+  }
   return result;
 }
 
-export function exampleCode(demoFolder: string): Plugin {
+export function exampleCode(
+  demoFolder: string,
+  registryItems: () => readonly RegistryItem[],
+): Plugin {
+  let items: readonly RegistryItem[] | undefined;
   return {
     name: "example-code",
     enforce: "pre",
+    watchChange() {
+      items = undefined;
+    },
     transform: (source, id) =>
       id.startsWith(demoFolder) &&
       basename(id).endsWith(".tsx") &&
       source.includes("<Example ")
-        ? withExampleCode(id, source).then((code) => ({ code, map: null }))
+        ? withExampleCode(id, source, (items ??= registryItems())).then(
+            (code) => ({ code, map: null }),
+          )
         : undefined,
   };
 }

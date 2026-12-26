@@ -1,9 +1,11 @@
 import { AtSign, FileUp, Images, Paperclip, Plus } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Attachment, AttachmentList } from "../../registry/ui/attachment";
-import { IconButton } from "../../registry/ui/button";
+import { Button, IconButton } from "../../registry/ui/button";
 import { Composer } from "../../registry/ui/composer";
 import { ContextMeter } from "../../registry/ui/context-meter";
+import { Dictation, DictationButton } from "../../registry/ui/dictation";
 import { Icon } from "../../registry/ui/icon";
 import {
   Menu,
@@ -11,6 +13,7 @@ import {
   MenuItem,
   MenuTrigger,
 } from "../../registry/ui/menu";
+import { MessageQueue } from "../../registry/ui/message-queue";
 import { ModelPicker } from "../../registry/ui/model-picker";
 import {
   type DemoMeta,
@@ -47,7 +50,7 @@ const texts = defineTexts({
     nothing: "送った内容がここに表示されます。",
     withFiles: "ファイルを添えて",
     filesNote:
-      "クリップで選ぶほか、文章の欄に貼り付けたり、枠の上にドロップしたりできます。",
+      "クリップで選ぶほか、文章の欄に貼り付けたり、枠の上にドロップしたりできます。画像は縮小して表示します。",
     model: "モデルを選んで送る",
     modelNote:
       "送る前に答え方を選べます。輪は、この会話で使った容量を表しています。",
@@ -56,6 +59,27 @@ const texts = defineTexts({
     working: "作業中",
     workingNote:
       "送信ボタンが停止ボタンに変わります。次の依頼は書きためておけます。",
+    queue: "送信待ちに入れる",
+    queueNote:
+      "onQueueを渡すと、作業中にも送れます。送った文章は入力欄の上で順番を待ちます。",
+    queued: "表の単位は万円にそろえてください。",
+    draft: "去年の数字も並べてください。",
+    dictate: "音声で入力",
+    dictateNote:
+      "マイクは送信ボタンの隣に置きます。話した言葉は、送る前に直せます。",
+    spoken: "金曜日の午後に空いている会議室を探してください。",
+    row: "下の段を入れ替える",
+    rowNote:
+      "rowに渡したものが、下の段の代わりに表示されます。まだ確定していない言葉は薄く表示します。",
+    heard: "金曜日の午後に空いている",
+    uncertain: "会議室をさがして",
+    question: "これで合っていますか？",
+    remove: "消す",
+    keep: "残す",
+    talk: "声で話す",
+    talkNote:
+      "何も書いていない間は、送信ボタンの場所から音声での会話を始められます。",
+    talks: "ここで音声での会話に切り替わります。",
     grows: "長い文章",
     growsNote: "決めた行数まで伸び、そこから先は中でスクロールします。",
     disabled: "無効",
@@ -88,13 +112,31 @@ const texts = defineTexts({
       "按 Enter 发送，Shift + Enter 换行。用拼音选字时按下的 Enter 不会发送。",
     nothing: "发送的内容会显示在这里。",
     withFiles: "带上文件",
-    filesNote: "可以点回形针选择，也可以粘贴到输入框里，或拖到框上松开。",
+    filesNote:
+      "可以点回形针选择，也可以粘贴到输入框里，或拖到框上松开。图片会显示缩略图。",
     model: "选好模型再发送",
     modelNote: "发送前可以选择回答的方式。圆环表示这次对话已经用掉的空间。",
     conversation: "此前的对话",
     documents: "附件",
     working: "执行中",
     workingNote: "发送按钮变成停止按钮，下一条要求可以先写好。",
+    queue: "排队发送",
+    queueNote: "传入 onQueue 后，执行中也可以发送，内容会在输入框上方排队。",
+    queued: "表格的单位请统一用万元。",
+    draft: "请把去年的数字也列出来。",
+    dictate: "语音输入",
+    dictateNote: "麦克风放在发送按钮旁边。说出的内容可以先修改再发送。",
+    spoken: "请找一间周五下午有空的会议室。",
+    row: "替换下面一行",
+    rowNote: "传给 row 的内容会取代下面一整行。还没有确定的字词颜色较浅。",
+    heard: "请找一间周五下午",
+    uncertain: "有空的会议室",
+    question: "最后几个字听对了吗？",
+    remove: "去掉",
+    keep: "保留",
+    talk: "语音对话",
+    talkNote: "还没有输入内容时，发送按钮的位置可以直接开始语音对话。",
+    talks: "这时会切换到语音对话。",
     grows: "较长的内容",
     growsNote: "先长到设定的行数，再在里面滚动。",
     disabled: "禁用",
@@ -128,7 +170,7 @@ const texts = defineTexts({
     nothing: "What you send appears here.",
     withFiles: "With files",
     filesNote:
-      "Choose them with the paper clip, paste them into the text, or drop them on the box.",
+      "Choose them with the paper clip, paste them into the text, or drop them on the box. Pictures show as thumbnails.",
     model: "With a choice of model",
     modelNote:
       "Choose how it answers before you send. The ring shows how much room the conversation has used.",
@@ -137,6 +179,27 @@ const texts = defineTexts({
     working: "While it works",
     workingNote:
       "The send button becomes a stop button, and you can already write what comes next.",
+    queue: "With a queue",
+    queueNote:
+      "With onQueue you can send while it works. What you send waits its turn above the box.",
+    queued: "Please show all amounts in thousands.",
+    draft: "Put last year’s figures next to them.",
+    dictate: "With dictation",
+    dictateNote:
+      "The microphone stands beside send. What you say can be edited before you send it.",
+    spoken: "Find a meeting room that’s free on Friday afternoon.",
+    row: "Another row",
+    rowNote:
+      "What you pass as row takes the place of the whole row below. Words that may still change are quieter.",
+    heard: "Find a meeting room",
+    uncertain: " that’s free on Friday",
+    question: "Is this right?",
+    remove: "Remove",
+    keep: "Keep",
+    talk: "With a voice",
+    talkNote:
+      "While nothing is written, a conversation by voice starts from the place of send.",
+    talks: "The conversation by voice would start now.",
     grows: "A long text",
     growsNote: "It grows to the last row allowed, then scrolls inside.",
     disabled: "Disabled",
@@ -206,14 +269,36 @@ function WithTools() {
   );
 }
 
+interface SentFile {
+  readonly name: string;
+  readonly bytes: number;
+  readonly thumbnail?: string;
+}
+
 function WithFiles() {
   const t = useTexts(texts);
   const chooser = useRef<HTMLInputElement>(null);
-  const [files, setFiles] = useState([
-    new File(["-"], t.file1),
-    new File(["-"], t.file2),
+  const [files, setFiles] = useState<readonly SentFile[]>([
+    { name: t.file1, bytes: 184_000 },
+    { name: t.file2, bytes: 275_000 },
   ]);
-  const add = (added: readonly File[]) => setFiles([...files, ...added]);
+  const pictures = useRef<string[]>([]);
+  useEffect(
+    () => () => {
+      for (const address of pictures.current) URL.revokeObjectURL(address);
+    },
+    [],
+  );
+  const add = (added: readonly File[]) => {
+    const shown = added.map((file): SentFile => {
+      const { name, size: bytes } = file;
+      if (!file.type.startsWith("image/")) return { name, bytes };
+      const thumbnail = URL.createObjectURL(file);
+      pictures.current.push(thumbnail);
+      return { name, bytes, thumbnail };
+    });
+    setFiles([...files, ...shown]);
+  };
   return (
     <>
       <input
@@ -237,6 +322,8 @@ function WithFiles() {
                 key={index}
                 size="compact"
                 name={file.name}
+                bytes={file.bytes}
+                thumbnail={file.thumbnail}
                 onRemove={() => setFiles(files.filter((each) => each !== file))}
               />
             ))}
@@ -326,6 +413,133 @@ function Working() {
   );
 }
 
+function WithQueue() {
+  const t = useTexts(texts);
+  const nextId = useRef(1);
+  const [queue, setQueue] = useState([{ id: "0", text: t.queued }]);
+  const [working, setWorking] = useState(true);
+  const remove = (id: string) =>
+    setQueue(queue.filter((each) => each.id !== id));
+  return (
+    <div style={{ width: 640 }}>
+      <MessageQueue
+        messages={queue}
+        onEdit={(id, text) =>
+          setQueue(queue.map((each) => (each.id === id ? { id, text } : each)))
+        }
+        onRemove={remove}
+        onSendNow={remove}
+      />
+      <Composer
+        working={working}
+        defaultValue={t.draft}
+        onSend={() => setWorking(true)}
+        onQueue={(text) =>
+          setQueue([...queue, { id: String(nextId.current++), text }])
+        }
+        onStop={() => setWorking(false)}
+      />
+    </div>
+  );
+}
+
+function WithDictation() {
+  const t = useTexts(texts);
+  const [text, setText] = useState("");
+  const [since, setSince] = useState<number>();
+  return (
+    <Composer
+      value={text}
+      onValueChange={setText}
+      onSend={() => setText("")}
+      uncertain={since === undefined ? "" : t.spoken}
+      voice={<DictationButton onClick={() => setSince(Date.now())} />}
+      row={
+        since !== undefined && (
+          <Dictation
+            phase="listening"
+            since={since}
+            level={0.5}
+            onAccept={() => {
+              setText(text + t.spoken);
+              setSince(undefined);
+            }}
+            onCancel={() => setSince(undefined)}
+            onRetry={() => setSince(Date.now())}
+          />
+        )
+      }
+      style={{ width: 640 }}
+    />
+  );
+}
+
+function WithRow() {
+  const t = useTexts(texts);
+  const field = useRef<HTMLTextAreaElement>(null);
+  const [text, setText] = useState(t.heard);
+  const [asks, setAsks] = useState(true);
+  const answer = (next: string) => {
+    flushSync(() => {
+      setText(next);
+      setAsks(false);
+    });
+    field.current?.focus();
+  };
+  return (
+    <Composer
+      ref={field}
+      value={text}
+      onValueChange={setText}
+      onSend={() => setText("")}
+      uncertain={asks ? t.uncertain : ""}
+      row={
+        asks && (
+          <div
+            style={{
+              display: "flex",
+              flex: 1,
+              alignItems: "center",
+              gap: "var(--group-gap)",
+            }}
+          >
+            <span style={{ flex: 1, paddingInline: "var(--space-4)" }}>
+              {t.question}
+            </span>
+            <Button tone="quiet" size="small" onClick={() => answer(text)}>
+              {t.remove}
+            </Button>
+            <Button
+              tone="secondary"
+              size="small"
+              onClick={() => answer(text + t.uncertain)}
+            >
+              {t.keep}
+            </Button>
+          </div>
+        )
+      }
+      style={{ width: 640 }}
+    />
+  );
+}
+
+function WithTalk() {
+  const t = useTexts(texts);
+  const [talks, setTalks] = useState(false);
+  return (
+    <div style={{ display: "grid", gap: "var(--space-5)", width: 640 }}>
+      <Composer
+        onSend={(text) => console.log(text)}
+        onTalk={() => setTalks(true)}
+      />
+      <p style={{ minHeight: "1lh", margin: 0 }} aria-live="polite">
+        {talks && t.talks}
+      </p>
+    </div>
+  );
+}
+
 function Disabled() {
   const t = useTexts(texts);
   return (
@@ -348,6 +562,10 @@ export default function ComposerDemo() {
       <Example title={t.model} note={t.modelNote} of={WithModel} />
       <Example title={t.grows} note={t.growsNote} of={LongText} />
       <Example title={t.working} note={t.workingNote} of={Working} />
+      <Example title={t.queue} note={t.queueNote} of={WithQueue} />
+      <Example title={t.dictate} note={t.dictateNote} of={WithDictation} />
+      <Example title={t.row} note={t.rowNote} of={WithRow} />
+      <Example title={t.talk} note={t.talkNote} of={WithTalk} />
       <Example title={t.disabled} of={Disabled} />
     </Examples>
   );

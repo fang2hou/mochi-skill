@@ -1,0 +1,20 @@
+import { expect, test } from "bun:test";
+import { missingParts } from "./missing-parts";
+
+const items = [
+  { name: "dialog", registryDependencies: ["a/b/button", "a/b/theme"] },
+  { name: "button", registryDependencies: ["a/b/icon", "a/b/dialog"] },
+  { name: "icon" },
+  { name: "field", registryDependencies: ["a/b/icon"] },
+];
+
+test("only what the page's own item does not bring is missing", () => {
+  const code = `import { useState } from "react";
+import { Dialog } from "./ui/dialog";
+import {
+  Field,
+} from "./ui/field";
+import { Icon } from "./ui/icon";`;
+  expect(missingParts(code, "dialog", items)).toEqual(["field"]);
+  expect(missingParts(code, "field", items)).toEqual(["dialog"]);
+});

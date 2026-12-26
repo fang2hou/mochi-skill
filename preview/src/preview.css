@@ -123,7 +123,7 @@
 }
 
 .pv-brand:focus-visible,
-.pv-install a:focus-visible {
+:is(.pv-install, .pv-example__needs) a:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: -2px;
 }
@@ -299,20 +299,20 @@
   margin: 0;
 }
 
-.pv-install__facts a {
+:is(.pv-install__facts, .pv-example__needs) a {
   display: flex;
   border-radius: var(--radius-button-tiny);
   corner-shape: squircle;
   text-decoration: none;
 }
 
-.pv-install__facts a .pv-code {
+:is(.pv-install__facts, .pv-example__needs) a .pv-code {
   color: var(--color-accent);
   transition: background-color var(--fade-out);
 }
 
 @media (hover: hover) {
-  .pv-install__facts a:hover .pv-code {
+  :is(.pv-install__facts, .pv-example__needs) a:hover .pv-code {
     background: var(--color-tag-hover);
   }
 }

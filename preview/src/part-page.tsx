@@ -22,7 +22,11 @@ import { demos, type Demo } from "./demos";
 import { useLanguage, useTexts } from "./language";
 import { loadsAhead, nothingToLoad } from "./loading";
 import { pageCode } from "./page-code";
-import { PropsSkeleton, SamplesSkeleton } from "./page-skeletons";
+import {
+  ExamplesSkeleton,
+  PropsSkeleton,
+  SamplesSkeleton,
+} from "./page-skeletons";
 import { useRoute } from "./route";
 import { frameTexts } from "./texts";
 
@@ -141,8 +145,6 @@ function PartHead({ demo, view }: PartHeadProps) {
   );
 }
 
-const skeletons = { samples: SamplesSkeleton, props: PropsSkeleton } as const;
-
 interface PartPageProps extends PartHeadProps {
   // Its name is known before its samples are here.
   readonly Samples: ComponentType | undefined;
@@ -152,7 +154,12 @@ interface PartPageProps extends PartHeadProps {
 export function PartPage({ demo, view, Samples }: PartPageProps) {
   const language = useLanguage();
   const Props = useLazyCode(view === "props" ? propsCode : nothingToLoad);
-  const Waiting = skeletons[view];
+  const Waiting =
+    view === "props"
+      ? PropsSkeleton
+      : demo.inFrames
+        ? ExamplesSkeleton
+        : SamplesSkeleton;
   return (
     <div className="pv-main pv-part-page">
       <PartHead demo={demo} view={view} />

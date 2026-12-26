@@ -1,4 +1,5 @@
 import { Link2 } from "lucide-react";
+import { animate, type AnimationPlaybackControls } from "motion/react";
 import {
   Children,
   type ComponentType,
@@ -18,8 +19,10 @@ import { CopyButton } from "../../registry/ui/copy-button";
 import { Icon } from "../../registry/ui/icon";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { StableText } from "../../registry/ui/stable-text";
+import { installCommand } from "../../tooling/brand";
 import { painted } from "./code-block";
-import { DemoCompare } from "./demo";
+import { Code, DemoCompare } from "./demo";
+import { demos } from "virtual:preview-index";
 import { useLanguage, useTexts, type Texts } from "./language";
 import { useRoute } from "./route";
 import { frameTexts } from "./texts";
@@ -28,8 +31,13 @@ import "./example.css";
 // Where a page is only a small picture of itself, its examples stand there without frame, name or code.
 export const ExamplesAlone = createContext(false);
 
-const wholeUpTo = 12;
+// Rows without the imports. What folds hides six rows at the least, or the press would not be worth it.
+const wholeUpTo = 16;
 const rowsAtFirst = 9;
+const unfolding = { duration: 0.24, ease: [0.65, 0, 0.35, 1] } as const;
+
+const importsOf = (code: string) =>
+  /^(?:import [^;]*;\n+)*/.exec(code)?.[0] ?? "";
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -50,19 +58,36 @@ function ExampleCode({ code, fileName }: CodeProps) {
   const id = useId();
   const part = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
+  const lines = useRef<HTMLPreElement>(null);
+  const running = useRef<AnimationPlaybackControls>(undefined);
   const rows = code.split("\n").length;
-  const long = rows > wholeUpTo;
+  const rowsOfImports = importsOf(code).split("\n").length - 1;
+  const long = rows - rowsOfImports > wholeUpTo;
+  useEffect(() => () => running.current?.stop(), []);
   const toggle = () => {
+    const box = part.current;
+    const text = lines.current;
+    const page = box?.parentElement?.closest(".ui-scroll-area__viewport");
+    const section = box?.closest("[data-example]");
+    if (!box || !text || !page || !section) return;
+    const from = Number(getComputedStyle(box).getPropertyValue("--unfolded"));
+    const to = open ? 0 : 1;
     setOpen(!open);
-    const section = part.current?.closest("[data-example]");
+    running.current?.stop();
+    const heightOfImports = rowsOfImports * (text.offsetHeight / rows);
+    const firstRow = () => text.getBoundingClientRect().top + heightOfImports;
     // Closed from far below, the reader would be left somewhere on the page.
-    if (
-      open &&
-      part.current &&
-      section &&
-      part.current.getBoundingClientRect().top < 0
-    )
-      scrollTo(section, true);
+    const isLeftBehind = open && firstRow() < page.getBoundingClientRect().top;
+    const unfold = (share: number) => {
+      const before = firstRow();
+      box.style.setProperty("--unfolded", String(share));
+      // The imports open upwards: the rows in view stay where they are on the screen.
+      if (!isLeftBehind) page.scrollTop += firstRow() - before;
+    };
+    if (reduced()) unfold(to);
+    else
+      running.current = animate(from, to, { ...unfolding, onUpdate: unfold });
+    if (isLeftBehind) scrollTo(section, true);
   };
   return (
     <div
@@ -73,7 +98,8 @@ function ExampleCode({ code, fileName }: CodeProps) {
       style={
         {
           "--rows": rows,
-          "--rows-shown": long && !open ? rowsAtFirst : rows,
+          "--rows-of-imports": rowsOfImports,
+          "--rows-at-first": rowsAtFirst,
         } as CSSProperties
       }
     >
@@ -82,7 +108,7 @@ function ExampleCode({ code, fileName }: CodeProps) {
         <CopyButton text={code} labelled />
       </div>
       <ScrollArea horizontal id={id} className="pv-example__lines">
-        <pre translate="no">
+        <pre ref={lines} translate="no">
           <code>{painted(code)}</code>
         </pre>
       </ScrollArea>
@@ -103,6 +129,30 @@ function ExampleCode({ code, fileName }: CodeProps) {
           </Button>
         </div>
       )}
+    </div>
+  );
+}
+
+// The parts the install command of the page does not bring.
+function Needs({ parts }: { readonly parts: readonly string[] }) {
+  const t = useTexts(frameTexts);
+  return (
+    <div className="pv-example__needs">
+      <span>{t.alsoNeeds}</span>
+      <ul>
+        {parts.map((part) => (
+          <li key={part}>
+            {demos.some(({ name }) => name === part) ? (
+              <a href={`#/${part}`} className="ui-touch">
+                <Code>{part}</Code>
+              </a>
+            ) : (
+              <Code>{part}</Code>
+            )}
+          </li>
+        ))}
+      </ul>
+      <CopyButton text={installCommand(...parts)} label={t.copyInstall} />
     </div>
   );
 }
@@ -142,9 +192,10 @@ interface ExampleProps {
   readonly ground?: "surface" | "desk";
   // Without room around it, for what fills a window.
   readonly flush?: boolean;
-  // The build fills in both.
+  // The build fills in these three.
   readonly id?: string;
   readonly code?: Texts<string>;
+  readonly needs?: readonly string[];
 }
 
 export function Example({
@@ -155,6 +206,7 @@ export function Example({
   flush = false,
   id = "",
   code,
+  needs = [],
 }: ExampleProps) {
   const language = useLanguage();
   const stage = (
@@ -174,6 +226,7 @@ export function Example({
         {code && (
           <ExampleCode code={code[language]} fileName={`src/${id}.tsx`} />
         )}
+        {needs.length > 0 && <Needs parts={needs} />}
       </div>
     </Section>
   );
