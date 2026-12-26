@@ -21,15 +21,3 @@ export function filesToKeep(
       ),
   );
 }
-
-// After a move, tabs at the new address know only the build that moved with the site, none of the files it had replaced.
-export function filesInUse(
-  published: readonly string[],
-  earlier: EarlierFiles,
-  index: string,
-  address: string,
-): readonly string[] {
-  return index.includes(`"${address}"`)
-    ? published
-    : published.filter((file) => earlier[file] === undefined);
-}
