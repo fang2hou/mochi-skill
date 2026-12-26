@@ -51,8 +51,8 @@
   }
 
   .ui-badge--danger-strong {
-    background: var(--color-danger);
-    color: var(--color-on-solid);
+    background: var(--color-danger-solid);
+    color: var(--color-on-danger-solid);
   }
 
   .ui-badge--success {

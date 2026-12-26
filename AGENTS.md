@@ -4,18 +4,19 @@ mochi: React 19 components on Base UI (`@base-ui/react`) with plain CSS, distrib
 
 ## Commands
 
-| Command                    | What it does                                                                                                              |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `mise run install`         | Install dependencies and turn on the pre-push hook                                                                        |
-| `mise run dev`             | The preview with hot reload; `PORT=…` chooses the port                                                                    |
-| `mise run serve`           | Build the preview and serve the static result                                                                             |
-| `mise run check`           | `bun lint`, `bun fmt --check`, `bun check`, `bun test`, registry, design, `check:examples` and `check:site`, side by side |
-| `mise run fonts`           | Write the Chinese and Korean font sheets and copy their files into the preview                                            |
-| `mise run registry`        | Write `registry.json` and the catalogue of the skill from the files                                                       |
-| `mise run review <folder>` | Look for breaches of the design in source                                                                                 |
-| `mise run check:site`      | Build the preview and open every page in every language in Chrome; `--webkit` takes Safari's engine                       |
-| `mise run check:examples`  | Compile the code of every example as it is copied from the preview                                                        |
-| `mise run publish`         | `check:site` for `main`, then put it on the site; `--dry-run` does all but the push                                       |
+| Command                    | What it does                                                                                                                      |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `mise run install`         | Install dependencies and turn on the pre-push hook                                                                                |
+| `mise run dev`             | The preview with hot reload; `PORT=…` chooses the port                                                                            |
+| `mise run serve`           | Build the preview and serve the static result                                                                                     |
+| `mise run check`           | `bun lint`, `bun fmt --check`, `bun check`, `bun test`, registry, themes, design, `check:examples` and `check:site`, side by side |
+| `mise run fonts`           | Write the Chinese and Korean font sheets and copy their files into the preview                                                    |
+| `mise run registry`        | Write `registry.json` and the catalogue of the skill from the files                                                               |
+| `mise run themes`          | Write the sheets of the themes from `tokens.css` and their decisions                                                              |
+| `mise run review <folder>` | Look for breaches of the design in source                                                                                         |
+| `mise run check:site`      | Build the preview and open every page in every language in Chrome; `--webkit` takes Safari's engine                               |
+| `mise run check:examples`  | Compile the code of every example as it is copied from the preview                                                                |
+| `mise run publish`         | `check:site` for `main`, then put it on the site; `--dry-run` does all but the push                                               |
 
 Bun only, with mise for commands. No pnpm, npm, eslint, prettier, oxlint or biome. No GitHub workflow, no tags, no releases. A tool's defaults stand; an override needs a one-sentence reason in the pull request.
 
@@ -26,7 +27,8 @@ Bun only, with mise for commands. No pnpm, npm, eslint, prettier, oxlint or biom
 - `tooling/`: the registry generator and its contract check.
 - `brand/`: the letters of the name. They are outlines from the font Tokyo Matcha by Khurasan Studio, free for personal and commercial use; the font itself is neither here nor on the site. `mochi.vectorcraft` is the source, one artboard per ground, and the SVGs are its export: `vectorcraft-cli run --in brand/mochi.vectorcraft --cmd document.export --params '{"path":"brand/mochi.svg","range":"all","includeArtboardFill":false,"svg":{"decimals":2}}'`. `tooling/brand.ts` holds the paths of `mochi-letters.svg`; bring a change there by hand.
 - `fonts-zh.css` and `fonts-ko.css` are written by `mise run fonts` from the official packages, with their files copied into the preview. Never edit them by hand; the metrics are in `tooling/plex-fonts.ts`.
-- `skill/`: the library as an Agent Skill. `references/catalogue.md` and `references/parts/` are generated; the other pages and `scripts/review.ts` are written by hand.
+- `theme-<name>.css`: written by `mise run themes`, never by hand. `skill/scripts/theme-colours.ts` is the one calculation, for the sheets, the maker on the tokens page and `skill/scripts/theme.ts`; `tooling/theme-presets.ts` has the decisions of each preset and, under `hand`, what the eye has corrected. A change in `tokens.css` asks for `mise run themes`.
+- `skill/`: the library as an Agent Skill. `references/catalogue.md`, `references/themes.md` and `references/parts/` are generated; the other pages and `scripts/review.ts` are written by hand.
 - The branch `gh-pages`: the built preview, served at https://mochi.fang2hou.com/. It is the output of `mise run publish` and nobody edits it. The build stands below any path, so what it loads has a relative address. A publish writes the domain of `brand.site` into `CNAME`, without which GitHub drops it. A publish keeps the files in `assets/` that it replaces for two weeks, noted in `earlier-files.json`, for the tabs and caches that still ask for them; a page whose file is gone all the same loads the site anew once (`preview/src/page-code.tsx`).
 - `registry.json`: generated and checked in, like the catalogue. Never edit or merge them by hand; run `mise run registry`.
 
@@ -46,8 +48,10 @@ The registry check enforces the ones it can; the others hold all the same.
 - Every sheet starts with `@layer theme, base, components, utilities;`, so the order holds whichever sheet loads first. Component rules are in `@layer components`. The names are Tailwind v4's, so its utilities override us; a project without Tailwind overrides with plain rules.
 - Classes are prefixed: `ui-button`, `ui-button--primary`, `ui-button__label`. States come from data attributes, Base UI's where it has them.
 - Colours, radii, sizes, durations and layers only through the tokens in `tokens.css`. Never write a colour value. Token names do not change. A colour token holds both sides, `light-dark(…, …)`, and stands on `:root, .dark, .light`; a role that is one colour in the light but parts from it in the dark is a token of its own. A value one component needs alone is a local variable in its own sheet.
-- Letters on a ground take its `--color-on-…`, never the colour of another ground. Small gold (`accent-fill`, `accent-chip`) shines with dark letters, wide gold (`accent-tint`) is deep in the dark with light ones, and controls on it stay in its family (`ui-gold-ground`). `tooling/token-contrast.test.ts` holds the pairs: 4.5 for letters, 3 for edges; a new pair goes in there.
-- What opens in a portal from a part takes its side through `usePopupSide`; dialogs, drawers and toasts take that of the page.
+- Letters on a ground take its `--color-on-…`, never the colour of another ground. Small gold (`accent-fill`, `accent-chip`) shines with dark letters, wide gold (`accent-tint`) is deep in the dark with light ones, and controls on it stay in its family (`ui-gold-ground`). `theme-colours.ts` holds the pairs, 4.5 for letters, 3 for edges, and `tooling/token-contrast.test.ts` measures them without a theme and in every preset; a new pair goes in there.
+- A theme changes values, never names, and a project without one looks as before. It holds for the page, or by its class `ui-theme-<name>` for an element; `data-theme` is not used, for other libraries say light and dark by it. Every token follows its family (`familyOf`): a new colour token gets its place there, and a pair that must be readable goes into `letters` or `edges`.
+- No role is told apart by its hue alone. `--color-danger-solid` is the fill of what deletes: `--color-danger` as a rule, deeper where the main colour is like it, also for eyes that do not tell red from green.
+- What opens in a portal from a part takes its side and its theme through `usePopupSide`; dialogs, drawers and toasts take those of the page.
 - Shared helpers are in `base.css`: `ui-hover-fade`, `ui-press`, `ui-touch`, `ui-bold-room`, `ui-ink-box`, `ui-label`, `ui-tabular`, `ui-surface`, `ui-lined`, `ui-spoken`, `ui-typed`, `ui-chrome`, `ui-word`, `ui-content`. Use the class; do not copy the rule.
 
 **API**

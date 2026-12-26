@@ -116,13 +116,18 @@ function elementOf(
   return "nodeType" in place ? place : place.contextElement;
 }
 
-// A popup is drawn on the light or dark side of what it hangs on, though its portal lies elsewhere on the page. Where
-// both agree it takes no class, so an open popup turns with the page.
+const themeAround = (element: Element) =>
+  [...(element.closest('[class*="ui-theme-"]')?.classList ?? [])].find((name) =>
+    name.startsWith("ui-theme-"),
+  );
+
+// A popup is drawn on the light or dark side and in the theme of what it hangs on, though its portal lies elsewhere on
+// the page. Where both agree it takes no class, so an open popup turns with the page.
 export function usePopupSide(
   anchor?: Anchor | (() => Anchor),
-): readonly [side: string | undefined, hold: RefCallback<HTMLElement>] {
+): readonly [classes: string | undefined, hold: RefCallback<HTMLElement>] {
   const { trigger } = use(HostContext);
-  const [side, setSide] = useState<string>();
+  const [classes, setClasses] = useState<string>();
   const latest = useRef(anchor);
   useLayoutEffect(() => {
     latest.current = anchor;
@@ -133,15 +138,18 @@ export function usePopupSide(
       if (!popup?.parentElement || !origin?.isConnected) return;
       const { colorScheme } = getComputedStyle(origin);
       const around = getComputedStyle(popup.parentElement).colorScheme;
-      setSide(
+      const side =
         colorScheme !== around && /^(?:light|dark)$/.test(colorScheme)
           ? colorScheme
-          : undefined,
-      );
+          : undefined;
+      const theme = themeAround(origin);
+      const other =
+        theme === themeAround(popup.parentElement) ? undefined : theme;
+      setClasses([side, other].filter(Boolean).join(" ") || undefined);
     },
     [trigger],
   );
-  return [side, hold];
+  return [classes, hold];
 }
 
 // The first control of a dialog is often the button that closes it, and a browser that marks the focus after a press

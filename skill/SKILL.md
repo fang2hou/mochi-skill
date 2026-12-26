@@ -15,6 +15,7 @@ mochi gives a project the source of its parts, not a package: the files land in 
 | Build a page, a form, a dialog                 | [pick](references/pick.md), then [design](references/design.md) |
 | Put mochi into a project, or add a part        | [take](references/take.md)                                      |
 | Change how a part looks or works; update parts | [change](references/change.md)                                  |
+| Choose a colour theme or make one              | [themes](references/themes.md)                                  |
 | Write any CSS or markup beside the parts       | [design](references/design.md)                                  |
 | Judge a diff or a page                         | [review](references/review.md)                                  |
 

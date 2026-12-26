@@ -1,0 +1,152 @@
+@layer theme, base, components, utilities;
+
+/* Clear blue on cool white. Written by `mise run themes`; do not edit. */
+@layer theme {
+  :root,
+  .dark,
+  .light,
+  .ui-theme-technology.ui-theme-technology,
+  .ui-theme-technology
+    :is(.dark, .light):where(
+      :not(
+        [class*="ui-theme-"],
+        .ui-theme-technology [class*="ui-theme-"]:not(.ui-theme-technology) *
+      )
+    ) {
+    color: var(--color-text);
+    --color-desk: light-dark(#eff2f7, #0d0f11);
+    --color-surface: light-dark(#ffffff, #15171a);
+    --color-sunken: light-dark(#e2e5eb, #2c3035);
+    --color-subtle: light-dark(#eceff5, #1d2023);
+    --color-border: light-dark(#dce0e5, #e0ebfa21);
+    --color-border-panel: light-dark(#ffffff00, #e0ebfb1c);
+    --color-border-strong: light-dark(#c9ced4, #e0ebfa38);
+    --color-border-hover: light-dark(#b9bec5, #e0ebfa52);
+    --color-text-strong: light-dark(#22252b, #ecf1f7);
+    --color-text: light-dark(#383c42, #d5d9e0);
+    --color-text-2: light-dark(#4c5056, #bdc3ca);
+    --color-text-3: light-dark(#5f646a, #a9afb7);
+    --color-text-muted: light-dark(#6b6f75, #9ca2aa);
+    --color-border-hold: light-dark(#a2a8b1, #e0ebfa75);
+    --color-accent: light-dark(#1a56c4, #9abfff);
+    --color-accent-tint: light-dark(#d5ebf9, #263843);
+    --color-accent-line: light-dark(#b2d8f0, #47687c);
+    --color-accent-fill: light-dark(#acdcf9, #98ceef);
+    --color-danger: light-dark(#9d1137, #fb99a1);
+    --color-danger-tint: light-dark(#ffe5e6, #431f23);
+    --color-danger-line: light-dark(#feb8bd, #8a404a);
+    --color-danger-fill: light-dark(#ffd6d9, #59282e);
+    --color-danger-wash: light-dark(#fdf1f2, #2d1a1b);
+    --color-warning: light-dark(#9c4d00, #f8b884);
+    --color-warning-tint: light-dark(#fff0e6, #3c2515);
+    --color-warning-fill: light-dark(#ffe6d6, #523219);
+    --color-warning-line: light-dark(#ffcaa8, #82502a);
+    --color-success: light-dark(#1c674c, #93d9b7);
+    --color-success-tint: light-dark(#e4f7ed, #172e25);
+    --color-success-fill: light-dark(#d2f3e2, #1e4032);
+    --color-ai: light-dark(#004e5c, #acd2dc);
+    --color-ai-tint: light-dark(#dae7eb, #1c2d31);
+    --color-ai-line: light-dark(#abcdd5, #365961);
+    --color-ai-border: light-dark(#81b1be, #4e7d89);
+    --color-ai-strong: light-dark(#286a78, #7fb5c3);
+    --color-ai-selected: light-dark(#cadde2, #274147);
+    --color-glass: light-dark(#eff2f7b8, #0d0f11b8);
+    --color-frost: light-dark(#eff2f7c7, #0d0f11c7);
+    --color-row-hover: light-dark(#eceff5, #e0ebfa11);
+    --color-tag: light-dark(#e7eaf0, #e0ebfa1f);
+    --color-tag-hover: light-dark(#d5dae0, #e0ebfa30);
+    --color-control-hover: light-dark(#d9dde2, #e0ebfa24);
+    --color-choice-hover: light-dark(#383c4212, #d5d9e012);
+    --color-choice-pressed: light-dark(#383c4226, #d5d9e01e);
+    --color-check-border: light-dark(#79818c, #e0ebfa8a);
+    --color-check-locked: light-dark(#ced3d9, #e0ebfa33);
+    --color-accent-pressed: light-dark(#13449f, #b6d1ff);
+    --color-scrollbar: light-dark(#82878d66, #e0ebfa3d);
+    --color-scrollbar-active: light-dark(#82878da6, #e0ebfa6b);
+    --color-scrollbar-track: light-dark(#e2e5eb99, #e0ebfa14);
+    --color-hit: light-dark(#cfedff, #7098b1);
+    --color-hit-current: light-dark(#95d0f3, #97d2f5);
+    --color-code-comment: light-dark(#5f646a, #9ca2aa);
+    --color-code-keyword: light-dark(#10377f, #9ebff8);
+    --color-code-string: light-dark(#1b664c, #93d5b7);
+    --color-code-constant: light-dark(#006678, #83cbdc);
+    --color-code-name: light-dark(#003344, #b8dfec);
+    --color-popover: light-dark(var(--color-surface), #24272b);
+    --color-field: light-dark(var(--color-surface), #101214);
+    --color-control: light-dark(var(--color-surface), #e0ebfa0b);
+    --color-fill: light-dark(var(--color-sunken), #e0ebfa1d);
+    --color-track: light-dark(var(--color-sunken), #e0ebfa16);
+    --color-thumb: light-dark(var(--color-surface), #c9dae5);
+    --color-on-thumb: light-dark(var(--color-text), #172026);
+    --color-knob: light-dark(var(--color-surface), #ecf5fb);
+    --color-switch: light-dark(var(--color-accent), #628da6);
+    --color-switch-hover: light-dark(var(--color-accent-pressed), #6e9cb7);
+    --color-on-solid: light-dark(var(--color-surface), #171b21);
+    --color-danger-solid: light-dark(var(--color-danger), var(--color-danger));
+    --color-on-danger-solid: light-dark(
+      var(--color-on-solid),
+      var(--color-on-solid)
+    );
+    --color-fill-quiet: light-dark(var(--color-subtle), #e0ebfa12);
+    --color-on-accent-tint: light-dark(var(--color-accent), #d6ebf9);
+    --color-accent-chip: light-dark(var(--color-accent-tint), #98ceef);
+    --color-on-accent-fill: light-dark(var(--color-accent), #121f26);
+    --color-on-hit: light-dark(var(--color-text-strong), #0e171d);
+    --color-ink: light-dark(var(--color-accent), #14294f);
+    --color-on-ink: light-dark(var(--color-surface), #e7edf6);
+    --color-tooltip: light-dark(var(--color-text), #3f444c);
+    --color-on-tooltip: light-dark(var(--color-surface), #ecf1f7);
+    --color-selection: light-dark(var(--color-accent-line), #8ab8d4);
+    --color-on-selection: light-dark(var(--color-text-strong), #131c22);
+    --color-skeleton: light-dark(var(--color-sunken), #e0ebfa14);
+    --color-skeleton-shine: light-dark(var(--color-subtle), #e0ebfa26);
+    --shadow-popover: 0 12px 32px light-dark(#22252b24, #0000007a);
+    --shadow-compact: 0 16px 40px light-dark(#22252b2e, #0000008f);
+    --shadow-floating: 0 4px 12px light-dark(#22252b1a, #00000059);
+    --shadow-raised: 0 1px 2px light-dark(#22252b1a, #0000004d);
+    --glow-color: color-mix(
+      in srgb,
+      var(--color-success) 48%,
+      var(--color-success-fill)
+    );
+  }
+
+  :is(.ui-gold-ground, .ui-surface-area[data-tone="accent"]),
+  .ui-theme-technology:is(
+    .ui-gold-ground,
+    .ui-surface-area[data-tone="accent"]
+  ),
+  .ui-theme-technology
+    :is(.ui-gold-ground, .ui-surface-area[data-tone="accent"]):where(
+      :not(
+        [class*="ui-theme-"],
+        .ui-theme-technology [class*="ui-theme-"]:not(.ui-theme-technology) *
+      )
+    ) {
+    --color-surface: light-dark(#ffffff, #223039);
+    --color-sunken: light-dark(#e2e5eb, #394a55);
+    --color-subtle: light-dark(#eceff5, #2c3b45);
+    --color-text-strong: light-dark(#22252b, #e6f3fa);
+    --color-text: light-dark(#383c42, #d3e0e8);
+    --color-text-2: light-dark(#4c5056, #c0cfd8);
+    --color-text-3: light-dark(#5f646a, #b6c7d2);
+    --color-text-muted: light-dark(#6b6f75, #adbec9);
+    --color-accent: light-dark(#1a56c4, #a2c4ff);
+    --color-accent-tint: light-dark(#d5ebf9, #3c5462);
+    --color-row-hover: light-dark(#eceff5, #b3d7ee17);
+    --color-tag: light-dark(#e7eaf0, #b3d7ee2b);
+    --color-tag-hover: light-dark(#d5dae0, #b3d7ee42);
+    --color-control-hover: light-dark(#d9dde2, #b3d7ee33);
+    --color-choice-hover: light-dark(#383c4212, #161f2638);
+    --color-choice-pressed: light-dark(#383c4226, #161f2673);
+    --color-check-border: light-dark(#79818c, #e0ebfa8a);
+    --color-field: light-dark(var(--color-surface), #161f26);
+    --color-control: light-dark(var(--color-surface), #b3d7ee12);
+    --color-fill: light-dark(var(--color-sunken), #b3d7ee29);
+    --color-track: light-dark(var(--color-sunken), #161f26);
+    --color-thumb: light-dark(var(--color-surface), #98ceef);
+    --color-on-thumb: light-dark(var(--color-text), #142129);
+    --color-fill-quiet: light-dark(var(--color-subtle), #b3d7ee1a);
+    --color-on-accent-fill: light-dark(var(--color-accent), #121f26);
+  }
+}

@@ -89,6 +89,11 @@
     --color-switch: light-dark(var(--color-accent), #aa7d34);
     --color-switch-hover: light-dark(var(--color-accent-pressed), #ba8c3e);
     --color-on-solid: light-dark(var(--color-surface), #211911);
+    --color-danger-solid: light-dark(var(--color-danger), var(--color-danger));
+    --color-on-danger-solid: light-dark(
+      var(--color-on-solid),
+      var(--color-on-solid)
+    );
     --color-fill-quiet: light-dark(var(--color-subtle), #f8e7d112);
     --color-on-accent-tint: light-dark(var(--color-accent), #f7e6c3);
     --color-accent-chip: light-dark(var(--color-accent-tint), #ecbf5f);
