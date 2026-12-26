@@ -3,10 +3,13 @@ import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium, type Page, webkit } from "playwright-core";
 import { serveSite } from "./built-site";
+import { offCentre } from "./ink-centre";
 
 // Opens every page of the built preview in every language and names whatever goes wrong there.
 const root = join(import.meta.dir, "..");
 const languages = ["ja", "zh", "en"] as const;
+// A letter as high and as deep as most of its script; Latin ones stand on the baseline.
+const inkSamples = { ja: "国", zh: "国", en: "H" } as const;
 const tabsPerLanguage = 4;
 const patienceMs = 15_000;
 
@@ -77,7 +80,10 @@ const browser = await (
   process.exit(1);
 });
 
-async function visit(language: string, own: readonly string[]) {
+async function visit(
+  language: (typeof languages)[number],
+  own: readonly string[],
+) {
   const context = await browser.newContext({ reducedMotion: "reduce" });
   const page = await context.newPage();
   let at = own[0] ?? "";
@@ -94,6 +100,8 @@ async function visit(language: string, own: readonly string[]) {
       await page.waitForFunction(isThere, route, { timeout: patienceMs });
       const broken = page.locator("[data-broken]");
       if ((await broken.count()) > 0) report(await broken.first().innerText());
+      for (const lines of await page.evaluate(offCentre, inkSamples[language]))
+        report(lines);
     } catch {
       report("The page does not appear");
     }

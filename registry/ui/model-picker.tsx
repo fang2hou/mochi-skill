@@ -81,7 +81,7 @@ function Half<Value extends string>({
               closeOnClick
               className="ui-model-picker__option"
             >
-              <span className="ui-model-picker__text">
+              <span className="ui-model-picker__text ui-ink-box">
                 <span>{option.label}</span>
                 {option.note !== undefined && (
                   <span className="ui-model-picker__note">{option.note}</span>

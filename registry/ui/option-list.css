@@ -65,7 +65,7 @@
     align-items: center;
     gap: var(--space-5);
     min-height: 36px;
-    padding: 0 var(--space-5);
+    padding: var(--space-4) var(--space-5);
     scroll-margin-block: 28px;
     border-radius: var(--radius-button);
     corner-shape: squircle;
@@ -107,11 +107,8 @@
   }
 
   .ui-option__text {
-    display: flex;
     flex: 1;
-    flex-direction: column;
     min-width: 0;
-    padding: var(--space-4) 0;
   }
 
   .ui-option__line {

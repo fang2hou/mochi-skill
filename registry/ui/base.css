@@ -49,18 +49,37 @@
     line-break: strict;
     word-break: auto-phrase;
     text-autospace: no-autospace;
+    /* How far its letters go over the capitals and under the baseline, in em; see `ui-ink-box`. */
+    --ink-over: 0;
+    --ink-under: 0;
+  }
+
+  body:lang(ja),
+  [lang]:lang(ja) {
+    --ink-over: 0.1;
+    --ink-under: 0.1;
   }
 
   body:lang(zh),
   [lang]:lang(zh) {
     font-family: var(--font-body-zh);
     text-autospace: normal;
+    --ink-over: 0.12;
+    --ink-under: 0.09;
   }
 
   body:lang(ko),
   [lang]:lang(ko) {
     font-family: var(--font-body-ko);
     word-break: keep-all;
+    --ink-over: 0.08;
+    --ink-under: 0.15;
+  }
+
+  body:is(:lang(ar), :lang(fa)),
+  [lang]:is(:lang(ar), :lang(fa)) {
+    --ink-over: 0.03;
+    --ink-under: 0.33;
   }
 
   button {
@@ -134,6 +153,29 @@
     overflow: hidden;
     font-weight: 700;
     visibility: hidden;
+  }
+
+  /* Lines beside a mark: the middle of the box is the middle of their letters, whatever the sizes and the script, so
+     `align-items: center` is all it takes. What the first line has above its letters and the last one below them goes,
+     and the same room comes back on both sides. `cap` and `lh` rather than `text-box`, which does nothing in a line
+     that is a flex box and cuts the letters of one that ends in an ellipsis. */
+  .ui-ink-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: calc(
+      (1lh - 1cap - (var(--ink-over) + var(--ink-under)) * 1em) / 2
+    );
+    /* An even height, like that of the lines and of the marks, has its middle on a whole pixel. */
+    block-size: calc-size(auto, round(size, 2px));
+  }
+
+  .ui-ink-box > :first-child {
+    margin-block-start: calc((1cap - 1lh) / 2 + var(--ink-over) * 1em);
+  }
+
+  .ui-ink-box > :last-child {
+    margin-block-end: calc((1cap - 1lh) / 2 + var(--ink-under) * 1em);
   }
 
   .ui-surface {

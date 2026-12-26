@@ -77,6 +77,11 @@ Gold has two strengths in the dark. Small things shine and have dark letters: `-
 - Right: `<Badge tone="success">完了</Badge>`
 - Wrong: a word in link colour that opens a dialog; a `Badge` with `onClick`.
 
+**A mark stands at the middle of the letters beside it**, not of their line boxes, with one line as with three. `PreviewCardHead`, `ListText`, `Attachment` and the options do it. Lines of your own beside an avatar or an icon take the class `ui-ink-box`, with one element per line, in a row with `align-items: center`. A tick or a bullet belongs to the first line and stays there.
+
+- Right: `<Avatar name={name} /><span className="ui-ink-box"><strong>{name}</strong><span className="my-note">{team}</span></span>`
+- Wrong: `margin-top: -2px` on the mark, which fits one face and one number of lines.
+
 ## Motion
 
 **13. Everything that appears, goes or changes state fades or moves, both ways**, with the durations and curves of the tokens. The parts do it already.

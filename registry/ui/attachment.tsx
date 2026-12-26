@@ -190,7 +190,12 @@ export function Attachment({
       ) : (
         <img src={thumbnail} alt="" className="ui-attachment__picture" />
       )}
-      <span className="ui-attachment__text">
+      <span
+        className={classes(
+          "ui-attachment__text",
+          size === "regular" && "ui-ink-box",
+        )}
+      >
         {onOpen === undefined ? (
           <span className="ui-attachment__name">{shownName}</span>
         ) : (

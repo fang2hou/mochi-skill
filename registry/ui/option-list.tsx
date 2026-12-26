@@ -79,7 +79,7 @@ export function OptionRow({
     <>
       {cells !== undefined && check}
       {icon !== undefined && <Icon icon={icon} />}
-      <span className="ui-option__text">
+      <span className="ui-option__text ui-ink-box">
         <span className="ui-option__line">
           <span className="ui-option__label ui-bold-room" data-text={text}>
             {label}

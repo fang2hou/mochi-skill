@@ -133,7 +133,7 @@ export default function AvatarDemo() {
       </DemoSection>
       <DemoSection title={t.scene} note={t.sceneNote}>
         <div className="pv-avatar-scene">
-          <span>
+          <span className="ui-ink-box">
             <strong>{t.review}</strong>
             <span className="pv-avatar-note">{t.six}</span>
           </span>
