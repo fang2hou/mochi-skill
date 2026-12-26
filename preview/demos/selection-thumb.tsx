@@ -1,11 +1,21 @@
-import { BookOpen, CalendarDays, Settings } from "lucide-react";
+import {
+  BookOpen,
+  CalendarDays,
+  type LucideIcon,
+  Settings,
+} from "lucide-react";
 import { useState } from "react";
 import { Button } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
 import { pressClass } from "../../registry/ui/press";
 import { SelectionThumb } from "../../registry/ui/selection-thumb";
-import { DemoSection, type DemoMeta, defineTexts, useTexts } from "../src/demo";
-import "./selection-thumb.css";
+import {
+  type DemoMeta,
+  defineTexts,
+  Example,
+  Examples,
+  useTexts,
+} from "../src/demo";
 
 export const meta: DemoMeta = {
   title: { ja: "選択の背景", zh: "滑动底色", en: "Selection thumb" },
@@ -56,71 +66,169 @@ const texts = defineTexts({
   },
 });
 
-function Navigation({
+const track = {
+  position: "relative",
+  isolation: "isolate",
+  display: "flex",
+  flexWrap: "wrap",
+  gap: "var(--control-gap)",
+  padding: "var(--space-2)",
+  borderRadius: "var(--radius-button-group)",
+  cornerShape: "squircle",
+  background: "var(--color-track)",
+} as const;
+
+function Item({
+  icon,
+  name,
+  selected,
+  onSelect,
+}: {
+  readonly icon: LucideIcon;
+  readonly name: string;
+  readonly selected: boolean;
+  readonly onSelect: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      className={`ui-hover-fade ${pressClass}`}
+      data-selected={selected || undefined}
+      aria-current={selected ? "page" : undefined}
+      onClick={onSelect}
+      style={{
+        position: "relative",
+        display: "flex",
+        alignItems: "center",
+        gap: "var(--space-3)",
+        height: 32,
+        padding: "0 var(--space-7)",
+        border: 0,
+        borderRadius: "var(--radius-button)",
+        cornerShape: "squircle",
+        background: "none",
+        color: "var(--ground-ink, var(--color-text-2))",
+        fontWeight: selected ? 700 : 500,
+        cursor: "pointer",
+      }}
+    >
+      <Icon icon={icon} />
+      <span className="ui-bold-room" data-text={name}>
+        {name}
+      </span>
+    </button>
+  );
+}
+
+function OwnRow() {
+  const t = useTexts(texts);
+  const [place, setPlace] = useState("meetings");
+  return (
+    <nav style={track} aria-label={t.switch}>
+      <SelectionThumb />
+      <Item
+        icon={CalendarDays}
+        name={t.meetings}
+        selected={place === "meetings"}
+        onSelect={() => setPlace("meetings")}
+      />
+      <Item
+        icon={BookOpen}
+        name={t.knowledge}
+        selected={place === "knowledge"}
+        onSelect={() => setPlace("knowledge")}
+      />
+      <Item
+        icon={Settings}
+        name={t.settings}
+        selected={place === "settings"}
+        onSelect={() => setPlace("settings")}
+      />
+    </nav>
+  );
+}
+
+function Screen({
   place,
   onPlace,
-  group,
 }: {
-  readonly place: string | undefined;
+  readonly place: string;
   readonly onPlace: (place: string) => void;
-  readonly group?: string;
 }) {
   const t = useTexts(texts);
-  const places = [
-    { id: "meetings", name: t.meetings, icon: CalendarDays },
-    { id: "knowledge", name: t.knowledge, icon: BookOpen },
-    { id: "settings", name: t.settings, icon: Settings },
-  ];
   return (
-    <nav className="pv-thumb-nav" aria-label={t.switch}>
-      <SelectionThumb group={group} />
-      {places.map(({ id, name, icon }) => (
-        <button
-          key={id}
-          type="button"
-          className={`pv-thumb-nav__item ui-hover-fade ${pressClass}`}
-          data-selected={id === place || undefined}
-          aria-current={id === place ? "page" : undefined}
-          onClick={() => onPlace(id)}
-        >
-          <Icon icon={icon} />
-          <span className="ui-bold-room" data-text={name}>
-            {name}
-          </span>
-        </button>
-      ))}
+    <nav style={track} aria-label={t.switch}>
+      <SelectionThumb group="pages" />
+      <Item
+        icon={CalendarDays}
+        name={t.meetings}
+        selected={place === "meetings"}
+        onSelect={() => onPlace("meetings")}
+      />
+      <Item
+        icon={BookOpen}
+        name={t.knowledge}
+        selected={place === "knowledge"}
+        onSelect={() => onPlace("knowledge")}
+      />
+      <Item
+        icon={Settings}
+        name={t.settings}
+        selected={place === "settings"}
+        onSelect={() => onPlace("settings")}
+      />
     </nav>
+  );
+}
+
+function AcrossPages() {
+  const [place, setPlace] = useState("meetings");
+  // Every screen has a row of its own, so a new key stands for going to another one.
+  return <Screen key={place} place={place} onPlace={setPlace} />;
+}
+
+function NothingChosen() {
+  const t = useTexts(texts);
+  const [place, setPlace] = useState<string>();
+  return (
+    <div
+      style={{ display: "grid", justifyItems: "start", gap: "var(--space-5)" }}
+    >
+      <nav style={track} aria-label={t.switch}>
+        <SelectionThumb />
+        <Item
+          icon={CalendarDays}
+          name={t.meetings}
+          selected={place === "meetings"}
+          onSelect={() => setPlace("meetings")}
+        />
+        <Item
+          icon={BookOpen}
+          name={t.knowledge}
+          selected={place === "knowledge"}
+          onSelect={() => setPlace("knowledge")}
+        />
+        <Item
+          icon={Settings}
+          name={t.settings}
+          selected={place === "settings"}
+          onSelect={() => setPlace("settings")}
+        />
+      </nav>
+      <Button tone="ghost" size="small" onClick={() => setPlace(undefined)}>
+        {t.clear}
+      </Button>
+    </div>
   );
 }
 
 export default function SelectionThumbDemo() {
   const t = useTexts(texts);
-  const [place, setPlace] = useState("meetings");
-  const [optional, setOptional] = useState<string>();
   return (
-    <>
-      <DemoSection title={t.own} note={t.ownNote}>
-        <Navigation place={place} onPlace={setPlace} />
-      </DemoSection>
-      <DemoSection title={t.across} props={["group"]} note={t.acrossNote}>
-        <Navigation
-          key={place}
-          group="demo-pages"
-          place={place}
-          onPlace={setPlace}
-        />
-      </DemoSection>
-      <DemoSection title={t.none}>
-        <Navigation place={optional} onPlace={setOptional} />
-        <Button
-          tone="ghost"
-          size="small"
-          className="pv-thumb-clear"
-          onClick={() => setOptional(undefined)}
-        >
-          {t.clear}
-        </Button>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.own} note={t.ownNote} of={OwnRow} />
+      <Example title={t.across} note={t.acrossNote} of={AcrossPages} />
+      <Example title={t.none} of={NothingChosen} />
+    </Examples>
   );
 }

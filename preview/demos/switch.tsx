@@ -1,13 +1,14 @@
+import { useState } from "react";
 import { Choice } from "../../registry/ui/choice";
 import { Switch } from "../../registry/ui/switch";
 import {
-  DemoRow,
-  DemoSection,
   type DemoMeta,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
+  Variants,
 } from "../src/demo";
-import "./switch.css";
 
 export const meta: DemoMeta = {
   title: { ja: "スイッチ", zh: "开关", en: "Switch" },
@@ -17,6 +18,10 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
+    sizeTitle: "サイズ",
+    readOnly: "読み取り専用",
+    withText: "文を添える",
     sizes: "サイズと状態",
     sizesNote: "押しているあいだ、つまみが先に伸びます。",
     notices: "通知",
@@ -30,6 +35,10 @@ const texts = defineTexts({
     shareNote: "管理者が許可すると使えます",
   },
   zh: {
+    basic: "基本用法",
+    sizeTitle: "尺寸",
+    readOnly: "只读",
+    withText: "带文字",
     sizes: "尺寸与状态",
     sizesNote: "按住时滑块先伸长。",
     notices: "通知",
@@ -43,6 +52,10 @@ const texts = defineTexts({
     shareNote: "管理员允许后可用",
   },
   en: {
+    basic: "Basic",
+    sizeTitle: "Sizes",
+    readOnly: "Read only",
+    withText: "With text",
     sizes: "Sizes and states",
     sizesNote: "While you press, the knob stretches first.",
     notices: "Notifications",
@@ -57,45 +70,81 @@ const texts = defineTexts({
   },
 });
 
+function Basic() {
+  const t = useTexts(texts);
+  const [on, setOn] = useState(true);
+  return <Switch label={t.notices} checked={on} onCheckedChange={setOn} />;
+}
+
+function Sizes() {
+  const t = useTexts(texts);
+  return (
+    <Variants by="size">
+      <Switch label={t.notices} size="regular" defaultChecked />
+      <Switch label={t.notices} size="small" defaultChecked />
+    </Variants>
+  );
+}
+
+function Disabled() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "flex", gap: "var(--space-6)" }}>
+      <Switch label={t.notices} disabled />
+      <Switch label={t.notices} disabled defaultChecked />
+    </div>
+  );
+}
+
+function ReadOnly() {
+  const t = useTexts(texts);
+  return <Switch label={t.notices} readOnly defaultChecked />;
+}
+
+function WithText() {
+  const t = useTexts(texts);
+  return (
+    <Choice control={<Switch />} description={t.mailNote}>
+      {t.mail}
+    </Choice>
+  );
+}
+
+function MeetingSettings() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "grid", gap: "var(--space-8)", width: 420 }}>
+      <Choice
+        controlAtEnd
+        control={<Switch defaultChecked />}
+        description={t.transcriptNote}
+      >
+        {t.transcript}
+      </Choice>
+      <Choice controlAtEnd control={<Switch />} description={t.mailNote}>
+        {t.mail}
+      </Choice>
+      <Choice
+        controlAtEnd
+        control={<Switch disabled />}
+        description={t.shareNote}
+      >
+        {t.share}
+      </Choice>
+    </div>
+  );
+}
+
 export default function SwitchDemo() {
   const t = useTexts(texts);
   return (
-    <>
-      <DemoSection title={t.sizes} note={t.sizesNote}>
-        <DemoRow name="regular">
-          <Switch label={t.notices} />
-          <Switch label={t.notices} defaultChecked />
-        </DemoRow>
-        <DemoRow name="small">
-          <Switch label={t.notices} size="small" />
-          <Switch label={t.notices} size="small" defaultChecked />
-        </DemoRow>
-        <DemoRow label={t.disabled}>
-          <Switch label={t.notices} disabled />
-          <Switch label={t.notices} disabled defaultChecked />
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.scene}>
-        <div className="pv-switch-scene">
-          <Choice
-            controlAtEnd
-            control={<Switch defaultChecked />}
-            description={t.transcriptNote}
-          >
-            {t.transcript}
-          </Choice>
-          <Choice controlAtEnd control={<Switch />} description={t.mailNote}>
-            {t.mail}
-          </Choice>
-          <Choice
-            controlAtEnd
-            control={<Switch disabled />}
-            description={t.shareNote}
-          >
-            {t.share}
-          </Choice>
-        </div>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.basic} of={Basic} />
+      <Example title={t.sizeTitle} note={t.sizesNote} of={Sizes} />
+      <Example title={t.disabled} of={Disabled} />
+      <Example title={t.readOnly} of={ReadOnly} />
+      <Example title={t.withText} of={WithText} />
+      <Example title={t.scene} of={MeetingSettings} />
+    </Examples>
   );
 }

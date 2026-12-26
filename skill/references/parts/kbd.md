@@ -19,5 +19,5 @@ Files: `kbd.tsx`, `kbd.css`. Comes with: `part`.
 ```tsx
 import { Kbd } from "./kbd";
 
-<Kbd key={key}>{key}</Kbd>;
+<Kbd>Enter</Kbd>;
 ```

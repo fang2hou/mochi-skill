@@ -20,10 +20,10 @@ Files: `inline-field.tsx`, `inline-field.css`. Comes with: `is-composing`, `part
 import { InlineField } from "./inline-field";
 
 <InlineField
-  label={name}
+  label="Meeting name"
   initial={text}
-  singleLine={singleLine}
-  selectAll={selectAll}
+  singleLine
+  selectAll
   onSave={(next) => {
     setEditing(false);
     if (next.trim() !== "") setText(next.trim());

@@ -19,8 +19,13 @@ import {
 } from "../../registry/ui/page-header";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { StatGroup, StatTile } from "../../registry/ui/stat-tile";
-import { type DemoMeta, DemoSection, defineTexts, useTexts } from "../src/demo";
-import "./page.css";
+import {
+  type DemoMeta,
+  defineTexts,
+  Example,
+  Examples,
+  useTexts,
+} from "../src/demo";
 
 export const meta: DemoMeta = {
   title: { ja: "ページ", zh: "页面", en: "Page" },
@@ -30,6 +35,8 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
+    panes: "二つの枠",
     whole: "画面全体",
     wholeNote:
       "ページは窓いっぱいに広がり、枠ごとにスクロールします。見出しの並びは、どの画面でも同じ位置です。",
@@ -62,6 +69,8 @@ const texts = defineTexts({
     t8: "アンケートを準備",
   },
   zh: {
+    basic: "基本用法",
+    panes: "两个窗格",
     whole: "整屏",
     wholeNote:
       "页面填满窗口，每个窗格各自滚动。标题栏里的东西在每个页面都在同一位置。",
@@ -94,6 +103,8 @@ const texts = defineTexts({
     t8: "准备问卷",
   },
   en: {
+    basic: "Basic",
+    panes: "Two panes",
     whole: "A whole screen",
     wholeNote:
       "The page fills the window and each pane scrolls on its own. What is in the header stays in the same place on every screen.",
@@ -127,95 +138,161 @@ const texts = defineTexts({
   },
 });
 
-export default function PageDemo() {
+function Basic() {
   const t = useTexts(texts);
-  const tasks = [t.t1, t.t2, t.t3, t.t4, t.t5, t.t6, t.t7, t.t8] as const;
+  return (
+    <div style={{ width: "100%", height: 320 }}>
+      <Page>
+        <PageHeader>
+          <PageTitle icon={FolderOpen} title={t.title} />
+        </PageHeader>
+        <PageBody>
+          <Card>
+            <CardHeader>
+              <CardTitle>{t.memo}</CardTitle>
+            </CardHeader>
+            {t.memoText}
+          </Card>
+        </PageBody>
+      </Page>
+    </div>
+  );
+}
+
+function Panes() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ width: "100%", height: 320 }}>
+      <Page>
+        <PageBody columns="minmax(0, 1fr) minmax(0, 1fr)">
+          <Card>
+            <CardHeader>
+              <CardTitle>{t.tasks}</CardTitle>
+            </CardHeader>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>{t.memo}</CardTitle>
+            </CardHeader>
+            {t.memoText}
+          </Card>
+        </PageBody>
+      </Page>
+    </div>
+  );
+}
+
+function Task({ title }: { readonly title: string }) {
+  return (
+    <ListItem>
+      <ListRow>
+        <ListText title={title} />
+      </ListRow>
+    </ListItem>
+  );
+}
+
+function WholeScreen() {
+  const t = useTexts(texts);
   const [title, setTitle] = useState(t.title);
   return (
-    <>
-      <DemoSection title={t.whole} note={t.wholeNote}>
-        <div className="pv-page-window">
-          <Page>
-            <PageHeader>
-              <PageTitle
-                icon={FolderOpen}
-                title={title}
-                placeholder={t.untitled}
-                status={<Badge tone="success">{t.active}</Badge>}
-                onRename={setTitle}
-              />
-              <PageHeaderNav aria-label={t.switch}>
-                <Button tone="quiet" size="small">
-                  {t.tasks}
+    <div style={{ width: "100%", height: 560 }}>
+      <Page>
+        <PageHeader>
+          <PageTitle
+            icon={FolderOpen}
+            title={title}
+            placeholder={t.untitled}
+            status={<Badge tone="success">{t.active}</Badge>}
+            onRename={setTitle}
+          />
+          <PageHeaderNav aria-label={t.switch}>
+            <Button tone="quiet" size="small">
+              {t.tasks}
+            </Button>
+          </PageHeaderNav>
+          <PageHeaderActions>
+            <IconButton label={t.settings} tone="ghost" tooltipAlign="end">
+              <Icon icon={Settings} size={20} />
+            </IconButton>
+            <Button tone="primary" leading={<Icon icon={Plus} />}>
+              {t.add}
+            </Button>
+          </PageHeaderActions>
+        </PageHeader>
+        <PageBody columns="minmax(0, 1fr) 300px">
+          <Card>
+            <CardHeader>
+              <CardTitle>{t.tasks}</CardTitle>
+              <CardActions>
+                <Button tone="ghost" size="small">
+                  {t.sort}
                 </Button>
-              </PageHeaderNav>
-              <PageHeaderActions>
-                <IconButton label={t.settings} tone="ghost" tooltipAlign="end">
-                  <Icon icon={Settings} size={20} />
-                </IconButton>
-                <Button tone="primary" leading={<Icon icon={Plus} />}>
-                  {t.add}
-                </Button>
-              </PageHeaderActions>
-            </PageHeader>
-            <PageBody columns="minmax(0, 1fr) 300px">
-              <Card>
-                <CardHeader>
-                  <CardTitle>{t.tasks}</CardTitle>
-                  <CardActions>
-                    <Button tone="ghost" size="small">
-                      {t.sort}
-                    </Button>
-                  </CardActions>
-                </CardHeader>
-                <ScrollArea>
-                  <List>
-                    {tasks.map((task) => (
-                      <ListItem key={task}>
-                        <ListRow>
-                          <ListText title={task} />
-                        </ListRow>
-                      </ListItem>
-                    ))}
-                  </List>
-                </ScrollArea>
-              </Card>
-              <PageColumn>
-                <Card>
-                  <CardHeader>
-                    <CardTitle>{t.progress}</CardTitle>
-                  </CardHeader>
-                  <StatGroup>
-                    <StatTile label={t.done} value="12" unit={t.items} main />
-                    <StatTile label={t.left} value="8" unit={t.items} />
-                  </StatGroup>
-                </Card>
-                <Card data-fill="">
-                  <CardHeader>
-                    <CardTitle>{t.memo}</CardTitle>
-                  </CardHeader>
-                  {t.memoText}
-                </Card>
-              </PageColumn>
-            </PageBody>
-          </Page>
-        </div>
-      </DemoSection>
-      <DemoSection title={t.entry} props={["EntryPage"]} note={t.entryNote}>
-        <div className="pv-page-window pv-page-window--low">
-          <EntryPage>
-            <Card size="large">
+              </CardActions>
+            </CardHeader>
+            <ScrollArea>
+              <List>
+                <Task title={t.t1} />
+                <Task title={t.t2} />
+                <Task title={t.t3} />
+                <Task title={t.t4} />
+                <Task title={t.t5} />
+                <Task title={t.t6} />
+                <Task title={t.t7} />
+                <Task title={t.t8} />
+              </List>
+            </ScrollArea>
+          </Card>
+          <PageColumn>
+            <Card>
               <CardHeader>
-                <CardTitle>{t.missing}</CardTitle>
+                <CardTitle>{t.progress}</CardTitle>
               </CardHeader>
-              {t.missingText}
-              <Button tone="primary" style={{ alignSelf: "flex-start" }}>
-                {t.home}
-              </Button>
+              <StatGroup>
+                <StatTile label={t.done} value="12" unit={t.items} main />
+                <StatTile label={t.left} value="8" unit={t.items} />
+              </StatGroup>
             </Card>
-          </EntryPage>
-        </div>
-      </DemoSection>
-    </>
+            <Card data-fill="">
+              <CardHeader>
+                <CardTitle>{t.memo}</CardTitle>
+              </CardHeader>
+              {t.memoText}
+            </Card>
+          </PageColumn>
+        </PageBody>
+      </Page>
+    </div>
+  );
+}
+
+function SingleCard() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ width: "100%", height: 300 }}>
+      <EntryPage>
+        <Card size="large">
+          <CardHeader>
+            <CardTitle>{t.missing}</CardTitle>
+          </CardHeader>
+          {t.missingText}
+          <Button tone="primary" style={{ alignSelf: "flex-start" }}>
+            {t.home}
+          </Button>
+        </Card>
+      </EntryPage>
+    </div>
+  );
+}
+
+export default function PageDemo() {
+  const t = useTexts(texts);
+  return (
+    <Examples>
+      <Example title={t.basic} flush of={Basic} />
+      <Example title={t.panes} flush of={Panes} />
+      <Example title={t.entry} note={t.entryNote} flush of={SingleCard} />
+      <Example title={t.whole} note={t.wholeNote} flush of={WholeScreen} />
+    </Examples>
   );
 }

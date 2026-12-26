@@ -3,13 +3,12 @@ import { SegmentedControl } from "../../registry/ui/segmented-control";
 import { VoiceFace, type VoiceState } from "../../registry/ui/voice-face";
 import {
   type DemoMeta,
-  DemoRow,
-  DemoSection,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
+  Variants,
 } from "../src/demo";
-import { murmur } from "../src/voice-script";
-import "./voice-face.css";
 
 export const meta: DemoMeta = {
   title: { ja: "声の顔", zh: "语音形象", en: "Voice face" },
@@ -19,6 +18,7 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
     scene: "聞く、考える、話す",
     sceneNote:
       "白く背を伸ばしているときは聞き、上を見ているときは考え、きなこ色で口があるときは話しています。",
@@ -31,6 +31,7 @@ const texts = defineTexts({
     sizes: "大きさ",
   },
   zh: {
+    basic: "基本用法",
     scene: "听、想、说",
     sceneNote: "洁白挺立时在听，抬眼向上时在想，裹上豆粉、露出嘴巴时在说。",
     connecting: "连接",
@@ -42,6 +43,7 @@ const texts = defineTexts({
     sizes: "大小",
   },
   en: {
+    basic: "Basic",
     scene: "It listens, thinks and speaks",
     sceneNote:
       "White and upright, it listens. Looking up, it thinks. Golden, with a mouth, it speaks.",
@@ -55,56 +57,116 @@ const texts = defineTexts({
   },
 });
 
-const states = ["connecting", "listening", "thinking", "speaking"] as const;
+function Basic() {
+  return (
+    <VoiceFace state="listening" size={96} style={{ margin: "20px 28px" }} />
+  );
+}
 
-const voice = () => {
+function States() {
+  return (
+    <Variants by="state">
+      <VoiceFace
+        state="connecting"
+        level={0.4}
+        size={96}
+        style={{ margin: "20px 28px" }}
+      />
+      <VoiceFace
+        state="listening"
+        level={0.4}
+        size={96}
+        style={{ margin: "20px 28px" }}
+      />
+      <VoiceFace
+        state="thinking"
+        level={0.4}
+        size={96}
+        style={{ margin: "20px 28px" }}
+      />
+      <VoiceFace
+        state="speaking"
+        level={0.4}
+        size={96}
+        style={{ margin: "20px 28px" }}
+      />
+    </Variants>
+  );
+}
+
+function Muted() {
+  return (
+    <VoiceFace
+      state="listening"
+      muted
+      size={96}
+      style={{ margin: "20px 28px" }}
+    />
+  );
+}
+
+function Sizes() {
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 56,
+        padding: "20px 28px",
+      }}
+    >
+      <VoiceFace state="speaking" level={0.5} size={40} />
+      <VoiceFace state="speaking" level={0.5} size={72} />
+      <VoiceFace state="speaking" level={0.5} size={140} />
+    </div>
+  );
+}
+
+// Stands in for the level of a real voice: a while of syllables, then a pause.
+function voice() {
   const now = performance.now();
-  return now % 3600 < 2400 ? murmur(now) : 0;
-};
+  return now % 3600 < 2400 ? 0.2 + 0.7 * Math.abs(Math.sin(now / 90)) : 0;
+}
 
-export default function VoiceFaceDemo() {
+function Talking() {
   const t = useTexts(texts);
   const [state, setState] = useState<VoiceState>("listening");
   return (
-    <>
-      <DemoSection
-        title={t.scene}
-        props={["state", "level"]}
-        note={t.sceneNote}
-      >
-        <div className="pv-voice-face">
-          <VoiceFace state={state} level={voice} />
-          <SegmentedControl
-            label={t.states}
-            value={state}
-            onValueChange={setState}
-            options={states.map((value) => ({ value, label: t[value] }))}
-          />
-        </div>
-      </DemoSection>
-      <DemoSection title={t.states} props={["muted"]}>
-        {states.map((each) => (
-          <DemoRow key={each} name={each}>
-            <span className="pv-voice-face-room">
-              <VoiceFace state={each} level={0.4} size={96} />
-            </span>
-          </DemoRow>
-        ))}
-        <DemoRow name="muted" label={t.muted}>
-          <span className="pv-voice-face-room">
-            <VoiceFace state="listening" muted size={96} />
-          </span>
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.sizes} props={["size"]}>
-        {[40, 72, 140].map((size) => (
-          <DemoRow key={size} measure={`${size}px`}>
-            <span className="pv-voice-face-room">
-              <VoiceFace state="speaking" level={0.5} size={size} />
-            </span>
-          </DemoRow>
-        ))}
-      </DemoSection>
-    </>
+    <div
+      style={{
+        display: "grid",
+        justifyItems: "center",
+        gap: 56,
+        paddingBlockStart: 40,
+      }}
+    >
+      <VoiceFace state={state} level={voice} />
+      <SegmentedControl
+        label={t.states}
+        value={state}
+        onValueChange={setState}
+        options={[
+          { value: "connecting", label: t.connecting },
+          { value: "listening", label: t.listening },
+          { value: "thinking", label: t.thinking },
+          { value: "speaking", label: t.speaking },
+        ]}
+      />
+    </div>
+  );
+}
+
+export default function VoiceFaceDemo() {
+  const t = useTexts(texts);
+  return (
+    <Examples>
+      <Example title={t.basic} of={Basic} />
+      <Example title={t.states} of={States} />
+      <Example title={t.muted} of={Muted} />
+      <Example title={t.sizes} of={Sizes} />
+      <Example title={t.scene} note={t.sceneNote} of={Talking} />
+    </Examples>
   );
 }

@@ -3,17 +3,16 @@ import { Button } from "../../registry/ui/button";
 import {
   ProgressBar,
   ProgressLabel,
-  type ProgressTone,
   ProgressValue,
 } from "../../registry/ui/progress-bar";
 import {
   type DemoMeta,
-  DemoRow,
-  DemoSection,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
+  Variants,
 } from "../src/demo";
-import "./progress-bar.css";
 
 export const meta: DemoMeta = {
   title: { ja: "進捗バー", zh: "进度条", en: "Progress bar" },
@@ -23,6 +22,12 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
+    labelled: "ラベルと値",
+    empty: "空",
+    barely: "始まったばかり",
+    complete: "完了",
+    unknown: "長さが不明",
     tones: "色調",
     importing: "取り込みの進捗",
     edges: "端の値",
@@ -36,6 +41,12 @@ const texts = defineTexts({
     forward: "1件進める",
   },
   zh: {
+    basic: "基本用法",
+    labelled: "带标签和数值",
+    empty: "空",
+    barely: "刚开始",
+    complete: "完成",
+    unknown: "长度未知",
     tones: "色调",
     importing: "导入进度",
     edges: "边界",
@@ -49,6 +60,12 @@ const texts = defineTexts({
     forward: "前进一份",
   },
   en: {
+    basic: "Basic",
+    labelled: "With a label and a value",
+    empty: "Empty",
+    barely: "Barely begun",
+    complete: "Complete",
+    unknown: "Unknown length",
     tones: "Tones",
     importing: "Import progress",
     edges: "Edges",
@@ -63,68 +80,125 @@ const texts = defineTexts({
   },
 });
 
-const tones: readonly ProgressTone[] = [
-  "success",
-  "accent",
-  "ai",
-  "warning",
-  "danger",
-];
-const fileCount = 8;
+function Basic() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "flex", width: 320 }}>
+      <ProgressBar value={40} label={t.loading} />
+    </div>
+  );
+}
 
-export default function ProgressBarDemo() {
+function Tones() {
+  const t = useTexts(texts);
+  return (
+    <Variants by="tone" wide>
+      <ProgressBar tone="success" value={18} label={t.importing} />
+      <ProgressBar tone="accent" value={36} label={t.importing} />
+      <ProgressBar tone="ai" value={54} label={t.importing} />
+      <ProgressBar tone="warning" value={72} label={t.importing} />
+      <ProgressBar tone="danger" value={90} label={t.importing} />
+    </Variants>
+  );
+}
+
+function Labelled() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ width: 320 }}>
+      <ProgressBar value={45}>
+        <ProgressLabel>{t.files}</ProgressLabel>
+        <ProgressValue />
+      </ProgressBar>
+    </div>
+  );
+}
+
+function Empty() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "flex", width: 320 }}>
+      <ProgressBar value={0} label={t.loading} />
+    </div>
+  );
+}
+
+function BarelyBegun() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "flex", width: 320 }}>
+      <ProgressBar value={2} label={t.loading} />
+    </div>
+  );
+}
+
+function Complete() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "flex", width: 320 }}>
+      <ProgressBar value={100} label={t.loading} />
+    </div>
+  );
+}
+
+function UnknownLength() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "flex", width: 320 }}>
+      <ProgressBar value={null} label={t.loading} />
+    </div>
+  );
+}
+
+function ImportingFiles() {
   const t = useTexts(texts);
   const [finished, setFinished] = useState(3);
   return (
-    <>
-      <DemoSection title={t.tones} props={["tone"]}>
-        {tones.map((tone, index) => (
-          <DemoRow key={tone} name={tone}>
-            <div className="pv-progress-bar-width">
-              <ProgressBar
-                value={(index + 1) * 18}
-                tone={tone}
-                label={t.importing}
-              />
-            </div>
-          </DemoRow>
-        ))}
-      </DemoSection>
-      <DemoSection title={t.edges} props={["value"]} note={t.edgesNote}>
-        {[0, 2, 100, null].map((value) => (
-          <DemoRow key={value} name={String(value)}>
-            <div className="pv-progress-bar-width">
-              <ProgressBar value={value} label={t.loading} />
-            </div>
-          </DemoRow>
-        ))}
-      </DemoSection>
-      <DemoSection title={t.scene} note={t.sceneNote}>
-        <div className="pv-progress-bar-scene">
-          <ProgressBar value={finished} max={fileCount}>
-            <ProgressLabel>{t.files}</ProgressLabel>
-            <ProgressValue>{() => t.done(finished, fileCount)}</ProgressValue>
-          </ProgressBar>
-          <div className="pv-progress-bar-actions">
-            <Button
-              tone="ghost"
-              size="small"
-              disabled={finished === 0}
-              onClick={() => setFinished(finished - 1)}
-            >
-              {t.back}
-            </Button>
-            <Button
-              tone="primary"
-              size="small"
-              disabled={finished === fileCount}
-              onClick={() => setFinished(finished + 1)}
-            >
-              {t.forward}
-            </Button>
-          </div>
-        </div>
-      </DemoSection>
-    </>
+    <div style={{ display: "grid", gap: "var(--space-8)", width: 360 }}>
+      <ProgressBar value={finished} max={8}>
+        <ProgressLabel>{t.files}</ProgressLabel>
+        <ProgressValue>{() => t.done(finished, 8)}</ProgressValue>
+      </ProgressBar>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: "var(--space-4)",
+        }}
+      >
+        <Button
+          tone="ghost"
+          size="small"
+          disabled={finished === 0}
+          onClick={() => setFinished(finished - 1)}
+        >
+          {t.back}
+        </Button>
+        <Button
+          tone="primary"
+          size="small"
+          disabled={finished === 8}
+          onClick={() => setFinished(finished + 1)}
+        >
+          {t.forward}
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+export default function ProgressBarDemo() {
+  const t = useTexts(texts);
+  return (
+    <Examples>
+      <Example title={t.basic} of={Basic} />
+      <Example title={t.tones} of={Tones} />
+      <Example title={t.labelled} of={Labelled} />
+      <Example title={t.empty} of={Empty} />
+      <Example title={t.barely} of={BarelyBegun} />
+      <Example title={t.complete} of={Complete} />
+      <Example title={t.unknown} of={UnknownLength} />
+      <Example title={t.scene} note={t.sceneNote} of={ImportingFiles} />
+    </Examples>
   );
 }

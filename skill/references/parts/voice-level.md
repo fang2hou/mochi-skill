@@ -23,5 +23,5 @@ Files: `voice-level.tsx`, `voice-level.css`. Comes with: `glide`, `part`, `voice
 ```tsx
 import { VoiceLevel } from "./voice-level";
 
-<VoiceLevel level={() => (speaks ? murmur(performance.now()) : 0)} />;
+<VoiceLevel level={0.6} style={{ width: 160 }} />;
 ```

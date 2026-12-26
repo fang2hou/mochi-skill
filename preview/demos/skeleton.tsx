@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Badge } from "../../registry/ui/badge";
+import { Badge, type BadgeProps } from "../../registry/ui/badge";
 import { Button } from "../../registry/ui/button";
 import { DayLabel } from "../../registry/ui/day-label";
 import { Exchange } from "../../registry/ui/exchange";
@@ -7,12 +7,12 @@ import { Skeleton } from "../../registry/ui/skeleton";
 import { StableText } from "../../registry/ui/stable-text";
 import {
   type DemoMeta,
-  DemoRow,
-  DemoSection,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
+  Variants,
 } from "../src/demo";
-import "./skeleton.css";
 
 export const meta: DemoMeta = {
   title: { ja: "スケルトン", zh: "骨架屏", en: "Skeleton" },
@@ -22,6 +22,7 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
     preparing: "準備中",
     ready: "確認済み",
     shape: "形",
@@ -39,6 +40,7 @@ const texts = defineTexts({
     nakamura: "中村 葵",
   },
   zh: {
+    basic: "基本用法",
     preparing: "准备中",
     ready: "已确认",
     shape: "形状",
@@ -55,6 +57,7 @@ const texts = defineTexts({
     nakamura: "王 思远",
   },
   en: {
+    basic: "Basic",
     preparing: "Preparing",
     ready: "Confirmed",
     shape: "Shape",
@@ -72,117 +75,176 @@ const texts = defineTexts({
     nakamura: "Ines Duarte",
   },
 });
-const firstDay = new Date(2026, 11, 7).getTime();
-const dayMs = 86_400_000;
 
-interface RowsProps {
-  readonly rows: readonly {
-    readonly title: string;
-    readonly owner: string;
-    readonly ready: boolean;
-  }[];
+function Basic() {
+  return (
+    <div style={{ width: 240 }}>
+      <Skeleton width={180} height={12} line={22} />
+      <Skeleton width={96} height={10} line={18} />
+    </div>
+  );
+}
+
+function Shapes() {
+  return (
+    <Variants by="radius">
+      <Skeleton width={180} radius="text" />
+      <Skeleton width={64} height={20} radius="tag" />
+      <Skeleton width={96} height={36} radius="button" />
+      <Skeleton width={36} height={36} radius="button" />
+      <Skeleton width={180} height={6} radius="full" />
+    </Variants>
+  );
+}
+
+const columns = {
+  display: "grid",
+  gridTemplateColumns: "minmax(0, 1fr) 84px 56px",
+  alignItems: "center",
+  gap: "var(--space-6)",
+  height: 60,
+  borderTop: "1px solid var(--color-border)",
+} as const;
+
+const list = {
+  gridArea: "1 / 1",
+  margin: 0,
+  padding: 0,
+  listStyle: "none",
+} as const;
+
+function Waiting() {
+  return (
+    <li style={columns}>
+      <span>
+        <Skeleton width="min(180px, 100%)" height={12} line={22} />
+        <Skeleton width={56} height={10} line={18} />
+      </span>
+      <Skeleton width={84} height={12} line={22} />
+      <Skeleton width={56} height={20} radius="tag" />
+    </li>
+  );
+}
+
+function Meeting({
+  title,
+  owner,
+  at,
+  state,
+  tone,
+}: {
+  readonly title: string;
+  readonly owner: string;
+  readonly at: number;
+  readonly state: string;
+  readonly tone: BadgeProps["tone"];
+}) {
+  return (
+    <li style={columns}>
+      <span style={{ display: "grid" }}>
+        <strong>{title}</strong>
+        <span
+          style={{
+            color: "var(--color-text-3)",
+            fontSize: "var(--text-xs)",
+            lineHeight: "18px",
+          }}
+        >
+          {owner}
+        </span>
+      </span>
+      <DayLabel at={at} />
+      <span style={{ display: "flex" }}>
+        <Badge tone={tone}>{state}</Badge>
+      </span>
+    </li>
+  );
+}
+
+function LoadingList() {
+  const t = useTexts(texts);
+  const [loading, setLoading] = useState(true);
+  const [overlaid, setOverlaid] = useState(false);
+  const waiting = (
+    <ul style={list}>
+      <Waiting />
+      <Waiting />
+      <Waiting />
+    </ul>
+  );
+  const loaded = (
+    <ul style={list}>
+      <Meeting
+        title={t.first}
+        owner={t.sato}
+        at={new Date(2026, 11, 7).getTime()}
+        state={t.preparing}
+        tone="neutral"
+      />
+      <Meeting
+        title={t.second}
+        owner={t.takahashi}
+        at={new Date(2026, 11, 8).getTime()}
+        state={t.ready}
+        tone="success"
+      />
+      <Meeting
+        title={t.third}
+        owner={t.nakamura}
+        at={new Date(2026, 11, 9).getTime()}
+        state={t.preparing}
+        tone="neutral"
+      />
+    </ul>
+  );
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "minmax(0, 1fr)",
+        gap: "var(--space-6)",
+        width: 520,
+      }}
+    >
+      <div style={{ display: "flex", gap: "var(--space-4)" }}>
+        <Button tone="primary" onClick={() => setLoading(!loading)}>
+          <StableText
+            current={loading ? t.show : t.back}
+            variants={[t.show, t.back]}
+            align="center"
+          />
+        </Button>
+        <Button
+          tone="ghost"
+          aria-pressed={overlaid}
+          onClick={() => setOverlaid(!overlaid)}
+        >
+          {t.compare}
+        </Button>
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)" }}>
+        {overlaid ? (
+          <>
+            {waiting}
+            {loaded}
+          </>
+        ) : (
+          <Exchange value="list" loading={loading} skeleton={waiting}>
+            {loaded}
+          </Exchange>
+        )}
+      </div>
+    </div>
+  );
 }
 
 export default function SkeletonDemo() {
   const t = useTexts(texts);
-  const rows = [
-    { title: t.first, owner: t.sato, ready: false },
-    { title: t.second, owner: t.takahashi, ready: true },
-    { title: t.third, owner: t.nakamura, ready: false },
-  ] as const;
-  const [loading, setLoading] = useState(true);
-  const [overlaid, setOverlaid] = useState(false);
   return (
-    <>
-      <DemoSection title={t.shape} props={["radius"]}>
-        <DemoRow name="text">
-          <Skeleton width={180} />
-        </DemoRow>
-        <DemoRow name="tag">
-          <Skeleton width={64} height={20} radius="tag" />
-        </DemoRow>
-        <DemoRow name="button">
-          <Skeleton width={96} height={36} radius="button" />
-          <Skeleton width={36} height={36} radius="button" />
-        </DemoRow>
-        <DemoRow name="full">
-          <Skeleton width={180} height={6} radius="full" />
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.scene} note={t.sceneNote}>
-        <DemoRow>
-          <Button tone="primary" onClick={() => setLoading(!loading)}>
-            <StableText
-              current={loading ? t.show : t.back}
-              variants={[t.show, t.back]}
-              align="center"
-            />
-          </Button>
-          <Button
-            tone="ghost"
-            aria-pressed={overlaid}
-            onClick={() => setOverlaid(!overlaid)}
-          >
-            {t.compare}
-          </Button>
-        </DemoRow>
-        <div className="pv-skeleton-stage">
-          {overlaid ? (
-            <>
-              <WaitingList rows={rows} />
-              <LoadedList rows={rows} />
-            </>
-          ) : (
-            <Exchange
-              value="list"
-              loading={loading}
-              skeleton={<WaitingList rows={rows} />}
-            >
-              <LoadedList rows={rows} />
-            </Exchange>
-          )}
-        </div>
-      </DemoSection>
-    </>
-  );
-}
-
-function WaitingList({ rows }: RowsProps) {
-  return (
-    <ul className="pv-skeleton-list">
-      {rows.map((row) => (
-        <li key={row.title}>
-          <span className="pv-skeleton-text">
-            <Skeleton width={180} height={12} line={22} />
-            <Skeleton width={56} height={10} line={18} />
-          </span>
-          <Skeleton width={84} height={12} line={22} />
-          <Skeleton width={56} height={20} radius="tag" />
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function LoadedList({ rows }: RowsProps) {
-  const t = useTexts(texts);
-
-  return (
-    <ul className="pv-skeleton-list">
-      {rows.map((row, index) => (
-        <li key={row.title}>
-          <span className="pv-skeleton-text">
-            <strong>{row.title}</strong>
-            <span className="pv-skeleton-owner">{row.owner}</span>
-          </span>
-          <DayLabel at={firstDay + index * dayMs} />
-          <span className="pv-skeleton-state">
-            <Badge tone={!row.ready ? "neutral" : "success"}>
-              {row.ready ? t.ready : t.preparing}
-            </Badge>
-          </span>
-        </li>
-      ))}
-    </ul>
+    <Examples>
+      <Example title={t.basic} of={Basic} />
+      <Example title={t.shape} of={Shapes} />
+      <Example title={t.scene} note={t.sceneNote} of={LoadingList} />
+    </Examples>
   );
 }

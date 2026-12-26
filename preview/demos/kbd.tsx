@@ -1,12 +1,11 @@
 import { Kbd, Shortcut } from "../../registry/ui/kbd";
 import {
   type DemoMeta,
-  DemoRow,
-  DemoSection,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
 } from "../src/demo";
-import "./kbd.css";
 
 export const meta: DemoMeta = {
   title: { ja: "キー表記", zh: "按键", en: "Keyboard key" },
@@ -16,6 +15,8 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
+    combined: "組み合わせ",
     one: "キー一つ",
     scene: "ショートカット",
     sceneNote: "mod は、Apple の機器では ⌘、ほかでは Ctrl になります。",
@@ -26,6 +27,8 @@ const texts = defineTexts({
     close: "閉じる",
   },
   zh: {
+    basic: "基本用法",
+    combined: "组合键",
     one: "单个按键",
     scene: "快捷键",
     sceneNote: "mod 在 Apple 设备上是 ⌘，在其他系统上是 Ctrl。",
@@ -36,6 +39,8 @@ const texts = defineTexts({
     close: "关闭",
   },
   en: {
+    basic: "Basic",
+    combined: "Keys together",
     one: "A single key",
     scene: "Shortcuts",
     sceneNote: "mod is ⌘ on Apple devices and Ctrl everywhere else.",
@@ -47,36 +52,72 @@ const texts = defineTexts({
   },
 });
 
+function Basic() {
+  return <Kbd>Enter</Kbd>;
+}
+
+function SingleKeys() {
+  return (
+    <div style={{ display: "flex", gap: "var(--group-gap)" }}>
+      <Kbd>A</Kbd>
+      <Kbd>7</Kbd>
+      <Kbd>/</Kbd>
+      <Kbd>Esc</Kbd>
+      <Kbd>Enter</Kbd>
+      <Kbd>Space</Kbd>
+    </div>
+  );
+}
+
+function Combined() {
+  return <Shortcut keys={["mod", "shift", "Z"]} />;
+}
+
+function Row({
+  name,
+  keys,
+}: {
+  readonly name: string;
+  readonly keys: readonly string[];
+}) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        height: 36,
+      }}
+    >
+      <dt>{name}</dt>
+      <dd style={{ display: "flex", margin: 0 }}>
+        <Shortcut keys={keys} />
+      </dd>
+    </div>
+  );
+}
+
+function ShortcutList() {
+  const t = useTexts(texts);
+  return (
+    <dl style={{ width: 320, margin: 0 }}>
+      <Row name={t.open} keys={["mod", "K"]} />
+      <Row name={t.undo} keys={["mod", "Z"]} />
+      <Row name={t.redo} keys={["mod", "shift", "Z"]} />
+      <Row name={t.up} keys={["alt", "up"]} />
+      <Row name={t.close} keys={["escape"]} />
+    </dl>
+  );
+}
+
 export default function KbdDemo() {
   const t = useTexts(texts);
-  const actions: readonly (readonly [string, readonly string[]])[] = [
-    [t.open, ["mod", "K"]],
-    [t.undo, ["mod", "Z"]],
-    [t.redo, ["mod", "shift", "Z"]],
-    [t.up, ["alt", "up"]],
-    [t.close, ["escape"]],
-  ];
   return (
-    <>
-      <DemoSection title={t.one} props={["Kbd"]}>
-        <DemoRow>
-          {["A", "7", "/", "Esc", "Enter", "Space"].map((key) => (
-            <Kbd key={key}>{key}</Kbd>
-          ))}
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.scene} props={["Shortcut"]} note={t.sceneNote}>
-        <dl className="pv-kbd-list">
-          {actions.map(([name, keys]) => (
-            <div key={name}>
-              <dt>{name}</dt>
-              <dd>
-                <Shortcut keys={keys} />
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.basic} of={Basic} />
+      <Example title={t.one} of={SingleKeys} />
+      <Example title={t.combined} note={t.sceneNote} of={Combined} />
+      <Example title={t.scene} of={ShortcutList} />
+    </Examples>
   );
 }

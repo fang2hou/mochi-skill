@@ -23,5 +23,5 @@ Also exports: `useSettling()`, `replacesSkeleton`.
 ```tsx
 import { Skeleton } from "./skeleton";
 
-<Skeleton width={180} />;
+<Skeleton width={180} height={12} line={22} />;
 ```

@@ -27,5 +27,5 @@ Files: `voice-face.tsx`, `voice-face.css`. Comes with: `glide`, `part`, `voice-m
 ```tsx
 import { VoiceFace } from "./voice-face";
 
-<VoiceFace state="listening" muted size={96} />;
+<VoiceFace state="listening" size={96} style={{ margin: "20px 28px" }} />;
 ```

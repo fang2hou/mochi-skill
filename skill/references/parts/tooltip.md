@@ -31,27 +31,15 @@ Files: `tooltip.tsx`, `tooltip.css`. Comes with: `floating-placement`, `part`, `
 ## Sample
 
 ```tsx
-import { IconButton } from "./button";
-import { Icon } from "./icon";
-import { Tooltip, TooltipProvider } from "./tooltip";
+import { Button } from "./button";
+import { TooltipContent, TooltipRoot, TooltipTrigger } from "./tooltip";
 
-<TooltipProvider>
-  <div role="toolbar" aria-label="Formatting">
-    {formats.map(([icon, label, shortcut]) => (
-      <Tooltip key={label} label={label} shortcut={shortcut}>
-        <IconButton label={label} tooltip={false} size="small">
-          <Icon icon={icon} />
-        </IconButton>
-      </Tooltip>
-    ))}
-    <span />
-    {lists.map(([icon, label, shortcut]) => (
-      <Tooltip key={label} label={label} shortcut={shortcut}>
-        <IconButton label={label} tooltip={false} size="small">
-          <Icon icon={icon} />
-        </IconButton>
-      </Tooltip>
-    ))}
-  </div>
-</TooltipProvider>;
+<TooltipRoot>
+  <TooltipTrigger render={<Button tone="ghost" />}>
+    State of saving
+  </TooltipTrigger>
+  <TooltipContent side="top" align="start">
+    Saved three minutes ago
+  </TooltipContent>
+</TooltipRoot>;
 ```

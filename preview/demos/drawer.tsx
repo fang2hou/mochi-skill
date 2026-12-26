@@ -21,13 +21,13 @@ import {
   MenuTrigger,
 } from "../../registry/ui/menu";
 import {
-  DemoRow,
-  DemoSection,
   type DemoMeta,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
+  Variants,
 } from "../src/demo";
-import "./drawer.css";
 
 export const meta: DemoMeta = {
   title: { ja: "ドロワー", zh: "抽屉", en: "Drawer" },
@@ -37,6 +37,9 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
+    filtering: "絞り込み",
+    sharing: "下から共有",
     sides: "出てくる向き",
     sidesNote: "縁に向かって引き戻すと閉じます。",
     right: "右から",
@@ -69,6 +72,9 @@ const texts = defineTexts({
     copyLink: "リンクをコピー",
   },
   zh: {
+    basic: "基本用法",
+    filtering: "筛选",
+    sharing: "从底部分享",
     sides: "方向",
     sidesNote: "拖回边缘即可关闭。",
     right: "从右侧",
@@ -101,6 +107,9 @@ const texts = defineTexts({
     copyLink: "复制链接",
   },
   en: {
+    basic: "Basic",
+    filtering: "Filtering",
+    sharing: "Sharing from below",
     sides: "Side",
     sidesNote: "Drag it back to its edge to close it.",
     right: "From the right",
@@ -135,24 +144,109 @@ const texts = defineTexts({
   },
 });
 
-type Period = "week" | "month" | "all";
-
-function FilterDrawer() {
+function Basic() {
   const t = useTexts(texts);
-  const periods: readonly { readonly value: Period; readonly label: string }[] =
-    [
-      { value: "week", label: t.week },
-      { value: "month", label: t.month },
-      { value: "all", label: t.all },
-    ];
-  const members = [t.sato, t.suzuki, t.takahashi, t.tanaka] as const;
+  return (
+    <Drawer>
+      <DrawerTrigger render={<Button tone="secondary" />}>
+        {t.notices}
+      </DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>{t.notices}</DrawerTitle>
+          <DrawerDescription>{t.noNotices}</DrawerDescription>
+          <DrawerClose />
+        </DrawerHeader>
+        <DrawerFooter>
+          <DrawerClose render={<Button tone="ghost" />}>{t.close}</DrawerClose>
+          <Button tone="primary">{t.openSettings}</Button>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  );
+}
+
+function Notices({
+  side,
+  label,
+}: {
+  readonly side: DrawerSide;
+  readonly label: string;
+}) {
+  const t = useTexts(texts);
+  return (
+    <Drawer side={side}>
+      <DrawerTrigger render={<Button tone="secondary" />}>
+        {label}
+      </DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>{t.notices}</DrawerTitle>
+          <DrawerDescription>{t.noNotices}</DrawerDescription>
+          <DrawerClose />
+        </DrawerHeader>
+        <DrawerFooter>
+          <DrawerClose render={<Button tone="ghost" />}>{t.close}</DrawerClose>
+          <Button tone="primary">{t.openSettings}</Button>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  );
+}
+
+function Sides() {
+  const t = useTexts(texts);
+  return (
+    <Variants by="side">
+      <Notices side="right" label={t.right} />
+      <Notices side="left" label={t.left} />
+      <Notices side="bottom" label={t.bottom} />
+      <Notices side="top" label={t.top} />
+    </Variants>
+  );
+}
+
+function Guest({
+  name,
+  chosen,
+  onChange,
+}: {
+  readonly name: string;
+  readonly chosen: readonly string[];
+  readonly onChange: (chosen: readonly string[]) => void;
+}) {
+  const pressed = chosen.includes(name);
+  return (
+    <Button
+      tone={pressed ? "primary" : "secondary"}
+      size="small"
+      aria-pressed={pressed}
+      onClick={() =>
+        onChange(
+          pressed ? chosen.filter((each) => each !== name) : [...chosen, name],
+        )
+      }
+    >
+      {name}
+    </Button>
+  );
+}
+
+function Filtering() {
+  const t = useTexts(texts);
+  const periods = [
+    { value: "week", label: t.week },
+    { value: "month", label: t.month },
+    { value: "all", label: t.all },
+  ];
   const [open, setOpen] = useState(false);
-  const [period, setPeriod] = useState<Period>("month");
+  const [period, setPeriod] = useState("month");
   const [chosen, setChosen] = useState<readonly string[]>([t.sato]);
-  const toggle = (name: string) =>
-    setChosen((now) =>
-      now.includes(name) ? now.filter((each) => each !== name) : [...now, name],
-    );
+  const field = {
+    display: "grid",
+    justifyItems: "start",
+    gap: "var(--space-4)",
+  } as const;
   return (
     <Drawer open={open} onOpenChange={setOpen}>
       <DrawerTrigger
@@ -168,8 +262,8 @@ function FilterDrawer() {
           <DrawerDescription>{t.filterText}</DrawerDescription>
           <DrawerClose />
         </DrawerHeader>
-        <DrawerBody className="pv-drawer-fields">
-          <div className="pv-drawer-field">
+        <DrawerBody style={{ display: "grid", gap: "var(--space-10)" }}>
+          <div style={field}>
             <span className="ui-label">{t.period}</span>
             <Menu>
               <MenuTrigger render={<Button tone="secondary" />}>
@@ -185,20 +279,19 @@ function FilterDrawer() {
               </MenuContent>
             </Menu>
           </div>
-          <div className="pv-drawer-field">
+          <div style={field}>
             <span className="ui-label">{t.guests}</span>
-            <div className="pv-drawer-members">
-              {members.map((name) => (
-                <Button
-                  key={name}
-                  tone={chosen.includes(name) ? "primary" : "secondary"}
-                  size="small"
-                  aria-pressed={chosen.includes(name)}
-                  onClick={() => toggle(name)}
-                >
-                  {name}
-                </Button>
-              ))}
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "var(--space-4)",
+              }}
+            >
+              <Guest name={t.sato} chosen={chosen} onChange={setChosen} />
+              <Guest name={t.suzuki} chosen={chosen} onChange={setChosen} />
+              <Guest name={t.takahashi} chosen={chosen} onChange={setChosen} />
+              <Guest name={t.tanaka} chosen={chosen} onChange={setChosen} />
             </div>
           </div>
         </DrawerBody>
@@ -215,68 +308,40 @@ function FilterDrawer() {
   );
 }
 
+function Sharing() {
+  const t = useTexts(texts);
+  return (
+    <Drawer side="bottom">
+      <DrawerTrigger
+        render={<Button tone="ghost" leading={<Icon icon={Share2} />} />}
+      >
+        {t.share}
+      </DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>{t.shareMinutes}</DrawerTitle>
+          <DrawerDescription>{t.shareText}</DrawerDescription>
+          <DrawerClose />
+        </DrawerHeader>
+        <DrawerFooter>
+          <DrawerClose render={<Button tone="ghost" />}>{t.cancel}</DrawerClose>
+          <Button tone="primary" leading={<Icon icon={Link} />}>
+            {t.copyLink}
+          </Button>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  );
+}
+
 export default function DrawerDemo() {
   const t = useTexts(texts);
-  const sides: readonly (readonly [DrawerSide, string])[] = [
-    ["right", t.right],
-    ["left", t.left],
-    ["bottom", t.bottom],
-    ["top", t.top],
-  ];
   return (
-    <>
-      <DemoSection title={t.sides} props={["side"]} note={t.sidesNote}>
-        <DemoRow>
-          {sides.map(([side, label]) => (
-            <Drawer key={side} side={side}>
-              <DrawerTrigger render={<Button tone="secondary" />}>
-                {label}
-              </DrawerTrigger>
-              <DrawerContent>
-                <DrawerHeader>
-                  <DrawerTitle>{t.notices}</DrawerTitle>
-                  <DrawerDescription>{t.noNotices}</DrawerDescription>
-                  <DrawerClose />
-                </DrawerHeader>
-                <DrawerFooter>
-                  <DrawerClose render={<Button tone="ghost" />}>
-                    {t.close}
-                  </DrawerClose>
-                  <Button tone="primary">{t.openSettings}</Button>
-                </DrawerFooter>
-              </DrawerContent>
-            </Drawer>
-          ))}
-        </DemoRow>
-      </DemoSection>
-
-      <DemoSection title={t.scene} note={t.sceneNote}>
-        <DemoRow>
-          <FilterDrawer />
-          <Drawer side="bottom">
-            <DrawerTrigger
-              render={<Button tone="ghost" leading={<Icon icon={Share2} />} />}
-            >
-              {t.share}
-            </DrawerTrigger>
-            <DrawerContent>
-              <DrawerHeader>
-                <DrawerTitle>{t.shareMinutes}</DrawerTitle>
-                <DrawerDescription>{t.shareText}</DrawerDescription>
-                <DrawerClose />
-              </DrawerHeader>
-              <DrawerFooter>
-                <DrawerClose render={<Button tone="ghost" />}>
-                  {t.cancel}
-                </DrawerClose>
-                <Button tone="primary" leading={<Icon icon={Link} />}>
-                  {t.copyLink}
-                </Button>
-              </DrawerFooter>
-            </DrawerContent>
-          </Drawer>
-        </DemoRow>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.basic} of={Basic} />
+      <Example title={t.sides} note={t.sidesNote} of={Sides} />
+      <Example title={t.filtering} note={t.sceneNote} of={Filtering} />
+      <Example title={t.sharing} of={Sharing} />
+    </Examples>
   );
 }

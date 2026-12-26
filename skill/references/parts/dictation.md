@@ -29,5 +29,5 @@ Files: `dictation.tsx`, `dictation.css`. Comes with: `announcement`, `button`, `
 ```tsx
 import { DictationButton } from "./dictation";
 
-<DictationButton onClick={start} />;
+<DictationButton onClick={() => setOpen(true)} />;
 ```

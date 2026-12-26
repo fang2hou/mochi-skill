@@ -1,13 +1,12 @@
 import { useState } from "react";
 import { InlineField } from "../../registry/ui/inline-field";
 import {
-  DemoRow,
-  DemoSection,
   type DemoMeta,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
 } from "../src/demo";
-import "./inline-field.css";
 
 export const meta: DemoMeta = {
   title: { ja: "その場で編集", zh: "就地编辑", en: "Inline field" },
@@ -17,6 +16,8 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    emptyTitle: "空の欄",
+    hint: "会議名を入力",
     click: "クリックしてそのまま編集",
     clickNote:
       "文字の位置は動きません。Enter か欄外のクリックで保存し、Esc で取り消します。",
@@ -33,6 +34,8 @@ const texts = defineTexts({
     plans: "来期の体制と採用計画について話し合う",
   },
   zh: {
+    emptyTitle: "空白时",
+    hint: "输入会议名称",
     click: "点一下就能改",
     clickNote: "文字不移动；按 Enter 或点击别处保存，按 Esc 放弃。",
     title: "标题",
@@ -48,6 +51,8 @@ const texts = defineTexts({
     plans: "讨论下一季度的分工与招聘计划",
   },
   en: {
+    emptyTitle: "Empty",
+    hint: "Name the meeting",
     click: "Click and edit",
     clickNote:
       "The text stays where it is. Enter or leaving saves, Esc gives up.",
@@ -66,31 +71,38 @@ const texts = defineTexts({
   },
 });
 
-interface EditableProps {
-  readonly name: string;
-  readonly start: string;
-  readonly className?: string;
-  readonly singleLine?: boolean;
-  readonly selectAll?: boolean;
-}
+const plain = {
+  flex: 1,
+  margin: 0,
+  padding: 0,
+  border: 0,
+  background: "none",
+  font: "inherit",
+  textAlign: "start",
+  overflowWrap: "anywhere",
+  cursor: "text",
+} as const;
 
-function Editable({
-  name,
-  start,
-  className,
-  singleLine,
-  selectAll,
-}: EditableProps) {
-  const [text, setText] = useState(start);
+function Title() {
+  const t = useTexts(texts);
+  const [text, setText] = useState(t.kickoff);
   const [editing, setEditing] = useState(false);
   return (
-    <div className={`pv-inline ${className ?? ""}`}>
+    <div
+      style={{
+        display: "flex",
+        width: 420,
+        fontSize: "var(--text-2xl)",
+        lineHeight: "28px",
+        fontWeight: 700,
+      }}
+    >
       {editing ? (
         <InlineField
-          label={name}
+          label={t.name}
           initial={text}
-          singleLine={singleLine}
-          selectAll={selectAll}
+          singleLine
+          selectAll
           onSave={(next) => {
             setEditing(false);
             if (next.trim() !== "") setText(next.trim());
@@ -100,7 +112,8 @@ function Editable({
       ) : (
         <button
           type="button"
-          className="pv-inline__text ui-hover-fade ui-touch"
+          className="ui-touch"
+          style={plain}
           onClick={() => setEditing(true)}
         >
           {text}
@@ -110,38 +123,73 @@ function Editable({
   );
 }
 
+function Wrapping() {
+  const t = useTexts(texts);
+  const [text, setText] = useState(t.question);
+  const [editing, setEditing] = useState(false);
+  return (
+    <div style={{ display: "flex", width: 420, lineHeight: "24px" }}>
+      {editing ? (
+        <InlineField
+          label={t.point}
+          initial={text}
+          onSave={(next) => {
+            setEditing(false);
+            if (next.trim() !== "") setText(next.trim());
+          }}
+          onCancel={() => setEditing(false)}
+        />
+      ) : (
+        <button
+          type="button"
+          className="ui-touch"
+          style={plain}
+          onClick={() => setEditing(true)}
+        >
+          {text}
+        </button>
+      )}
+    </div>
+  );
+}
+
+function Empty() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "flex", width: 420, lineHeight: "24px" }}>
+      <InlineField
+        label={t.name}
+        initial=""
+        placeholder={t.hint}
+        focusOnMount={false}
+        saveOnBlur={false}
+      />
+    </div>
+  );
+}
+
+function Selection() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "flex", width: 420, lineHeight: "24px" }}>
+      <InlineField
+        label={t.agenda}
+        initial={t.plans}
+        focusOnMount={false}
+        saveOnBlur={false}
+      />
+    </div>
+  );
+}
+
 export default function InlineFieldDemo() {
   const t = useTexts(texts);
   return (
-    <>
-      <DemoSection title={t.click} note={t.clickNote}>
-        <DemoRow label={t.title}>
-          <Editable
-            name={t.name}
-            start={t.kickoff}
-            className="pv-inline--title"
-            singleLine
-            selectAll
-          />
-        </DemoRow>
-        <DemoRow label={t.wraps}>
-          <Editable
-            name={t.point}
-            start={t.question}
-            className="pv-inline--item"
-          />
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.selection} note={t.selectionNote}>
-        <div className="pv-inline pv-inline--item">
-          <InlineField
-            label={t.agenda}
-            initial={t.plans}
-            focusOnMount={false}
-            saveOnBlur={false}
-          />
-        </div>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.click} note={t.clickNote} of={Title} />
+      <Example title={t.wraps} of={Wrapping} />
+      <Example title={t.emptyTitle} of={Empty} />
+      <Example title={t.selection} note={t.selectionNote} of={Selection} />
+    </Examples>
   );
 }

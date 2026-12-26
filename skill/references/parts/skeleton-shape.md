@@ -24,8 +24,7 @@ Files: `skeleton-shape.tsx`, `skeleton-shape.css`. Comes with: `announcement`, `
 ```tsx
 import { SkeletonGroup, SkeletonShape } from "./skeleton-shape";
 
-<SkeletonGroup>
-  <SkeletonShape shape="card" />
+<SkeletonGroup style={{ width: 360 }}>
   <SkeletonShape shape="row" />
 </SkeletonGroup>;
 ```

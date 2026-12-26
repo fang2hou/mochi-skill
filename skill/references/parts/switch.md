@@ -20,5 +20,5 @@ Files: `switch.tsx`, `switch.css`. Comes with: `part`, `press`. npm: `@base-ui/r
 ```tsx
 import { Switch } from "./switch";
 
-<Switch label="Notifications" />;
+<Switch label="Notifications" size="regular" defaultChecked />;
 ```
