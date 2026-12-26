@@ -1,0 +1,471 @@
+.pv-examples {
+  --places-width: 168px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--places-width);
+  gap: var(--space-16);
+}
+
+.pv-examples__list {
+  display: flex;
+  grid-area: 1 / 1;
+  flex-direction: column;
+  gap: 48px;
+  min-width: 0;
+}
+
+/* Marks the end of the last example, without a gap of its own. */
+.pv-examples__end {
+  height: 1px;
+  margin-top: -48px;
+}
+
+.pv-example {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  scroll-margin-top: var(--space-4);
+}
+
+.pv-example__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.pv-example__title {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: var(--text-2xl);
+  line-height: 28px;
+}
+
+.pv-example__title a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  border-radius: var(--radius-button-tiny);
+  corner-shape: squircle;
+  color: inherit;
+  text-decoration: none;
+}
+
+.pv-example__title .ui-icon {
+  color: var(--color-text-muted);
+  transition: opacity var(--fade-out);
+}
+
+@media (hover: hover) {
+  .pv-example__title a:not(:hover, :focus-visible) .ui-icon {
+    opacity: 0;
+  }
+}
+
+.pv-example__title a:focus-visible,
+.pv-places a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.pv-example__head p {
+  max-width: 680px;
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: var(--text-sm);
+  line-height: 20px;
+}
+
+.pv-example__frame {
+  min-width: 0;
+  overflow: clip;
+  border-radius: var(--surface-radius-section);
+  corner-shape: squircle;
+  background: var(--color-surface);
+}
+
+.pv-example__stage {
+  --surface-color: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 144px;
+  padding: 40px var(--space-16);
+  background: var(--surface-color);
+}
+
+.pv-example__stage[data-ground="desk"] {
+  --surface-color: var(--color-desk);
+}
+
+.pv-example__stage[data-flush] {
+  align-items: stretch;
+  padding: 0;
+}
+
+/* An example says how wide it would like to be; the page has the last word. */
+.pv-example__stage > * {
+  max-width: 100%;
+}
+
+.pv-variants {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: var(--space-12) var(--space-8);
+  width: 100%;
+}
+
+.pv-variants[data-wide] {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 208px), 1fr));
+}
+
+.pv-variant {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.pv-variant__sample {
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.pv-variants[data-wide] .pv-variant__sample {
+  width: 100%;
+}
+
+.pv-variant > code {
+  color: var(--color-text-3);
+  font-size: var(--text-2xs);
+  line-height: 16px;
+}
+
+.pv-example__code {
+  --surface-color: var(--color-subtle);
+  --pad: var(--space-8);
+  position: relative;
+  border-top: 1px solid var(--color-border);
+  background: var(--surface-color);
+}
+
+.pv-example__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  height: 44px;
+  padding-inline: var(--space-12) var(--space-4);
+}
+
+.pv-example__bar > code {
+  overflow: hidden;
+  color: var(--color-text-3);
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pv-example__lines {
+  --line-height: 20px;
+  height: calc(var(--rows) * var(--line-height) + var(--space-10));
+  overflow: clip;
+}
+
+/* It begins below the imports and opens both ways; the whole code lies under the button that folds it again. */
+.pv-example__code[data-long] {
+  --unfolded: 0;
+}
+
+.pv-example__code[data-long] .pv-example__lines {
+  --height-at-first: calc(var(--rows-at-first) * var(--line-height));
+  --height-of-all: calc(var(--rows) * var(--line-height) + 60px);
+  height: calc(
+    var(--height-at-first) + var(--unfolded) *
+      (var(--height-of-all) - var(--height-at-first))
+  );
+}
+
+.pv-example__code[data-long] pre {
+  margin-top: round(
+    calc((var(--unfolded) - 1) * var(--rows-of-imports) * var(--line-height)),
+    1px
+  );
+}
+
+/* It opens by growing and never scrolls up and down inside. */
+.pv-example__lines .ui-scroll-area__viewport {
+  overflow: hidden;
+}
+
+.pv-example__lines
+  > :is(
+    .ui-scroll-area__fade--top,
+    .ui-scroll-area__fade--bottom,
+    .ui-scroll-area__track:not(.ui-scroll-area__track--x)
+  ) {
+  display: none;
+}
+
+.pv-example__lines.ui-scroll-area {
+  --scroll-track-inset: -14px;
+  --scroll-track-inset-x: -14px;
+}
+
+.pv-example__lines > .ui-scroll-area__track--x {
+  bottom: 2px;
+}
+
+.pv-example__lines pre {
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: 0 var(--space-12);
+  color: var(--color-text);
+  font-size: var(--text-xs);
+  line-height: var(--line-height);
+  tab-size: 2;
+}
+
+.pv-example__code [data-kind="keyword"],
+.pv-example__code [data-kind="tag"] {
+  color: var(--color-code-keyword);
+}
+
+.pv-example__code [data-kind="string"] {
+  color: var(--color-code-string);
+}
+
+.pv-example__code [data-kind="comment"] {
+  color: var(--color-code-comment);
+}
+
+.pv-example__code [data-kind="name"] {
+  color: var(--color-code-constant);
+}
+
+/* The letters go out softly under the button. */
+.pv-example__code[data-long]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 112px;
+  background: linear-gradient(
+    to top,
+    var(--surface-color) 24%,
+    color-mix(in srgb, var(--surface-color) 82%, transparent) 46%,
+    color-mix(in srgb, var(--surface-color) 38%, transparent) 72%,
+    color-mix(in srgb, var(--surface-color) 0%, transparent)
+  );
+  pointer-events: none;
+  transition: opacity var(--duration-screen) var(--ease-in-out);
+}
+
+.pv-example__code[data-open]::after {
+  opacity: 0;
+}
+
+.pv-example__more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  margin-top: -52px;
+  pointer-events: none;
+}
+
+/* Stays in reach however long the code is, over the fades of the page. */
+.pv-example__code[data-open] .pv-example__more {
+  position: sticky;
+  z-index: 3;
+  bottom: 0;
+}
+
+.pv-example__more > .ui-button {
+  z-index: 1;
+  box-shadow: var(--shadow-floating);
+  pointer-events: auto;
+}
+
+.pv-example__needs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  min-height: 44px;
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-12);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-subtle);
+  color: var(--color-text-3);
+  font-size: var(--text-xs);
+  line-height: 20px;
+}
+
+.pv-example__needs > span {
+  flex: none;
+}
+
+.pv-example__needs ul {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: var(--group-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pv-example__needs a .pv-code {
+  background: var(--color-surface);
+}
+
+.pv-places {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  display: flex;
+  grid-area: 1 / 2;
+  flex-direction: column;
+  align-self: start;
+  gap: var(--space-3);
+  min-width: 0;
+  max-height: calc(100dvh - 144px);
+  padding-top: var(--space-3);
+}
+
+.pv-places__label {
+  padding-inline: var(--space-5);
+}
+
+.pv-places__scroll {
+  --scroll-track-inset: -14px;
+  --scroll-track-inset-x: -14px;
+}
+
+.pv-places__scroll > .ui-scroll-area__track {
+  display: none !important;
+}
+
+.pv-places ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pv-places a {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-button-compact);
+  corner-shape: squircle;
+  color: var(--color-text-3);
+  font-size: var(--text-sm);
+  line-height: 20px;
+  text-decoration: none;
+}
+
+.pv-places a:focus-visible {
+  outline-offset: -2px;
+}
+
+.pv-places a[aria-current] {
+  color: var(--color-text-strong);
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .pv-places a:hover {
+    background: var(--color-row-hover);
+    color: var(--color-text-strong);
+  }
+}
+
+@media (width < 1200px) {
+  .pv-examples {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .pv-examples__list {
+    grid-area: auto;
+    gap: 40px;
+  }
+
+  .pv-example {
+    scroll-margin-top: 56px;
+  }
+
+  /* One line of names that stays under the head of the page. */
+  .pv-places {
+    grid-area: auto;
+    margin-inline-start: calc(var(--space-5) * -1);
+    padding-block: var(--space-3);
+    background: var(--color-surface);
+  }
+
+  .pv-places::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: var(--space-8);
+    background: linear-gradient(
+      var(--color-surface),
+      color-mix(in srgb, var(--color-surface) 0%, transparent)
+    );
+    pointer-events: none;
+  }
+
+  .pv-places__label,
+  .pv-places__scroll
+    > :is(.ui-scroll-area__fade--top, .ui-scroll-area__fade--bottom) {
+    display: none;
+  }
+
+  .pv-places ul {
+    flex-direction: row;
+    width: max-content;
+  }
+
+  .pv-places a {
+    min-height: 32px;
+    white-space: nowrap;
+  }
+}
+
+@media (width < 600px) {
+  .pv-example__stage:not([data-flush]) {
+    padding: var(--space-16) var(--space-8);
+  }
+
+  .pv-example__bar,
+  .pv-example__needs {
+    padding-inline-start: var(--space-8);
+  }
+
+  .pv-example__lines pre {
+    padding-inline: var(--space-8);
+  }
+}
+
+@media (pointer: coarse) {
+  .pv-places a {
+    min-height: 40px;
+  }
+}
+
+/* As a small picture on the opening page. */
+.pv-tile__zoom .pv-example__stage {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  background: none;
+}
+
+.pv-tile__zoom .pv-variant > code {
+  display: none;
+}

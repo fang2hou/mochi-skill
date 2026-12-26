@@ -2,13 +2,14 @@ import type { ReactNode } from "react";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { CopyButton } from "./copy-command";
 
+// Words of the language only where a line begins with them: elsewhere they may be words of a text.
 const pattern =
-  /(\/\/[^\n]*|\{\/\*[\s\S]*?\*\/\})|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)|(<\/?[A-Za-z][\w.]*|\/?>)|\b([a-zA-Z_][\w-]*)(?==)/g;
+  /(\/\/[^\n]*|\{\/\*[\s\S]*?\*\/\})|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)|(<\/?[A-Za-z][\w.]*|\/?>)|\b([a-zA-Z_][\w-]*)(?==)|(?<=^ *)\b(import|export|const|return|function|interface|type|if)\b(?= )/gm;
 
-const kinds = ["comment", "string", "tag", "name"] as const;
+const kinds = ["comment", "string", "tag", "name", "keyword"] as const;
 
 // Enough to tell tags, names of props and strings apart.
-function painted(code: string): readonly ReactNode[] {
+export function painted(code: string): readonly ReactNode[] {
   const parts: ReactNode[] = [];
   let from = 0;
   for (const match of code.matchAll(pattern)) {

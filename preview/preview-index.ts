@@ -6,6 +6,7 @@ import {
   buildItems,
   demoMetaOf,
   type DemoMeta,
+  type RegistryItem,
 } from "../tooling/registry-items";
 import { partsReader } from "./part-props";
 import { groups } from "./src/groups";
@@ -28,21 +29,40 @@ const read = (folder: string, pattern: RegExp) =>
       .map((name) => [name, readFileSync(join(folder, name), "utf8")]),
   );
 
-function index() {
-  const demos = new Map<string, DemoMeta>();
+interface DemoFile extends DemoMeta {
+  readonly inFrames: boolean;
+}
+
+function demoFiles(): ReadonlyMap<string, DemoFile> {
+  const demos = new Map<string, DemoFile>();
   for (const [file, source] of read(demoFolder, /\.tsx$/)) {
     const meta = demoMetaOf(source);
-    if (meta !== undefined) demos.set(file.replace(/\.tsx$/, ""), meta);
+    if (meta !== undefined)
+      demos.set(file.replace(/\.tsx$/, ""), {
+        ...meta,
+        inFrames: source.includes("<Examples>"),
+      });
   }
+  return demos;
+}
+
+export function registryItems(
+  demos: ReadonlyMap<string, DemoMeta> = demoFiles(),
+): readonly RegistryItem[] {
   const manifest = JSON.parse(
     readFileSync(join(root, "package.json"), "utf8"),
   ) as { readonly dependencies: Readonly<Record<string, string>> };
-  const items = buildItems({
+  return buildItems({
     files: read(uiFolder, /./),
     demos,
     versions: manifest.dependencies,
     fontFiles: readdirSync(fontFolder).sort(),
-  }).map((item) => ({
+  });
+}
+
+function index() {
+  const demos = demoFiles();
+  const items = registryItems(demos).map((item) => ({
     name: item.name,
     title: item.title,
     packages: item.dependencies ?? [],

@@ -31,12 +31,13 @@ Files: `composer.tsx`, `composer.css`. Comes with: `button`, `composer-keys`, `i
 
 ```tsx
 import { Composer } from "./composer";
-import { DictationButton } from "./dictation";
 
 <Composer
-  onSend={() => setTalks(false)}
-  onTalk={() => setTalks(true)}
-  voice={<DictationButton />}
-  tools={<Tools />}
+  maxRows={5}
+  defaultValue={
+    "I’m preparing for next week’s sales meeting.\nPlease add up last month’s sales by region and compare them with the same month last year.\nThe north had two very large contracts, so show the figures without those as well.\nKeep the table to one page, with all amounts in thousands.\nThen think of three questions our director is likely to ask, with a short answer to each."
+  }
+  onSend={(text) => console.log(text)}
+  style={{ width: 640 }}
 />;
 ```

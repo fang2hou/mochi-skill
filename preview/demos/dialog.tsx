@@ -23,6 +23,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "../../registry/ui/dialog";
+import { Field, FieldLabel } from "../../registry/ui/field";
 import { Icon } from "../../registry/ui/icon";
 import {
   Menu,
@@ -37,14 +38,14 @@ import {
   PopoverTrigger,
 } from "../../registry/ui/popover";
 import { ScrollArea } from "../../registry/ui/scroll-area";
+import { Textarea } from "../../registry/ui/textarea";
 import {
-  DemoRow,
-  DemoSection,
   type DemoMeta,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
 } from "../src/demo";
-import "./dialog.css";
 
 export const meta: DemoMeta = {
   title: { ja: "ダイアログ", zh: "对话框", en: "Dialog" },
@@ -54,25 +55,31 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
-    lines: [
-      "見積もりは、利用者40名、契約1年を前提に作り直すことになりました。",
-      "導入は4月の第2週から始め、最初の2週間は営業部だけで使います。",
+    line1: "見積もりは、利用者40名、契約1年を前提に作り直すことになりました。",
+    line2: "導入は4月の第2週から始め、最初の2週間は営業部だけで使います。",
+    line3:
       "既存の議事録は、直近1年分だけを移します。それより前のものは保管庫に残します。",
-      "権限は部門ごとに分け、管理者は各部門に1名ずつ置きます。",
-      "次回は3月12日。それまでに、情報システム部の確認を済ませます。",
-      "費用の承認は、来週の部長会で諮ります。資料は金曜までに用意します。",
-      "研修は2回に分け、1回目は基本の操作、2回目は検索と共有を扱います。",
-    ],
-    basic: "基本",
+    line4: "権限は部門ごとに分け、管理者は各部門に1名ずつ置きます。",
+    line5: "次回は3月12日。それまでに、情報システム部の確認を済ませます。",
+    line6: "費用の承認は、来週の部長会で諮ります。資料は金曜までに用意します。",
+    line7: "研修は2回に分け、1回目は基本の操作、2回目は検索と共有を扱います。",
     basicNote: "アイコン、見出し、説明、閉じるボタン、そして同じ幅のボタン。",
-    input: "書き込む画面",
-    inputNote: "背景をクリックしても閉じないので、書きかけの文は失われません。",
+    controlled: "コードから開閉する",
+    controlledNote: "open と onOpenChange を渡すと、開閉を自分で決められます。",
+    input: "フォームを入れる",
+    long: "長い内容",
+    longNote: "見出しとボタンはそのまま、中身だけがスクロールします。",
+    nested: "重ねて開く",
     locked: "作業中は閉じない",
+    scene: "次の会議を決める",
+    sceneNote:
+      "ポップオーバー、ダイアログ、メニューを重ねても、Escape は上から一枚ずつ閉じます。",
+    basic: "基本",
+    inputNote: "背景をクリックしても閉じないので、書きかけの文は失われません。",
     lockedNote: "処理が終わるまで、Escape も閉じるボタンも効きません。",
     changing: "中身が変わる",
     changingNote:
       "開いているあいだに行が増減しても、高さはなめらかに変わります。",
-    nested: "重ねて開く",
     nestedNote:
       "Escape は一度に一枚だけ閉じ、フォーカスは開いたボタンに戻ります。",
     share: "議事録を共有",
@@ -118,24 +125,28 @@ const texts = defineTexts({
     back: "戻る",
   },
   zh: {
-    lines: [
-      "报价按 40 名用户、合同一年重新制作。",
-      "4 月第二周开始上线，头两周只在销售部使用。",
-      "旧的会议纪要只迁移最近一年的，更早的留在档案库。",
-      "权限按部门划分，每个部门设一名管理员。",
-      "下次会议是 3 月 12 日，在此之前请信息系统部完成确认。",
-      "费用由下周的部长会审批，资料周五前备好。",
-      "培训分两次：第一次讲基本操作，第二次讲搜索与共享。",
-    ],
-    basic: "基本",
+    line1: "报价按 40 名用户、合同一年重新制作。",
+    line2: "4 月第二周开始上线，头两周只在销售部使用。",
+    line3: "旧的会议纪要只迁移最近一年的，更早的留在档案库。",
+    line4: "权限按部门划分，每个部门设一名管理员。",
+    line5: "下次会议是 3 月 12 日，在此之前请信息系统部完成确认。",
+    line6: "费用由下周的部长会审批，资料周五前备好。",
+    line7: "培训分两次：第一次讲基本操作，第二次讲搜索与共享。",
     basicNote: "图标、标题、说明、关闭按钮，以及等宽的操作按钮。",
-    input: "输入",
+    controlled: "由代码控制开关",
+    controlledNote: "传入 open 和 onOpenChange，就由你决定何时开关。",
+    input: "放表单",
+    long: "内容较长",
+    longNote: "标题和按钮不动，只有内容滚动。",
+    nested: "叠放",
+    locked: "处理中不能关闭",
+    scene: "安排下次会议",
+    sceneNote: "气泡、对话框和菜单叠在一起时，Escape 从最上面一层层关闭。",
+    basic: "基本用法",
     inputNote: "点击背景不会关闭，写到一半的内容不会丢。",
-    locked: "执行中不能关闭",
     lockedNote: "处理完成之前，Escape 和关闭按钮都无效。",
     changing: "内容变化",
     changingNote: "打开时内容增减，高度平滑过渡。",
-    nested: "嵌套",
     nestedNote: "Escape 一次只关一层，焦点回到打开它的按钮。",
     share: "分享会议纪要",
     shareTitle: "要分享会议纪要吗？",
@@ -180,27 +191,38 @@ const texts = defineTexts({
     back: "返回",
   },
   en: {
-    lines: [
-      "The quote will be redone for 40 users and a one-year contract.",
+    line1: "The quote will be redone for 40 users and a one-year contract.",
+    line2:
       "We go live in the second week of April; for the first two weeks only Sales will use it.",
+    line3:
       "Only the last year of minutes moves over. Anything older stays in the archive.",
-      "Permissions are set per department, with one admin in each.",
+    line4: "Permissions are set per department, with one admin in each.",
+    line5:
       "We meet again on 12 March. IT will have finished its review by then.",
+    line6:
       "The budget goes to the department heads next week. The papers are due on Friday.",
+    line7:
       "Training comes in two parts: the basics first, then search and sharing.",
-    ],
-    basic: "Basic",
     basicNote:
       "An icon, a title, a description, a way to close, and buttons of equal width.",
-    input: "Writing in it",
+    controlled: "Opened from code",
+    controlledNote:
+      "With open and onOpenChange you decide when it opens and closes.",
+    input: "With a form",
+    long: "Long content",
+    longNote: "The title and the buttons stay, and only the content scrolls.",
+    nested: "One over another",
+    locked: "Locked while it works",
+    scene: "Planning the next meeting",
+    sceneNote:
+      "With a popover, dialogs and a menu over one another, Escape closes them one by one from the top.",
+    basic: "Basic",
     inputNote:
       "A click on the backdrop does not close it, so a draft is never lost.",
-    locked: "Locked while it works",
     lockedNote:
       "Until the work is done, neither Escape nor the close button does anything.",
     changing: "Changing content",
     changingNote: "When rows come and go, the height follows smoothly.",
-    nested: "One over another",
     nestedNote:
       "Escape closes one at a time, and the focus returns to the button that opened it.",
     share: "Share the minutes",
@@ -250,6 +272,14 @@ const texts = defineTexts({
   },
 });
 
+const list = {
+  display: "grid",
+  gap: "var(--space-4)",
+  margin: 0,
+  padding: 0,
+  listStyle: "none",
+} as const;
+
 function Basic() {
   const t = useTexts(texts);
 
@@ -280,7 +310,35 @@ function Basic() {
   );
 }
 
-function Draft() {
+function Controlled() {
+  const t = useTexts(texts);
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button tone="secondary" onClick={() => setOpen(true)}>
+        {t.share}
+      </Button>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t.shareTitle}</DialogTitle>
+            <DialogDescription>{t.shareText}</DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button tone="ghost" onClick={() => setOpen(false)}>
+              {t.cancel}
+            </Button>
+            <Button tone="primary" onClick={() => setOpen(false)}>
+              {t.shareIt}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
+
+function WithForm() {
   const t = useTexts(texts);
 
   const [note, setNote] = useState("");
@@ -297,16 +355,15 @@ function Draft() {
           <DialogDescription>{t.notesText}</DialogDescription>
           <DialogCloseButton />
         </DialogHeader>
-        <label className="pv-overlay-field">
-          <span className="pv-overlay-field__label">{t.topics}</span>
-          <textarea
-            className="pv-overlay-input"
-            rows={4}
+        <Field>
+          <FieldLabel>{t.topics}</FieldLabel>
+          <Textarea
+            minRows={4}
             value={note}
             placeholder={t.topicsHint}
-            onChange={(event) => setNote(event.target.value)}
+            onValueChange={setNote}
           />
-        </label>
+        </Field>
         <DialogFooter>
           <DialogClose render={<Button tone="ghost" />}>{t.cancel}</DialogClose>
           <DialogClose
@@ -314,6 +371,129 @@ function Draft() {
           >
             {t.save}
           </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function LongContent() {
+  const t = useTexts(texts);
+  return (
+    <Dialog>
+      <DialogTrigger
+        render={<Button tone="secondary" leading={<Icon icon={FileText} />} />}
+      >
+        {t.read}
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle size="large">{t.decisions}</DialogTitle>
+          <DialogCloseButton />
+        </DialogHeader>
+        <DialogBody>
+          <ScrollArea style={{ maxHeight: 240 }}>
+            <p>{t.line1}</p>
+            <p>{t.line2}</p>
+            <p>{t.line3}</p>
+            <p>{t.line4}</p>
+            <p>{t.line5}</p>
+            <p>{t.line6}</p>
+            <p>{t.line7}</p>
+          </ScrollArea>
+        </DialogBody>
+        <DialogFooter>
+          <DialogClose render={<Button tone="primary" />}>
+            {t.close}
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function Growing() {
+  const t = useTexts(texts);
+  const agenda = [t.item1, t.item2, t.item3];
+  const [items, setItems] = useState(agenda.slice(0, 1));
+  return (
+    <Dialog onOpenChange={(open) => open && setItems(agenda.slice(0, 1))}>
+      <DialogTrigger render={<Button tone="secondary" />}>
+        {t.setAgenda}
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>{t.agenda}</DialogTitle>
+          <DialogDescription>{t.agendaText}</DialogDescription>
+          <DialogCloseButton />
+        </DialogHeader>
+        <ul style={list}>
+          {items.map((item, index) => (
+            <li
+              key={item}
+              style={{ display: "flex", justifyContent: "space-between" }}
+            >
+              {item}
+              <span>{t.minutes((index + 1) * 10)}</span>
+            </li>
+          ))}
+        </ul>
+        <DialogFooter>
+          <Button
+            tone="ghost"
+            disabled={items.length === 1}
+            onClick={() => setItems(items.slice(0, -1))}
+          >
+            {t.fewer}
+          </Button>
+          <Button
+            tone="secondary"
+            leading={<Icon icon={Plus} />}
+            disabled={items.length === agenda.length}
+            onClick={() => setItems(agenda.slice(0, items.length + 1))}
+          >
+            {t.more}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function Nested() {
+  const t = useTexts(texts);
+  return (
+    <Dialog>
+      <DialogTrigger render={<Button tone="secondary" />}>
+        {t.editDetails}
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>{t.nextMeeting}</DialogTitle>
+          <DialogDescription>{t.when}</DialogDescription>
+          <DialogCloseButton />
+        </DialogHeader>
+        <DialogFooter>
+          <Dialog>
+            <DialogTrigger render={<Button tone="ghost" />}>
+              {t.callOff}
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>{t.callOffTitle}</DialogTitle>
+                <DialogDescription>{t.callOffText}</DialogDescription>
+              </DialogHeader>
+              <DialogFooter>
+                <DialogClose render={<Button tone="ghost" />}>
+                  {t.back}
+                </DialogClose>
+                <DialogClose render={<Button tone="danger" />}>
+                  {t.callOff}
+                </DialogClose>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+          <DialogClose render={<Button tone="primary" />}>{t.save}</DialogClose>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -368,86 +548,7 @@ function Locked() {
   );
 }
 
-function Growing() {
-  const t = useTexts(texts);
-  const agenda = [t.item1, t.item2, t.item3];
-  const [items, setItems] = useState(agenda.slice(0, 1));
-  return (
-    <Dialog onOpenChange={(open) => open && setItems(agenda.slice(0, 1))}>
-      <DialogTrigger render={<Button tone="secondary" />}>
-        {t.setAgenda}
-      </DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{t.agenda}</DialogTitle>
-          <DialogDescription>{t.agendaText}</DialogDescription>
-          <DialogCloseButton />
-        </DialogHeader>
-        <ul className="pv-overlay-list">
-          {items.map((item, index) => (
-            <li key={item} className="pv-overlay-list__row">
-              {item}
-              <span className="pv-overlay-list__meta">
-                {t.minutes((index + 1) * 10)}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <DialogFooter>
-          <Button
-            tone="ghost"
-            disabled={items.length === 1}
-            onClick={() => setItems(items.slice(0, -1))}
-          >
-            {t.fewer}
-          </Button>
-          <Button
-            tone="secondary"
-            leading={<Icon icon={Plus} />}
-            disabled={items.length === agenda.length}
-            onClick={() => setItems(agenda.slice(0, items.length + 1))}
-          >
-            {t.more}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
-}
-
-function Tall() {
-  const t = useTexts(texts);
-
-  return (
-    <Dialog>
-      <DialogTrigger
-        render={<Button tone="secondary" leading={<Icon icon={FileText} />} />}
-      >
-        {t.read}
-      </DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle size="large">{t.decisions}</DialogTitle>
-          <DialogCloseButton />
-        </DialogHeader>
-        <DialogBody>
-          <ScrollArea viewportClassName="pv-overlay-long">
-            {[...t.lines, ...t.lines, ...t.lines].map((line, index) => (
-              <p key={index}>{line}</p>
-            ))}
-          </ScrollArea>
-        </DialogBody>
-        <DialogFooter>
-          <DialogClose render={<Button tone="primary" />}>
-            {t.close}
-          </DialogClose>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
-}
-
-function Nested() {
+function NextMeeting() {
   const t = useTexts(texts);
 
   return (
@@ -461,7 +562,7 @@ function Nested() {
       </PopoverTrigger>
       <PopoverContent padded align="start">
         <PopoverTitle>{t.nextMeeting}</PopoverTitle>
-        <p className="pv-overlay-note">{t.when}</p>
+        <p style={{ margin: 0 }}>{t.when}</p>
         <Dialog>
           <DialogTrigger render={<Button tone="secondary" size="small" />}>
             {t.editDetails}
@@ -472,8 +573,14 @@ function Nested() {
               <DialogDescription>{t.topmost}</DialogDescription>
               <DialogCloseButton />
             </DialogHeader>
-            <ul className="pv-overlay-list">
-              <li className="pv-overlay-list__row">
+            <ul style={list}>
+              <li
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                }}
+              >
                 {t.quote}
                 <Menu>
                   <MenuTrigger
@@ -530,35 +637,16 @@ function Nested() {
 
 export default function DialogDemo() {
   const t = useTexts(texts);
-
   return (
-    <>
-      <DemoSection title={t.basic} note={t.basicNote}>
-        <DemoRow>
-          <Basic />
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.input} note={t.inputNote}>
-        <DemoRow>
-          <Draft />
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.locked} props={["locked"]} note={t.lockedNote}>
-        <DemoRow>
-          <Locked />
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.changing} note={t.changingNote}>
-        <DemoRow>
-          <Growing />
-          <Tall />
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.nested} note={t.nestedNote}>
-        <DemoRow>
-          <Nested />
-        </DemoRow>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.basic} note={t.basicNote} of={Basic} />
+      <Example title={t.controlled} note={t.controlledNote} of={Controlled} />
+      <Example title={t.input} note={t.inputNote} of={WithForm} />
+      <Example title={t.long} note={t.longNote} of={LongContent} />
+      <Example title={t.changing} note={t.changingNote} of={Growing} />
+      <Example title={t.nested} note={t.nestedNote} of={Nested} />
+      <Example title={t.locked} note={t.lockedNote} of={Locked} />
+      <Example title={t.scene} note={t.sceneNote} of={NextMeeting} />
+    </Examples>
   );
 }

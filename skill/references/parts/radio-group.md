@@ -26,6 +26,5 @@ import { Radio, RadioGroup } from "./radio-group";
   <Choice control={<Radio value="all" />}>Every update</Choice>
   <Choice control={<Radio value="mention" />}>Only those for me</Choice>
   <Choice control={<Radio value="none" />}>None</Choice>
-  <Choice control={<Radio value="digest" disabled />}>One digest a day</Choice>
 </RadioGroup>;
 ```

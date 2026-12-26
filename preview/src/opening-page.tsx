@@ -11,6 +11,7 @@ import { AgentSetup } from "./agent-setup";
 import { CodeBlock } from "./code-block";
 import { DemoBoundary } from "./demo-boundary";
 import { demos, groupNames, groups, type Demo } from "./demos";
+import { ExamplesAlone } from "./example";
 import { useLanguage, useTexts } from "./language";
 import { nothingToLoad } from "./loading";
 import { OpeningBanner } from "./opening-banner";
@@ -104,7 +105,9 @@ function Tile({ demo, style }: TileProps) {
             {Samples ? (
               <div className="pv-tile__samples">
                 <DemoBoundary name={demo.name}>
-                  <Samples key={language} />
+                  <ExamplesAlone value>
+                    <Samples key={language} />
+                  </ExamplesAlone>
                 </DemoBoundary>
               </div>
             ) : null}

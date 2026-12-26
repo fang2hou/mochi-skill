@@ -1,6 +1,7 @@
 import { SkeletonGroup, SkeletonShape } from "../../registry/ui/skeleton-shape";
 import { Skeleton } from "../../registry/ui/skeleton";
 import { Wide } from "./demo";
+import "./example.css";
 import "./page-skeletons.css";
 
 export function SamplesSkeleton() {
@@ -33,6 +34,47 @@ export function SamplesSkeleton() {
           </div>
         </div>
       ))}
+    </SkeletonGroup>
+  );
+}
+
+export function ExamplesSkeleton() {
+  return (
+    <SkeletonGroup className="pv-page">
+      <div className="pv-examples">
+        <div className="pv-places">
+          <div className="pv-places__label">
+            <Skeleton width={72} line={20} />
+          </div>
+          <div className="pv-examples-skeleton__places">
+            {[56, 72, 48, 80, 64].map((width) => (
+              <Skeleton key={width} width={width} line={20} />
+            ))}
+          </div>
+        </div>
+        <div className="pv-examples__list">
+          {[132, 176, 112].map((width) => (
+            <div key={width} className="pv-example">
+              <Skeleton width={width} height={14} line={28} />
+              <div className="pv-example__frame ui-lined">
+                <div className="pv-example__stage">
+                  <Skeleton width={128} height={36} radius="button" />
+                </div>
+                <div className="pv-example__code">
+                  <div className="pv-example__bar">
+                    <Skeleton width={96} line={20} />
+                  </div>
+                  <div className="pv-examples-skeleton__lines">
+                    {["48%", "36%", "56%", "64%", "40%", "28%"].map((line) => (
+                      <Skeleton key={line} width={line} line={20} />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </SkeletonGroup>
   );
 }

@@ -24,11 +24,7 @@ Files: `button.tsx`, `button.css`. Comes with: `part`, `press`. npm: `@base-ui/r
 ## Sample
 
 ```tsx
-import { Sparkles } from "lucide-react";
 import { Button } from "./button";
-import { Icon } from "./icon";
 
-<Button tone="ai" leading={<Icon icon={Sparkles} size={16} />}>
-  Refine summary
-</Button>;
+<Button tone="primary">Save</Button>;
 ```
