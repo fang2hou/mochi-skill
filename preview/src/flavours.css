@@ -1,14 +1,137 @@
-.pv-flavours > .ui-button {
-  height: 48px;
-  margin-inline-start: calc(-1 * var(--space-6));
+/* A box of sweets on the ground of the install box, and as wide. */
+.pv-flavours {
+  --holder-height: 64px;
+  --holder-radius: var(--radius-button-group);
+  --holder-inset: 4px;
+  display: flex;
+  align-items: center;
+  width: var(--command-width);
+  max-width: 100%;
+  padding: var(--holder-inset);
+  border-radius: var(--holder-corner);
+  corner-shape: squircle;
+  background: var(--color-subtle);
 }
 
-.pv-flavours__row {
-  display: flex;
-  gap: var(--space-2);
-  margin-inline-end: var(--space-3);
+.pv-flavours__box.ui-radio-group {
+  --segment-radius: var(--inner-radius);
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  flex-direction: row;
+  gap: 2px;
 }
 
-.pv-flavours__row > span {
+.pv-flavour {
+  --touch-block: 0px;
+  --touch-inline: -1px;
+  --face-size: 37px;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 56px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--inner-radius);
+  corner-shape: squircle;
+  background: none;
+  cursor: pointer;
+  outline: none;
+  outline-offset: -2px;
+}
+
+/* It is dough: it rises a little towards the pointer and gives way under it, broader as it gets lower. */
+.pv-flavour__mochi {
+  transform-origin: 50% 100%;
+  transition: transform var(--duration-gentle) var(--spring-gentle);
+}
+
+@media (hover: hover) {
+  .pv-flavour:not([data-checked]):hover {
+    background-color: var(--color-control-hover);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pv-flavour:not([data-checked]):hover .pv-flavour__mochi {
+      transform: scale(0.97, 1.08);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pv-flavour.pv-flavour:is(:active, [data-held]) .pv-flavour__mochi {
+    transform: scale(1.07, 0.82);
+    transition: transform var(--duration-press) var(--ease-out);
+  }
+}
+
+.pv-flavour .ui-voice-face__features {
+  opacity: 0;
+  transition: opacity var(--fade-out);
+}
+
+.pv-flavour[data-checked] .ui-voice-face__features {
+  opacity: 1;
+}
+
+.pv-flavours .pv-flavours__words {
   display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 0 0 var(--space-6);
+  color: var(--color-text-2);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.pv-flavours__name {
+  color: var(--color-text-strong);
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.pv-flavours__own {
+  flex: none;
+}
+
+/* The words above the box, which takes the whole width. */
+@container (width < 600px) {
+  .pv-flavours {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .pv-flavours__box.ui-radio-group {
+    order: 1;
+    flex: 1 0 100%;
+  }
+
+  .pv-flavour {
+    --face-size: 46px;
+    flex: 1;
+    width: auto;
+  }
+
+  .pv-flavours .pv-flavours__words {
+    padding: var(--space-4) 0 var(--space-3) var(--space-5);
+  }
+}
+
+/* Larger letters have to fit into the same line there. */
+@container (width >= 600px) {
+  @media (pointer: coarse) {
+    .pv-flavours__name {
+      font-size: var(--text-sm);
+    }
+
+    .pv-flavours__own > svg {
+      display: none;
+    }
+  }
 }

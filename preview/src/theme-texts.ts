@@ -117,7 +117,7 @@ export const themeTexts = defineTexts({
   en: {
     themes: "Themes",
     themesNote: "The one you choose holds for the whole site.",
-    flavours: "Pick another flavour",
+    flavours: "Pick a flavour",
     make: "Make your own",
     makeNote:
       "A main colour, a highlight and the tint of the paper. The rest follows, always dark or light enough to read.",

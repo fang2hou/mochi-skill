@@ -122,6 +122,8 @@ export interface VoiceFaceProps extends Omit<
   readonly level?: Loudness;
   // It hears nothing: the eyes are closed until it has something to say.
   readonly muted?: boolean;
+  // A picture of itself, such as one among others to choose from: it does not breathe, blink or follow a voice.
+  readonly atRest?: boolean;
   // How wide it is, in pixels; without it as wide as `--face-size`.
   readonly size?: number;
 }
@@ -133,6 +135,7 @@ export function VoiceFace({
   state,
   level = 0,
   muted = false,
+  atRest = false,
   size,
   className,
   style,
@@ -163,10 +166,11 @@ export function VoiceFace({
     shape(mouth.current, drawn.mouth(pose));
   }, []);
   useEffect(() => {
-    if (still()) draw(poseOf(state, isDeaf, stillVoice), true);
-  }, [draw, state, isDeaf]);
+    if (atRest) draw(poseOf(state, isDeaf, 0), true);
+    else if (still()) draw(poseOf(state, isDeaf, stillVoice), true);
+  }, [draw, state, isDeaf, atRest]);
   useEffect(() => {
-    if (still()) return undefined;
+    if (atRest || still()) return undefined;
     const live = livelyEyes(Math.random);
     let was = asked.current.state;
     let since = 0;
@@ -200,7 +204,7 @@ export function VoiceFace({
       before = next;
       draw(pose, listens || since < haloFadesMs);
     });
-  }, [draw, first]);
+  }, [draw, first, atRest]);
   return (
     <div
       aria-hidden
@@ -212,6 +216,7 @@ export function VoiceFace({
       }}
       data-state={state}
       data-deaf={isDeaf || undefined}
+      data-at-rest={atRest || undefined}
     >
       <span className="ui-voice-face__thought">
         <span />

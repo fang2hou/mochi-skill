@@ -7,6 +7,7 @@ import {
   pathOf,
 } from "../../registry/ui/soft-shape";
 import { CopyCommandWithChoice } from "./copy-command";
+import { Flavours } from "./flavours";
 import { JointedText } from "./jointed-text";
 import { useTexts } from "./language";
 import { Wordmark } from "./mark";
@@ -49,6 +50,7 @@ export function OpeningBanner() {
           <p>
             <JointedText text={t.line} />
           </p>
+          <Flavours />
         </div>
         <div ref={mochi} className="pv-banner__mochi" aria-hidden>
           <svg
