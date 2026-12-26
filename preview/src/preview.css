@@ -145,6 +145,7 @@
 }
 
 .pv-part-page {
+  container: part-page / inline-size;
   display: flex;
   flex-direction: column;
 }
@@ -204,6 +205,37 @@
 .pv-top__tools {
   flex: none;
   gap: var(--space-4);
+}
+
+.pv-install-button.ui-button {
+  --press-also:
+    gap var(--duration-screen) var(--ease-in-out),
+    padding var(--duration-screen) var(--ease-in-out);
+  margin-inline-start: auto;
+}
+
+/* A column in shares goes to nothing and back in every browser, which a width of `auto` does not. */
+.pv-install-button__name {
+  display: grid;
+  grid-template-columns: 1fr;
+  transition:
+    grid-template-columns var(--duration-screen) var(--ease-in-out),
+    opacity var(--duration-screen) var(--ease-in-out);
+}
+
+.pv-install-button__name > span {
+  min-width: 0;
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-install-button.ui-button {
+    --press-also: visibility 0s;
+  }
+
+  .pv-install-button__name {
+    transition: none;
+  }
 }
 
 .pv-fades {
@@ -747,5 +779,22 @@
   .pv-install__facts {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
+  }
+}
+
+/* As wide as the longest names need at 130 % of the text, so that every language and every page changes here. */
+@container part-page (width < 520px) {
+  .pv-top__tools .ui-segmented__item {
+    padding-inline: var(--space-3);
+  }
+
+  .pv-install-button.ui-button {
+    gap: 0;
+    padding-inline: 11px;
+  }
+
+  .pv-install-button__name {
+    grid-template-columns: 0fr;
+    opacity: 0;
   }
 }

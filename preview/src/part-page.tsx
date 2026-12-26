@@ -1,5 +1,5 @@
 import { Download } from "lucide-react";
-import type { ComponentType } from "react";
+import { type ComponentType, useRef } from "react";
 import { installCommand } from "../../tooling/brand";
 import { Button } from "../../registry/ui/button";
 import { ChangingText } from "../../registry/ui/changing-text";
@@ -15,6 +15,7 @@ import {
 import { presenceProps, usePresence } from "../../registry/ui/presence";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
+import { Tooltip } from "../../registry/ui/tooltip";
 import { CopyCommandWithChoice } from "./copy-command";
 import { DemoBoundary } from "./demo-boundary";
 import { Code } from "./demo";
@@ -41,18 +42,33 @@ export const propsCode = pageCode(() => import("./props-view"));
 function Install({ demo }: { readonly demo: Demo }) {
   const t = useTexts(frameTexts);
   const manager = usePackageManager();
+  const name = useRef<HTMLSpanElement>(null);
   const { item } = demo;
   if (item === undefined) return null;
   const others = item.items.filter((each) => each !== "theme");
   return (
     <Popover>
-      <PopoverTrigger
-        render={
-          <Button tone="primary" leading={<Icon icon={Download} size={16} />} />
-        }
+      <Tooltip
+        label={t.install}
+        align="end"
+        onOpenChange={(opens, { cancel }) => {
+          if (opens && name.current?.clientWidth !== 0) cancel();
+        }}
       >
-        {t.install}
-      </PopoverTrigger>
+        <PopoverTrigger
+          render={
+            <Button
+              tone="primary"
+              className="pv-install-button"
+              leading={<Icon icon={Download} size={16} />}
+            />
+          }
+        >
+          <span ref={name} className="pv-install-button__name">
+            <span>{t.install}</span>
+          </span>
+        </PopoverTrigger>
+      </Tooltip>
       <PopoverContent padded align="end" className="pv-install">
         <PopoverTitle>{t.install}</PopoverTitle>
         <CopyCommandWithChoice command={installCommand(manager, demo.name)} />
