@@ -27,11 +27,15 @@ export interface GroundState {
   readonly current: MovingSpan;
   // From 0 to 1 while the ground of the current row comes up.
   readonly shown: number;
+  // That of the way it is on. It takes over that of a new way softly, so that the width does not jump.
+  readonly force: number;
   readonly hover: MovingSpan;
 }
 
 export interface GroundGoal {
   readonly current: Span | undefined;
+  // How far the ground was from there when it was sent, in heights of a row, also where the way is worked out anew.
+  readonly rows: number;
   readonly hover: Span | undefined;
 }
 
@@ -48,18 +52,46 @@ interface Spring {
   readonly ratio: number;
 }
 
+// What the force of a way decides, for the shortest and for the longest one.
+interface Range {
+  readonly soft: number;
+  readonly strong: number;
+}
+
+interface SpringRange {
+  readonly period: Range;
+  readonly ratio: Range;
+}
+
+interface EndRange {
+  readonly period: Range;
+  // How far it would pass its goal without the other end, in pixels.
+  readonly passes: Range;
+}
+
 // A piece of dough with a mass at each end. The row pulls the end in front; the end behind is pulled less and hangs on
-// the dough between them, which has a length and a friction of its own.
-const front: Spring = { period: 0.3, ratio: 0.75 };
-const behind: Spring = { period: 0.39, ratio: 0.4 };
-const dough: Spring = { period: 0.34, ratio: 0.1 };
+// the dough between them, which has a length and a friction of its own. Together the ends pass the row by 0.5 px in front
+// and 2 px behind on the shortest way, by 4 px and 10 px on the longest.
+const front: EndRange = {
+  period: { soft: 0.26, strong: 0.3 },
+  passes: { soft: 0.27, strong: 2.5 },
+};
+const behind: EndRange = {
+  period: { soft: 0.3, strong: 0.39 },
+  passes: { soft: 3.3, strong: 10.5 },
+};
+const dough: SpringRange = {
+  period: { soft: 0.34, strong: 0.34 },
+  ratio: { soft: 0.6, strong: 0.1 },
+};
 const pointer: Spring = { period: 0.22, ratio: 0.8 };
-// How far the end in front passes the row, and the one behind runs into the piece, in pixels.
-const mostOvershoot = 3;
-const mostSquash = 8;
 // Drawn out by this share of its length, dough pulls back twice as hard.
 const stiffensAt = 0.9;
 const appearsInS = 0.04;
+const takesForceInS = 0.04;
+
+// In heights of a row: as far as the next row but one, across a heading, the ground goes the whole way.
+const wholeWay = 2.6;
 
 const stepS = 1 / 240;
 const stepsPerState = 2;
@@ -69,12 +101,21 @@ const stateMs = stepS * stepsPerState * 1000;
 const pullOf = ({ period }: Spring) => ((2 * Math.PI) / period) ** 2;
 const brakeOf = ({ period, ratio }: Spring) => (4 * Math.PI * ratio) / period;
 
-// A swing is a share of the way, so a long way would throw the ground over the neighbours: it is damped until it passes
-// its goal by no more than `most` pixels.
-function ratioFor(way: number, ratio: number, most: number): number {
-  const overshoot = Math.exp((-Math.PI * ratio) / Math.sqrt(1 - ratio ** 2));
-  if (way * overshoot <= most) return ratio;
-  const decay = Math.log(way / most);
+const leastForce = 0.25;
+// After this many rows more, about two thirds of what is left of the force are added.
+const forceGrowsOver = 3.2;
+
+// How much momentum a way gives, from its length in heights of a row: some for the next row, quickly more for the ones
+// after it, and never more than 1.
+export const forceOf = (rows: number) =>
+  1 - (1 - leastForce) * Math.exp(-Math.max(rows - 1, 0) / forceGrowsOver);
+
+const within = ({ soft, strong }: Range, force: number) =>
+  soft + ((strong - soft) * (force - leastForce)) / (1 - leastForce);
+
+// The damping with which a spring passes its goal by this share of its way.
+function ratioFor(share: number): number {
+  const decay = -Math.log(share);
   return decay / Math.hypot(Math.PI, decay);
 }
 
@@ -88,6 +129,10 @@ const smooth = (share: number) => {
   const at = clamp(share);
   return at * at * (3 - 2 * at);
 };
+
+// How far one place is from another, in heights of a row.
+export const rowsBetween = (from: Span, goal: Span) =>
+  Math.abs(middleOf(goal) - middleOf(from)) / heightOf(goal);
 
 export const resting = ({ top, bottom }: Span): MovingSpan => ({
   top,
@@ -103,19 +148,27 @@ function restsAt(at: MovingSpan, goal: Span | undefined): boolean {
 }
 
 // Moves the piece by one step of time.
-function pullTo(goal: Span, from: Span) {
+function pullTo(goal: Span, from: Span, rows: number) {
   const height = heightOf(goal);
-  const way = Math.abs(middleOf(goal) - middleOf(from));
+  const force = forceOf(rows);
+  const way = clamp(rows, 1, wholeWay) * height;
   const down = middleOf(goal) >= middleOf(from);
-  const endOf = (spring: Spring, most: number) => ({
-    pull: pullOf(spring),
-    brake: brakeOf({ ...spring, ratio: ratioFor(way, spring.ratio, most) }),
-  });
-  const ahead = endOf(front, mostOvershoot);
-  const after = endOf(behind, mostSquash);
+  const endOf = ({ period, passes }: EndRange) => {
+    const spring = {
+      period: within(period, force),
+      ratio: ratioFor(within(passes, force) / way),
+    };
+    return { pull: pullOf(spring), brake: brakeOf(spring) };
+  };
+  const ahead = endOf(front);
+  const after = endOf(behind);
   const [upper, lower] = down ? [after, ahead] : [ahead, after];
-  const hold = pullOf(dough);
-  const friction = brakeOf(dough);
+  const between = {
+    period: within(dough.period, force),
+    ratio: within(dough.ratio, force),
+  };
+  const hold = pullOf(between);
+  const friction = brakeOf(between);
   return ({ top, topSpeed, bottom, bottomSpeed }: MovingSpan): MovingSpan => {
     const drawn = (bottom - top - height) / height;
     const strain =
@@ -166,13 +219,17 @@ export function groundCourse(
   goal: GroundGoal,
 ): GroundCourse {
   const pulled =
-    goal.current === undefined ? stays : pullTo(goal.current, from.current);
+    goal.current === undefined
+      ? stays
+      : pullTo(goal.current, from.current, goal.rows);
+  const force = forceOf(goal.rows);
   const follows = goal.hover === undefined ? stays : followTo(goal.hover);
   const settled = ({ current, shown, hover }: GroundState) =>
     restsAt(current, goal.current) &&
     (goal.current === undefined || shown > 0.99) &&
     restsAt(hover, goal.hover);
   const appears = 1 - Math.exp(-stepS / appearsInS);
+  const takes = 1 - Math.exp(-stepS / takesForceInS);
   const states = [from];
   let state = from;
   for (let step = 1; step <= mostSteps && !settled(state); step += 1) {
@@ -180,6 +237,7 @@ export function groundCourse(
     state = {
       current: pulled(current),
       shown: shown + (1 - shown) * appears,
+      force: state.force + (force - state.force) * takes,
       hover: follows(hover),
     };
     if (step % stepsPerState === 0) states.push(state);
@@ -188,6 +246,7 @@ export function groundCourse(
     states.push({
       current: resting(goal.current ?? state.current),
       shown: 1,
+      force,
       hover: resting(goal.hover ?? state.hover),
     });
   return { states, ms: (states.length - 1) * stateMs };
@@ -211,26 +270,27 @@ export function stateAt({ states }: GroundCourse, ms: number) {
   return {
     current: spanBetween(one.current, next.current),
     shown: between(one.shown, next.shown),
+    force: between(one.force, next.force),
     hover: spanBetween(one.hover, next.hover),
   };
 }
 
-// In heights of a row: as far as the next row but one, across a heading, the ground goes the whole way.
-const wholeWay = 2.6;
-// Beyond that it would cross rows that have nothing to do with it: it sinks where it is and comes up again this close to
-// its row, a little lower than the row and on its way already.
+// Beyond the whole way it would cross rows that have nothing to do with it: it sinks where it is and comes up again this
+// close to its row, in heights of a row, and on its way already. There it is as long and as fast as a ground that comes
+// the whole way would be, so that rows on either side of the border feel alike, and longer and faster from further away.
 const lastWay = 1.25;
-const comesUpAt = 0.8;
-const comesUpSpeed = 260;
+const comesUpAt: Range = { soft: 1.03, strong: 1.2 };
+const comesUpSpeed: Range = { soft: 700, strong: 790 };
 
 export function nearStart(from: Span, goal: Span): MovingSpan | undefined {
+  const rows = rowsBetween(from, goal);
+  if (rows <= wholeWay) return undefined;
   const height = heightOf(goal);
-  const way = middleOf(goal) - middleOf(from);
-  if (Math.abs(way) <= wholeWay * height) return undefined;
-  const side = Math.sign(way);
+  const side = Math.sign(middleOf(goal) - middleOf(from));
   const middle = middleOf(goal) - side * lastWay * height;
-  const half = (height * comesUpAt) / 2;
-  const speed = side * comesUpSpeed;
+  const force = forceOf(rows);
+  const half = (height * within(comesUpAt, force)) / 2;
+  const speed = side * within(comesUpSpeed, force);
   return {
     top: middle - half,
     topSpeed: speed,
@@ -239,8 +299,9 @@ export function nearStart(from: Span, goal: Span): MovingSpan | undefined {
   };
 }
 
-// The eye takes the ground for arrived this close to the row and slower than this, before it has stopped trembling.
-const closePx = 3;
+// The eye takes the ground for arrived this close to the row, as far as the strongest way swings past it, and slower than
+// this, before it has settled.
+const closePx = 7;
 const slow = 150;
 
 export function arrivalMs({ states, ms }: GroundCourse, goal: Span): number {
@@ -260,16 +321,22 @@ export const coverOf = (row: Span, { current, shown }: GroundState) =>
       heightOf(row),
   );
 
-const leastLength = 0.8;
+// The room a list has at each side, which only the strongest way fills.
 const bulgePx = 4;
+const bulgesAt = 0.04;
 
 // What the piece gains in length it loses in width and in thickness alike, so the width goes with one over the root of
-// the length. It bulges by no more than the room there is at the sides of a list.
-export const widthOf = (span: Span, height: number, width: number) =>
-  Math.min(
-    width / Math.max(heightOf(span) / height, leastLength) ** 0.5,
-    width + 2 * bulgePx,
-  );
+// the length. Shorter than its row it bulges, as far as the force of its way lets it.
+export function widthOf(
+  { current, force }: GroundState,
+  height: number,
+  width: number,
+): number {
+  const long = heightOf(current) / height;
+  return long >= 1
+    ? width / long ** 0.5
+    : width + 2 * bulgePx * force * Math.tanh((1 - long) / bulgesAt);
+}
 
 // From -1 to 1, which way the piece moves and how fast.
 export const leanOf = ({ topSpeed, bottomSpeed }: MovingSpan) =>
