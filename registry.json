@@ -24,6 +24,7 @@
         "fang2hou/mochi/calendar-days",
         "fang2hou/mochi/card",
         "fang2hou/mochi/caret",
+        "fang2hou/mochi/changing-text",
         "fang2hou/mochi/chat-follow",
         "fang2hou/mochi/chat-scroll",
         "fang2hou/mochi/chat-thread",
@@ -41,6 +42,7 @@
         "fang2hou/mochi/context-meter",
         "fang2hou/mochi/context-use",
         "fang2hou/mochi/copy-button",
+        "fang2hou/mochi/crossing",
         "fang2hou/mochi/date-picker",
         "fang2hou/mochi/day-label",
         "fang2hou/mochi/dialog",
@@ -70,6 +72,7 @@
         "fang2hou/mochi/is-composing",
         "fang2hou/mochi/kbd",
         "fang2hou/mochi/lazy-code",
+        "fang2hou/mochi/letter-passage",
         "fang2hou/mochi/light-room",
         "fang2hou/mochi/list",
         "fang2hou/mochi/locale",
@@ -128,6 +131,7 @@
         "fang2hou/mochi/table",
         "fang2hou/mochi/tabs",
         "fang2hou/mochi/terminal-run",
+        "fang2hou/mochi/text-change",
         "fang2hou/mochi/textarea",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/time-format",
@@ -486,6 +490,31 @@
           "path": "registry/ui/caret.css",
           "type": "registry:ui",
           "target": "@ui/caret.css"
+        }
+      ]
+    },
+    {
+      "name": "changing-text",
+      "type": "registry:ui",
+      "title": "Changing text",
+      "description": "A short text, a figure, a title or a command that changes in its place: the letters both have stay as they are, the others pass each other, and what follows glides along.",
+      "categories": ["motion"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/letter-passage",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/changing-text.tsx",
+          "type": "registry:ui",
+          "target": "@ui/changing-text.tsx"
+        },
+        {
+          "path": "registry/ui/changing-text.css",
+          "type": "registry:ui",
+          "target": "@ui/changing-text.css"
         }
       ]
     },
@@ -901,6 +930,21 @@
       ]
     },
     {
+      "name": "crossing",
+      "type": "registry:ui",
+      "title": "crossing",
+      "description": "The one rule for whatever crosses in a place: the shares of the old and the new add up to a whole at every moment.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/crossing.ts",
+          "type": "registry:ui",
+          "target": "@ui/crossing.ts"
+        }
+      ]
+    },
+    {
       "name": "date-picker",
       "type": "registry:ui",
       "title": "Date picker",
@@ -1132,6 +1176,7 @@
       "title": "exchange-layers",
       "dependencies": [],
       "registryDependencies": [
+        "fang2hou/mochi/crossing",
         "fang2hou/mochi/glide",
         "fang2hou/mochi/presence",
         "fang2hou/mochi/theme"
@@ -1588,6 +1633,26 @@
           "path": "registry/ui/lazy-code.ts",
           "type": "registry:ui",
           "target": "@ui/lazy-code.ts"
+        }
+      ]
+    },
+    {
+      "name": "letter-passage",
+      "type": "registry:ui",
+      "title": "letter-passage",
+      "description": "Draws the letters of changing-text on their way, while the text itself stays whole in the page.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/presence",
+        "fang2hou/mochi/text-change",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/letter-passage.ts",
+          "type": "registry:ui",
+          "target": "@ui/letter-passage.ts"
         }
       ]
     },
@@ -2156,6 +2221,7 @@
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
+        "fang2hou/mochi/changing-text",
         "fang2hou/mochi/check-box",
         "fang2hou/mochi/choice",
         "fang2hou/mochi/composer-keys",
@@ -2752,10 +2818,14 @@
       "name": "stable-text",
       "type": "registry:ui",
       "title": "Stable text",
-      "description": "A text that changes in place among a known few, at the width of the longest.",
+      "description": "A text that changes in place among a known few, at the width of the longest. Its letters pass as in changing-text.",
       "categories": ["display"],
       "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
+      "registryDependencies": [
+        "fang2hou/mochi/changing-text",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme"
+      ],
       "files": [
         {
           "path": "registry/ui/stable-text.tsx",
@@ -2989,6 +3059,24 @@
           "path": "registry/ui/terminal-run.css",
           "type": "registry:ui",
           "target": "@ui/terminal-run.css"
+        }
+      ]
+    },
+    {
+      "name": "text-change",
+      "type": "registry:ui",
+      "title": "text-change",
+      "description": "Which letters two texts share, and the way of each letter from the one to the other, from any moment of an earlier change.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/crossing",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/text-change.ts",
+          "type": "registry:ui",
+          "target": "@ui/text-change.ts"
         }
       ]
     },

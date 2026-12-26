@@ -18,6 +18,16 @@
     min-height: 0;
   }
 
+  /* The one that goes and the one that comes add up, as in an exchange. */
+  .ui-tabs:has(> .ui-tabs__panel[data-ending-style]) {
+    isolation: isolate;
+    opacity: 0.999;
+  }
+
+  .ui-tabs:has(> .ui-tabs__panel[data-ending-style]) > .ui-tabs__panel {
+    mix-blend-mode: plus-lighter;
+  }
+
   .ui-tabs__panel[hidden] {
     display: none;
   }

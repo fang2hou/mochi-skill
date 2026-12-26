@@ -43,6 +43,7 @@
     align-items: baseline;
     justify-content: space-between;
     gap: var(--space-8);
+    margin-bottom: var(--space-6);
     padding-inline: var(--space-2);
   }
 

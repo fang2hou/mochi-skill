@@ -84,11 +84,11 @@ Gold has two strengths in the dark. Small things shine and have dark letters: `-
 - Right: `transition: background-color var(--fade-out);`
 - Wrong: `{open && <div className="panel" />}` with no way out; `transition: all 0.3s` (P)
 
-Content that is exchanged in one place is part of this: the old fades out while the new fades in over it, and the room glides to the new height. `Exchange` does it, and `TabsPanel` has it. A press on the way goes on from what is seen. Two paragraphs may cross, two short words may not: they would be read as one. The old word is gone before the new one comes: `inTurn` for a label or a figure, the class `exchangedWord` for a title inside larger content, and `StableText` does it by itself.
+Content that is exchanged in one place is part of this: the old fades out while the new fades in over it, and the room glides to the new height. `Exchange` does it, and `TabsPanel` has it. A press on the way goes on from what is seen. The old and the new always overlap and add up to a whole: a place that is empty for a moment flashes. A word, a figure, a title or a command that changes is a `ChangingText` that stays in the page and gets another `text`: the letters both have stand still, and the others pass each other by a small movement, so that they are not read as one. `StableText` is the same at a fixed width.
 
 - Right: `<Exchange value={view}>{view === "month" ? <Months /> : <Teams />}</Exchange>`
-- Right: `<Exchange value={count} inTurn>{count}</Exchange>`
-- Wrong: `{view === "month" ? <Months /> : <Teams />}` alone, where one frame shows the months and the next the teams.
+- Right: `<ChangingText text={t.going(count)} />`
+- Wrong: `{view === "month" ? <Months /> : <Teams />}` alone, where one frame shows the months and the next the teams; a delay on the new content until the old one is gone.
 
 A pressed control gives way as one body: plate, line, icon and letters shrink together by about 3 px, whatever its size, and spring back, while the focus ring, the neighbours and an open menu stand still. A control of your own takes `pressClass` from `press` and leaves `scale` and `transition` to it. Its shade goes one way, from rest over hover to pressed: the tone sets `--press-ink`, the states only raise `--press-shade`.
 

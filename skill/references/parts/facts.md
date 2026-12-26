@@ -14,7 +14,7 @@ Files: `facts.tsx`, `facts.css`. Comes with: `part`.
 
 - `Facts`: `items: readonly ReactNode[]`, `even?: boolean`; plus the props of `<span>`
   - `even`: None leads: all in one weight, as in the quiet line below a title.
-- `Tallies`: `items: readonly (readonly [label: string, value: ReactNode])[]`; plus the props of `<span>`
+- `Tallies`: `items: readonly (readonly [label: ReactNode, value: ReactNode])[]`; plus the props of `<span>`
 - `FactList`: `items: readonly (readonly [name: string, value: ReactNode])[]`; plus the props of `<dl>`
 
 ## Sample

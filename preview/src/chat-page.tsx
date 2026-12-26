@@ -30,7 +30,8 @@ import { Checkpoint } from "../../registry/ui/checkpoint";
 import { Composer } from "../../registry/ui/composer";
 import { ContextMeter } from "../../registry/ui/context-meter";
 import { DayLabel } from "../../registry/ui/day-label";
-import { Exchange, exchangedWord } from "../../registry/ui/exchange";
+import { ChangingText } from "../../registry/ui/changing-text";
+import { Exchange } from "../../registry/ui/exchange";
 import { Icon } from "../../registry/ui/icon";
 import { Marker } from "../../registry/ui/marker";
 import {
@@ -39,6 +40,7 @@ import {
   MenuItem,
   MenuTrigger,
 } from "../../registry/ui/menu";
+import { presenceProps, usePresence } from "../../registry/ui/presence";
 import { Message, MessageContent } from "../../registry/ui/message";
 import { ModelPicker } from "../../registry/ui/model-picker";
 import {
@@ -152,43 +154,49 @@ function QuestionMenu({ turns, thread }: QuestionMenuProps) {
       ? [{ ...turn, at: before?.from === "date" ? before.at : undefined }]
       : [];
   });
-  if (questions.length < 2) return null;
+  const { mounted, closing } = usePresence(
+    questions.length > 1,
+    "--duration-screen",
+  );
+  if (!mounted) return null;
   return (
-    // The menu gives the focus back as it closes, and only then can the message take it.
-    <Menu
-      onOpenChangeComplete={(open) => {
-        if (open || chosen.current === undefined) return;
-        thread.current?.toMessage(chosen.current);
-        chosen.current = undefined;
-      }}
-    >
-      <MenuTrigger
-        render={
-          <IconButton label={t.questions} tone="plain" tooltipAlign="end">
-            <Icon icon={ListTree} size={20} />
-          </IconButton>
-        }
-      />
-      <MenuContent align="end" className="pv-talk-questions">
-        {questions.map((turn) => (
-          <MenuItem
-            key={turn.id}
-            onClick={() => {
-              chosen.current = turn.id;
-            }}
-          >
-            <span className="pv-talk-questions__text">
-              {turn.text === "" ? turn.files[0]?.name : turn.text}
-            </span>
-            {turn.at !== undefined && (
-              <span className="pv-talk-questions__at ui-tabular">
-                {formatDate(turn.at, locale)}
+    <span className="pv-fades" {...presenceProps(closing)}>
+      {/* The menu gives the focus back as it closes, and only then can the message take it. */}
+      <Menu
+        onOpenChangeComplete={(open) => {
+          if (open || chosen.current === undefined) return;
+          thread.current?.toMessage(chosen.current);
+          chosen.current = undefined;
+        }}
+      >
+        <MenuTrigger
+          render={
+            <IconButton label={t.questions} tone="plain" tooltipAlign="end">
+              <Icon icon={ListTree} size={20} />
+            </IconButton>
+          }
+        />
+        <MenuContent align="end" className="pv-talk-questions">
+          {questions.map((turn) => (
+            <MenuItem
+              key={turn.id}
+              onClick={() => {
+                chosen.current = turn.id;
+              }}
+            >
+              <span className="pv-talk-questions__text">
+                {turn.text === "" ? turn.files[0]?.name : turn.text}
               </span>
-            )}
-          </MenuItem>
-        ))}
-      </MenuContent>
-    </Menu>
+              {turn.at !== undefined && (
+                <span className="pv-talk-questions__at ui-tabular">
+                  {formatDate(turn.at, locale)}
+                </span>
+              )}
+            </MenuItem>
+          ))}
+        </MenuContent>
+      </Menu>
+    </span>
   );
 }
 
@@ -437,13 +445,12 @@ interface TalkProps {
   readonly agent: ChatAgent;
   // Counts the presses that ask for a new conversation; each brings the focus to the field.
   readonly asked: number;
-  readonly onCreate: () => void;
+  readonly thread: ThreadRef;
 }
 
 // While one conversation fades over to another both are there, each with a field and a thread of its own.
-function Talk({ current, chat, agent, asked, onCreate }: TalkProps) {
+function Talk({ current, chat, agent, asked, thread }: TalkProps) {
   const t = useTexts(chatTexts);
-  const thread = useRef<ChatThreadActions>(null);
   const field = useRef<HTMLTextAreaElement>(null);
   const isNew = useRef(chat === undefined);
   const last = chat?.turns.at(-1);
@@ -463,80 +470,74 @@ function Talk({ current, chat, agent, asked, onCreate }: TalkProps) {
     focusField();
   };
   return (
-    <div className="pv-talk">
-      <header className="pv-talk__head">
-        <h1 className={`pv-talk__title ${exchangedWord}`}>
-          {chat?.title ?? t.create}
-        </h1>
-        <Badge size="row" className="pv-talk__example">
-          {t.example}
-        </Badge>
-        <QuestionMenu turns={chat?.turns ?? []} thread={thread} />
-        <IconButton
-          label={t.create}
-          tone="plain"
-          tooltipAlign="end"
-          onClick={onCreate}
-        >
-          <Icon icon={SquarePen} size={20} />
-        </IconButton>
-      </header>
-      <ChatThread
-        actionsRef={thread}
-        writing={isRunning(last)}
-        onLoadEarlier={
-          chat !== undefined && chat.earlierDays > 0
-            ? () => agent.loadEarlier(chat.id)
-            : undefined
-        }
-        loadingEarlier={chat?.loading}
-        foot={
-          <>
-            <Writer
-              chat={chat}
-              field={field}
-              onSend={send}
-              onStop={() => agent.stop(current)}
-            />
-            <p className="pv-talk__note">{t.exampleNote}</p>
-          </>
-        }
-      >
-        {chat === undefined ? (
-          <Start onSend={sendSuggestion} />
-        ) : (
-          chat.turns.map((turn) => (
-            <TurnItem
-              key={turn.id}
-              chat={chat.id}
-              turn={turn}
-              isLast={turn === last}
-              agent={agent}
-              onRetried={focusField}
-            />
-          ))
-        )}
-        {next !== undefined && last !== undefined && (
-          <ChatThreadItem key={`${last.id}-next`} message={`${last.id}-next`}>
-            <SuggestionList className="pv-talk-next" onSend={sendSuggestion}>
-              {next.map((prompt) => (
-                <Suggestion key={prompt}>{prompt}</Suggestion>
-              ))}
-            </SuggestionList>
-          </ChatThreadItem>
-        )}
-      </ChatThread>
-    </div>
+    <ChatThread
+      actionsRef={thread}
+      writing={isRunning(last)}
+      onLoadEarlier={
+        chat !== undefined && chat.earlierDays > 0
+          ? () => agent.loadEarlier(chat.id)
+          : undefined
+      }
+      loadingEarlier={chat?.loading}
+      foot={
+        <>
+          <Writer
+            chat={chat}
+            field={field}
+            onSend={send}
+            onStop={() => agent.stop(current)}
+          />
+          <p className="pv-talk__note">{t.exampleNote}</p>
+        </>
+      }
+    >
+      {chat === undefined ? (
+        <Start onSend={sendSuggestion} />
+      ) : (
+        chat.turns.map((turn) => (
+          <TurnItem
+            key={turn.id}
+            chat={chat.id}
+            turn={turn}
+            isLast={turn === last}
+            agent={agent}
+            onRetried={focusField}
+          />
+        ))
+      )}
+      {next !== undefined && last !== undefined && (
+        <ChatThreadItem key={`${last.id}-next`} message={`${last.id}-next`}>
+          <SuggestionList className="pv-talk-next" onSend={sendSuggestion}>
+            {next.map((prompt) => (
+              <Suggestion key={prompt}>{prompt}</Suggestion>
+            ))}
+          </SuggestionList>
+        </ChatThreadItem>
+      )}
+    </ChatThread>
   );
 }
 
+type ThreadRef = RefObject<ChatThreadActions | null>;
+
+// Each has a thread of its own: the one that fades out lets go of it, not of that of the next.
+const opened = (
+  current: string,
+): { readonly current: string; readonly thread: ThreadRef } => ({
+  current,
+  thread: { current: null },
+});
+
 function Chats() {
+  const t = useTexts(chatTexts);
   const [chats, agent] = useChatAgent();
-  const [current, setCurrent] = useState(() => chats[0]?.id ?? newId());
+  const [{ current, thread }, setOpened] = useState(() =>
+    opened(chats[0]?.id ?? newId()),
+  );
   const [asked, setAsked] = useState(0);
   const chat = chats.find((each) => each.id === current);
   const create = () => {
-    if (chat !== undefined) setCurrent(newId());
+    if (chat !== undefined) setOpened(opened(newId()));
     setAsked((count) => count + 1);
   };
   return (
@@ -544,19 +545,40 @@ function Chats() {
       <ChatList
         chats={chats}
         current={current}
-        onOpen={setCurrent}
+        onOpen={(id) => setOpened(opened(id))}
         onCreate={create}
       />
       <main className="pv-sheet">
-        <Exchange value={current} className="pv-fill">
-          <Talk
-            current={current}
-            chat={chat}
-            agent={agent}
-            asked={asked}
-            onCreate={create}
-          />
-        </Exchange>
+        <div className="pv-talk">
+          <header className="pv-talk__head">
+            <ChangingText
+              render={<h1 />}
+              className="pv-talk__title"
+              text={chat?.title ?? t.create}
+            />
+            <Badge size="row" className="pv-talk__example">
+              {t.example}
+            </Badge>
+            <QuestionMenu turns={chat?.turns ?? []} thread={thread} />
+            <IconButton
+              label={t.create}
+              tone="plain"
+              tooltipAlign="end"
+              onClick={create}
+            >
+              <Icon icon={SquarePen} size={20} />
+            </IconButton>
+          </header>
+          <Exchange value={current} glides={false} className="pv-talk__thread">
+            <Talk
+              current={current}
+              chat={chat}
+              agent={agent}
+              asked={asked}
+              thread={thread}
+            />
+          </Exchange>
+        </div>
       </main>
     </>
   );

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Exchange, exchangedWord } from "../../registry/ui/exchange";
+import { Exchange } from "../../registry/ui/exchange";
 import { FactList } from "../../registry/ui/facts";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
 import { Surface } from "../../registry/ui/surface";
@@ -109,11 +109,7 @@ export default function ExchangeDemo() {
   const t = useTexts(texts);
   const [plan, setPlan] = useState<Plan>("light");
   return (
-    <DemoSection
-      title={t.swap}
-      props={["value", "exchangedWord"]}
-      note={t.swapNote}
-    >
+    <DemoSection title={t.swap} props={["value"]} note={t.swapNote}>
       <Surface outlined radius="section" className="pv-exchange-card">
         <SegmentedControl
           label={t.plan}
@@ -123,14 +119,7 @@ export default function ExchangeDemo() {
           onValueChange={setPlan}
         />
         <Exchange value={plan}>
-          <FactList
-            items={t.facts[plan].map(([name, value]) => [
-              name,
-              <span key={name} className={exchangedWord}>
-                {value}
-              </span>,
-            ])}
-          />
+          <FactList items={t.facts[plan]} />
         </Exchange>
         <p className="pv-exchange-note">{t.below}</p>
       </Surface>

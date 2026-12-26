@@ -49,9 +49,11 @@
     margin: 0;
     font-size: var(--text-xs);
     line-height: 18px;
-    /* One sentence is gone before the other comes in its place. */
-    transition: opacity calc(var(--duration-fade-in) * 2 / 3) var(--ease)
-      calc(var(--duration-fade-in) / 3);
+    /* One sentence goes up while the other comes from below, so there is always one to read. */
+    --passes: 0.35em;
+    transition:
+      opacity var(--duration-screen) var(--ease-in-out),
+      translate var(--duration-screen) var(--ease-in-out);
   }
 
   .ui-field__description {
@@ -79,12 +81,26 @@
     )
     > .ui-field__description {
     opacity: 0;
-    transition: opacity calc(var(--duration-fade-in) / 3) var(--ease);
+  }
+
+  .ui-field__error:is([data-starting-style], [data-ending-style]) {
+    translate: 0 var(--passes);
+  }
+
+  .ui-field__message:has(
+      > .ui-field__error:not(
+          [data-starting-style],
+          [data-ending-style],
+          .ui-field__error--leaving
+        )
+    )
+    > .ui-field__description {
+    translate: 0 calc(var(--passes) * -1);
   }
 
   .ui-field__error--leaving {
-    animation: ui-field-error-leave calc(var(--duration-fade-out) / 3)
-      var(--ease) forwards;
+    animation: ui-field-error-leave var(--duration-screen) var(--ease-in-out)
+      forwards;
   }
 
   .ui-fieldset {
@@ -107,5 +123,6 @@
 @keyframes ui-field-error-leave {
   to {
     opacity: 0;
+    translate: 0 var(--passes);
   }
 }

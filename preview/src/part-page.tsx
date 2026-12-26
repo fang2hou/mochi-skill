@@ -2,7 +2,8 @@ import { Download } from "lucide-react";
 import type { ComponentType } from "react";
 import { installCommand } from "../../tooling/brand";
 import { Button } from "../../registry/ui/button";
-import { Exchange, exchangedWord } from "../../registry/ui/exchange";
+import { ChangingText } from "../../registry/ui/changing-text";
+import { Exchange } from "../../registry/ui/exchange";
 import { Icon } from "../../registry/ui/icon";
 import { useLazyCode } from "../../registry/ui/lazy-code";
 import {
@@ -11,6 +12,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "../../registry/ui/popover";
+import { presenceProps, usePresence } from "../../registry/ui/presence";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
 import { CopyCommand } from "./copy-command";
@@ -98,29 +100,41 @@ function PartHead({ demo, view }: PartHeadProps) {
   const asked = name === demo.name ? viewOf(askedView) : view;
   const t = useTexts(frameTexts);
   const language = useLanguage();
+  const views = usePresence(
+    demo.item?.files.some((file) => file.endsWith(".tsx")) ?? false,
+    "--duration-screen",
+  );
   return (
     <header className="pv-top">
       <div className="pv-top__text">
-        <h1 className={`pv-top__title ${exchangedWord}`}>
-          {demo.title[language]}
-        </h1>
-        <code className={`pv-top__name ${exchangedWord}`}>{demo.name}</code>
+        <ChangingText
+          render={<h1 />}
+          className="pv-top__title"
+          text={demo.title[language]}
+        />
+        <ChangingText
+          render={<code />}
+          className="pv-top__name"
+          text={demo.name}
+        />
       </div>
       <div className="pv-top__tools">
-        {demo.item?.files.some((file) => file.endsWith(".tsx")) ? (
-          <SegmentedControl
-            label={t.view}
-            options={[
-              { value: "samples", label: t.samples },
-              { value: "props", label: t.props },
-            ]}
-            value={asked}
-            onValueChange={(next) => {
-              location.hash = `#/${demo.name}${next === "props" ? "/props" : ""}`;
-            }}
-            {...loadsAhead(propsCode)}
-          />
-        ) : null}
+        {views.mounted && (
+          <div className="pv-fades" {...presenceProps(views.closing)}>
+            <SegmentedControl
+              label={t.view}
+              options={[
+                { value: "samples", label: t.samples },
+                { value: "props", label: t.props },
+              ]}
+              value={asked}
+              onValueChange={(next) => {
+                location.hash = `#/${demo.name}${next === "props" ? "/props" : ""}`;
+              }}
+              {...loadsAhead(propsCode)}
+            />
+          </div>
+        )}
         <Install demo={demo} />
       </div>
     </header>
@@ -129,35 +143,27 @@ function PartHead({ demo, view }: PartHeadProps) {
 
 const skeletons = { samples: SamplesSkeleton, props: PropsSkeleton } as const;
 
-// Its name is known before its samples are here.
-export function PartSkeleton({ demo, view }: PartHeadProps) {
-  const Shown = skeletons[view];
-  return (
-    <div className="pv-main pv-part-page">
-      <PartHead demo={demo} view={view} />
-      <ScrollArea className="pv-part-page__view">
-        <Shown />
-      </ScrollArea>
-    </div>
-  );
-}
-
 interface PartPageProps extends PartHeadProps {
-  readonly Samples: ComponentType;
+  // Its name is known before its samples are here.
+  readonly Samples: ComponentType | undefined;
 }
 
+// The head stays for all parts, and only the letters of the name that differ change.
 export function PartPage({ demo, view, Samples }: PartPageProps) {
   const language = useLanguage();
   const Props = useLazyCode(view === "props" ? propsCode : nothingToLoad);
+  const Waiting = skeletons[view];
   return (
     <div className="pv-main pv-part-page">
       <PartHead demo={demo} view={view} />
       <Exchange
-        value={view}
-        loading={view === "props" && Props === undefined}
+        value={`${demo.name} ${view}`}
+        loading={
+          Samples === undefined || (view === "props" && Props === undefined)
+        }
         skeleton={
           <ScrollArea className="pv-fill">
-            <PropsSkeleton />
+            <Waiting />
           </ScrollArea>
         }
         className="pv-part-page__view"
@@ -165,11 +171,9 @@ export function PartPage({ demo, view, Samples }: PartPageProps) {
         <ScrollArea className="pv-fill">
           <article className="pv-page">
             <DemoBoundary name={demo.name}>
-              {view === "samples" ? (
-                <Samples key={language} />
-              ) : (
-                Props && <Props name={demo.name} />
-              )}
+              {view === "samples"
+                ? Samples && <Samples key={language} />
+                : Props && <Props name={demo.name} />}
             </DemoBoundary>
           </article>
         </ScrollArea>

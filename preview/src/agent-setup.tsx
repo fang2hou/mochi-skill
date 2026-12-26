@@ -1,5 +1,5 @@
 import { Copy } from "lucide-react";
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
 import { type AgentId, agentIds, agents } from "../../tooling/agent-setup";
 import { Button } from "../../registry/ui/button";
 import {
@@ -8,6 +8,7 @@ import {
   CardHeader,
   CardTitle,
 } from "../../registry/ui/card";
+import { ChangingText } from "../../registry/ui/changing-text";
 import {
   Dialog,
   DialogClose,
@@ -18,7 +19,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "../../registry/ui/dialog";
-import { Exchange } from "../../registry/ui/exchange";
 import {
   FeedbackButton,
   type FeedbackButtonProps,
@@ -97,13 +97,12 @@ function PromptDialog() {
 interface WayProps {
   readonly title: string;
   readonly text: string;
-  readonly agent: AgentId;
   readonly command: string;
-  readonly note: ReactNode;
+  readonly note: string;
   readonly request: string;
 }
 
-function Way({ title, text, agent, command, note, request }: WayProps) {
+function Way({ title, text, command, note, request }: WayProps) {
   const t = useTexts(agentSetupTexts);
   return (
     <Card outlined className="pv-way">
@@ -113,10 +112,8 @@ function Way({ title, text, agent, command, note, request }: WayProps) {
       </CardHeader>
       <div className="pv-way__step">
         <h4>{t.command}</h4>
-        <Exchange value={agent} inTurn>
-          <CopyCommand command={command} />
-          <p>{note}</p>
-        </Exchange>
+        <CopyCommand command={command} />
+        <ChangingText render={<p />} text={note} />
       </div>
       <div className="pv-way__step pv-way__step--ask">
         <h4>{t.ask}</h4>
@@ -155,7 +152,6 @@ export function AgentSetup() {
         <Way
           title={t.skill}
           text={t.skillText}
-          agent={agent}
           command={agents[agent].skill}
           note={t.skillNote(agent)}
           request={t.skillRequest}
@@ -163,7 +159,6 @@ export function AgentSetup() {
         <Way
           title="MCP"
           text={t.mcpText}
-          agent={agent}
           command={agents[agent].mcp}
           note={t.mcpNote(agent)}
           request={t.mcpRequest}

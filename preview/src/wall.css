@@ -310,13 +310,15 @@
   transition:
     left var(--duration-screen) var(--ease-in-out),
     width var(--duration-screen) var(--ease-in-out),
+    color var(--duration-screen) var(--ease-in-out),
     opacity var(--duration-screen) var(--ease-in-out);
 }
 
 .pv-figures__bars [data-extra] {
   opacity: 0;
   transition-duration:
-    var(--duration-screen), var(--duration-screen), var(--duration-pop-out);
+    var(--duration-screen), var(--duration-screen), var(--duration-screen),
+    var(--duration-pop-out);
 }
 
 .pv-figures__bars i {
@@ -329,16 +331,17 @@
     background-color var(--duration-screen) var(--ease-in-out);
 }
 
-.pv-figures__bars strong {
-  color: var(--color-text-strong);
-}
-
-/* The words that go stay in the middle of the bar, which changes its width. */
-.pv-figures__bars .ui-exchange__layer {
-  width: 100%;
+/* As wide as its letters, so that it stays in the middle of the bar, which changes its width. */
+.pv-figures__bars .ui-changing-text {
+  align-self: center;
+  max-width: none;
 }
 
 .pv-figures__bars [data-main] {
+  color: var(--color-text-strong);
+}
+
+.pv-figures__bars [data-main] > i {
   background: var(--color-accent);
 }
 

@@ -69,6 +69,26 @@ test("an ink that changes with the state of its control is named", () => {
   expect(sheet(".ui-a:active { --press-ink: currentColor; }")).toHaveLength(1);
 });
 
+test("content that waits until its place is empty is named", () => {
+  const sheet = (rules: string) =>
+    contractProblems(new Map([["a.css", `${layerOrder}\n${rules}`]]));
+  const third = "calc(var(--duration-screen) / 3)";
+  expect(
+    sheet(
+      ".ui-a { transition: opacity var(--duration-screen) var(--ease), translate 1s var(--ease); } .ui-b { transition: opacity var(--fade-in) 400ms; }",
+    ),
+  ).toEqual([]);
+  expect(
+    sheet(`.ui-a { transition: opacity ${third} var(--ease) ${third}; }`),
+  ).toHaveLength(1);
+  expect(
+    sheet(`.ui-a { animation: ui-in 240ms var(--ease) ${third} backwards; }`),
+  ).toHaveLength(1);
+  expect(
+    sheet(".ui-a { transition-delay: var(--duration-fade-in); }"),
+  ).toHaveLength(1);
+});
+
 test("a line that the content could cover or carry away is named", () => {
   const sheet = (rules: string) =>
     contractProblems(

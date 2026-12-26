@@ -30,7 +30,7 @@ export function Facts({ items, even, className, ...rest }: FactsProps) {
 }
 
 export interface TalliesProps extends Omit<ComponentProps<"span">, "children"> {
-  readonly items: readonly (readonly [label: string, value: ReactNode])[];
+  readonly items: readonly (readonly [label: ReactNode, value: ReactNode])[];
 }
 
 // Figures of equal rank, each a light label with its value in bold.
@@ -38,7 +38,7 @@ export function Tallies({ items, className, ...rest }: TalliesProps) {
   return (
     <span className={classes("ui-tallies ui-tabular", className)} {...rest}>
       {items.map(([label, value], index) => (
-        <Fragment key={label}>
+        <Fragment key={index}>
           {index > 0 && " "}
           <span className="ui-tally">
             {label} <strong>{value}</strong>

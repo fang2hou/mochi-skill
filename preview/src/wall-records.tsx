@@ -6,6 +6,7 @@ import { Button } from "../../registry/ui/button";
 import { CheckBox } from "../../registry/ui/check-box";
 import { Choice } from "../../registry/ui/choice";
 import { Tallies } from "../../registry/ui/facts";
+import { ChangingText } from "../../registry/ui/changing-text";
 import { Exchange } from "../../registry/ui/exchange";
 import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import { still } from "../../registry/ui/glide";
@@ -160,9 +161,14 @@ export function ClaimsPiece() {
         </TableBody>
       </Table>
       <div className="pv-claims__foot">
-        <Exchange value={`${chosen.size} ${total}`} inTurn>
-          <Tallies items={[[t.chosen(chosen.size), t.money(total)]]} />
-        </Exchange>
+        <Tallies
+          items={[
+            [
+              <ChangingText key="count" text={t.chosen(chosen.size)} />,
+              <ChangingText key="sum" text={t.money(total)} />,
+            ],
+          ]}
+        />
         <FeedbackButton
           tone="secondary"
           size="small"
@@ -226,6 +232,7 @@ function Bars({ bars, main }: BarsProps) {
           <li
             key={index}
             data-extra={extra || undefined}
+            data-main={index === main || undefined}
             aria-hidden={extra || undefined}
             aria-label={`${name} ${t.enquiriesOf(written)}`}
             style={
@@ -235,13 +242,9 @@ function Bars({ bars, main }: BarsProps) {
               } as CSSProperties
             }
           >
-            <Exchange value={written} inTurn className="ui-tabular">
-              {index === main ? <strong>{written}</strong> : written}
-            </Exchange>
-            <i data-main={index === main || undefined} />
-            <Exchange value={name} inTurn>
-              {index === main ? <strong>{name}</strong> : name}
-            </Exchange>
+            <ChangingText text={written} />
+            <i />
+            <ChangingText text={name} />
           </li>
         );
       })}
