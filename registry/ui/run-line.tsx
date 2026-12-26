@@ -9,13 +9,16 @@ import {
   useState,
 } from "react";
 import { useAnnouncement } from "./announcement";
+import { ChangingText } from "./changing-text";
 import {
   Collapsible,
   CollapsiblePanel,
   CollapsibleTrigger,
 } from "./collapsible";
+import { Exchange } from "./exchange";
 import { DrawnCheck } from "./feedback";
 import { Icon } from "./icon";
+import type { SeenText } from "./letter-passage";
 import { classes } from "./part";
 import { pressClass } from "./press";
 import type { RunState, RunStepState } from "./run-state";
@@ -86,26 +89,34 @@ interface RunIconProps {
 // A state it already had when it came into the page is not drawn anew.
 export function RunIcon({ state, icon }: RunIconProps) {
   const [first] = useState(state);
+  const ofKind =
+    icon !== undefined && state !== "running" && state !== "failed";
   return (
-    <span
+    <Exchange
+      value={ofKind ? "kind" : state}
+      glides={false}
       className="ui-run-line__icon"
-      data-state={state}
-      data-kind={icon !== undefined || undefined}
     >
-      {state === "running" ? (
-        <Spinner />
-      ) : state === "failed" ? (
-        <Icon icon={X} />
-      ) : icon !== undefined ? (
-        <Icon icon={icon} />
-      ) : state === "waiting" ? (
-        <Icon icon={Circle} size={12} />
-      ) : first === "done" ? (
-        <Icon icon={Check} />
-      ) : (
-        <DrawnCheck size={16} />
-      )}
-    </span>
+      <span
+        className="ui-run-line__sign"
+        data-state={state}
+        data-kind={icon !== undefined || undefined}
+      >
+        {state === "running" ? (
+          <Spinner />
+        ) : state === "failed" ? (
+          <Icon icon={X} />
+        ) : icon !== undefined ? (
+          <Icon icon={icon} />
+        ) : state === "waiting" ? (
+          <Icon icon={Circle} size={12} />
+        ) : first === "done" ? (
+          <Icon icon={Check} />
+        ) : (
+          <DrawnCheck size={16} />
+        )}
+      </span>
+    </Exchange>
   );
 }
 
@@ -188,6 +199,7 @@ export function RunLine({
       failed: "Failed",
     },
   });
+  const carried = useRef<SeenText>(null);
   const line = (
     <span className="ui-run-line__text">
       <span className="ui-spoken">{states[state]} </span>
@@ -197,9 +209,14 @@ export function RunLine({
         </>
       )}
       {variants.length > 0 ? (
-        <StableText className="ui-tabular" current={text} variants={variants} />
+        <StableText
+          className="ui-tabular"
+          current={text}
+          variants={variants}
+          carried={carried}
+        />
       ) : (
-        text
+        <ChangingText text={text} carried={carried} />
       )}{" "}
       {tookMs !== undefined
         ? tookMs >= shortestMs && <RunTime ms={tookMs} />

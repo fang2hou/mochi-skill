@@ -12,7 +12,12 @@ Files: `changing-text.tsx`, `changing-text.css`. Comes with: `letter-passage`, `
 
 ## Components
 
-- `ChangingText`: `text: string`; plus the props of `<span>` and `render`
+- `ChangingText`: `text: string`, `carried?: RefObject<SeenText | null>`; plus the props of `<span>` and `render`
+  - `carried`: One ref for all the places a text may move between, such as a row that turns into a button: its letters go on there.
+
+## Types
+
+- `SeenText`: `{ cut: boolean; passage: Passage; color: string; weight: string; left: number; top: number; width: number; height: number }`
 
 ## Sample
 

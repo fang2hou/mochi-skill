@@ -12,7 +12,11 @@ Files: `stable-text.tsx`, `stable-text.css`. Comes with: `changing-text`, `part`
 
 ## Components
 
-- `StableText`: `current: string`, `variants: readonly string[]`, `align?: "start" | "center" | "end"`; plus the props of `<span>`
+- `StableText`: `current: string`, `variants: readonly string[]`, `align?: "start" | "center" | "end"`, `carried?: ChangingTextProps["carried"]`; plus the props of `<span>`
+
+## Types
+
+- `ChangingTextProps`: `{ text: string; carried?: RefObject<SeenText | null> }`
 
 ## Sample
 

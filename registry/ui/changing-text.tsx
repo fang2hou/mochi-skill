@@ -1,6 +1,6 @@
 "use client";
 
-import { Component, createRef } from "react";
+import { Component, createRef, type RefObject } from "react";
 import {
   type LetterPassage,
   letterPassage,
@@ -11,6 +11,7 @@ import "./changing-text.css";
 
 interface LettersProps {
   readonly text: string;
+  readonly carried?: RefObject<SeenText | null> | undefined;
 }
 
 // A class, for only `getSnapshotBeforeUpdate` sees the letters where they are before React writes the new ones.
@@ -24,6 +25,10 @@ class Letters extends Component<LettersProps> {
     const stage = this.#stage.current;
     const root = text?.parentElement;
     if (text && stage && root) this.#passage = letterPassage(root, text, stage);
+    const { carried } = this.props;
+    if (!carried?.current) return;
+    this.#passage?.arrive(carried.current);
+    carried.current = null;
   }
 
   override getSnapshotBeforeUpdate(before: LettersProps): SeenText | null {
@@ -42,6 +47,8 @@ class Letters extends Component<LettersProps> {
   }
 
   override componentWillUnmount() {
+    const { carried } = this.props;
+    if (carried) carried.current = this.#passage?.seen() ?? null;
     this.#passage?.end();
   }
 
@@ -61,11 +68,16 @@ class Letters extends Component<LettersProps> {
 
 export interface ChangingTextProps extends Omit<PartProps<"span">, "children"> {
   readonly text: string;
+  // One ref for all the places a text may move between, such as a row that turns into a button: its letters go on there.
+  readonly carried?: RefObject<SeenText | null>;
 }
 
 // A short text, a figure or a command that changes. The letters both have stay as they are; one that goes and the one
 // that comes pass each other, so there is ink in the place at every moment.
-export function ChangingText({ text, ...rest }: ChangingTextProps) {
-  const props = { ...rest, children: <Letters text={text} /> };
+export function ChangingText({ text, carried, ...rest }: ChangingTextProps) {
+  const props = {
+    ...rest,
+    children: <Letters text={text} carried={carried} />,
+  };
   return usePart("span", "ui-changing-text", props);
 }
