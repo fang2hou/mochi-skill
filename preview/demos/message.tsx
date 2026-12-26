@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Attachment, AttachmentList } from "../../registry/ui/attachment";
+import { ChatThread, ChatThreadItem } from "../../registry/ui/chat-thread";
 import { Composer } from "../../registry/ui/composer";
 import {
   Conversation,
@@ -273,45 +274,58 @@ function CarryingOn() {
   return (
     <div
       style={{
-        display: "grid",
-        gap: "var(--space-10)",
+        display: "flex",
+        flexDirection: "column",
         width: "100%",
         maxWidth: 640,
+        height: 440,
       }}
     >
-      <Conversation>
-        <Message from="user">
-          <MessageContent>{t.question}</MessageContent>
-        </Message>
-        <Message from="agent">
-          <MessageContent>{t.reply}</MessageContent>
-        </Message>
+      <ChatThread
+        writing={reply.writing}
+        foot={
+          <Composer
+            value={text}
+            onValueChange={setText}
+            working={reply.writing}
+            onStop={reply.stop}
+            onSend={(value) => {
+              setAsked(value);
+              setText("");
+              reply.start(answer.length);
+            }}
+          />
+        }
+      >
+        <ChatThreadItem message="question" startsTurn>
+          <Message from="user">
+            <MessageContent>{t.question}</MessageContent>
+          </Message>
+        </ChatThreadItem>
+        <ChatThreadItem message="reply">
+          <Message from="agent">
+            <MessageContent>{t.reply}</MessageContent>
+          </Message>
+        </ChatThreadItem>
         {asked !== undefined && (
           <>
-            <Message from="user">
-              <MessageContent>{asked}</MessageContent>
-            </Message>
-            <Message from="agent" writing={reply.writing}>
-              <MessageContent>{answer.slice(0, reply.shown)}</MessageContent>
-              <MessageActions>
-                <MessageCopy />
-                <MessageRetry onClick={() => reply.start(answer.length)} />
-              </MessageActions>
-            </Message>
+            <ChatThreadItem message="next-question" startsTurn>
+              <Message from="user">
+                <MessageContent>{asked}</MessageContent>
+              </Message>
+            </ChatThreadItem>
+            <ChatThreadItem message="next-reply">
+              <Message from="agent" writing={reply.writing}>
+                <MessageContent>{answer.slice(0, reply.shown)}</MessageContent>
+                <MessageActions>
+                  <MessageCopy />
+                  <MessageRetry onClick={() => reply.start(answer.length)} />
+                </MessageActions>
+              </Message>
+            </ChatThreadItem>
           </>
         )}
-      </Conversation>
-      <Composer
-        value={text}
-        onValueChange={setText}
-        working={reply.writing}
-        onStop={reply.stop}
-        onSend={(value) => {
-          setAsked(value);
-          setText("");
-          reply.start(answer.length);
-        }}
-      />
+      </ChatThread>
     </div>
   );
 }

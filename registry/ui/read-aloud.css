@@ -4,7 +4,6 @@
   .ui-read-aloud {
     position: relative;
     display: inline-flex;
-    gap: var(--group-gap);
   }
 
   .ui-icon-button.ui-read-aloud__main {
@@ -24,6 +23,13 @@
   .ui-read-aloud__main:not([data-reading="paused"]) > .ui-icon:nth-of-type(3) {
     opacity: 0;
     scale: 0.7;
+  }
+
+  /* Beside the part and not in it, so the button pressed stays where it is wherever the part stands. */
+  .ui-icon-button.ui-read-aloud__stop {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: calc(100% + var(--group-gap));
   }
 
   .ui-icon-button.ui-read-aloud__stop[data-closing] {

@@ -2,6 +2,7 @@ import { RotateCcw } from "lucide-react";
 import { useState } from "react";
 import { Button } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
+import { StableText } from "../../registry/ui/stable-text";
 import {
   Toast,
   ToastProvider,
@@ -326,7 +327,11 @@ function WhileTrue() {
   return (
     <ToastProvider>
       <Button tone="secondary" onClick={() => setFailed(!failed)}>
-        {failed ? t.clear : t.raise}
+        <StableText
+          current={failed ? t.clear : t.raise}
+          variants={[t.clear, t.raise]}
+          align="center"
+        />
       </Button>
       {failed && (
         <Toast

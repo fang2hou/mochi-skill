@@ -66,7 +66,7 @@ export const partNotes: Readonly<Record<string, PartNote>> = {
     not: "whole panels of content (`tabs`), several at once (`toggle-group`).",
   },
   tabs: {
-    use: "Panels of one subject of which one is shown.",
+    use: "Panels of one subject of which one is shown. A panel never decides the width: in a parent that shrinks to its content the row of tabs does, or the `width` you set.",
     not: "a value (`segmented-control`), the pages of an app (links).",
   },
   toggle: {
@@ -254,11 +254,11 @@ const id = toast.add({
     not: "the two buttons at the foot of a dialog (`DialogFooter`).",
   },
   collapsible: {
-    use: "One part that opens and closes.",
+    use: "One part that opens and closes. What it opens never decides its width: in a parent that shrinks to its content set a `width`.",
     not: "several of a kind (`accordion`).",
   },
   accordion: {
-    use: "Several parts of a kind, each under its heading.",
+    use: "Several parts of a kind, each under its heading. Any number stays open; `multiple={false}` keeps one. In a parent that shrinks to its content set a `width`.",
     not: "content most people need; show it.",
   },
   toolbar: {

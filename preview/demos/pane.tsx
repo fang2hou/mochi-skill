@@ -81,6 +81,9 @@ function Basic() {
   const [broken, setBroken] = useState(false);
   return (
     <div style={column}>
+      <Button tone="danger-soft" size="small" onClick={() => setBroken(true)}>
+        {t.raise}
+      </Button>
       <Pane
         id="usage"
         name={t.usage}
@@ -89,9 +92,6 @@ function Basic() {
       >
         {() => <Usage broken={broken} />}
       </Pane>
-      <Button tone="danger-soft" size="small" onClick={() => setBroken(true)}>
-        {t.raise}
-      </Button>
     </div>
   );
 }
@@ -101,6 +101,9 @@ function AsCard() {
   const [broken, setBroken] = useState(false);
   return (
     <div style={column}>
+      <Button tone="danger-soft" size="small" onClick={() => setBroken(true)}>
+        {t.raise}
+      </Button>
       <Pane
         id="usage"
         name={t.usage}
@@ -109,9 +112,6 @@ function AsCard() {
       >
         {() => <Usage broken={broken} />}
       </Pane>
-      <Button tone="danger-soft" size="small" onClick={() => setBroken(true)}>
-        {t.raise}
-      </Button>
     </div>
   );
 }
@@ -121,6 +121,9 @@ function FromDialog() {
   const [broken, setBroken] = useState(false);
   return (
     <div style={column}>
+      <Button tone="danger-soft" size="small" onClick={() => setBroken(true)}>
+        {t.raise}
+      </Button>
       <Pane
         id="usage"
         name={t.usage}
@@ -129,9 +132,6 @@ function FromDialog() {
       >
         {() => <Usage broken={broken} />}
       </Pane>
-      <Button tone="danger-soft" size="small" onClick={() => setBroken(true)}>
-        {t.raise}
-      </Button>
     </div>
   );
 }
@@ -141,6 +141,9 @@ function OwnWords() {
   const [broken, setBroken] = useState(false);
   return (
     <div style={column}>
+      <Button tone="danger-soft" size="small" onClick={() => setBroken(true)}>
+        {t.raise}
+      </Button>
       <Pane
         id="usage"
         name={t.usage}
@@ -151,9 +154,6 @@ function OwnWords() {
       >
         {() => <Usage broken={broken} />}
       </Pane>
-      <Button tone="danger-soft" size="small" onClick={() => setBroken(true)}>
-        {t.raise}
-      </Button>
     </div>
   );
 }
@@ -163,6 +163,9 @@ function OwnFrame() {
   const [broken, setBroken] = useState(false);
   return (
     <div style={column}>
+      <Button tone="danger-soft" size="small" onClick={() => setBroken(true)}>
+        {t.raise}
+      </Button>
       <Pane
         id="usage"
         name={t.usage}
@@ -178,9 +181,6 @@ function OwnFrame() {
       >
         {() => <Usage broken={broken} />}
       </Pane>
-      <Button tone="danger-soft" size="small" onClick={() => setBroken(true)}>
-        {t.raise}
-      </Button>
     </div>
   );
 }

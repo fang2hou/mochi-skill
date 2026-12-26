@@ -23,7 +23,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `select-menu`: The same as `select` from an array of options, with columns of figures to compare. Not for: options with a layout of their own (`select`).
 - `slider`: A rough amount or a range on a scale. Not for: an exact number (`number-field`).
 - `switch`: A setting that is on or off and takes effect at once. Not for: a choice confirmed with a button (`check-box`).
-- `tabs`: Panels of one subject of which one is shown. Not for: a value (`segmented-control`), the pages of an app (links).
+- `tabs`: Panels of one subject of which one is shown. A panel never decides the width: in a parent that shrinks to its content the row of tabs does, or the `width` you set. Not for: a value (`segmented-control`), the pages of an app (links).
 - `textarea`: Several lines; it grows with its content.
 - `toggle`: One button that stays pressed: a filter, a pin. Not for: a setting in a form (`switch`).
 - `toggle-group`: Several toggles that belong together, one or more pressed. Not for: exactly one of a few (`segmented-control`).
@@ -61,10 +61,10 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 ## Layout
 
-- `accordion`: Several parts of a kind, each under its heading. Not for: content most people need; show it.
+- `accordion`: Several parts of a kind, each under its heading. Any number stays open; `multiple={false}` keeps one. In a parent that shrinks to its content set a `width`. Not for: content most people need; show it.
 - `button-pair`: Two actions of one level whose place may get narrow. Not for: the two buttons at the foot of a dialog (`DialogFooter`).
 - `card`: One subject on the page with a title, content and actions. Not for: a card inside a card (`surface` or space), each row of a list (`list`).
-- `collapsible`: One part that opens and closes. Not for: several of a kind (`accordion`).
+- `collapsible`: One part that opens and closes. What it opens never decides its width: in a parent that shrinks to its content set a `width`. Not for: several of a kind (`accordion`).
 - `empty-state`: The place of a list with nothing in it, and the first step. Not for: loading (`skeleton`), a failure (`error-bar`).
 - `floating-bar`: Actions on a selection, floating over the content.
 - `list`: Rows that open something, with a state and actions of their own. Not for: figures to compare (`table`).

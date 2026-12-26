@@ -1,6 +1,6 @@
 # accordion
 
-Several parts of a kind, each under its heading.
+Several parts of a kind, each under its heading. Any number stays open; `multiple={false}` keeps one. In a parent that shrinks to its content set a `width`.
 
 Not for: content most people need; show it.
 
@@ -12,8 +12,9 @@ Files: `accordion.tsx`, `accordion.css`. Comes with: `icon`, `part`, `press`. np
 
 ## Components
 
-- `Accordion`: `variant?: "surfaces" | "lines"`, `className?: string`; plus the props of Base UI `Accordion.Root`
+- `Accordion`: `variant?: "surfaces" | "lines"`, `multiple?: boolean`, `className?: string`; plus the props of Base UI `Accordion.Root`
   - `variant`: Each item on a surface of its own, or rows with lines between them inside a card.
+  - `multiple`: Any number stays open. With `false` opening one closes the other, and what stands below that one moves.
 - `AccordionItem`: `className?: string`; plus the props of Base UI `Accordion.Item`
 - `AccordionTrigger`: `leading?: ReactNode`, `trailing?: ReactNode`, `className?: string`; plus the props of Base UI `Accordion.Trigger`
 - `AccordionPanel`: `className?: string`; plus the props of Base UI `Accordion.Panel`

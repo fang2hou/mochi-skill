@@ -12,6 +12,7 @@ import {
 import { Input } from "../../registry/ui/input";
 import { NumberField } from "../../registry/ui/number-field";
 import { SelectMenu } from "../../registry/ui/select-menu";
+import { StableText } from "../../registry/ui/stable-text";
 import { Textarea } from "../../registry/ui/textarea";
 import {
   type DemoMeta,
@@ -189,7 +190,11 @@ function ErrorInPlace() {
         </FieldMessage>
       </Field>
       <Button tone="ghost" size="small" onClick={() => setWrong(!wrong)}>
-        {wrong ? t.clear : t.raise}
+        <StableText
+          current={wrong ? t.clear : t.raise}
+          variants={[t.clear, t.raise]}
+          align="center"
+        />
       </Button>
     </div>
   );

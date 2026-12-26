@@ -67,6 +67,8 @@
   }
 
   .ui-collapsible__panel {
+    /* What it opens never decides how wide the part is, so the trigger keeps its width and its place. */
+    contain: inline-size;
     height: var(--collapsible-panel-height);
     overflow: hidden;
     transition:

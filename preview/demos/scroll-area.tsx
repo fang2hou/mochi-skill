@@ -11,6 +11,7 @@ import {
   ListText,
 } from "../../registry/ui/list";
 import { ScrollArea } from "../../registry/ui/scroll-area";
+import { StableText } from "../../registry/ui/stable-text";
 import {
   type DemoMeta,
   defineTexts,
@@ -204,7 +205,11 @@ function Shrinking() {
         </ScrollArea>
       </Card>
       <Button tone="ghost" size="small" onClick={() => setAll(!all)}>
-        {all ? t.three : t.all}
+        <StableText
+          current={all ? t.three : t.all}
+          variants={[t.three, t.all]}
+          align="center"
+        />
       </Button>
     </div>
   );

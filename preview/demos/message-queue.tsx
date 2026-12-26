@@ -88,7 +88,15 @@ function WithComposer() {
   const add = (text: string) =>
     setQueue((all) => [...all, { id: String(nextId.current++), text }]);
   return (
-    <div style={{ width: 640 }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "flex-end",
+        width: 640,
+        minHeight: 254,
+      }}
+    >
       <MessageQueue
         messages={queue}
         onEdit={(id, text) =>

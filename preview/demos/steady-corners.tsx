@@ -109,6 +109,9 @@ function Basic() {
         gap: "var(--space-8)",
       }}
     >
+      <Button tone="ghost" onClick={() => setOpen(!open)}>
+        {t.toggle}
+      </Button>
       <Surface
         tone="accent"
         radius="control"
@@ -117,9 +120,6 @@ function Basic() {
       >
         <Content open={open} />
       </Surface>
-      <Button tone="ghost" onClick={() => setOpen(!open)}>
-        {t.toggle}
-      </Button>
     </div>
   );
 }
@@ -137,6 +137,9 @@ function Compared() {
         gap: "var(--space-8)",
       }}
     >
+      <Button tone="ghost" onClick={() => setOpen(!open)}>
+        {t.toggle}
+      </Button>
       <span>{t.with}</span>
       <Surface
         tone="accent"
@@ -155,9 +158,6 @@ function Compared() {
       >
         <Content open={open} />
       </Surface>
-      <Button tone="ghost" onClick={() => setOpen(!open)}>
-        {t.toggle}
-      </Button>
     </div>
   );
 }

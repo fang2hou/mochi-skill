@@ -16,6 +16,8 @@
     flex-direction: column;
     gap: inherit;
     min-height: 0;
+    /* What a panel holds never decides how wide the tabs are, so another one does not move them. */
+    contain: inline-size;
   }
 
   /* The one that goes and the one that comes add up, as in an exchange. */

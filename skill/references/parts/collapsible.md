@@ -1,6 +1,6 @@
 # collapsible
 
-One part that opens and closes.
+One part that opens and closes. What it opens never decides its width: in a parent that shrinks to its content set a `width`.
 
 Not for: several of a kind (`accordion`).
 

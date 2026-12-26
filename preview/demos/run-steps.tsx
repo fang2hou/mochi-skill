@@ -186,6 +186,16 @@ function AtWork() {
         width: 560,
       }}
     >
+      <Button
+        tone="quiet"
+        size="compact"
+        onClick={() => {
+          setDone(0);
+          setSince(Date.now());
+        }}
+      >
+        {t.again}
+      </Button>
       <RunSteps
         key={since}
         style={{ justifySelf: "stretch" }}
@@ -215,16 +225,6 @@ function AtWork() {
           },
         ]}
       />
-      <Button
-        tone="quiet"
-        size="compact"
-        onClick={() => {
-          setDone(0);
-          setSince(Date.now());
-        }}
-      >
-        {t.again}
-      </Button>
     </div>
   );
 }

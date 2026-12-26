@@ -112,12 +112,12 @@ function AsItComes() {
         width: 560,
       }}
     >
-      <div key={round} style={{ justifySelf: "stretch" }}>
-        <Stream text={t.thought} />
-      </div>
       <Button tone="quiet" size="compact" onClick={() => setRound(round + 1)}>
         {t.again}
       </Button>
+      <div key={round} style={{ justifySelf: "stretch" }}>
+        <Stream text={t.thought} />
+      </div>
     </div>
   );
 }

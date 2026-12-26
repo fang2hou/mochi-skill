@@ -2,6 +2,8 @@ import { still } from "./glide";
 
 // Beside the chosen item so much of its neighbour stays in view that the row is seen to go on.
 const peekPx = 36;
+// So far from the edge the letters of an item are clear of the fade.
+const clearPx = 16;
 
 export interface SegmentPlace {
   readonly start: number;
@@ -67,15 +69,30 @@ export function fitSegments(
   }
 }
 
+// Where the row scrolls to. An item that can be read stays under the finger that has pressed it.
+export function scrollToSegment(
+  { start, end }: { readonly start: number; readonly end: number },
+  at: number,
+  room: number,
+  hidden: number,
+): number {
+  const startIsClear = at <= 0 || start - at >= clearPx;
+  const endIsClear = at >= hidden || at + room - end >= clearPx;
+  if (startIsClear && endIsClear && start >= at && end <= at + room) return at;
+  const left = Math.min(Math.max(at, end + peekPx - room), start - peekPx);
+  return Math.min(Math.max(0, left), Math.max(0, hidden));
+}
+
 export function showSegment(
   track: HTMLElement,
-  { start, end }: { readonly start: number; readonly end: number },
+  place: { readonly start: number; readonly end: number },
   glides: boolean,
 ): void {
   if (!track.hasAttribute("data-overflowing")) return;
-  const last = end + peekPx - track.clientWidth;
-  const left = Math.min(Math.max(track.scrollLeft, last), start - peekPx);
-  if (left === track.scrollLeft) return;
+  const { scrollLeft, clientWidth, scrollWidth } = track;
+  const hidden = scrollWidth - clientWidth;
+  const left = scrollToSegment(place, scrollLeft, clientWidth, hidden);
+  if (left === scrollLeft) return;
   const behavior = glides && !still() ? "smooth" : "instant";
   track.scrollTo({ left, behavior });
 }

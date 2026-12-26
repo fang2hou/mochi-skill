@@ -115,7 +115,7 @@ A ground that slides from one item to another changes nothing in the letters it 
 - Right: `useSteadyCorners` on a box that Motion lays out; a box that grows by `height`.
 - Wrong: `transform: scale()` on a box to make it larger, which stretches its corners; a box lower than twice its radius, which flattens them; a rounded box inside a plain panel that opens, which cuts them off square (`CollapsiblePanel framed` is a box that grows itself).
 
-**16. Nothing around a change moves.** A label that changes keeps the width of its longest form (`StableText`), figures that count have `ui-tabular`, work and success show inside the button (`FeedbackButton`), and content on its way has a `Skeleton` of its final size.
+**16. Nothing around a change moves.** A label that changes keeps the width of its longest form (`StableText`), figures that count have `ui-tabular`, work and success show inside the button (`FeedbackButton`), and content on its way has a `Skeleton` of its final size. What is pressed keeps its place and its size whatever the press shows: tabs, a collapsible and an accordion never take their width from what they open, so in a parent that shrinks to its content they get a `width`, and a button stands above what it changes, not below.
 
 - Right: `<StableText current={label} variants={["録音", "録音を停止"]} />`
 - Wrong: `{saving ? "保存しています…" : "保存"}` in a plain `Button`.

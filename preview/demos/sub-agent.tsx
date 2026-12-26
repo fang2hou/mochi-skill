@@ -204,6 +204,16 @@ function Team() {
         width: 560,
       }}
     >
+      <Button
+        tone="quiet"
+        size="compact"
+        onClick={() => {
+          setStep(0);
+          setSince(Date.now());
+        }}
+      >
+        {t.again}
+      </Button>
       <SubAgent
         key={`venue-${since}`}
         style={{ justifySelf: "stretch" }}
@@ -253,16 +263,6 @@ function Team() {
         ]}
         result={step < 3 ? undefined : t.lunchResult}
       />
-      <Button
-        tone="quiet"
-        size="compact"
-        onClick={() => {
-          setStep(0);
-          setSince(Date.now());
-        }}
-      >
-        {t.again}
-      </Button>
     </div>
   );
 }

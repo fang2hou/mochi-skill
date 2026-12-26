@@ -108,8 +108,12 @@ function InACard() {
         gridTemplateColumns: "minmax(0, 1fr)",
         justifyItems: "start",
         gap: "var(--space-8)",
+        width: 420,
       }}
     >
+      <Button tone="ghost" size="small" onClick={() => setNarrow(!narrow)}>
+        {t.width}
+      </Button>
       <Card style={{ width: narrow ? 280 : 420, maxWidth: "100%" }}>
         <CardHeader>
           <CardTitle>{t.prepare}</CardTitle>
@@ -120,9 +124,6 @@ function InACard() {
           second={{ label: t.start, icon: ArrowRight, tone: "primary" }}
         />
       </Card>
-      <Button tone="ghost" size="small" onClick={() => setNarrow(!narrow)}>
-        {t.width}
-      </Button>
     </div>
   );
 }

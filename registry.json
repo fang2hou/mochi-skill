@@ -169,7 +169,7 @@
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
-      "description": "Several parts of a kind, each under its heading.",
+      "description": "Several parts of a kind, each under its heading. Any number stays open; multiple={false} keeps one. In a parent that shrinks to its content set a width.",
       "categories": ["layout"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -728,7 +728,7 @@
       "name": "collapsible",
       "type": "registry:ui",
       "title": "Collapsible",
-      "description": "One part that opens and closes.",
+      "description": "One part that opens and closes. What it opens never decides its width: in a parent that shrinks to its content set a width.",
       "categories": ["layout"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -3234,7 +3234,7 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "Panels of one subject of which one is shown.",
+      "description": "Panels of one subject of which one is shown. A panel never decides the width: in a parent that shrinks to its content the row of tabs does, or the width you set.",
       "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [

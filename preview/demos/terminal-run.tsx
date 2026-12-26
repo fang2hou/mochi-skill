@@ -171,6 +171,16 @@ function ComingIn() {
         width: 560,
       }}
     >
+      <Button
+        tone="quiet"
+        size="compact"
+        onClick={() => {
+          setShown(0);
+          setSince(Date.now());
+        }}
+      >
+        {t.again}
+      </Button>
       <TerminalRun
         key={since}
         command="ledger import expenses-2026-12.csv --match-receipts"
@@ -182,16 +192,6 @@ function ComingIn() {
         exitCode={done ? 0 : undefined}
         style={{ justifySelf: "stretch" }}
       />
-      <Button
-        tone="quiet"
-        size="compact"
-        onClick={() => {
-          setShown(0);
-          setSince(Date.now());
-        }}
-      >
-        {t.again}
-      </Button>
     </div>
   );
 }
