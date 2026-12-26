@@ -8,7 +8,7 @@
     align-items: center;
     gap: var(--group-gap);
     min-width: 0;
-    height: 32px;
+    min-height: 32px;
     outline: none;
   }
 
@@ -20,7 +20,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-5);
-    height: 32px;
+    min-height: 32px;
   }
 
   .ui-dictation__voice {
@@ -38,15 +38,15 @@
 
   .ui-dictation__asking,
   .ui-dictation__end {
-    overflow: hidden;
     color: var(--color-text);
     font-size: var(--text-sm);
-    line-height: 20px;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    /* Two lines are as high as the buttons, so the row does not grow with them. */
+    line-height: 16px;
+    text-wrap: balance;
   }
 
   .ui-dictation__end {
+    min-width: 0;
     margin-inline-end: auto;
   }
 

@@ -154,6 +154,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `questionnaire-state`: When a question counts as answered, what is sent of the form, the answer in words, and which question comes next.
 - `run-line`: The one shape of everything an agent does: icon, sentence, time and what lies behind it. `run-steps`, `reasoning`, `tool-call`, `terminal-run` and `sub-agent` are built on it.
 - `run-state`: Whether a run of steps goes on, is done or has failed.
+- `segment-room`: Finds the places of the names in a row of `tabs` or a `segmented-control` that has little room, and keeps the chosen one in view.
 - `sliding-ground`: One element that slides to a place of any length by its transform, keeps its corners, and goes on from its place and at its speed when it is sent elsewhere.
 - `spoken-text`: Text that comes with a voice: settled words in full ink, uncertain ones or those still to be said quieter.
 - `text-change`: Which letters two texts share, and the way of each letter from the one to the other, from any moment of an earlier change.

@@ -9,6 +9,7 @@ import {
 } from "./ground-arrival";
 import { thumbFeel } from "./plate-motion";
 import { pressScale } from "./press";
+import { fitSegments, showSegment } from "./segment-room";
 import { GroundRide, plainUntilArrival, SlidingGround } from "./sliding-ground";
 import "./selection-thumb.css";
 
@@ -44,7 +45,8 @@ function measure(track: HTMLElement, items: readonly HTMLElement[]) {
   const style = getComputedStyle(track);
   const around = box(track);
   const scale = around.width / lengthOf(style.width) || 1;
-  const left = around.left + lengthOf(style.borderLeftWidth) * scale;
+  const left =
+    around.left + (lengthOf(style.borderLeftWidth) - track.scrollLeft) * scale;
   const top = around.top + lengthOf(style.borderTopWidth) * scale;
   const places = new Map<HTMLElement, Place>();
   for (const item of items) {
@@ -135,9 +137,15 @@ function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
         child !== thumb &&
         !(child instanceof HTMLInputElement),
     );
+    fitSegments(track, items);
     const measured = measure(track, items);
     // Nothing to measure while the screen lies under another page.
     if (measured.size > 0) places = measured;
+  };
+
+  const keepInView = (glides: boolean) => {
+    const at = chosen === null ? undefined : places.get(chosen);
+    if (at) showSegment(track, at.stretch, glides);
   };
 
   // In a window of another width the thumb stands in its new place at once.
@@ -148,6 +156,7 @@ function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
     const at = chosen === null ? undefined : places.get(chosen);
     if (!at || !target || !near(target, at.stretch))
       place(ride.moving && !turned);
+    keepInView(false);
   };
 
   const choose = () => {
@@ -157,6 +166,7 @@ function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
     chosen = next;
     measureItems();
     place(!appears);
+    keepInView(!appears);
   };
 
   const press = () =>
@@ -166,6 +176,13 @@ function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
     );
 
   const resize = new ResizeObserver(layOut);
+  // Items in a row without room have a fixed width, so a new name shows in its label alone. In the next frame, for they
+  // are larger than what has just called.
+  let frame = 0;
+  const labels = new ResizeObserver(() => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(layOut);
+  });
   const changes = new MutationObserver((records) => {
     if (records.some(({ type }) => type === "childList")) {
       watch();
@@ -177,12 +194,14 @@ function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
   // Both are called before the next paint, so the background never lags a frame behind the label.
   const watch = () => {
     resize.disconnect();
+    labels.disconnect();
     changes.disconnect();
     resize.observe(track);
     changes.observe(track, { childList: true });
     for (const child of track.children) {
       if (child === thumb || child instanceof HTMLInputElement) continue;
       resize.observe(child);
+      for (const label of child.children) labels.observe(label);
       changes.observe(child, { attributeFilter: [...selectedBy, "data-held"] });
     }
   };
@@ -191,7 +210,9 @@ function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
   choose();
   thumb.setAttribute("data-laid", "");
   return () => {
+    cancelAnimationFrame(frame);
     resize.disconnect();
+    labels.disconnect();
     changes.disconnect();
   };
 }
