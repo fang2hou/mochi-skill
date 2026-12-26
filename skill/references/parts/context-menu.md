@@ -5,7 +5,7 @@ The same commands on a right click.
 Not for: the only way to a command; put it into a `menu` too.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/context-menu
+bunx shadcn@latest add fang2hou/mochi/context-menu
 ```
 
 Files: `context-menu.tsx`. Comes with: `floating-placement`, `menu`, `part`, `portal-host`, `presence`. npm: `@base-ui/react@^1.10.0`.

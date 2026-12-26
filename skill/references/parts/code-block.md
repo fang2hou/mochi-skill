@@ -5,7 +5,7 @@ Code with its file name and a copy button (`CodeBlock`), and a command in one li
 Not for: a key or a shortcut (`kbd`), code one can edit.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/code-block
+bunx shadcn@latest add fang2hou/mochi/code-block
 ```
 
 Files: `code-block.tsx`, `code-block.css`. Comes with: `copy-button`, `part`, `scroll-area`, `ui-text`.

@@ -5,7 +5,7 @@ Tools for one thing in a row, walked with the arrow keys.
 Not for: the actions of a page (`page-header`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/toolbar
+bunx shadcn@latest add fang2hou/mochi/toolbar
 ```
 
 Files: `toolbar.tsx`, `toolbar.css`. Comes with: `button`, `icon`, `part`, `press`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

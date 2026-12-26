@@ -3,7 +3,7 @@
 The current time, for everything that counts.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/use-now
+bunx shadcn@latest add fang2hou/mochi/use-now
 ```
 
 Files: `use-now.ts`.

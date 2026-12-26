@@ -5,7 +5,7 @@ A popover the app opens itself, at an element or a place in a text.
 Not for: a panel with a trigger of its own (`popover`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/floating-panel
+bunx shadcn@latest add fang2hou/mochi/floating-panel
 ```
 
 Files: `floating-panel.tsx`. Comes with: `part`, `popover`, `portal-host`. npm: `@floating-ui/dom@^1.8.1`.

@@ -5,7 +5,7 @@ One line of text.
 Not for: a search (`search-field`), a number (`number-field`), a title edited in its place (`inline-field`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/input
+bunx shadcn@latest add fang2hou/mochi/input
 ```
 
 Files: `input.tsx`. Comes with: `field-box`, `is-composing`, `part`. npm: `@base-ui/react@^1.10.0`.

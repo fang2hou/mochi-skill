@@ -5,7 +5,7 @@ A figure with its name; one of a group may be the main one.
 Not for: a figure inside a sentence or a row.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/stat-tile
+bunx shadcn@latest add fang2hou/mochi/stat-tile
 ```
 
 Files: `stat-tile.tsx`, `stat-tile.css`. Comes with: `part`, `skeleton`, `surface`.

@@ -5,7 +5,7 @@ A small panel at its trigger: filters, details, two or three fields.
 Not for: a list of commands (`menu`), a hint (`tooltip`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/popover
+bunx shadcn@latest add fang2hou/mochi/popover
 ```
 
 Files: `popover.tsx`, `popover.css`. Comes with: `floating-placement`, `part`, `portal-host`, `presence`. npm: `@base-ui/react@^1.10.0`.

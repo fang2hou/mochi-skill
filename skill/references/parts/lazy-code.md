@@ -3,7 +3,7 @@
 A heavy part loaded on hover or in idle time, without a flash.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/lazy-code
+bunx shadcn@latest add fang2hou/mochi/lazy-code
 ```
 
 Files: `lazy-code.ts`. Comes with: `error-reports`.

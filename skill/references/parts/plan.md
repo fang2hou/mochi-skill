@@ -5,7 +5,7 @@ What an agent intends to do and how far it is, visible while the work goes on; a
 Not for: what it did, told in the conversation (`run-steps`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/plan
+bunx shadcn@latest add fang2hou/mochi/plan
 ```
 
 Files: `plan.tsx`, `plan.css`. Comes with: `collapsible`, `icon`, `part`, `press`, `progress-bar`, `run-state`, `run-steps`, `ui-text`. npm: `lucide-react@^1.91.0`.

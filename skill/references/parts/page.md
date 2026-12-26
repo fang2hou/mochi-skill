@@ -3,7 +3,7 @@
 The frame of a screen that fills the window, in columns; `EntryPage` for a single card.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/page
+bunx shadcn@latest add fang2hou/mochi/page
 ```
 
 Files: `page.tsx`, `page.css`. Comes with: `part`.

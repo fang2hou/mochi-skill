@@ -5,7 +5,7 @@ One part that opens and closes.
 Not for: several of a kind (`accordion`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/collapsible
+bunx shadcn@latest add fang2hou/mochi/collapsible
 ```
 
 Files: `collapsible.tsx`, `collapsible.css`. Comes with: `icon`, `part`, `press`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

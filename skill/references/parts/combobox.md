@@ -5,7 +5,7 @@ An option out of many, found by typing; several of them as chips.
 Not for: fewer than about 10 options (`select`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/combobox
+bunx shadcn@latest add fang2hou/mochi/combobox
 ```
 
 Files: `combobox.tsx`, `combobox.css`. Comes with: `field-box`, `icon`, `option-list`, `part`, `portal-host`, `press`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

@@ -1,6 +1,6 @@
 # Agent guide
 
-mochi: React 19 components on Base UI (`@base-ui/react`) with plain CSS, distributed as a shadcn registry from this repository, `fang2hou/mochi-skill`. The class prefix `ui-` and the folder `registry/ui` stay as they are. What makes the library worth having is the feel, so every part must carry it, and a part Base UI offers that is new here must look as if it had always been there.
+mochi: React 19 components on Base UI (`@base-ui/react`) with plain CSS, distributed as a shadcn registry from this repository, `fang2hou/mochi`. The class prefix `ui-` and the folder `registry/ui` stay as they are. What makes the library worth having is the feel, so every part must carry it, and a part Base UI offers that is new here must look as if it had always been there.
 
 ## Commands
 
@@ -26,7 +26,7 @@ Bun only, with mise for commands. No pnpm, npm, eslint, prettier, oxlint or biom
 - `brand/`: the letters of the name. They are outlines from the font Tokyo Matcha by Khurasan Studio, free for personal and commercial use; the font itself is neither here nor on the site. `mochi.vectorcraft` is the source, one artboard per ground, and the SVGs are its export: `vectorcraft-cli run --in brand/mochi.vectorcraft --cmd document.export --params '{"path":"brand/mochi.svg","range":"all","includeArtboardFill":false,"svg":{"decimals":2}}'`. `tooling/brand.ts` holds the paths of `mochi-letters.svg`; bring a change there by hand.
 - `fonts-zh.css` and `fonts-ko.css` are written by `mise run fonts` from the official packages, with their files copied into the preview. Never edit them by hand; the metrics are in `tooling/plex-fonts.ts`.
 - `skill/`: the library as an Agent Skill. `references/catalogue.md` and `references/parts/` are generated; the other pages and `scripts/review.ts` are written by hand.
-- The branch `gh-pages`: the built preview, served at https://fang2hou.github.io/mochi-skill/. It is the output of `mise run publish` and nobody edits it. The build stands below any path, so what it loads has a relative address. A publish keeps the files in `assets/` that it replaces for two weeks, noted in `earlier-files.json`, for the tabs and caches that still ask for them; a page whose file is gone all the same loads the site anew once (`preview/src/page-code.tsx`).
+- The branch `gh-pages`: the built preview, served at https://fang2hou.github.io/mochi/. It is the output of `mise run publish` and nobody edits it. The build stands below any path, so what it loads has a relative address. A publish keeps the files in `assets/` that it replaces for two weeks, noted in `earlier-files.json`, for the tabs and caches that still ask for them; a page whose file is gone all the same loads the site anew once (`preview/src/page-code.tsx`).
 - `registry.json`: generated and checked in, like the catalogue. Never edit or merge them by hand; run `mise run registry`.
 
 ## Contracts

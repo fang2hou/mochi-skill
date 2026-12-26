@@ -5,7 +5,7 @@ One line in a conversation that nobody has said: a state, an event, a date, wher
 Not for: the steps of an agent (`run-steps`), a failure with a way on (`error-bar`), a line between groups of a page (`separator`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/marker
+bunx shadcn@latest add fang2hou/mochi/marker
 ```
 
 Files: `marker.tsx`, `marker.css`. Comes with: `icon`, `part`, `shimmer-text`. npm: `lucide-react@^1.91.0`.

@@ -5,7 +5,7 @@ Rows that open something, with a state and actions of their own.
 Not for: figures to compare (`table`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/list
+bunx shadcn@latest add fang2hou/mochi/list
 ```
 
 Files: `list.tsx`, `list.css`. Comes with: `icon`, `part`, `press`. npm: `lucide-react@^1.91.0`.

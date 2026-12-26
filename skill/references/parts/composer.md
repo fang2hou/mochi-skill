@@ -5,7 +5,7 @@ The box in which one writes to an agent: grows, takes tools and files, also past
 Not for: a comment or a field in a form (`textarea`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/composer
+bunx shadcn@latest add fang2hou/mochi/composer
 ```
 
 Files: `composer.tsx`, `composer.css`. Comes with: `button`, `composer-keys`, `icon`, `part`, `textarea`, `ui-text`. npm: `lucide-react@^1.91.0`.

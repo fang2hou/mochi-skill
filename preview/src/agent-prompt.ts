@@ -47,7 +47,7 @@ ${block(themeImports, "ts")}
 <html> の lang は、製品の表示言語に合わせてください。
 
 4. スキル
-mochi-skill がすでに入っている場合、このコマンドは中身を置き換えます。その場合は実行前に私に確認してください。あなた自身に当てはまるものを実行します。
+mochi のスキルがすでに入っている場合、このコマンドは中身を置き換えます。その場合は実行前に私に確認してください。あなた自身に当てはまるものを実行します。
 - ${claude.name}: ${claude.skill}
 - ${codex.name}: ${codex.skill}
 - ${cursor.name}: ${cursor.skill}
@@ -99,7 +99,7 @@ ${block(themeImports, "ts")}
 把 <html> 的 lang 设成产品界面所用的语言。
 
 4. 安装 Skill
-如果项目里已经有 mochi-skill，这条命令会直接替换它，请先问我。按你自己是哪个智能体，选一条执行：
+如果项目里已经有 mochi 的 Skill，这条命令会直接替换它，请先问我。按你自己是哪个智能体，选一条执行：
 - ${claude.name}：${claude.skill}
 - ${codex.name}：${codex.skill}
 - ${cursor.name}：${cursor.skill}
@@ -151,7 +151,7 @@ ${block(themeImports, "ts")}
 Set lang on <html> to the language of the product.
 
 4. Install the skill
-If the project already has mochi-skill, this command replaces it, so ask me first. Run the one for the agent you are:
+If the project already has the mochi skill, this command replaces it, so ask me first. Run the one for the agent you are:
 - ${claude.name}: ${claude.skill}
 - ${codex.name}: ${codex.skill}
 - ${cursor.name}: ${cursor.skill}

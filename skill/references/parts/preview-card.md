@@ -5,7 +5,7 @@ A look at what lies behind a link, on hover.
 Not for: anything one has to press or cannot find elsewhere (`popover`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/preview-card
+bunx shadcn@latest add fang2hou/mochi/preview-card
 ```
 
 Files: `preview-card.tsx`, `preview-card.css`. Comes with: `floating-placement`, `part`, `portal-host`, `presence`. npm: `@base-ui/react@^1.10.0`.

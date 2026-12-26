@@ -5,7 +5,7 @@ A text that changes in place among a known few, at the width of the longest.
 Not for: a free text; a changing number takes the class `ui-tabular`.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/stable-text
+bunx shadcn@latest add fang2hou/mochi/stable-text
 ```
 
 Files: `stable-text.tsx`, `stable-text.css`. Comes with: `part`.

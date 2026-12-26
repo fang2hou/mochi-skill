@@ -5,7 +5,7 @@ The agent asks before it acts, in the flow of the conversation; the answer stays
 Not for: a question about the user's own press (`alert-dialog`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/approval
+bunx shadcn@latest add fang2hou/mochi/approval
 ```
 
 Files: `approval.tsx`, `approval.css`. Comes with: `announcement`, `button`, `composer-keys`, `exchange`, `facts`, `feedback`, `icon`, `part`, `textarea`, `ui-text`. npm: `lucide-react@^1.91.0`.

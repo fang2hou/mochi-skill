@@ -8,7 +8,7 @@ The files belong to the project. Take the first step on this ladder that does th
 | 2    | One part in one place                      | A prop (`tone`, `size`), then `className` with a rule | Nothing to do            |
 | 3    | The element a part is drawn as             | `render={<a href="…" />}`                             | Nothing to do            |
 | 4    | One part everywhere, or how it works       | Edit the project's copy, as little as possible        | Merge that file          |
-| 5    | Something every project should have        | Propose it to `fang2hou/mochi-skill`                  | It comes with the update |
+| 5    | Something every project should have        | Propose it to `fang2hou/mochi`                        | It comes with the update |
 
 ## Tokens
 
@@ -69,7 +69,7 @@ A plain rule needs no `!important`. Do not aim at the inner classes of a part (`
 
 ```sh
 bun <this skill>/scripts/review.ts --copies src/ui               # which files, and whose changes
-bunx shadcn@latest add fang2hou/mochi-skill/button --diff        # what differs; writes nothing
+bunx shadcn@latest add fang2hou/mochi/button --diff        # what differs; writes nothing
 ```
 
 The first tells three cases apart. Commit before any of them.
@@ -77,7 +77,7 @@ The first tells three cases apart. Commit before any of them.
 **"behind, unchanged here"**: take it, then put back the files that were "changed here", because `--overwrite` replaces everything the part brings:
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/button --overwrite --yes
+bunx shadcn@latest add fang2hou/mochi/button --overwrite --yes
 git checkout -- src/ui/icon.css      # each file that was changed here
 ```
 
@@ -87,7 +87,7 @@ git checkout -- src/ui/icon.css      # each file that was changed here
 
 ```sh
 file=button.css; began=<commit>
-raw() { curl -fsSL "https://raw.githubusercontent.com/fang2hou/mochi-skill/$1/registry/ui/$file"; }
+raw() { curl -fsSL "https://raw.githubusercontent.com/fang2hou/mochi/$1/registry/ui/$file"; }
 raw $began > /tmp/base; raw main > /tmp/theirs
 git merge-file src/ui/$file /tmp/base /tmp/theirs                # marks what it cannot decide
 ```

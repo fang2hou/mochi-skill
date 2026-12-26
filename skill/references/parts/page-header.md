@@ -3,7 +3,7 @@
 The bar over a screen: where one is, its name, its actions.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/page-header
+bunx shadcn@latest add fang2hou/mochi/page-header
 ```
 
 Files: `page-header.tsx`, `page-header.css`. Comes with: `button`, `icon`, `inline-field`, `part`, `skeleton`, `ui-text`. npm: `lucide-react@^1.91.0`.

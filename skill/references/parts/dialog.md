@@ -5,7 +5,7 @@ A short task that has to be finished or left before going on.
 Not for: a question of yes or no (`alert-dialog`), a detail beside its trigger (`popover`), a long form (a page).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/dialog
+bunx shadcn@latest add fang2hou/mochi/dialog
 ```
 
 Files: `dialog.tsx`, `dialog.css`. Comes with: `button`, `icon`, `part`, `portal-host`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

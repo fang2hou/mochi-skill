@@ -3,7 +3,7 @@
 Actions on a selection, floating over the content.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/floating-bar
+bunx shadcn@latest add fang2hou/mochi/floating-bar
 ```
 
 Files: `floating-bar.tsx`, `floating-bar.css`. Comes with: `part`.

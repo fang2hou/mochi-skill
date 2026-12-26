@@ -5,7 +5,7 @@ A button whose work takes time: the turning mark and the drawn check appear insi
 Not for: work the page does by itself (`skeleton`, `progress-bar`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/feedback
+bunx shadcn@latest add fang2hou/mochi/feedback
 ```
 
 Files: `feedback.tsx`, `feedback.css`. Comes with: `button`, `confirm-glow`, `part`, `shimmer-text`, `spinner`, `ui-text`.

@@ -3,7 +3,7 @@
 The way of a ground that slides, frame by frame, when it lies under the chosen item, which turns bold then, and how much of the letters it covers.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/ground-arrival
+bunx shadcn@latest add fang2hou/mochi/ground-arrival
 ```
 
 Files: `ground-arrival.ts`.
