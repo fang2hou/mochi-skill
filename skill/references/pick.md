@@ -75,6 +75,25 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 </Page>
 ```
 
+## How large a dialog
+
+| `size`    | Width                    | For                                                               |
+| --------- | ------------------------ | ----------------------------------------------------------------- |
+| `small`   | 420                      | a short question, one field                                       |
+| `regular` | 540                      | the usual task: a few fields, a short list                        |
+| `large`   | 720                      | a form in groups, a list to choose from                           |
+| `wide`    | 960                      | two columns: a list beside its content, settings beside a preview |
+| `full`    | the window less a margin | settings with a navigation, an import with a preview, an editor   |
+
+- Take the smallest one in which nothing is cramped. More text alone is no reason for a wider one: long lines read badly, and `DialogScroll` scrolls.
+- On a phone `large`, `wide` and `full` are the whole screen.
+- **What scrolls** between header and footer goes into `DialogScroll`. A table, a picture or columns that reach the edges go into `<DialogBody flush>`, with `columns` for a navigation or a preview at the side. No negative margins; what lies at the edge can take `--ui-dialog-padding`.
+- **Content that changes** (tabs, steps, a preview): `steady`, so that the height stays. `full` always keeps it. `--ui-dialog-height` sets another one.
+- Another width: `--ui-dialog-width` on a class of your own, only where none of the five fits.
+- **A page instead** when people come back to it, share or reload its address, need the browser's way back, or stay for longer than one task.
+- **A drawer instead** when the page beside it still matters: the detail of a row, a filter over its list. `size="large"` gives it room for a form or a table.
+- `AlertDialog` and `ConfirmDialog` are always small.
+
 ## What not to use
 
 - The browser's own `<select>`, date inputs, `alert`, `confirm`, `title` tooltips and scrollbars. A part covers each.

@@ -2,7 +2,7 @@
 
 Everything that scrolls, with its fades and its own bar.
 
-Not for: the body of a dialog, a menu or a select; they scroll by themselves.
+Not for: the body of a dialog (`DialogScroll`), a menu or a select, which scroll by themselves.
 
 ```sh
 bunx shadcn@latest add fang2hou/mochi/scroll-area

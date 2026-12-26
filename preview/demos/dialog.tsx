@@ -1,15 +1,22 @@
 import {
   Archive,
+  Bell,
   CalendarPlus,
   FileText,
+  Languages,
+  Mic,
   MoreHorizontal,
   Pencil,
   Plus,
   Share2,
   Upload,
+  Users,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Avatar } from "../../registry/ui/avatar";
 import { Button, IconButton } from "../../registry/ui/button";
+import { CheckBox } from "../../registry/ui/check-box";
+import { Choice } from "../../registry/ui/choice";
 import {
   Dialog,
   DialogBody,
@@ -20,11 +27,21 @@ import {
   DialogFooter,
   DialogHeader,
   DialogIcon,
+  DialogScroll,
+  type DialogSize,
   DialogTitle,
   DialogTrigger,
 } from "../../registry/ui/dialog";
-import { Field, FieldLabel } from "../../registry/ui/field";
+import { Exchange } from "../../registry/ui/exchange";
+import {
+  Field,
+  FieldLabel,
+  Fieldset,
+  FieldsetLegend,
+} from "../../registry/ui/field";
 import { Icon } from "../../registry/ui/icon";
+import { Input } from "../../registry/ui/input";
+import { List, ListItem, ListRow, ListText } from "../../registry/ui/list";
 import {
   Menu,
   MenuContent,
@@ -38,6 +55,16 @@ import {
   PopoverTrigger,
 } from "../../registry/ui/popover";
 import { ScrollArea } from "../../registry/ui/scroll-area";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarItem,
+  SidebarProvider,
+  SidebarTrigger,
+} from "../../registry/ui/sidebar";
+import { StableText } from "../../registry/ui/stable-text";
+import { Switch } from "../../registry/ui/switch";
 import { Textarea } from "../../registry/ui/textarea";
 import {
   type DemoMeta,
@@ -45,6 +72,7 @@ import {
   Example,
   Examples,
   useTexts,
+  Variants,
 } from "../src/demo";
 
 export const meta: DemoMeta = {
@@ -55,6 +83,89 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    sizes: "大きさ",
+    sizesNote: "スマートフォンでは、large、wide、full は画面全体に広がります。",
+    small: "小",
+    regular: "標準",
+    large: "大",
+    wide: "横長",
+    full: "画面いっぱい",
+    groups: "まとまりのあるフォーム",
+    groupsNote: "項目がいくつかのまとまりに分かれるなら large です。",
+    setUp: "会議を準備",
+    setUpText: "ここで決めた内容は、招待メールにそのまま載ります。",
+    basics: "基本",
+    name: "会議名",
+    nameValue: "4月の導入に向けた打ち合わせ",
+    place: "場所",
+    placeValue: "3階 会議室B",
+    date: "日にち",
+    dateValue: "3月12日（木）",
+    time: "時間",
+    timeValue: "14:00〜15:00",
+    records: "記録",
+    record: "録音する",
+    recordText: "開始前に、参加者へ録音の確認が届きます。",
+    summary: "終了後に要約を作る",
+    summaryText: "決定事項と宿題を、数分でまとめます。",
+    sharing: "共有",
+    mailAll: "参加者全員に議事録を送る",
+    mailTeam: "同じチームの人も読めるようにする",
+    invite: "招待を送る",
+    compare: "一覧と中身を並べる",
+    compareNote:
+      "steady を付けると、選ぶたびに中身が変わっても高さは動きません。",
+    history: "変更履歴",
+    historyText: "版を選ぶと、その時点の内容を確認できます。",
+    version4: "今日 10:24",
+    version3: "昨日 18:02",
+    version2: "3月5日 15:40",
+    version1: "3月5日 15:12",
+    editor1: "佐藤 美咲",
+    editor2: "鈴木 健太",
+    restore: "この版に戻す",
+    settings: "設定",
+    settingsExample: "横に項目が並ぶ設定",
+    settingsNote: "幅も高さも一定なので、項目を切り替えても画面は動きません。",
+    general: "表示と言語",
+    recording: "録音",
+    notices: "通知",
+    members: "メンバー",
+    largeText: "文字を大きくする",
+    largeTextText: "議事録の本文だけに適用されます。",
+    weekStart: "週の始まりを月曜日にする",
+    weekStartText: "カレンダーと週報の並びが変わります。",
+    autoRecord: "会議が始まったら録音する",
+    autoRecordText: "予定に入っている会議だけが対象です。",
+    silence: "無音の部分を飛ばす",
+    silenceText: "再生するときに、10秒以上の沈黙を省きます。",
+    newMinutes: "議事録ができたとき",
+    newMinutesText: "自分が参加した会議だけを知らせます。",
+    dueTasks: "宿題の期限が近いとき",
+    dueTasksText: "前日の朝9時に届きます。",
+    guests: "社外の人の招待を許可する",
+    guestsText: "招待された人が見られるのは、その会議だけです。",
+    approve: "参加に承認を必要とする",
+    approveText: "管理者が認めるまで、参加は保留になります。",
+    edges: "端まで使う一覧",
+    edgesNote:
+      "flush を付けた DialogBody は、余白を越えて左右の端まで届きます。",
+    handOver: "担当を変える",
+    handOverText: "見積もりの確認を、誰に任せますか？",
+    person1: "佐藤 美咲",
+    person2: "鈴木 健太",
+    person3: "高橋 由美",
+    person4: "田中 大輔",
+    person5: "伊藤 彩",
+    person6: "渡辺 翔",
+    sales: "営業部",
+    systems: "情報システム部",
+    office: "総務部",
+    handIt: "任せる",
+    resizing: "途中で広げる",
+    resizingNote: "開いたまま size を変えると、枠はなめらかに広がります。",
+    showPreview: "内容を見る",
+    hidePreview: "内容を隠す",
     line1: "見積もりは、利用者40名、契約1年を前提に作り直すことになりました。",
     line2: "導入は4月の第2週から始め、最初の2週間は営業部だけで使います。",
     line3:
@@ -125,6 +236,87 @@ const texts = defineTexts({
     back: "戻る",
   },
   zh: {
+    sizes: "尺寸",
+    sizesNote: "在手机上，large、wide 和 full 会铺满整个屏幕。",
+    small: "小",
+    regular: "标准",
+    large: "大",
+    wide: "宽",
+    full: "接近全屏",
+    groups: "分组的表单",
+    groupsNote: "填写的内容分成几组时，用 large。",
+    setUp: "准备会议",
+    setUpText: "这里填写的内容会原样写进邀请邮件。",
+    basics: "基本信息",
+    name: "会议名称",
+    nameValue: "4 月上线准备会",
+    place: "地点",
+    placeValue: "3 楼会议室 B",
+    date: "日期",
+    dateValue: "3 月 12 日（周四）",
+    time: "时间",
+    timeValue: "14:00–15:00",
+    records: "记录",
+    record: "录音",
+    recordText: "开始之前，参会人会收到录音确认。",
+    summary: "会后生成摘要",
+    summaryText: "几分钟内整理出决定与待办。",
+    sharing: "分享",
+    mailAll: "把会议纪要发给所有参会人",
+    mailTeam: "同一团队的人也可以阅读",
+    invite: "发送邀请",
+    compare: "列表与内容并排",
+    compareNote: "加上 steady，切换选中的内容时高度保持不变。",
+    history: "修改记录",
+    historyText: "选中一个版本，查看当时的内容。",
+    version4: "今天 10:24",
+    version3: "昨天 18:02",
+    version2: "3 月 5 日 15:40",
+    version1: "3 月 5 日 15:12",
+    editor1: "林晓雯",
+    editor2: "陈宇",
+    restore: "恢复此版本",
+    settings: "设置",
+    settingsExample: "侧边带导航的设置",
+    settingsNote: "宽高固定，切换栏目时窗口纹丝不动。",
+    general: "显示与语言",
+    recording: "录音",
+    notices: "通知",
+    members: "成员",
+    largeText: "放大文字",
+    largeTextText: "只影响会议纪要的正文。",
+    weekStart: "每周从星期一开始",
+    weekStartText: "日历和周报会按此排列。",
+    autoRecord: "会议开始时自动录音",
+    autoRecordText: "只对日程里的会议生效。",
+    silence: "跳过静音片段",
+    silenceText: "播放时略过 10 秒以上的沉默。",
+    newMinutes: "会议纪要完成时",
+    newMinutesText: "只通知自己参加过的会议。",
+    dueTasks: "待办临近截止时",
+    dueTasksText: "前一天早上 9 点提醒。",
+    guests: "允许邀请外部人员",
+    guestsText: "受邀的人只能看到那一场会议。",
+    approve: "加入需要批准",
+    approveText: "管理员同意之前，申请会一直保留。",
+    edges: "延伸到边缘的列表",
+    edgesNote: "带 flush 的 DialogBody 会越过内边距，一直到左右两边。",
+    handOver: "更换负责人",
+    handOverText: "确认报价这件事交给谁？",
+    person1: "林晓雯",
+    person2: "陈宇",
+    person3: "赵一帆",
+    person4: "王思远",
+    person5: "周雨桐",
+    person6: "吴子涵",
+    sales: "销售部",
+    systems: "信息系统部",
+    office: "行政部",
+    handIt: "交给此人",
+    resizing: "打开后变宽",
+    resizingNote: "打开时改变 size，窗口会平稳地展开。",
+    showPreview: "查看内容",
+    hidePreview: "收起内容",
     line1: "报价按 40 名用户、合同一年重新制作。",
     line2: "4 月第二周开始上线，头两周只在销售部使用。",
     line3: "旧的会议纪要只迁移最近一年的，更早的留在档案库。",
@@ -191,6 +383,88 @@ const texts = defineTexts({
     back: "返回",
   },
   en: {
+    sizes: "Sizes",
+    sizesNote: "On a phone, large, wide and full take the whole screen.",
+    small: "Small",
+    regular: "Regular",
+    large: "Large",
+    wide: "Wide",
+    full: "Full",
+    groups: "A form in groups",
+    groupsNote: "Once the fields fall into groups, large gives them room.",
+    setUp: "Set up a meeting",
+    setUpText: "The invitation will say exactly what you enter here.",
+    basics: "Basics",
+    name: "Name",
+    nameValue: "Getting ready for April",
+    place: "Place",
+    placeValue: "Room B, third floor",
+    date: "Date",
+    dateValue: "Thursday, 12 March",
+    time: "Time",
+    timeValue: "14:00–15:00",
+    records: "Recording",
+    record: "Record the meeting",
+    recordText: "Guests are asked for their consent before it starts.",
+    summary: "Write a summary afterwards",
+    summaryText: "Decisions and follow-ups, ready within minutes.",
+    sharing: "Sharing",
+    mailAll: "Send the minutes to everyone who attended",
+    mailTeam: "Let the rest of the team read them",
+    invite: "Send invitations",
+    compare: "A list beside its content",
+    compareNote: "With steady the height stays the same, whatever is selected.",
+    history: "Version history",
+    historyText: "Select a version to read what it said.",
+    version4: "Today, 10:24",
+    version3: "Yesterday, 18:02",
+    version2: "5 March, 15:40",
+    version1: "5 March, 15:12",
+    editor1: "Maya Collins",
+    editor2: "Owen Hart",
+    restore: "Restore this version",
+    settings: "Settings",
+    settingsExample: "Settings with a navigation",
+    settingsNote:
+      "Width and height are fixed, so nothing moves from one section to the next.",
+    general: "Display and language",
+    recording: "Recording",
+    notices: "Notifications",
+    members: "Members",
+    largeText: "Larger text",
+    largeTextText: "Applies to the text of the minutes only.",
+    weekStart: "Start the week on Monday",
+    weekStartText: "Changes the calendar and the weekly report.",
+    autoRecord: "Record when a meeting starts",
+    autoRecordText: "Only for meetings in your calendar.",
+    silence: "Skip silence",
+    silenceText: "Playback leaves out pauses of more than ten seconds.",
+    newMinutes: "When minutes are ready",
+    newMinutesText: "Only for meetings you attended.",
+    dueTasks: "When a follow-up is due",
+    dueTasksText: "Arrives at nine the morning before.",
+    guests: "Allow guests from outside",
+    guestsText: "They see the meeting they were invited to, and nothing else.",
+    approve: "Approve new members",
+    approveText: "Requests wait until an admin accepts them.",
+    edges: "A list from edge to edge",
+    edgesNote: "With flush, DialogBody goes past the padding to both edges.",
+    handOver: "Hand it over",
+    handOverText: "Who should review the quote?",
+    person1: "Maya Collins",
+    person2: "Owen Hart",
+    person3: "Ines Moreau",
+    person4: "Theo Lindqvist",
+    person5: "Priya Shah",
+    person6: "James Porter",
+    sales: "Sales",
+    systems: "IT",
+    office: "Operations",
+    handIt: "Hand over",
+    resizing: "Wider while open",
+    resizingNote: "Change size while it is open and the window grows smoothly.",
+    showPreview: "Show the minutes",
+    hidePreview: "Hide the minutes",
     line1: "The quote will be redone for 40 users and a one-year contract.",
     line2:
       "We go live in the second week of April; for the first two weeks only Sales will use it.",
@@ -338,6 +612,350 @@ function Controlled() {
   );
 }
 
+function Decisions({
+  size,
+  label,
+}: {
+  readonly size: DialogSize;
+  readonly label: string;
+}) {
+  const t = useTexts(texts);
+  return (
+    <Dialog>
+      <DialogTrigger render={<Button tone="secondary" />}>
+        {label}
+      </DialogTrigger>
+      <DialogContent size={size}>
+        <DialogHeader>
+          <DialogTitle>{t.decisions}</DialogTitle>
+          <DialogDescription>{t.shareText}</DialogDescription>
+          <DialogCloseButton />
+        </DialogHeader>
+        <DialogScroll>
+          <div style={{ display: "grid", gap: "var(--space-4)" }}>
+            <span>{t.line1}</span>
+            <span>{t.line2}</span>
+            <span>{t.line3}</span>
+          </div>
+        </DialogScroll>
+        <DialogFooter>
+          <DialogClose render={<Button tone="ghost" />}>{t.cancel}</DialogClose>
+          <DialogClose render={<Button tone="primary" />}>
+            {t.shareIt}
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function Sizes() {
+  const t = useTexts(texts);
+  return (
+    <Variants by="size">
+      <Decisions size="small" label={t.small} />
+      <Decisions size="regular" label={t.regular} />
+      <Decisions size="large" label={t.large} />
+      <Decisions size="wide" label={t.wide} />
+      <Decisions size="full" label={t.full} />
+    </Variants>
+  );
+}
+
+function FormInGroups() {
+  const t = useTexts(texts);
+  const pair = {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+    gap: "var(--space-8)",
+  } as const;
+  return (
+    <Dialog>
+      <DialogTrigger
+        render={
+          <Button tone="secondary" leading={<Icon icon={CalendarPlus} />} />
+        }
+      >
+        {t.setUp}
+      </DialogTrigger>
+      <DialogContent size="large">
+        <DialogHeader>
+          <DialogTitle size="large">{t.setUp}</DialogTitle>
+          <DialogDescription>{t.setUpText}</DialogDescription>
+          <DialogCloseButton />
+        </DialogHeader>
+        <DialogScroll>
+          <div style={{ display: "grid", gap: "var(--space-16)" }}>
+            <Fieldset>
+              <FieldsetLegend>{t.basics}</FieldsetLegend>
+              <div style={pair}>
+                <Field>
+                  <FieldLabel>{t.name}</FieldLabel>
+                  <Input defaultValue={t.nameValue} />
+                </Field>
+                <Field>
+                  <FieldLabel>{t.place}</FieldLabel>
+                  <Input defaultValue={t.placeValue} />
+                </Field>
+                <Field>
+                  <FieldLabel>{t.date}</FieldLabel>
+                  <Input defaultValue={t.dateValue} />
+                </Field>
+                <Field>
+                  <FieldLabel>{t.time}</FieldLabel>
+                  <Input defaultValue={t.timeValue} />
+                </Field>
+              </div>
+            </Fieldset>
+            <Fieldset>
+              <FieldsetLegend>{t.records}</FieldsetLegend>
+              <div style={pair}>
+                <Choice
+                  control={<CheckBox defaultChecked />}
+                  description={t.recordText}
+                >
+                  {t.record}
+                </Choice>
+                <Choice
+                  control={<CheckBox defaultChecked />}
+                  description={t.summaryText}
+                >
+                  {t.summary}
+                </Choice>
+              </div>
+            </Fieldset>
+            <Fieldset>
+              <FieldsetLegend>{t.sharing}</FieldsetLegend>
+              <Choice control={<CheckBox defaultChecked />}>{t.mailAll}</Choice>
+              <Choice control={<CheckBox />}>{t.mailTeam}</Choice>
+            </Fieldset>
+          </div>
+        </DialogScroll>
+        <DialogFooter>
+          <DialogClose render={<Button tone="ghost" />}>{t.cancel}</DialogClose>
+          <DialogClose render={<Button tone="primary" />}>
+            {t.invite}
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function ListAndContent() {
+  const t = useTexts(texts);
+  const versions = [
+    {
+      time: t.version4,
+      editor: t.editor1,
+      lines: [t.line1, t.line2, t.line3, t.line4, t.line5, t.line6, t.line7],
+    },
+    {
+      time: t.version3,
+      editor: t.editor2,
+      lines: [t.line1, t.line2, t.line3, t.line4],
+    },
+    { time: t.version2, editor: t.editor1, lines: [t.line1, t.line2] },
+    { time: t.version1, editor: t.editor1, lines: [t.line1] },
+  ];
+  const [chosen, setChosen] = useState(0);
+  return (
+    <Dialog>
+      <DialogTrigger render={<Button tone="secondary" />}>
+        {t.history}
+      </DialogTrigger>
+      <DialogContent size="wide" steady>
+        <DialogHeader>
+          <DialogTitle>{t.history}</DialogTitle>
+          <DialogDescription>{t.historyText}</DialogDescription>
+          <DialogCloseButton />
+        </DialogHeader>
+        <DialogBody flush columns="300px minmax(0, 1fr)">
+          <ScrollArea>
+            <List style={{ padding: "var(--space-8) 0 var(--space-8) 16px" }}>
+              {versions.map(({ time, editor }, index) => (
+                <ListItem key={time}>
+                  <ListRow
+                    selected={index === chosen}
+                    onClick={() => setChosen(index)}
+                  >
+                    <ListText title={time} description={editor} />
+                  </ListRow>
+                </ListItem>
+              ))}
+            </List>
+          </ScrollArea>
+          <DialogScroll>
+            <Exchange value={chosen} glides={false}>
+              {versions[chosen]?.lines.map((line) => (
+                <p key={line} style={{ margin: "0 0 var(--space-6)" }}>
+                  {line}
+                </p>
+              ))}
+            </Exchange>
+          </DialogScroll>
+        </DialogBody>
+        <DialogFooter>
+          <DialogClose render={<Button tone="ghost" />}>{t.cancel}</DialogClose>
+          <DialogClose
+            render={<Button tone="primary" disabled={chosen === 0} />}
+          >
+            {t.restore}
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function WithNavigation() {
+  const t = useTexts(texts);
+  const sections = [
+    {
+      icon: Languages,
+      name: t.general,
+      rows: [
+        [t.largeText, t.largeTextText],
+        [t.weekStart, t.weekStartText],
+      ],
+    },
+    {
+      icon: Mic,
+      name: t.recording,
+      rows: [
+        [t.autoRecord, t.autoRecordText],
+        [t.silence, t.silenceText],
+      ],
+    },
+    {
+      icon: Bell,
+      name: t.notices,
+      rows: [
+        [t.newMinutes, t.newMinutesText],
+        [t.dueTasks, t.dueTasksText],
+      ],
+    },
+    {
+      icon: Users,
+      name: t.members,
+      rows: [
+        [t.guests, t.guestsText],
+        [t.approve, t.approveText],
+      ],
+    },
+  ];
+  const [shown, setShown] = useState(t.general);
+  return (
+    <Dialog>
+      <DialogTrigger render={<Button tone="secondary" />}>
+        {t.settings}
+      </DialogTrigger>
+      <DialogContent size="full">
+        <SidebarProvider breakpoint={664}>
+          <DialogHeader>
+            <DialogIcon>
+              <SidebarTrigger />
+            </DialogIcon>
+            <DialogTitle>{t.settings}</DialogTitle>
+            <DialogCloseButton />
+          </DialogHeader>
+          <DialogBody flush columns="260px minmax(0, 1fr)">
+            <Sidebar label={t.settings}>
+              <SidebarContent>
+                <SidebarGroup>
+                  {sections.map(({ icon, name }) => (
+                    <SidebarItem
+                      key={name}
+                      icon={icon}
+                      current={name === shown}
+                      onClick={() => setShown(name)}
+                    >
+                      {name}
+                    </SidebarItem>
+                  ))}
+                </SidebarGroup>
+              </SidebarContent>
+            </Sidebar>
+            <DialogScroll>
+              <Exchange value={shown} glides={false}>
+                <Fieldset style={{ maxWidth: 560 }}>
+                  <FieldsetLegend>{shown}</FieldsetLegend>
+                  {sections
+                    .find(({ name }) => name === shown)
+                    ?.rows.map(([name, description]) => (
+                      <Choice
+                        key={name}
+                        controlAtEnd
+                        control={<Switch defaultChecked />}
+                        description={description}
+                      >
+                        {name}
+                      </Choice>
+                    ))}
+                </Fieldset>
+              </Exchange>
+            </DialogScroll>
+          </DialogBody>
+        </SidebarProvider>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function FromEdgeToEdge() {
+  const t = useTexts(texts);
+  const people = [
+    [t.person1, t.sales],
+    [t.person2, t.sales],
+    [t.person3, t.systems],
+    [t.person4, t.systems],
+    [t.person5, t.office],
+    [t.person6, t.office],
+  ] as const;
+  const [chosen, setChosen] = useState<string>();
+  return (
+    <Dialog onOpenChange={(open) => open && setChosen(undefined)}>
+      <DialogTrigger
+        render={<Button tone="secondary" leading={<Icon icon={Users} />} />}
+      >
+        {t.handOver}
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>{t.handOver}</DialogTitle>
+          <DialogDescription>{t.handOverText}</DialogDescription>
+          <DialogCloseButton />
+        </DialogHeader>
+        <DialogBody flush>
+          <ScrollArea style={{ maxHeight: 272 }}>
+            <List style={{ padding: "var(--space-4) 0 var(--space-4) 12px" }}>
+              {people.map(([name, team]) => (
+                <ListItem key={name}>
+                  <ListRow
+                    selected={name === chosen}
+                    onClick={() => setChosen(name)}
+                  >
+                    <Avatar name={name} />
+                    <ListText title={name} description={team} />
+                  </ListRow>
+                </ListItem>
+              ))}
+            </List>
+          </ScrollArea>
+        </DialogBody>
+        <DialogFooter>
+          <DialogClose render={<Button tone="ghost" />}>{t.cancel}</DialogClose>
+          <DialogClose
+            render={<Button tone="primary" disabled={chosen === undefined} />}
+          >
+            {t.handIt}
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 function WithForm() {
   const t = useTexts(texts);
 
@@ -391,17 +1009,15 @@ function LongContent() {
           <DialogTitle size="large">{t.decisions}</DialogTitle>
           <DialogCloseButton />
         </DialogHeader>
-        <DialogBody>
-          <ScrollArea style={{ maxHeight: 240 }}>
-            <p>{t.line1}</p>
-            <p>{t.line2}</p>
-            <p>{t.line3}</p>
-            <p>{t.line4}</p>
-            <p>{t.line5}</p>
-            <p>{t.line6}</p>
-            <p>{t.line7}</p>
-          </ScrollArea>
-        </DialogBody>
+        <DialogScroll style={{ maxHeight: 240 }}>
+          <p>{t.line1}</p>
+          <p>{t.line2}</p>
+          <p>{t.line3}</p>
+          <p>{t.line4}</p>
+          <p>{t.line5}</p>
+          <p>{t.line6}</p>
+          <p>{t.line7}</p>
+        </DialogScroll>
         <DialogFooter>
           <DialogClose render={<Button tone="primary" />}>
             {t.close}
@@ -460,6 +1076,49 @@ function Growing() {
   );
 }
 
+function Widening() {
+  const t = useTexts(texts);
+  const [preview, setPreview] = useState(false);
+  return (
+    <Dialog onOpenChange={(open) => open && setPreview(false)}>
+      <DialogTrigger
+        render={<Button tone="secondary" leading={<Icon icon={Share2} />} />}
+      >
+        {t.share}
+      </DialogTrigger>
+      <DialogContent size={preview ? "large" : "small"}>
+        <DialogHeader>
+          <DialogTitle>{t.shareTitle}</DialogTitle>
+          <DialogDescription>{t.shareText}</DialogDescription>
+          <DialogCloseButton />
+        </DialogHeader>
+        {preview && (
+          <DialogScroll>
+            <div style={{ display: "grid", gap: "var(--space-4)" }}>
+              <span>{t.line1}</span>
+              <span>{t.line2}</span>
+              <span>{t.line3}</span>
+              <span>{t.line4}</span>
+              <span>{t.line5}</span>
+            </div>
+          </DialogScroll>
+        )}
+        <DialogFooter>
+          <Button tone="ghost" onClick={() => setPreview(!preview)}>
+            <StableText
+              current={preview ? t.hidePreview : t.showPreview}
+              variants={[t.showPreview, t.hidePreview]}
+            />
+          </Button>
+          <DialogClose render={<Button tone="primary" />}>
+            {t.shareIt}
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 function Nested() {
   const t = useTexts(texts);
   return (
@@ -478,7 +1137,7 @@ function Nested() {
             <DialogTrigger render={<Button tone="ghost" />}>
               {t.callOff}
             </DialogTrigger>
-            <DialogContent>
+            <DialogContent size="small">
               <DialogHeader>
                 <DialogTitle>{t.callOffTitle}</DialogTitle>
                 <DialogDescription>{t.callOffText}</DialogDescription>
@@ -608,7 +1267,7 @@ function NextMeeting() {
                 <DialogTrigger render={<Button tone="ghost" />}>
                   {t.callOff}
                 </DialogTrigger>
-                <DialogContent>
+                <DialogContent size="small">
                   <DialogHeader>
                     <DialogTitle>{t.callOffTitle}</DialogTitle>
                     <DialogDescription>{t.callOffText}</DialogDescription>
@@ -641,9 +1300,19 @@ export default function DialogDemo() {
     <Examples>
       <Example title={t.basic} note={t.basicNote} of={Basic} />
       <Example title={t.controlled} note={t.controlledNote} of={Controlled} />
+      <Example title={t.sizes} note={t.sizesNote} of={Sizes} />
       <Example title={t.input} note={t.inputNote} of={WithForm} />
+      <Example title={t.groups} note={t.groupsNote} of={FormInGroups} />
+      <Example title={t.compare} note={t.compareNote} of={ListAndContent} />
+      <Example
+        title={t.settingsExample}
+        note={t.settingsNote}
+        of={WithNavigation}
+      />
+      <Example title={t.edges} note={t.edgesNote} of={FromEdgeToEdge} />
       <Example title={t.long} note={t.longNote} of={LongContent} />
       <Example title={t.changing} note={t.changingNote} of={Growing} />
+      <Example title={t.resizing} note={t.resizingNote} of={Widening} />
       <Example title={t.nested} note={t.nestedNote} of={Nested} />
       <Example title={t.locked} note={t.lockedNote} of={Locked} />
       <Example title={t.scene} note={t.sceneNote} of={NextMeeting} />

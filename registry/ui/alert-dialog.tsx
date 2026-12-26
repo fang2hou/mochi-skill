@@ -105,7 +105,7 @@ export function AlertDialogContent({
       <BaseAlertDialog.Popup
         ref={useEasedHeight(hold)}
         initialFocus={initialFocus ?? popup}
-        className={classes("ui-dialog", className)}
+        className={classes("ui-dialog ui-dialog--small", className)}
         {...rest}
       />
     </BaseAlertDialog.Portal>

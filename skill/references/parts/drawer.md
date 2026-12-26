@@ -15,7 +15,8 @@ Files: `drawer.tsx`, `drawer.css`. Comes with: `button`, `icon`, `part`, `portal
 - `Drawer`: `side?: DrawerSide`, `children?: ReactNode`; plus the props of Base UI `Drawer.Root`
   - `side`: The edge it comes from and is swiped back to; "bottom" is the sheet.
 - `DrawerTrigger`: plus the props of Base UI `Drawer.Trigger`
-- `DrawerContent`: `className?: string`, `container?: PortalContainer`, `backdropClassName?: string`; plus the props of Base UI `Drawer.Popup`
+- `DrawerContent`: `className?: string`, `size?: DrawerSize`, `container?: PortalContainer`, `backdropClassName?: string`; plus the props of Base UI `Drawer.Popup`
+  - `size`: `large` for a record with its form or a table; at the side 640 px instead of 420, as a sheet 960 instead of 640.
 - `DrawerHeader`: plus the props of `<header>`
 - `DrawerTitle`: `className?: string`; plus the props of Base UI `Drawer.Title`
 - `DrawerDescription`: `className?: string`; plus the props of Base UI `Drawer.Description`
@@ -27,6 +28,7 @@ Files: `drawer.tsx`, `drawer.css`. Comes with: `button`, `icon`, `part`, `portal
 ## Types
 
 - `DrawerSide`: `"right" | "left" | "bottom" | "top"`
+- `DrawerSize`: `"regular" | "large"`
 - `PortalContainer`: `HTMLElement | ShadowRoot`
 
 ## Sample

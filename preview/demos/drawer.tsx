@@ -10,6 +10,7 @@ import {
   DrawerFooter,
   DrawerHeader,
   type DrawerSide,
+  type DrawerSize,
   DrawerTitle,
   DrawerTrigger,
 } from "../../registry/ui/drawer";
@@ -46,6 +47,10 @@ const texts = defineTexts({
     left: "左から",
     bottom: "下から",
     top: "上から",
+    sizes: "幅",
+    sizesNote: "large は、フォームや表を含む詳細のための幅です。",
+    regular: "標準",
+    large: "広め",
     notices: "通知",
     noNotices: "新しい通知はありません。届いたらここに表示されます。",
     close: "閉じる",
@@ -81,6 +86,10 @@ const texts = defineTexts({
     left: "从左侧",
     bottom: "从底部",
     top: "从顶部",
+    sizes: "宽度",
+    sizesNote: "带表单或表格的详情用 large。",
+    regular: "标准",
+    large: "宽",
     notices: "通知",
     noNotices: "没有新通知。收到后会显示在这里。",
     close: "关闭",
@@ -116,6 +125,10 @@ const texts = defineTexts({
     left: "From the left",
     bottom: "From the bottom",
     top: "From the top",
+    sizes: "Width",
+    sizesNote: "Large is for a record with its form or a table.",
+    regular: "Regular",
+    large: "Large",
     notices: "Notifications",
     noNotices: "Nothing new. Notifications will show up here.",
     close: "Close",
@@ -202,6 +215,44 @@ function Sides() {
       <Notices side="left" label={t.left} />
       <Notices side="bottom" label={t.bottom} />
       <Notices side="top" label={t.top} />
+    </Variants>
+  );
+}
+
+function Sized({
+  size,
+  label,
+}: {
+  readonly size: DrawerSize;
+  readonly label: string;
+}) {
+  const t = useTexts(texts);
+  return (
+    <Drawer>
+      <DrawerTrigger render={<Button tone="secondary" />}>
+        {label}
+      </DrawerTrigger>
+      <DrawerContent size={size}>
+        <DrawerHeader>
+          <DrawerTitle>{t.notices}</DrawerTitle>
+          <DrawerDescription>{t.noNotices}</DrawerDescription>
+          <DrawerClose />
+        </DrawerHeader>
+        <DrawerFooter>
+          <DrawerClose render={<Button tone="ghost" />}>{t.close}</DrawerClose>
+          <Button tone="primary">{t.openSettings}</Button>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  );
+}
+
+function Sizes() {
+  const t = useTexts(texts);
+  return (
+    <Variants by="size">
+      <Sized size="regular" label={t.regular} />
+      <Sized size="large" label={t.large} />
     </Variants>
   );
 }
@@ -340,6 +391,7 @@ export default function DrawerDemo() {
     <Examples>
       <Example title={t.basic} of={Basic} />
       <Example title={t.sides} note={t.sidesNote} of={Sides} />
+      <Example title={t.sizes} note={t.sizesNote} of={Sizes} />
       <Example title={t.filtering} note={t.sceneNote} of={Filtering} />
       <Example title={t.sharing} of={Sharing} />
     </Examples>

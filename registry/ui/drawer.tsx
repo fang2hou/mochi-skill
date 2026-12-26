@@ -65,15 +65,20 @@ export function DrawerTrigger({ ref, ...rest }: DrawerTriggerProps) {
   return <BaseDrawer.Trigger ref={useTriggerRef(ref)} {...rest} />;
 }
 
+export type DrawerSize = "regular" | "large";
+
 export type DrawerContentProps = Styled<
   ComponentProps<typeof BaseDrawer.Popup>
 > & {
+  // `large` for a record with its form or a table; at the side 640 px instead of 420, as a sheet 960 instead of 640.
+  readonly size?: DrawerSize;
   readonly container?: PortalContainer;
   readonly backdropClassName?: string;
 };
 
 export function DrawerContent({
   ref,
+  size = "regular",
   container,
   className,
   backdropClassName,
@@ -98,6 +103,7 @@ export function DrawerContent({
           className={classes(
             "ui-drawer ui-lined",
             `ui-drawer--${side}`,
+            size === "large" && "ui-drawer--large",
             className,
           )}
           {...rest}
