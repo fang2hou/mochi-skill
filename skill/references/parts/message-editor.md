@@ -26,11 +26,11 @@ Files: `message-editor.tsx`, `message-editor.css`. Comes with: `announcement`, `
 import { EditableContent } from "./message-editor";
 
 <EditableContent
-  text={question}
-  onSend={(text) => {
+  text={shown?.question ?? ""}
+  onSend={(question) => {
     setVersions([
       ...versions,
-      [text, "The answer to what you have changed appears here."],
+      { question, answer: "The answer to what you have changed appears here." },
     ]);
     setCurrent(versions.length + 1);
   }}

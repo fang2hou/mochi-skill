@@ -23,5 +23,5 @@ Files: `chip.tsx`, `chip.css`. Comes with: `part`.
 ```tsx
 import { Chip } from "./chip";
 
-<Chip tone="white">14:30</Chip>;
+<Chip>Before the meeting</Chip>;
 ```

@@ -1,14 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Button } from "../../registry/ui/button";
 import { CodeCommand } from "../../registry/ui/code-block";
-import { type RunStep, RunSteps } from "../../registry/ui/run-steps";
+import { RunSteps, RunStepList } from "../../registry/ui/run-steps";
 import {
   type DemoMeta,
-  DemoRow,
-  DemoSection,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
 } from "../src/demo";
-import { Replay, useStage } from "../src/replay";
 
 export const meta: DemoMeta = {
   title: { ja: "作業の手順", zh: "执行步骤", en: "Run steps" },
@@ -16,134 +16,73 @@ export const meta: DemoMeta = {
   order: 7,
 };
 
-interface Sentences {
-  readonly planned: string;
-  readonly doing: string;
-  readonly did: string;
-}
-
-interface RunTexts {
-  readonly states: string;
-  readonly statesNote: string;
-  readonly scene: string;
-  readonly sceneNote: string;
-  readonly steps: readonly Sentences[];
-  readonly failed: string;
-  readonly found: string;
-  readonly noAccess: string;
-}
-
-const texts = defineTexts<RunTexts>({
+const texts = defineTexts({
   ja: {
-    states: "状態",
-    statesNote: "手順を押すと、その中身を確かめられます。",
+    basic: "終わった作業",
+    basicNote: "1行にまとまります。押すと手順を確かめられます。",
+    running: "作業中",
+    failed: "失敗",
+    list: "手順だけを並べる",
+    listNote: "見出しを別に持つ場所で使います。",
     scene: "始まりから終わりまで",
-    sceneNote:
-      "作業中は手順が開いたまま進み、すべて終わると1行にまとまります。押せばいつでも開けます。",
-    steps: [
-      {
-        planned: "11月分の請求書を会計システムから取り出します",
-        doing: "11月分の請求書を会計システムから取り出しています",
-        did: "11月分の請求書を会計システムから取り出しました",
-      },
-      {
-        planned: "入金の記録と1件ずつ照らし合わせます",
-        doing: "入金の記録と1件ずつ照らし合わせています",
-        did: "入金の記録と1件ずつ照らし合わせました",
-      },
-      {
-        planned: "支払期日を過ぎた請求書を探します",
-        doing: "支払期日を過ぎた請求書を探しています",
-        did: "支払期日を過ぎた請求書を3件見つけました",
-      },
-      {
-        planned: "取引先ごとの担当者を顧客台帳で調べます",
-        doing: "取引先ごとの担当者を顧客台帳で調べています",
-        did: "取引先ごとの担当者を顧客台帳で調べました",
-      },
-      {
-        planned: "お支払いをお願いするメールの下書きを書きます",
-        doing: "お支払いをお願いするメールの下書きを書いています",
-        did: "お支払いをお願いするメールの下書きを書きました",
-      },
-    ],
-    failed: "取引先ごとの担当者を調べられませんでした",
+    again: "もう一度見る",
+    export: "11月分の請求書を取り出しました",
+    compare: "入金の記録と1件ずつ照らし合わせました",
+    comparing: "入金の記録と1件ずつ照らし合わせています",
+    find: "支払期日を過ぎた請求書を3件見つけました",
+    finding: "支払期日を過ぎた請求書を探しています",
+    looked: "取引先ごとの担当者を顧客台帳で調べました",
+    drafted: "お支払いをお願いするメールの下書きを書きました",
+    lookup: "取引先ごとの担当者を調べます",
+    lost: "取引先ごとの担当者を調べられませんでした",
+    draft: "お支払いをお願いするメールの下書きを書きます",
     found:
       "請求書は全部で128件あり、そのうち125件は入金を確認できました。残りの3件は、期日を30日以上過ぎています。",
     noAccess:
       "顧客台帳を見る権限がありません。管理者に閲覧の許可を頼むと、ここから続けられます。",
   },
   zh: {
-    states: "状态",
-    statesNote: "点击某一步，可以查看它的详细内容。",
+    basic: "完成的任务",
+    basicNote: "收成一行，点开查看步骤。",
+    running: "进行中",
+    failed: "失败",
+    list: "只列步骤",
+    listNote: "用在另有标题的地方。",
     scene: "从开始到完成",
-    sceneNote: "执行时步骤保持展开，全部完成后收成一行，随时可以再点开。",
-    steps: [
-      {
-        planned: "从财务系统导出 11 月的发票",
-        doing: "正在从财务系统导出 11 月的发票",
-        did: "从财务系统导出了 11 月的发票",
-      },
-      {
-        planned: "逐笔核对到账记录",
-        doing: "正在逐笔核对到账记录",
-        did: "逐笔核对了到账记录",
-      },
-      {
-        planned: "找出逾期的发票",
-        doing: "正在找出逾期的发票",
-        did: "发现有 3 张发票已经逾期",
-      },
-      {
-        planned: "在客户档案里查找各家的联系人",
-        doing: "正在客户档案里查找各家的联系人",
-        did: "在客户档案里查到了各家的联系人",
-      },
-      {
-        planned: "起草提醒付款的邮件",
-        doing: "正在起草提醒付款的邮件",
-        did: "写好了提醒付款的邮件草稿",
-      },
-    ],
-    failed: "没能查到各家的联系人",
+    again: "再看一遍",
+    export: "导出了 11 月的发票",
+    compare: "逐笔核对了到账记录",
+    comparing: "正在逐笔核对到账记录",
+    find: "发现有 3 张发票已经逾期",
+    finding: "正在找出逾期的发票",
+    looked: "在客户档案里查到了各家的联系人",
+    drafted: "写好了提醒付款的邮件草稿",
+    lookup: "查找各家的联系人",
+    lost: "没能查到各家的联系人",
+    draft: "起草提醒付款的邮件",
     found:
       "一共 128 张发票，其中 125 张已经确认到账，剩下 3 张逾期都超过了 30 天。",
     noAccess: "没有查看客户档案的权限。请管理员开通以后，可以从这一步继续。",
   },
   en: {
-    states: "States",
-    statesNote: "Press a step to see what is behind it.",
+    basic: "Finished work",
+    basicNote: "It comes to one line; press it to see the steps.",
+    running: "Running",
+    failed: "Failed",
+    list: "The steps alone",
+    listNote: "For a place that has a heading of its own.",
     scene: "From start to finish",
-    sceneNote:
-      "The steps stay open while it works and close to one line when all are done. Press the line to open them again.",
-    steps: [
-      {
-        planned: "Take the November invoices out of the accounting system",
-        doing: "Taking the November invoices out of the accounting system",
-        did: "Took the November invoices out of the accounting system",
-      },
-      {
-        planned: "Compare each one with the payments we received",
-        doing: "Comparing each one with the payments we received",
-        did: "Compared each one with the payments we received",
-      },
-      {
-        planned: "Look for invoices past their due date",
-        doing: "Looking for invoices past their due date",
-        did: "Found three invoices past their due date",
-      },
-      {
-        planned: "Look up the contact for each customer",
-        doing: "Looking up the contact for each customer",
-        did: "Looked up the contact for each customer",
-      },
-      {
-        planned: "Draft an email asking for payment",
-        doing: "Drafting an email asking for payment",
-        did: "Drafted an email asking for payment",
-      },
-    ],
-    failed: "Could not look up the contact for each customer",
+    again: "Play again",
+    export: "Took the November invoices out",
+    compare: "Compared each one with the payments we received",
+    comparing: "Comparing each one with the payments we received",
+    find: "Found three invoices past their due date",
+    finding: "Looking for invoices past their due date",
+    looked: "Looked up the contact for each customer",
+    drafted: "Drafted an email asking for payment",
+    lookup: "Look up the contact for each customer",
+    lost: "Could not look up the contact for each customer",
+    draft: "Draft an email asking for payment",
     found:
       "There are 128 invoices in all, and 125 of them have been paid. The other three are more than 30 days overdue.",
     noAccess:
@@ -151,76 +90,154 @@ const texts = defineTexts<RunTexts>({
   },
 });
 
-const took = [6200, 14_300, 4100, 7600, 5800];
-const total = took.reduce((sum, ms) => sum + ms, 0);
-const command = "ledger export invoices --from 2026-11-01 --to 2026-11-30";
-
-function useSteps(current: number, failedAt?: number): readonly RunStep[] {
+function Basic() {
   const t = useTexts(texts);
-  const details = [
-    <CodeCommand key="command" command={command} />,
-    undefined,
-    t.found,
-  ];
-  return t.steps.map(({ planned, doing, did }, index): RunStep => {
-    const id = String(index);
-    if (index === failedAt)
-      return { id, state: "failed", text: t.failed, detail: t.noAccess };
-    if (index < current)
-      return {
-        id,
-        state: "done",
-        text: did,
-        tookMs: took[index],
-        detail: details[index],
-      };
-    return index === current && failedAt === undefined
-      ? { id, state: "running", text: doing }
-      : { id, state: "waiting", text: planned };
-  });
-}
-
-function Run() {
-  const steps = useSteps(useStage(took.length, 1700));
-  const [since] = useState(() => Date.now());
   return (
     <RunSteps
-      steps={steps}
-      since={since}
-      tookMs={steps.at(-1)?.state === "done" ? total : undefined}
+      style={{ width: 560 }}
+      tookMs={38_000}
+      steps={[
+        {
+          id: "export",
+          state: "done",
+          text: t.export,
+          tookMs: 6200,
+          detail: (
+            <CodeCommand command="ledger export invoices --month 2026-11" />
+          ),
+        },
+        { id: "compare", state: "done", text: t.compare, tookMs: 14_300 },
+        {
+          id: "find",
+          state: "done",
+          text: t.find,
+          tookMs: 4100,
+          detail: t.found,
+        },
+        { id: "lookup", state: "done", text: t.looked, tookMs: 7600 },
+        { id: "draft", state: "done", text: t.drafted, tookMs: 5800 },
+      ]}
     />
+  );
+}
+
+function Running() {
+  const t = useTexts(texts);
+  const [since] = useState(() => Date.now() - 24_000);
+  return (
+    <RunSteps
+      style={{ width: 560 }}
+      since={since}
+      steps={[
+        { id: "export", state: "done", text: t.export, tookMs: 6200 },
+        { id: "compare", state: "running", text: t.comparing },
+        { id: "lookup", state: "waiting", text: t.lookup },
+      ]}
+    />
+  );
+}
+
+function Failed() {
+  const t = useTexts(texts);
+  return (
+    <RunSteps
+      style={{ width: 560 }}
+      tookMs={24_600}
+      steps={[
+        { id: "export", state: "done", text: t.export, tookMs: 6200 },
+        { id: "lookup", state: "failed", text: t.lost, detail: t.noAccess },
+        { id: "draft", state: "waiting", text: t.draft },
+      ]}
+    />
+  );
+}
+
+function ListOnly() {
+  const t = useTexts(texts);
+  return (
+    <RunStepList
+      style={{ width: 560 }}
+      steps={[
+        { id: "export", state: "done", text: t.export, tookMs: 6200 },
+        { id: "compare", state: "running", text: t.comparing },
+        { id: "draft", state: "waiting", text: t.draft },
+      ]}
+    />
+  );
+}
+
+function AtWork() {
+  const t = useTexts(texts);
+  const [done, setDone] = useState(0);
+  const [since, setSince] = useState(Date.now);
+  useEffect(() => {
+    if (done === 5) return undefined;
+    const timer = window.setTimeout(() => setDone(done + 1), 1700);
+    return () => window.clearTimeout(timer);
+  }, [done]);
+  const stateOf = (index: number) =>
+    index < done ? "done" : index === done ? "running" : "waiting";
+  return (
+    <div
+      style={{
+        display: "grid",
+        gap: "var(--space-5)",
+        justifyItems: "start",
+        width: 560,
+      }}
+    >
+      <RunSteps
+        key={since}
+        style={{ justifySelf: "stretch" }}
+        since={since}
+        tookMs={done === 5 ? 8500 : undefined}
+        steps={[
+          { id: "export", state: stateOf(0), text: t.export },
+          {
+            id: "compare",
+            state: stateOf(1),
+            text: done > 1 ? t.compare : t.comparing,
+          },
+          {
+            id: "find",
+            state: stateOf(2),
+            text: done > 2 ? t.find : t.finding,
+          },
+          {
+            id: "lookup",
+            state: stateOf(3),
+            text: done > 3 ? t.looked : t.lookup,
+          },
+          {
+            id: "draft",
+            state: stateOf(4),
+            text: done > 4 ? t.drafted : t.draft,
+          },
+        ]}
+      />
+      <Button
+        tone="quiet"
+        size="compact"
+        onClick={() => {
+          setDone(0);
+          setSince(Date.now());
+        }}
+      >
+        {t.again}
+      </Button>
+    </div>
   );
 }
 
 export default function RunStepsDemo() {
   const t = useTexts(texts);
-  const [since] = useState(() => Date.now() - 24_000);
   return (
-    <>
-      <DemoSection
-        title={t.scene}
-        props={["steps", "since", "tookMs"]}
-        note={t.sceneNote}
-      >
-        <Replay>
-          <Run />
-        </Replay>
-      </DemoSection>
-      <DemoSection
-        title={t.states}
-        props={["state", "detail"]}
-        note={t.statesNote}
-      >
-        <DemoRow name="running">
-          <RunSteps steps={useSteps(2)} since={since} />
-        </DemoRow>
-        <DemoRow name="failed">
-          <RunSteps steps={useSteps(3, 3)} tookMs={24_600} />
-        </DemoRow>
-        <DemoRow name="done">
-          <RunSteps steps={useSteps(5)} tookMs={total} />
-        </DemoRow>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.basic} note={t.basicNote} of={Basic} />
+      <Example title={t.running} of={Running} />
+      <Example title={t.failed} of={Failed} />
+      <Example title={t.list} note={t.listNote} of={ListOnly} />
+      <Example title={t.scene} of={AtWork} />
+    </Examples>
   );
 }

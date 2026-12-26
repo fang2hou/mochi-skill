@@ -15,15 +15,18 @@ import {
 } from "../../registry/ui/menu";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
 import { Slider } from "../../registry/ui/slider";
-import {
-  Surface,
-  type SurfaceRadius,
-  type SurfaceTone,
-} from "../../registry/ui/surface";
+import { ScrollArea } from "../../registry/ui/scroll-area";
+import { Surface } from "../../registry/ui/surface";
 import { Switch } from "../../registry/ui/switch";
 import { Toggle } from "../../registry/ui/toggle";
-import { type DemoMeta, DemoSection, defineTexts, useTexts } from "../src/demo";
-import "./surface.css";
+import {
+  type DemoMeta,
+  defineTexts,
+  Example,
+  Examples,
+  useTexts,
+  Variants,
+} from "../src/demo";
 
 export const meta: DemoMeta = {
   title: { ja: "サーフェス", zh: "表面", en: "Surface" },
@@ -33,6 +36,10 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
+    basicNote: "面の色と角の丸みをそろえて、中身を載せます。",
+    scroll: "中でスクロール",
+    body: "会場は駅から歩いて5分の市民会館です。開始は13時、終了は16時を予定しています。持ち物はエプロンと手ぬぐいです。雨の場合も予定どおり行います。参加できなくなったときは、前日までに幹事へ知らせてください。",
     tones: "色調",
     tonesNote: "中のスクロール領域の端も、同じ色に溶け込みます。",
     outline: "枠線",
@@ -60,6 +67,10 @@ const texts = defineTexts({
     leave: "招待を断る",
   },
   zh: {
+    basic: "基本用法",
+    basicNote: "用统一的底色和圆角承载内容。",
+    scroll: "内部滚动",
+    body: "场地是离车站步行 5 分钟的市民中心。预计 13 点开始，16 点结束。请自带围裙和毛巾。下雨也照常举行。如果临时不能参加，请在前一天告诉组织者。",
     tones: "色调",
     tonesNote: "里面的滚动区域，边缘也会淡入同一个颜色。",
     outline: "描边",
@@ -86,6 +97,11 @@ const texts = defineTexts({
     leave: "谢绝邀请",
   },
   en: {
+    basic: "Basic",
+    basicNote:
+      "A ground with the colour and corners of the library, for anything to lie on.",
+    scroll: "Scrolling inside",
+    body: "We meet at the community hall, five minutes on foot from the station. We start at one and finish at four. Bring an apron and a towel. It goes ahead in the rain. If you cannot come after all, tell the host the day before.",
     tones: "Tones",
     tonesNote: "A scroll area inside fades into the same colour.",
     outline: "Outline",
@@ -114,37 +130,149 @@ const texts = defineTexts({
   },
 });
 
-const tones: readonly SurfaceTone[] = [
-  "surface",
-  "subtle",
-  "sunken",
-  "accent",
-  "ai",
-  "success",
-  "warning",
-  "danger",
-];
-const radii: readonly SurfaceRadius[] = [
-  "control",
-  "section",
-  "card",
-  "dialog",
-  "sheet",
-];
+function Basic() {
+  const t = useTexts(texts);
+  return (
+    <Surface outlined style={{ padding: "var(--space-12)", width: 360 }}>
+      {t.party}
+    </Surface>
+  );
+}
+
+const tile = {
+  display: "grid",
+  placeItems: "center",
+  width: 180,
+  height: 72,
+  fontSize: "var(--text-sm)",
+  fontWeight: 700,
+} as const;
+
+function Tones() {
+  return (
+    <Variants by="tone" wide>
+      <Surface tone="surface" radius="control" style={tile}>
+        surface
+      </Surface>
+      <Surface tone="subtle" radius="control" style={tile}>
+        subtle
+      </Surface>
+      <Surface tone="sunken" radius="control" style={tile}>
+        sunken
+      </Surface>
+      <Surface tone="accent" radius="control" style={tile}>
+        accent
+      </Surface>
+      <Surface tone="ai" radius="control" style={tile}>
+        ai
+      </Surface>
+      <Surface tone="success" radius="control" style={tile}>
+        success
+      </Surface>
+      <Surface tone="warning" radius="control" style={tile}>
+        warning
+      </Surface>
+      <Surface tone="danger" radius="control" style={tile}>
+        danger
+      </Surface>
+    </Variants>
+  );
+}
+
+function Outlined() {
+  return (
+    <Variants by="tone" wide>
+      <Surface tone="surface" radius="control" outlined style={tile}>
+        surface
+      </Surface>
+      <Surface tone="subtle" radius="control" outlined style={tile}>
+        subtle
+      </Surface>
+      <Surface tone="sunken" radius="control" outlined style={tile}>
+        sunken
+      </Surface>
+      <Surface tone="accent" radius="control" outlined style={tile}>
+        accent
+      </Surface>
+      <Surface tone="ai" radius="control" outlined style={tile}>
+        ai
+      </Surface>
+      <Surface tone="success" radius="control" outlined style={tile}>
+        success
+      </Surface>
+      <Surface tone="warning" radius="control" outlined style={tile}>
+        warning
+      </Surface>
+      <Surface tone="danger" radius="control" outlined style={tile}>
+        danger
+      </Surface>
+    </Variants>
+  );
+}
+
+function Corners() {
+  return (
+    <Variants by="radius" wide>
+      <Surface radius="control" outlined style={{ ...tile, height: 120 }}>
+        control
+      </Surface>
+      <Surface radius="section" outlined style={{ ...tile, height: 120 }}>
+        section
+      </Surface>
+      <Surface radius="card" outlined style={{ ...tile, height: 120 }}>
+        card
+      </Surface>
+      <Surface radius="dialog" outlined style={{ ...tile, height: 120 }}>
+        dialog
+      </Surface>
+      <Surface radius="sheet" outlined style={{ ...tile, height: 120 }}>
+        sheet
+      </Surface>
+    </Variants>
+  );
+}
+
+function Scrolling() {
+  const t = useTexts(texts);
+  return (
+    <Surface tone="sunken" radius="card" style={{ width: 360 }}>
+      <ScrollArea style={{ height: 120 }}>
+        <p style={{ margin: 0, padding: "var(--space-8)", lineHeight: "24px" }}>
+          {t.body}
+        </p>
+      </ScrollArea>
+    </Surface>
+  );
+}
 
 function Invitation() {
   const t = useTexts(texts);
   const [answer, setAnswer] = useState("yes");
+  const row = {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: "var(--space-4)",
+  } as const;
   return (
     <>
-      <div className="pv-surface-side__row">
-        <h4>{t.party}</h4>
+      <div style={row}>
+        <h4
+          style={{
+            margin: 0,
+            color: "var(--color-text-strong)",
+            fontSize: "var(--text-xl)",
+            lineHeight: "24px",
+          }}
+        >
+          {t.party}
+        </h4>
         <Badge tone="accent">{t.joined}</Badge>
       </div>
       <AvatarGroup>
-        {t.people.map((name) => (
-          <Avatar key={name} name={name} size="small" />
-        ))}
+        <Avatar name={t.people[0]} size="small" />
+        <Avatar name={t.people[1]} size="small" />
+        <Avatar name={t.people[2]} size="small" />
         <Avatar name={t.you} size="small" tone="accent">
           {t.you}
         </Avatar>
@@ -166,7 +294,7 @@ function Invitation() {
       <Choice control={<Switch defaultChecked />} controlAtEnd>
         {t.remind}
       </Choice>
-      <div className="pv-surface-side__row">
+      <div style={row}>
         <Toggle
           tone="outline"
           defaultPressed
@@ -197,68 +325,51 @@ function Invitation() {
   );
 }
 
+function TwoSides() {
+  const side = {
+    padding: "var(--space-10)",
+    borderRadius: "var(--surface-radius-dialog)",
+    background: "var(--color-desk)",
+  } as const;
+  const card = {
+    display: "flex",
+    flexDirection: "column",
+    gap: "var(--space-8)",
+    padding: "var(--space-12)",
+  } as const;
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
+        gap: "var(--space-8)",
+        width: "100%",
+      }}
+    >
+      <div className="light" style={side}>
+        <Surface tone="surface" style={card}>
+          <Invitation />
+        </Surface>
+      </div>
+      <div className="dark" style={side}>
+        <Surface tone="accent" style={card}>
+          <Invitation />
+        </Surface>
+      </div>
+    </div>
+  );
+}
+
 export default function SurfaceDemo() {
   const t = useTexts(texts);
-
   return (
-    <>
-      <DemoSection title={t.tones} props={["tone"]} note={t.tonesNote}>
-        <div className="pv-surface-grid">
-          {tones.map((tone) => (
-            <Surface
-              key={tone}
-              tone={tone}
-              radius="control"
-              className="pv-surface-tile"
-            >
-              {tone}
-            </Surface>
-          ))}
-        </div>
-      </DemoSection>
-      <DemoSection title={t.side} props={["dark", "light"]} note={t.sideNote}>
-        <div className="pv-surface-sides">
-          <div className="light pv-surface-side">
-            <Surface tone="surface" className="pv-surface-side__card">
-              <Invitation />
-            </Surface>
-          </div>
-          <div className="dark pv-surface-side">
-            <Surface tone="accent" className="pv-surface-side__card">
-              <Invitation />
-            </Surface>
-          </div>
-        </div>
-      </DemoSection>
-      <DemoSection title={t.outline} props={["outlined"]}>
-        <div className="pv-surface-grid">
-          {tones.map((tone) => (
-            <Surface
-              key={tone}
-              tone={tone}
-              radius="control"
-              outlined
-              className="pv-surface-tile"
-            >
-              {tone}
-            </Surface>
-          ))}
-        </div>
-      </DemoSection>
-      <DemoSection title={t.radius} props={["radius"]}>
-        <div className="pv-surface-grid">
-          {radii.map((radius) => (
-            <Surface
-              key={radius}
-              radius={radius}
-              outlined
-              className="pv-surface-tile pv-surface-tile--tall"
-            >
-              {radius}
-            </Surface>
-          ))}
-        </div>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.basic} note={t.basicNote} of={Basic} />
+      <Example title={t.tones} of={Tones} />
+      <Example title={t.outline} of={Outlined} />
+      <Example title={t.radius} of={Corners} />
+      <Example title={t.scroll} note={t.tonesNote} of={Scrolling} />
+      <Example title={t.side} note={t.sideNote} of={TwoSides} />
+    </Examples>
   );
 }

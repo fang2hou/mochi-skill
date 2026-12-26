@@ -19,5 +19,5 @@ Files: `elapsed-time.tsx`. Comes with: `part`, `time-format`, `ui-text`.
 ```tsx
 import { ElapsedTime } from "./elapsed-time";
 
-<ElapsedTime since={opened - 75 * minuteMs} />;
+<ElapsedTime since={since} />;
 ```

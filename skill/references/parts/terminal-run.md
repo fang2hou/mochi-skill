@@ -31,11 +31,18 @@ Files: `terminal-run.tsx`, `terminal-run.css`. Comes with: `code-block`, `part`,
 import { TerminalRun } from "./terminal-run";
 
 <TerminalRun
-  defaultOpen
-  command="rm -r tmp/receipts-2026-12"
-  state="done"
-  text="Cleared away the temporary files"
-  tookMs={300}
-  exitCode={0}
+  command="ledger verify --period 2026-12"
+  output={`Comparing 214 entries with 212 receipts
+
+  row  88   entry 12,400   receipt  1,240
+  row 131   entry  8,900   receipt missing
+  row 132   entry  8,900   receipt missing
+
+3 entries differ`}
+  state="failed"
+  text="The imported amounts do not match the receipts"
+  tookMs={1800}
+  exitCode={1}
+  style={{ width: 560 }}
 />;
 ```

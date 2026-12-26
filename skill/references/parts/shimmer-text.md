@@ -20,5 +20,5 @@ Files: `shimmer-text.tsx`, `shimmer-text.css`. Comes with: `part`.
 ```tsx
 import { ShimmerText } from "./shimmer-text";
 
-<ShimmerText>Reading the files</ShimmerText>;
+<ShimmerText>Thinking</ShimmerText>;
 ```

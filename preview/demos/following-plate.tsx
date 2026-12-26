@@ -1,8 +1,13 @@
 import { useState } from "react";
 import { FollowingPlate } from "../../registry/ui/following-plate";
 import { pressClass } from "../../registry/ui/press";
-import { DemoSection, type DemoMeta, defineTexts, useTexts } from "../src/demo";
-import "./following-plate.css";
+import {
+  type DemoMeta,
+  defineTexts,
+  Example,
+  Examples,
+  useTexts,
+} from "../src/demo";
 
 export const meta: DemoMeta = {
   title: { ja: "追いかける背景", zh: "跟随底色", en: "Following plate" },
@@ -18,7 +23,11 @@ const texts = defineTexts({
     hover: "選択のない列",
     hoverNote: "選ばれた行がなければ、ポインターを追う背景だけになります。",
     periods: "期間",
-    rows: ["今日", "昨日", "この1週間", "この1か月", "すべての期間"],
+    today: "今日",
+    yesterday: "昨日",
+    week: "この1週間",
+    month: "この1か月",
+    all: "すべての期間",
   },
   zh: {
     current: "有选中项的一列",
@@ -26,7 +35,11 @@ const texts = defineTexts({
     hover: "没有选中项的一列",
     hoverNote: "没有选中的行时，只有跟随指针的底色。",
     periods: "时间范围",
-    rows: ["今天", "昨天", "最近一周", "最近一个月", "全部时间"],
+    today: "今天",
+    yesterday: "昨天",
+    week: "最近一周",
+    month: "最近一个月",
+    all: "全部时间",
   },
   en: {
     current: "A column with a choice",
@@ -36,28 +49,50 @@ const texts = defineTexts({
     hoverNote:
       "With no row chosen, only the background that follows the pointer is left.",
     periods: "Period",
-    rows: ["Today", "Yesterday", "Past week", "Past month", "All time"],
+    today: "Today",
+    yesterday: "Yesterday",
+    week: "Past week",
+    month: "Past month",
+    all: "All time",
   },
 });
 
-function Periods({
-  chosen,
-  onChoose,
-}: {
-  readonly chosen?: number;
-  readonly onChoose?: (index: number) => void;
-}) {
+const row = {
+  height: 36,
+  padding: "0 var(--space-6)",
+  border: 0,
+  outlineOffset: -2,
+  borderRadius: "var(--radius-button)",
+  background: "none",
+  color: "var(--color-text)",
+  textAlign: "start",
+  cursor: "pointer",
+} as const;
+
+function WithChoice() {
   const t = useTexts(texts);
+  const periods = [t.today, t.yesterday, t.week, t.month, t.all];
+  const [chosen, setChosen] = useState(t.yesterday);
   return (
-    <div className="pv-plate-list" role="group" aria-label={t.periods}>
+    <div
+      role="group"
+      aria-label={t.periods}
+      style={{
+        position: "relative",
+        display: "grid",
+        gap: "var(--menu-gap)",
+        width: 280,
+      }}
+    >
       <FollowingPlate />
-      {t.rows.map((name, index) => (
+      {periods.map((name) => (
         <button
           key={name}
           type="button"
-          className={`pv-plate-list__row ui-plate-row ${pressClass}`}
-          aria-current={index === chosen || undefined}
-          onClick={() => onChoose?.(index)}
+          className={`ui-plate-row ${pressClass}`}
+          style={row}
+          aria-current={name === chosen || undefined}
+          onClick={() => setChosen(name)}
         >
           <span className="ui-bold-room" data-text={name}>
             {name}
@@ -68,21 +103,51 @@ function Periods({
   );
 }
 
+function WithoutChoice() {
+  const t = useTexts(texts);
+  return (
+    <div
+      role="group"
+      aria-label={t.periods}
+      style={{
+        position: "relative",
+        display: "grid",
+        gap: "var(--menu-gap)",
+        width: 280,
+      }}
+    >
+      <FollowingPlate />
+      <button
+        type="button"
+        className={`ui-plate-row ${pressClass}`}
+        style={row}
+      >
+        {t.today}
+      </button>
+      <button
+        type="button"
+        className={`ui-plate-row ${pressClass}`}
+        style={row}
+      >
+        {t.yesterday}
+      </button>
+      <button
+        type="button"
+        className={`ui-plate-row ${pressClass}`}
+        style={row}
+      >
+        {t.week}
+      </button>
+    </div>
+  );
+}
+
 export default function FollowingPlateDemo() {
   const t = useTexts(texts);
-  const [chosen, setChosen] = useState(1);
   return (
-    <>
-      <DemoSection
-        title={t.current}
-        props={["aria-current"]}
-        note={t.currentNote}
-      >
-        <Periods chosen={chosen} onChoose={setChosen} />
-      </DemoSection>
-      <DemoSection title={t.hover} note={t.hoverNote}>
-        <Periods />
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.current} note={t.currentNote} of={WithChoice} />
+      <Example title={t.hover} note={t.hoverNote} of={WithoutChoice} />
+    </Examples>
   );
 }

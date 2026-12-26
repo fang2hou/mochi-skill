@@ -25,25 +25,11 @@ Files: `file-changes.tsx`, `file-changes.css`. Comes with: `collapsible`, `file-
 import { FileChanges } from "./file-changes";
 
 <FileChanges
+  style={{ width: 560 }}
   files={[
-    {
-      path: "Contracts/2027/Service agreement.docx",
-      added: 24,
-      removed: 9,
-    },
-    {
-      path: "Contracts/2027/Confidentiality agreement Harbour Works revised v4.docx",
-      change: "added",
-      added: 86,
-    },
-    { path: "Minutes/December meeting.md", added: 12, removed: 3 },
-    {
-      path: "Minutes/December meeting draft.md",
-      change: "deleted",
-      removed: 41,
-    },
-    { path: "This month.xlsx", added: 5 },
+    { path: "site/pages/contact/form.tsx", added: 38, removed: 12 },
+    { path: "site/pages/contact/thanks.tsx", change: "added", added: 27 },
+    { path: "site/styles/form.css", added: 9, removed: 4 },
   ]}
-  onOpenFile={(file) => setOpened(file.path)}
 />;
 ```

@@ -24,19 +24,18 @@ Files: `toolbar.tsx`, `toolbar.css`. Comes with: `button`, `icon`, `part`, `pres
 ## Sample
 
 ```tsx
-import { Search } from "lucide-react";
-import { Icon } from "./icon";
+import { Redo2, Undo2 } from "lucide-react";
 import {
   Toolbar,
-  ToolbarInput,
-  ToolbarLink,
+  ToolbarButton,
+  ToolbarIconButton,
   ToolbarSeparator,
 } from "./toolbar";
 
-<Toolbar aria-label="Documents">
-  <Icon icon={Search} />
-  <ToolbarInput aria-label="Search documents" placeholder="Search documents" />
+<Toolbar aria-label="Formatting">
+  <ToolbarIconButton icon={Undo2} label="Undo" />
+  <ToolbarIconButton icon={Redo2} label="Redo" />
   <ToolbarSeparator />
-  <ToolbarLink href="#toolbar">Guide</ToolbarLink>
+  <ToolbarButton>Heading 2</ToolbarButton>
 </Toolbar>;
 ```

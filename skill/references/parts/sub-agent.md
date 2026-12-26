@@ -29,12 +29,25 @@ Files: `sub-agent.tsx`, `sub-agent.css`. Comes with: `part`, `run-line`, `run-st
 import { SubAgent } from "./sub-agent";
 
 <SubAgent
-  defaultOpen
-  name={first.name}
-  text={first.text}
+  name="Venue"
+  text="Find a room for 40 people close to the station"
   state="done"
-  steps={stepsAt(first, first.steps.length)}
-  result={first.result}
   tookMs={8700}
+  steps={[
+    {
+      id: "collect",
+      state: "done",
+      text: "Collected 12 venues within ten minutes of the station",
+      tookMs: 3400,
+    },
+    {
+      id: "check",
+      state: "done",
+      text: "Four of them are free on 14 March",
+      tookMs: 5300,
+    },
+  ]}
+  result="Four venues fit. The cheapest is the first meeting room of the community hall, at £95 for half a day."
+  style={{ width: 560 }}
 />;
 ```
