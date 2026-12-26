@@ -1,0 +1,60 @@
+.pv-brewing {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  color: var(--color-text-strong);
+}
+
+.pv-brewing > .ui-tabular {
+  font-size: 80px;
+  font-weight: 700;
+  line-height: 92px;
+  letter-spacing: -0.02em;
+}
+
+.pv-brewing > p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+/* The steam over the cup. */
+.pv-brewing path:not(:nth-of-type(3)) {
+  animation: pv-steam 2.4s var(--ease-in-out) infinite alternate;
+}
+
+.pv-brewing path:nth-of-type(2) {
+  animation-delay: -0.8s;
+}
+
+.pv-brewing path:nth-of-type(4) {
+  animation-delay: -1.6s;
+}
+
+@keyframes pv-steam {
+  from {
+    opacity: 0.3;
+    translate: 0 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-brewing path {
+    animation: none;
+  }
+}
+
+@container pv-scene (width < 220px) {
+  .pv-brewing > .ui-tabular {
+    font-size: 48px;
+    line-height: 56px;
+  }
+
+  .pv-brewing > p > span {
+    display: none;
+  }
+}

@@ -1,0 +1,51 @@
+.pv-tray.ui-empty-state {
+  gap: 6px;
+  min-height: 0;
+  padding: 0;
+  animation: none;
+}
+
+.pv-tray .ui-empty-state__title {
+  font-size: 16px;
+  line-height: 26px;
+  white-space: nowrap;
+}
+
+.pv-tray .ui-empty-state__title > :last-child {
+  display: none;
+}
+
+.pv-tray svg {
+  display: block;
+}
+
+@keyframes pv-tray-hops {
+  30% {
+    translate: 0 -7px;
+    rotate: -5deg;
+  }
+
+  60% {
+    translate: 0;
+    rotate: 3deg;
+  }
+}
+
+.pv-scene--empty-state[data-beat="1"] .ui-empty-state__icon {
+  animation: pv-tray-hops 640ms var(--ease-in-out);
+}
+
+@container pv-scene (width < 220px) {
+  .pv-tray .ui-empty-state__title {
+    font-size: 14px;
+  }
+
+  .pv-tray .ui-empty-state__title > :first-child,
+  .pv-tray .ui-empty-state__actions {
+    display: none;
+  }
+
+  .pv-tray .ui-empty-state__title > :last-child {
+    display: inline;
+  }
+}

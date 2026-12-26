@@ -1,0 +1,77 @@
+/* The tile itself is the ground, and its line runs from edge to edge. */
+.pv-customers.ui-stat-tile {
+  position: absolute;
+  inset: 0;
+  justify-content: flex-start;
+  gap: 4px;
+  margin: 0;
+  padding: 20px 24px;
+  border-radius: 0;
+  background: none;
+  font-size: 15px;
+}
+
+.pv-customers .ui-stat-tile__label {
+  line-height: 24px;
+}
+
+.pv-customers .ui-stat-tile__note {
+  font-size: 13px;
+}
+
+.pv-customers .ui-stat-tile__figure {
+  line-height: 72px;
+}
+
+.pv-customers.ui-stat-tile[data-main] .ui-stat-tile__value {
+  font-size: 64px;
+}
+
+.pv-customers .ui-stat-tile__unit {
+  font-size: 18px;
+}
+
+.pv-customers__line {
+  position: absolute;
+  inset: auto 0 14px;
+  width: 100%;
+  height: 64px;
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 5px;
+  clip-path: inset(-10px 0 -10px 0);
+  transition: clip-path 900ms var(--ease-in-out);
+}
+
+.pv-customers__line > path {
+  vector-effect: non-scaling-stroke;
+}
+
+.pv-scene--stat-tile[data-beat="1"] .pv-customers__line {
+  clip-path: inset(-10px 42% -10px 0);
+}
+
+@container pv-scene (width < 220px) {
+  .pv-customers.ui-stat-tile {
+    gap: 0;
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+
+  .pv-customers .ui-stat-tile__note {
+    display: none;
+  }
+
+  .pv-customers .ui-stat-tile__figure {
+    line-height: 48px;
+  }
+
+  .pv-customers.ui-stat-tile[data-main] .ui-stat-tile__value {
+    font-size: 44px;
+  }
+
+  .pv-customers__line {
+    inset-block-end: 10px;
+    height: 40px;
+  }
+}

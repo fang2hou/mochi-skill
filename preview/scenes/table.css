@@ -1,0 +1,28 @@
+.pv-orders.ui-table {
+  position: absolute;
+  inset-block-start: 12px;
+  inset-inline-start: 24px;
+  width: 336px;
+  font-size: 16px;
+}
+
+.pv-orders .ui-table__header .ui-table__head {
+  font-size: 13px;
+}
+
+.pv-orders .ui-table__row > * {
+  transition: color var(--duration-screen) var(--ease);
+}
+
+.pv-orders .ui-table__body .ui-table__row:not([data-highlighted]) > * {
+  color: var(--color-text-3);
+}
+
+@container pv-scene (width < 220px) {
+  .pv-orders.ui-table {
+    inset-block-start: 6px;
+    inset-inline-start: 16px;
+    width: 264px;
+    font-size: 14px;
+  }
+}

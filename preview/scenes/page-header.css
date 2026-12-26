@@ -1,0 +1,69 @@
+.pv-course {
+  position: absolute;
+  inset: 0;
+}
+
+.pv-course > .ui-page-header {
+  flex-wrap: nowrap;
+  min-height: 88px;
+  padding: 0 24px;
+}
+
+.pv-course .ui-page-title {
+  flex: 1 1 0;
+}
+
+.pv-course .ui-page-title__text {
+  overflow: visible;
+  font-size: 26px;
+  line-height: 36px;
+}
+
+.pv-course .ui-button[data-held] {
+  --press-shade: var(--button-pressed);
+}
+
+.pv-course__page {
+  display: grid;
+  gap: 14px;
+  margin: 20px 24px;
+  padding: 22px 24px 40px;
+  border-radius: calc(20px * var(--squircle-extent));
+  corner-shape: squircle;
+  background: var(--color-surface);
+}
+
+.pv-course__page > i {
+  height: 10px;
+  border-radius: var(--radius-bar);
+  background: var(--color-sunken);
+}
+
+.pv-course__page > :first-child {
+  width: 40%;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-course > .ui-page-header {
+    min-height: 64px;
+    gap: 8px;
+    padding: 0 14px;
+  }
+
+  .pv-course .ui-button {
+    padding-inline: 10px;
+  }
+
+  .pv-course .ui-page-title__text {
+    font-size: 16px;
+  }
+
+  .pv-course .ui-page-title__tail {
+    display: none;
+  }
+
+  .pv-course__page {
+    margin: 12px 14px;
+    padding: 16px 16px 40px;
+  }
+}
