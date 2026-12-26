@@ -24,13 +24,116 @@
     width: fit-content;
   }
 
+  /* The ground of the option, one element that only changes its colour. It stands outside the option, so nothing makes
+     room for it and the control keeps its line with the heading. On one line it is 28 px high and leaves 2 px to the
+     ground of the next option of a group. */
+  .ui-choice.ui-press-whole:not(.ui-choice--card)::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block: var(--choice-over, -3px);
+    inset-inline: calc(var(--space-3) * -1) -7px;
+    border-radius: var(--radius-button-compact);
+    corner-shape: squircle;
+    transition: background-color var(--duration-screen) var(--ease);
+  }
+
+  /* 5 px above and below the switch, which is a little higher than the line, or a little lower when it is small. */
+  .ui-choice:has(.ui-switch) {
+    --choice-over: calc(var(--space-3) * -1);
+  }
+
+  .ui-choice:has(.ui-switch--small) {
+    --choice-over: calc(var(--space-2) * -1);
+  }
+
+  .ui-choice--end:not(.ui-choice--card)::after {
+    inset-inline: -7px calc(var(--space-3) * -1);
+  }
+
+  @media (hover: hover) {
+    .ui-choice:not(.ui-choice--card):hover:not(
+        :has([data-disabled], [data-readonly])
+      )::after {
+      background-color: var(--color-choice-hover);
+    }
+  }
+
+  .ui-choice.ui-press-whole:not(.ui-choice--card)[data-held]::after {
+    background-color: var(--color-choice-pressed);
+    transition: background-color var(--duration-press) var(--ease);
+  }
+
+  /* What cuts off its content at the edge leaves room for the grounds of the options in it, and what lies in it stays in
+     its place. */
+  :is(
+    .ui-drawer__body,
+    .ui-collapsible__panel:not([data-framed]),
+    .ui-scroll-area:not(.ui-dialog__scroll)
+      > .ui-scroll-area__viewport[data-plain]
+  ):has(.ui-press-whole:not(.ui-choice--card)) {
+    --choice-room: var(--space-4);
+    margin-inline-start: calc(var(--choice-room) * -1);
+    padding-inline: var(--choice-room);
+  }
+
+  :is(.ui-drawer__body, .ui-collapsible__panel:not([data-framed])):has(
+    .ui-press-whole:not(.ui-choice--card)
+  ) {
+    margin-inline-end: calc(var(--choice-room) * -1);
+  }
+
+  .ui-scroll-area:not(.ui-dialog__scroll)
+    > .ui-scroll-area__viewport[data-plain]:has(
+      .ui-press-whole:not(.ui-choice--card)
+    ) {
+    margin-inline-end: calc(
+      max(0px, var(--scroll-track-inset, 2px) + 14px) - var(--choice-room)
+    );
+  }
+
+  .ui-drawer__body:has(.ui-press-whole:not(.ui-choice--card)),
+  .ui-scroll-area:not(.ui-dialog__scroll, .ui-scroll-area--grid)
+    > .ui-scroll-area__viewport[data-plain]:has(
+      .ui-press-whole:not(.ui-choice--card)
+    ) {
+    margin-block: calc(var(--space-3) * -1);
+    padding-block: var(--space-3);
+  }
+
+  /* The padding of a narrow dialog leaves too little beside the track: the viewport reaches 4 px further, and so does
+     its padding. */
+  .ui-dialog__scroll.ui-scroll-area
+    > .ui-scroll-area__viewport:has(.ui-press-whole:not(.ui-choice--card)) {
+    margin-inline-end: calc(
+      max(0px, var(--scroll-track-inset, 2px) + 14px) - var(--space-2)
+    );
+    padding-inline-end: calc(
+      var(--ui-dialog-edge) * -1 - 16px + var(--space-2)
+    );
+  }
+
+  .ui-dialog__scroll.ui-scroll-area:has(.ui-choice .ui-switch) {
+    --ui-dialog-ring: var(--space-3);
+  }
+
+  .ui-collapsible__panel:not([data-framed])
+    > .ui-collapsible__content:has(.ui-choice .ui-switch) {
+    padding-block: var(--space-3);
+  }
+
+  .ui-accordion__panel > .ui-accordion__content:has(.ui-choice .ui-switch) {
+    padding-top: var(--space-3);
+  }
+
   .ui-choice--end {
     flex-direction: row-reverse;
     justify-content: space-between;
     gap: var(--space-8);
   }
 
-  .ui-choice:has([data-disabled]) {
+  .ui-choice:has([data-disabled], [data-readonly]),
+  .ui-choice :is([data-disabled], [data-readonly]) {
     cursor: default;
   }
 
@@ -61,21 +164,24 @@
     line-height: 18px;
   }
 
+  /* It gives way as a whole. Its line answers the pointer, and its ground says only what is chosen. */
   .ui-choice--card {
+    --duration-release: var(--duration-gentle);
+    --spring-release: var(--spring-gentle);
+    --choice-gold: background-color 180ms var(--ease);
+    --press-also: var(--choice-gold);
+
     padding: var(--space-6) var(--space-7);
     border-radius: var(--surface-radius-control);
     corner-shape: squircle;
     background: var(--color-control);
   }
 
-  .ui-choice--card:has([data-disabled]) {
-    --press-scale: var(--press-rest) !important;
-  }
-
-  @media (hover: hover) {
-    .ui-choice--card:hover:not(:has([data-disabled])) {
-      background: var(--color-row-hover);
-    }
+  /* What is chosen turns gold at the same pace, also while a short press is still held. */
+  .ui-choice--card.ui-press.ui-press[data-held][data-held] {
+    transition:
+      scale var(--duration-press) var(--ease-out),
+      var(--choice-gold);
   }
 
   .ui-choice--card:has([data-checked]) {
@@ -85,12 +191,15 @@
   }
 
   @media (hover: hover) {
-    .ui-choice--card:has([data-checked]):hover:not(:has([data-disabled])) {
-      background: color-mix(
-        in srgb,
-        var(--color-accent) 4%,
-        var(--color-accent-tint)
-      );
+    .ui-choice--card:hover:not(:has([data-disabled], [data-readonly])) {
+      --line-color: var(--color-border-hold);
+    }
+
+    .ui-choice--card:has([data-checked]):hover:not(
+        :has([data-disabled], [data-readonly])
+      ) {
+      --line-color: var(--color-accent);
+      --line-width: 2px;
     }
   }
 }

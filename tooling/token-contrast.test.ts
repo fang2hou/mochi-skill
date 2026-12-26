@@ -38,6 +38,7 @@ const text: readonly Pair[] = [
     grounds,
   ),
   ...across(["text"], ["tag-hover", "control-hover", "control"], grounds),
+  ...across(["text", "text-2"], ["choice-hover", "choice-pressed"], grounds),
   ...across(["text", "text-2"], ["accent-tint", "sunken"]),
   ...across(["on-solid"], ["accent", "accent-pressed", ...roles]),
   ["on-thumb", "thumb"],
@@ -72,6 +73,12 @@ const text: readonly Pair[] = [
 const edges: readonly Pair[] = [
   ...across(["accent", "check-border", "danger"], [...grounds, "field"]),
   ...across(["switch"], grounds),
+  ...across(["accent", "text-muted", "switch"], ["choice-hover"], grounds),
+  ...across(
+    ["accent-pressed", "text-3", "switch"],
+    ["choice-pressed"],
+    grounds,
+  ),
   ["knob", "switch"],
   ["accent", "accent-tint"],
 ];
@@ -79,6 +86,11 @@ const edges: readonly Pair[] = [
 const goldText: readonly Pair[] = [
   ...across([...words, "accent"], ["surface", "accent-tint"]),
   ...across(["text-strong", "text", "text-2"], ["fill", "track", "tag"]),
+  ...across(
+    ["text", "text-2"],
+    ["choice-hover", "choice-pressed"],
+    ["surface", "accent-tint"],
+  ),
   ...across(["text", "text-3"], ["field"]),
   ["on-thumb", "thumb"],
   ["on-accent-fill", "accent-chip"],

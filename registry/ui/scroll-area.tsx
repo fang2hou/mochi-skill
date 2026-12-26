@@ -206,6 +206,7 @@ export function ScrollArea({
       {hasHeader && <div className="ui-scroll-area__header">{header}</div>}
       <div
         ref={setViewport}
+        data-plain={viewportClassName === undefined ? "" : undefined}
         {...viewportProps}
         className={classes("ui-scroll-area__viewport", viewportClassName)}
       >

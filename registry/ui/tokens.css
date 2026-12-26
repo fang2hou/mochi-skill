@@ -61,6 +61,8 @@
     --color-tag: light-dark(#edeae2, #f8e7d11f);
     --color-tag-hover: light-dark(#ddd9cf, #f8e7d130);
     --color-control-hover: light-dark(#e0dcd3, #f8e7d124);
+    --color-choice-hover: light-dark(#413b3312, #ded8ce12);
+    --color-choice-pressed: light-dark(#413b3326, #ded8ce1e);
     --color-check-border: light-dark(#87806e, #f8e7d18a);
     --color-check-locked: light-dark(#d6d2c8, #f8e7d133);
     --color-accent-pressed: light-dark(#2a1c0b, #fef5df);
@@ -212,6 +214,77 @@
       0.996,
       1
     );
+    /* The same for a card, which passes its size by a fifth of the way. */
+    --spring-gentle: linear(
+      0,
+      0.077,
+      0.262,
+      0.496,
+      0.729,
+      0.927,
+      1.074,
+      1.164,
+      1.202,
+      1.199,
+      1.169,
+      1.123,
+      1.074,
+      1.03,
+      0.995,
+      0.972,
+      0.96,
+      0.958,
+      0.962,
+      0.971,
+      0.981,
+      0.99,
+      0.998,
+      1.004,
+      1.007,
+      1.009,
+      1.008,
+      1
+    );
+    /* And for the box, the circle or the switch of an option, so small that a third of the way is one pixel. */
+    --spring-lively: linear(
+      0,
+      0.079,
+      0.277,
+      0.534,
+      0.798,
+      1.027,
+      1.195,
+      1.292,
+      1.321,
+      1.295,
+      1.23,
+      1.147,
+      1.063,
+      0.99,
+      0.936,
+      0.906,
+      0.897,
+      0.906,
+      0.927,
+      0.953,
+      0.98,
+      1.004,
+      1.021,
+      1.03,
+      1.033,
+      1.03,
+      1.023,
+      1.015,
+      1.006,
+      0.999,
+      0.993,
+      0.99,
+      0.989,
+      0.99,
+      0.993,
+      0.995,
+      1
+    );
 
     --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
     --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
@@ -221,6 +294,8 @@
     --duration-fade-out: 150ms;
     --duration-press: 80ms;
     --duration-release: 360ms;
+    --duration-gentle: 540ms;
+    --duration-lively: 720ms;
     --duration-pop-in: 140ms;
     --duration-pop-out: 100ms;
     --duration-screen: 240ms;
@@ -281,6 +356,8 @@
     --color-fill-quiet: light-dark(var(--color-subtle), #f0cb911a);
     --color-row-hover: light-dark(#f2efe7, #f0cb9117);
     --color-control-hover: light-dark(#e0dcd3, #f0cb9133);
+    --color-choice-hover: light-dark(#413b3312, #281b0d38);
+    --color-choice-pressed: light-dark(#413b3326, #281b0d73);
     --color-tag: light-dark(#edeae2, #f0cb912b);
     --color-tag-hover: light-dark(#ddd9cf, #f0cb9142);
     --color-track: light-dark(var(--color-sunken), #281b0d);

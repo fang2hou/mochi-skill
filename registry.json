@@ -2316,7 +2316,7 @@
       "name": "press",
       "type": "registry:ui",
       "title": "press",
-      "description": "Which class makes a control of your own give way under a press (pressClass), and how far (pressScale).",
+      "description": "Which class makes a control of your own give way under a press (pressClass), how far (pressScale), and which makes a label and the control in it one press (pressWholeClass).",
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi/theme"],
       "files": [

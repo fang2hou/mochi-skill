@@ -9,6 +9,9 @@
 
     --press-also: background-color var(--duration-screen) var(--ease);
     --press-edge: var(--holder-inset);
+    --press-scale: 0.94 !important;
+    --duration-release: var(--duration-lively);
+    --spring-release: var(--spring-lively);
 
     position: relative;
     display: block;
@@ -74,12 +77,13 @@
     corner-shape: squircle;
     background: var(--color-knob);
     transition:
-      translate 280ms var(--spring-snappy),
-      padding 160ms var(--spring-snappy);
+      translate var(--duration-gentle) var(--spring-gentle),
+      padding var(--duration-gentle) var(--spring-gentle);
   }
 
-  .ui-switch:active:not([data-disabled], [data-readonly]) .ui-switch__thumb {
-    --switch-stretch: 4px;
+  .ui-switch:is(:active, [data-held]):not([data-disabled], [data-readonly])
+    .ui-switch__thumb {
+    --switch-stretch: 5px;
   }
 
   .ui-switch__thumb[data-checked] {

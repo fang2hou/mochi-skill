@@ -70,7 +70,7 @@
 
   .ui-questionnaire__own {
     cursor: text;
-    transition: background-color var(--fade-out);
+    transition: var(--choice-gold);
   }
 
   .ui-questionnaire__own:has(.ui-textarea__input:focus) {

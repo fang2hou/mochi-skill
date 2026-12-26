@@ -345,7 +345,7 @@ const id = toast.add({
     not: "`feedback`, `check-box` and `toast`, which do it already; a value that changed by itself, a first render, an error, decoration.",
   },
   press: {
-    use: "Which class makes a control of your own give way under a press (`pressClass`), and how far (`pressScale`).",
+    use: "Which class makes a control of your own give way under a press (`pressClass`), how far (`pressScale`), and which makes a label and the control in it one press (`pressWholeClass`).",
     not: "`button`, `toggle`, `menu`, `list` and the other parts, which do it already.",
   },
   "light-room": {
