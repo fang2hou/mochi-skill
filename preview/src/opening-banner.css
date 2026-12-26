@@ -1,6 +1,7 @@
 /* The banner reaches the edge of the sheet; the scrollbar lies over it. */
 .pv-main--opening > .ui-scroll-area__viewport {
   margin-inline-end: 0;
+  padding-inline-end: 0;
 }
 
 .pv-banner {

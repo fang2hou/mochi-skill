@@ -100,6 +100,11 @@ A pressed control gives way as one body: plate, line, icon and letters shrink to
 - Right: ``<button className={`my-tile ${pressClass}`}>``
 - Wrong: `:active { transform: scale(0.95); }`, which redraws the letters at every step and takes more from a wide control than from a small one; a plate that moves under a label that stands still.
 
+An option is pressed as a whole, wherever on it the press begins. `Choice` lays a quiet ground under it on hover and gives all of that ground a deeper tone under a press, by mouse, finger or space bar; the box, circle or switch is squeezed and springs back. A card (`card`) gives way itself, shows hover in its line and turns gold when it is chosen. The ground reaches up to 7 px beyond the option without moving anything: leave 8 px between options in a column and 16 px in a row, as `RadioGroup` and `CheckBoxGroup` do, and at least 8 px of padding in a box of your own that cuts off its content.
+
+- Right: `<Choice control={<Radio value="all" />}>すべての更新</Choice>`
+- Wrong: a ripple from the pointer; a padding around the option to make room for a hover ground, which takes the circle off the line of the heading.
+
 A ground that slides from one item to another changes nothing in the letters it passes. The chosen name turns bold once the ground lies under it, the one left is plain at once, and the room for the bold form is kept. `Sidebar`, `SegmentedControl` and `Tabs` do it; a row of your own with `SelectionThumb` writes its bold look for the chosen item, its colour as `var(--ground-ink, …)`, and gives the name `ui-bold-room` with `data-text`.
 
 - Right: `.my-item[data-selected] { font-weight: 700; }`, which the part holds back until the ground is there.

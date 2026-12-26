@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { classes } from "./part";
-import { pressClass } from "./press";
+import { pressClass, pressWholeClass } from "./press";
 import "./choice.css";
 
 export interface ChoiceProps {
@@ -29,7 +29,7 @@ export function Choice({
   return (
     <label
       className={classes(
-        "ui-choice ui-touch",
+        `ui-choice ui-touch ${pressWholeClass}`,
         card && `ui-choice--card ui-lined ${pressClass}`,
         controlAtEnd && "ui-choice--end",
         className,

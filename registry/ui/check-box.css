@@ -4,7 +4,9 @@
   .ui-check-box {
     --glow-color: var(--color-accent-fill);
     --glow-spread: 6px;
-    --press-scale: 0.9;
+    --press-scale: 0.78 !important;
+    --duration-release: var(--duration-lively);
+    --spring-release: var(--spring-lively);
     position: relative;
     display: grid;
     flex: none;
@@ -32,7 +34,13 @@
 
   @media (hover: hover) {
     .ui-check-box:hover,
-    .ui-choice:hover .ui-check-box:not([data-checked], [data-indeterminate]) {
+    .ui-choice:hover
+      .ui-check-box:not(
+        [data-checked],
+        [data-indeterminate],
+        [data-disabled],
+        [data-readonly]
+      ) {
       box-shadow: inset 0 0 0 1.5px var(--color-text-muted);
     }
   }
@@ -42,15 +50,15 @@
     box-shadow: inset 0 0 0 1.5px var(--color-accent);
   }
 
-  .ui-check-box:active:not([data-disabled], [data-readonly]) {
+  .ui-check-box:is(:active, [data-held]):not([data-disabled], [data-readonly]) {
     background: var(--color-fill);
     box-shadow: inset 0 0 0 1.5px var(--color-text-3);
   }
 
-  .ui-check-box:is([data-checked], [data-indeterminate]):active:not(
-      [data-disabled],
-      [data-readonly]
-    ) {
+  .ui-check-box:is([data-checked], [data-indeterminate]):is(
+      :active,
+      [data-held]
+    ):not([data-disabled], [data-readonly]) {
     background: var(--color-accent-pressed);
     box-shadow: inset 0 0 0 1.5px var(--color-accent-pressed);
   }

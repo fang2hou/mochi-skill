@@ -422,12 +422,12 @@
     outline-offset: inherit;
   }
 
-  /* A button on a card that can be pressed itself does not press the card. */
-  .ui-press.ui-press:is(:active, [data-held]):not(
-      :disabled,
-      [data-disabled],
-      :has(.ui-press:active)
-    ) {
+  /* A button on a card that can be pressed itself does not press the card. A label with `ui-press-whole` gives way only
+     when `press.ts` says so, which knows what in it is pressed for itself. */
+  .ui-press.ui-press:is(
+      [data-held],
+      :active:not(.ui-press-whole, :has(.ui-press:active))
+    ):not(:disabled, [data-disabled], [data-readonly]) {
     transition-duration: var(--duration-press);
     transition-timing-function: var(--ease-out);
 
