@@ -3,6 +3,7 @@ import { plainUntilArrival } from "./ground-arrival";
 import {
   arrivalMs,
   coverOf,
+  forceOf,
   type GroundCourse,
   groundCourse,
   groundShape,
@@ -12,6 +13,7 @@ import {
   middleOf,
   nearStart,
   resting,
+  rowsBetween,
   type Span,
   stateAt,
   uncovered,
@@ -53,8 +55,12 @@ export function softPlates(track: HTMLElement, plates: Plates) {
   let state: GroundState = {
     current: resting(nowhere),
     shown: 1,
+    force: 0,
     hover: resting(nowhere),
   };
+  // How far the current ground was from its row when it was sent there. The pointer, which goes on meanwhile, does not
+  // change it.
+  let rowsToGo = 0;
   let course: GroundCourse | undefined;
   let animations: readonly Animation[] = [];
   // A way that takes over from another one must not wait for the next frame.
@@ -103,7 +109,7 @@ export function softPlates(track: HTMLElement, plates: Plates) {
       currentAt,
       {
         radius,
-        across: widthOf(each.current, heightOf(currentAt), width),
+        across: widthOf(each, heightOf(currentAt), width),
         width,
       },
       leanOf(each.current),
@@ -124,10 +130,7 @@ export function softPlates(track: HTMLElement, plates: Plates) {
       }
       const left = uncovered(each, taken, most);
       if (taken !== undefined) most = left.room;
-      const across = Math.min(
-        widthOf(each.current, heightOf(currentAt), width),
-        width,
-      );
+      const across = Math.min(widthOf(each, heightOf(currentAt), width), width);
       return {
         ...groundShape(left.span, hoverAt, {
           radius,
@@ -210,6 +213,7 @@ export function softPlates(track: HTMLElement, plates: Plates) {
     state = {
       current: resting(current ?? nowhere),
       shown: 1,
+      force: 0,
       hover: resting(hovered() ?? nowhere),
     };
     rest();
@@ -221,7 +225,7 @@ export function softPlates(track: HTMLElement, plates: Plates) {
       standStill();
       return;
     }
-    const goal = { current, hover: hovered() };
+    const goal = { current, rows: rowsToGo, hover: hovered() };
     const next = groundCourse(state, goal);
     rest();
     if (next.states.length === 1) {
@@ -274,7 +278,7 @@ export function softPlates(track: HTMLElement, plates: Plates) {
     release(plate);
     const { current: at, shown } = state;
     const width = track.clientWidth;
-    const across = widthOf(at, heightOf(currentAt), width);
+    const across = widthOf(state, heightOf(currentAt), width);
     const place = {
       top: middleOf(at) - heightOf(currentAt) / 2,
       bottom: middleOf(at) + heightOf(currentAt) / 2,
@@ -325,11 +329,18 @@ export function softPlates(track: HTMLElement, plates: Plates) {
     });
     if (from === undefined) {
       state = { ...state, current: resting(row), shown: 0 };
+      rowsToGo = 0;
     } else if (moves) {
+      rowsToGo = rowsBetween(state.current, row);
       const start = nearStart(state.current, row);
       if (start !== undefined) {
         sink(Math.sign(start.topSpeed));
-        state = { ...state, current: start, shown: 0 };
+        state = {
+          ...state,
+          current: start,
+          shown: 0,
+          force: forceOf(rowsToGo),
+        };
       }
     }
     go();
