@@ -55,21 +55,17 @@
     opacity: 1;
   }
 
-  /* One dough in two colours: a light place above, the shade at its edge, and the shadow it casts. One shape changes its
-     colour, so no edge of the white is ever seen around the gold. */
+  /* One dough in two colours: a light place above, the shade at its edge, and the shadow it casts. The shade is a
+     deeper amber and no ink, as light goes through dough. One shape changes its colour, so no edge of the white is ever
+     seen around the gold. */
   .ui-voice-face {
-    --dough-shade: light-dark(
-      color-mix(in srgb, var(--color-ink) 26%, var(--color-accent-line)),
-      color-mix(
-        in srgb,
-        var(--color-ink) 30%,
-        color-mix(in srgb, var(--color-accent-line) 30%, var(--color-knob))
-      )
+    --dough-shade: oklch(
+      from var(--color-accent-fill) calc(l - 0.1) calc(c * 0.7) calc(h - 6)
     );
     --dough-light: var(--color-knob);
-    --dough: color-mix(in srgb, var(--color-knob) 97%, var(--dough-shade));
-    --dough-far: color-mix(in srgb, var(--color-knob) 86%, var(--dough-shade));
-    --dough-edge: color-mix(in srgb, var(--dough-shade) 40%, transparent);
+    --dough: color-mix(in oklab, var(--color-knob) 97%, var(--dough-shade));
+    --dough-far: color-mix(in oklab, var(--color-knob) 86%, var(--dough-shade));
+    --dough-edge: color-mix(in oklab, var(--dough-shade) 40%, transparent);
     --dough-shadow: light-dark(
       color-mix(in srgb, var(--color-ink) 38%, transparent),
       var(--color-desk)
@@ -77,10 +73,8 @@
   }
 
   .ui-voice-face[data-state="speaking"] {
-    --dough-shade: color-mix(
-      in srgb,
-      var(--color-ink) 24%,
-      var(--color-hit-current)
+    --dough-shade: oklch(
+      from var(--color-accent-fill) calc(l - 0.145) calc(c + 0.018) calc(h - 13)
     );
     --dough-light: color-mix(
       in srgb,
@@ -89,11 +83,11 @@
     );
     --dough: var(--color-accent-fill);
     --dough-far: color-mix(
-      in srgb,
+      in oklab,
       var(--color-accent-fill) 84%,
       var(--dough-shade)
     );
-    --dough-edge: color-mix(in srgb, var(--dough-shade) 66%, transparent);
+    --dough-edge: color-mix(in oklab, var(--dough-shade) 66%, transparent);
     --dough-shadow: light-dark(
       color-mix(
         in srgb,
