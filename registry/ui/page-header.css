@@ -53,6 +53,8 @@
   .ui-page-header > .ui-page-title {
     flex: 1 1 max(220px, 50%);
     max-width: max-content;
+    /* As high as the actions, so that two lines stand as far from the top as from the bottom. */
+    min-height: 36px;
   }
 
   .ui-page-header[data-middle="below"] > .ui-page-title {
@@ -75,7 +77,14 @@
     }
   }
 
-  .ui-page-header[data-measuring] > * {
+  /* Under reduced motion everything has a transition, if a short one, and would be measured at its beginning. */
+  .ui-page-header
+    > :is(.ui-page-title, .ui-page-header__nav, .ui-page-header__actions) {
+    transition-property: none;
+  }
+
+  .ui-page-header[data-measuring]
+    > :is(.ui-page-title, .ui-page-header__nav, .ui-page-header__actions) {
     flex: none;
     width: max-content;
     max-width: none;

@@ -145,6 +145,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `file-tree`: Folders and files from a list of paths, and the sum of their changed lines.
 - `glide`: The springs of something that moves along one axis.
 - `ground-arrival`: The way of a ground that slides, frame by frame, when it lies under the chosen item, which turns bold then, and how much of the letters it covers.
+- `header-room`: Finds the place of the navigation in a `page-header`, from the widths of what stands there.
 - `is-composing`: Whether a key press belongs to an input method; ask it before Enter or Escape does anything.
 - `letter-passage`: Draws the letters of `changing-text` on their way, while the text itself stays whole in the page.
 - `light-room`: How far the light of `confirm-glow` may shine on each side of a control.

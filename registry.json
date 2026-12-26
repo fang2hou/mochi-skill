@@ -67,6 +67,7 @@
         "fang2hou/mochi/following-plate",
         "fang2hou/mochi/glide",
         "fang2hou/mochi/ground-arrival",
+        "fang2hou/mochi/header-room",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/inline-field",
         "fang2hou/mochi/input",
@@ -1563,6 +1564,21 @@
       ]
     },
     {
+      "name": "header-room",
+      "type": "registry:ui",
+      "title": "header-room",
+      "description": "Finds the place of the navigation in a page-header, from the widths of what stands there.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/header-room.ts",
+          "type": "registry:ui",
+          "target": "@ui/header-room.ts"
+        }
+      ]
+    },
+    {
       "name": "icon",
       "type": "registry:ui",
       "title": "Icon",
@@ -2087,6 +2103,7 @@
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
+        "fang2hou/mochi/header-room",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/inline-field",
         "fang2hou/mochi/part",

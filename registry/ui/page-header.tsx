@@ -10,6 +10,7 @@ import {
   useState,
 } from "react";
 import { IconButton } from "./button";
+import { headerMiddle } from "./header-room";
 import { Icon } from "./icon";
 import { InlineField } from "./inline-field";
 import { classes } from "./part";
@@ -25,13 +26,9 @@ const texts: UiTexts<"rename" | "name"> = {
   en: { rename: "Rename", name: "Name" },
 };
 
-// What a long title keeps of the line before anything is put beside it, or half the line; the basis in the sheet.
-const leastTitle = 220;
-
 const lengthOf = (value: string) => Number.parseFloat(value) || 0;
 
-// A sheet cannot compare the title with the buttons, so it is told where the way around goes: into the middle, close to
-// the title or to the buttons where one of them needs more than its half, or into a line below.
+// A sheet cannot compare the title with the buttons, so it is told where the way around goes.
 function middleOf(header: HTMLElement): string | undefined {
   const nav = header.querySelector(":scope > .ui-page-header__nav");
   const title = header.querySelector(":scope > .ui-page-title");
@@ -53,11 +50,7 @@ function middleOf(header: HTMLElement): string | undefined {
   const line = lengthOf(width);
   // Nothing to measure while the screen lies under another page.
   if (line === 0) return before;
-  const room = line - middle - 2 * lengthOf(columnGap) + 0.5;
-  if (2 * Math.max(start, end) <= room) return "centre";
-  if (Math.min(start, Math.max(leastTitle, line / 2)) + end > room)
-    return "below";
-  return start > end ? "title" : "actions";
+  return headerMiddle(start, middle, end, line, lengthOf(columnGap));
 }
 
 // Where the user is, the way around, and the buttons every screen has, each in its place on one line. What has no room
