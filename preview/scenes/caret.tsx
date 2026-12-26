@@ -4,9 +4,9 @@ import "../../registry/ui/caret.css";
 import "./caret.css";
 
 const texts = defineTexts({
-  ja: { before: "おはよ", last: "う" },
-  zh: { before: "大家早", last: "安" },
-  en: { before: "Hell", last: "o" },
+  ja: { before: "は", last: "い" },
+  zh: { before: "早", last: "安" },
+  en: { before: "H", last: "i" },
 });
 
 export default function CaretScene() {

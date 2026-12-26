@@ -46,21 +46,25 @@
 
 @container pv-scene (width < 220px) {
   .pv-parcel {
-    inset-block-start: 14px;
+    inset-block-start: 9px;
     inset-inline-start: 16px;
     font-size: 15px;
-    line-height: 36px;
+    line-height: 39px;
   }
 
   .pv-parcel > mark {
     position: static;
   }
 
+  /* Over the whole of the second line, so no part of a letter looks out beside it. */
   .pv-parcel .ui-popover {
-    inset-block-start: 38px;
-    inset-inline-start: 4px;
+    inset-block-start: 37px;
+    inset-inline: -8px;
     z-index: 1;
+    justify-content: space-between;
     gap: 10px;
+    width: auto;
+    min-width: max-content;
     padding-inline-start: 10px;
     font-size: 14px;
   }

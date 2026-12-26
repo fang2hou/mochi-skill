@@ -8,20 +8,20 @@ import "./floating-panel.css";
 
 const texts = defineTexts({
   ja: {
-    text: ["見本は", "水曜", "に届きます。"],
-    more: ["受付で受け取り、", "棚に並べてください。"],
+    text: ["見本は", "水曜", "です。"],
+    more: ["受付で預かり、", "棚に並べます。"],
     note: "木曜では？",
     send: "送信",
   },
   zh: {
-    text: ["样品", "周三", "寄到，麻烦"],
-    more: ["前台先代收一下，", "放到二楼的架子上。"],
+    text: ["样品", "周三", "寄到，"],
+    more: ["请前台代收，", "再放到二楼。"],
     note: "是周四吧？",
     send: "发送",
   },
   en: {
-    text: ["By ", "Friday", " the post"],
-    more: ["will be here, please", "take it upstairs."],
+    text: ["Due ", "Friday", " noon."],
+    more: ["Sign at the desk,", "then take it up."],
     note: "Not Monday?",
     send: "Send",
   },
