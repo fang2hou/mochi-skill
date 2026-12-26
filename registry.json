@@ -3647,6 +3647,76 @@
       ]
     },
     {
+      "name": "theme-ink",
+      "type": "registry:ui",
+      "title": "Theme: Ink and gold",
+      "description": "Colour theme, light and dark. Sepia ink on warm paper, and gold for the next thing to look at. The tokens have it already; the sheet is only for a page or an element beside other themes.",
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/theme-ink.css",
+          "type": "registry:ui",
+          "target": "@ui/theme-ink.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-matcha",
+      "type": "registry:ui",
+      "title": "Theme: Matcha",
+      "description": "Colour theme, light and dark. Deep tea green on cream, and young leaves for what is selected. Import the sheet after tokens.css.",
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/theme-matcha.css",
+          "type": "registry:ui",
+          "target": "@ui/theme-matcha.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-sesame",
+      "type": "registry:ui",
+      "title": "Theme: Black sesame",
+      "description": "Colour theme, light and dark. Black and white with a breath of warmth. Import the sheet after tokens.css.",
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/theme-sesame.css",
+          "type": "registry:ui",
+          "target": "@ui/theme-sesame.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-strawberry",
+      "type": "registry:ui",
+      "title": "Theme: Strawberry",
+      "description": "Colour theme, light and dark. Strawberry red on white, and blush for what is selected. Import the sheet after tokens.css.",
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/theme-strawberry.css",
+          "type": "registry:ui",
+          "target": "@ui/theme-strawberry.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-technology",
+      "type": "registry:ui",
+      "title": "Theme: Technology",
+      "description": "Colour theme, light and dark. Clear blue on cool white. Import the sheet after tokens.css.",
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/theme-technology.css",
+          "type": "registry:ui",
+          "target": "@ui/theme-technology.css"
+        }
+      ]
+    },
+    {
       "name": "thumb-icons",
       "type": "registry:ui",
       "title": "thumb-icons",

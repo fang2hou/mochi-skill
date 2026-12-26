@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="ui-theme-ink">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -13,6 +13,20 @@
         if (side === "light" || side === "dark") {
           document.documentElement.classList.add(side);
           document.querySelector("meta[name=color-scheme]").content = side;
+        }
+        const theme = localStorage.getItem("preview-theme");
+        const sheet = localStorage.getItem("preview-own-sheet");
+        if (theme && (theme !== "own" || sheet)) {
+          document.documentElement.classList.replace(
+            "ui-theme-ink",
+            `ui-theme-${theme}`,
+          );
+          if (theme === "own") {
+            const style = document.createElement("style");
+            style.id = "own-theme";
+            style.textContent = sheet;
+            document.head.append(style);
+          }
         }
       } catch {}
     </script>

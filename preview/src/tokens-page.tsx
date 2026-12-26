@@ -27,8 +27,9 @@ import {
   uiLanguages,
 } from "./demo";
 import { useTexts } from "./language";
-import { useIsDark } from "./side";
+import { useLookVersion } from "./look-passage";
 import { frameTexts } from "./texts";
+import { ThemesSection } from "./themes-section";
 import { tokenTexts } from "./token-texts";
 import "./tokens-page.css";
 
@@ -65,8 +66,8 @@ function readTokens(): Tokens {
 
 function useTokens(): Tokens {
   const [tokens, setTokens] = useState<Tokens>(new Map());
-  const isDark = useIsDark();
-  useLayoutEffect(() => setTokens(readTokens()), [isDark]);
+  const look = useLookVersion();
+  useLayoutEffect(() => setTokens(readTokens()), [look]);
   return tokens;
 }
 
@@ -83,6 +84,7 @@ const families = [
   ["danger", /^--color-danger/],
   ["warning", /^--color-warning/],
   ["success", /^--color-success/],
+  ["info", /^--color-info/],
   ["ai", /^--color-ai/],
   ["code", /^--color-code/],
   ["lines", /^--color-(border|check|scrollbar)/],
@@ -96,14 +98,17 @@ const families = [
 const linePattern =
   /^--color-(border|check|scrollbar|knob|switch|skeleton)|-line$|-border$/;
 const inkPattern =
-  /^--color-(text|code|(accent|danger|warning|success|ai)(-strong|-pressed)?$)/;
+  /^--color-(text|code|(accent|danger|warning|success|info|ai)(-strong|-pressed)?$)/;
 const semanticPattern = /^--color-(accent|danger|warning|success|ai)/;
 
 // Grounds with letters of their own.
 const lettersOn: Readonly<Record<string, string>> = {
   "--color-thumb": "--color-on-thumb",
   "--color-accent": "--color-on-solid",
+  "--color-danger-solid": "--color-on-danger-solid",
   "--color-accent-tint": "--color-on-accent-tint",
+  "--color-info-tint": "--color-info",
+  "--color-info-fill": "--color-on-info-fill",
   "--color-accent-chip": "--color-on-accent-fill",
   "--color-accent-fill": "--color-on-accent-fill",
   "--color-hit": "--color-on-hit",
@@ -589,6 +594,7 @@ export function TokensPage() {
     >
       {tokens.size === 0 ? null : (
         <article className="pv-page">
+          <ThemesSection />
           <Colours tokens={tokens} />
           <Type tokens={tokens} />
           <Space tokens={tokens} />

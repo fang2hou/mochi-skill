@@ -19,12 +19,12 @@
 }
 
 .pv-map__water {
-  fill: var(--color-ai-tint);
+  fill: var(--pv-water);
   stroke: none;
 }
 
 .pv-map__way {
-  stroke: var(--color-accent-fill);
+  stroke: var(--pv-route);
   stroke-linecap: round;
 }
 

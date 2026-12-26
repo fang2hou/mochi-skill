@@ -117,8 +117,8 @@
     --press-ink: var(--color-text-strong);
     --button-hover: 12%;
     --button-pressed: 24%;
-    background: var(--color-danger);
-    color: var(--color-on-solid);
+    background: var(--color-danger-solid);
+    color: var(--color-on-danger-solid);
   }
 
   .ui-button--danger-soft {
@@ -213,8 +213,8 @@
     --press-ink: var(--color-text-strong);
     --button-hover: 12%;
     --button-pressed: 24%;
-    background: var(--color-danger);
-    color: var(--color-on-solid);
+    background: var(--color-danger-solid);
+    color: var(--color-on-danger-solid);
   }
 
   .ui-icon-button--success {

@@ -32,6 +32,10 @@ run = "bun tooling/publish.ts"
 description = "Write registry.json and the catalogue of the skill from the files"
 run = "bun tooling/registry.ts"
 
+[tasks.themes]
+description = "Write the sheets of the colour themes from their decisions"
+run = "bun tooling/themes.ts"
+
 [tasks.review]
 description = "Look for breaches of the design in a folder: mise run review preview"
 run = "bun skill/scripts/review.ts"
@@ -59,6 +63,10 @@ run = "bun test"
 [tasks."check:registry"]
 hide = true
 run = "bun tooling/registry.ts --check"
+
+[tasks."check:themes"]
+hide = true
+run = "bun tooling/themes.ts --check"
 
 [tasks."check:examples"]
 description = "Compile the code of every example as it is copied from the preview"
