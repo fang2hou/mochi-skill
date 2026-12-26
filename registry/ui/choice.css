@@ -31,11 +31,20 @@
     content: "";
     position: absolute;
     z-index: -1;
-    inset-block: -3px;
+    inset-block: var(--choice-over, -3px);
     inset-inline: calc(var(--space-3) * -1) -7px;
     border-radius: var(--radius-button-compact);
     corner-shape: squircle;
     transition: background-color var(--duration-screen) var(--ease);
+  }
+
+  /* 5 px above and below the switch, which is a little higher than the line, or a little lower when it is small. */
+  .ui-choice:has(.ui-switch) {
+    --choice-over: calc(var(--space-3) * -1);
+  }
+
+  .ui-choice:has(.ui-switch--small) {
+    --choice-over: calc(var(--space-2) * -1);
   }
 
   .ui-choice--end:not(.ui-choice--card)::after {
@@ -88,8 +97,33 @@
     > .ui-scroll-area__viewport[data-plain]:has(
       .ui-press-whole:not(.ui-choice--card)
     ) {
-    margin-block: calc(var(--space-2) * -1);
-    padding-block: var(--space-2);
+    margin-block: calc(var(--space-3) * -1);
+    padding-block: var(--space-3);
+  }
+
+  /* The padding of a narrow dialog leaves too little beside the track: the viewport reaches 4 px further, and so does
+     its padding. */
+  .ui-dialog__scroll.ui-scroll-area
+    > .ui-scroll-area__viewport:has(.ui-press-whole:not(.ui-choice--card)) {
+    margin-inline-end: calc(
+      max(0px, var(--scroll-track-inset, 2px) + 14px) - var(--space-2)
+    );
+    padding-inline-end: calc(
+      var(--ui-dialog-edge) * -1 - 16px + var(--space-2)
+    );
+  }
+
+  .ui-dialog__scroll.ui-scroll-area:has(.ui-choice .ui-switch) {
+    --ui-dialog-ring: var(--space-3);
+  }
+
+  .ui-collapsible__panel:not([data-framed])
+    > .ui-collapsible__content:has(.ui-choice .ui-switch) {
+    padding-block: var(--space-3);
+  }
+
+  .ui-accordion__panel > .ui-accordion__content:has(.ui-choice .ui-switch) {
+    padding-top: var(--space-3);
   }
 
   .ui-choice--end {
