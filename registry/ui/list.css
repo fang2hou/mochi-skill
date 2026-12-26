@@ -1,11 +1,15 @@
 @layer theme, base, components, utilities;
 
 @layer components {
+  /* `--panel-short` is how much of the content the edge of a panel covers that becomes a rail (`resizable`). The rows end
+     with the panel, and what is in them stays as wide as it was, so no letter is set anew on the way. */
   .ui-list {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--menu-gap);
     margin: 0;
+    margin-inline-end: var(--panel-short, 0px);
     padding: 0;
     list-style: none;
   }
@@ -90,12 +94,15 @@
     border-radius: var(--radius-button);
     corner-shape: squircle;
     background: none;
-    color: var(--color-text);
     font: inherit;
     font-size: var(--text-md);
     line-height: 22px;
     text-align: start;
     text-decoration: none;
+  }
+
+  .ui-list__row:not(.ui-plate-row) {
+    color: var(--color-text);
   }
 
   .ui-list[data-divided] > .ui-list__item > .ui-list__row {
@@ -126,13 +133,18 @@
 
   @media (hover: hover) {
     .ui-list__item:hover
-      > .ui-list__row:is(a, button, :has(+ .ui-list__actions)) {
+      > .ui-list__row:is(a, button, :has(+ .ui-list__actions)):not(
+        .ui-plate-row
+      ) {
       background: var(--color-row-hover);
     }
   }
 
   .ui-list__item
-    > .ui-list__row.ui-list__row:is(a, button):active:not([data-selected]) {
+    > .ui-list__row.ui-list__row:is(a, button):active:not(
+      [data-selected],
+      .ui-plate-row
+    ) {
     background: var(--color-fill);
   }
 
@@ -145,7 +157,7 @@
     opacity: 0.55;
   }
 
-  .ui-list__item > .ui-list__row.ui-list__row[data-selected] {
+  .ui-list__item > .ui-list__row[data-selected]:not(.ui-plate-row) {
     background: var(--color-accent-tint);
     color: var(--color-on-accent-tint);
   }
@@ -174,7 +186,7 @@
     /* A compact button and the gap before it, for each action. */
     margin-inline-end: calc(
       var(--list-actions) * (28px + var(--group-gap)) +
-        min(var(--list-actions), 1) * 2px
+        min(var(--list-actions), 1) * 2px - var(--panel-short, 0px)
     );
   }
 
@@ -299,6 +311,46 @@
     min-width: 0;
   }
 
+  /* A count wraps where both do not fit, and the second line is not seen: so it is there whole or not at all. */
+  .ui-list__line {
+    display: block;
+    min-width: 0;
+  }
+
+  .ui-list__text[data-counted] > .ui-list__line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--space-4);
+    height: 1lh;
+    overflow-y: clip;
+  }
+
+  .ui-list__text[data-counted] {
+    position: relative;
+  }
+
+  .ui-list__title {
+    display: block;
+    max-width: 100%;
+  }
+
+  .ui-list__count {
+    flex: none;
+    margin-inline-start: auto;
+    color: color-mix(
+      in srgb,
+      var(--plate-current-ink, var(--color-on-accent-tint)) var(--plate-cover),
+      var(--color-text-muted)
+    );
+    font-size: var(--text-2xs);
+    font-weight: 400;
+  }
+
+  .ui-list__row[data-selected]:not(.ui-plate-row) .ui-list__count {
+    color: inherit;
+  }
+
   .ui-list__title,
   .ui-list__description,
   .ui-list__cell {
@@ -313,8 +365,13 @@
     font-weight: 700;
   }
 
-  .ui-list__row[data-selected] .ui-list__title {
+  .ui-list__row[data-selected] .ui-list__title,
+  .ui-list__title.ui-bold-room {
     color: inherit;
+  }
+
+  .ui-list__title.ui-bold-room {
+    font-weight: inherit;
   }
 
   .ui-list__description {
@@ -351,6 +408,7 @@
   }
 
   .ui-list-label {
+    position: relative;
     padding: var(--space-2) var(--space-6);
     color: var(--color-text-3);
     font-size: var(--text-xs);
@@ -358,9 +416,134 @@
     font-weight: 700;
   }
 
+  .ui-list-label:not(.ui-list *) {
+    margin-inline-end: var(--panel-short, 0px);
+  }
+
+  .ui-list-label__text {
+    display: block;
+  }
+
+  /* In a panel that becomes a rail the marks stay where they are, everything beside them fades, a count is a dot at the
+     mark and a heading a line in the same room. */
+  .ui-resizable__panel[data-rail] {
+    & .ui-list__row,
+    & .ui-list-label {
+      overflow-x: clip;
+    }
+
+    & .ui-list-label__text {
+      margin-inline-end: calc(var(--panel-short, 0px) * -1);
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    & .ui-list-label::after {
+      content: "";
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: var(--space-6);
+      width: var(--list-mark, 16px);
+      border-top: 1px solid var(--color-border);
+      opacity: 0;
+    }
+
+    & .ui-list__text[data-counted]::before {
+      content: "";
+      position: absolute;
+      inset-block-start: calc(50% - var(--list-mark, 16px) / 2 - 3px);
+      inset-inline-start: calc(var(--space-6) * -1 - 1px);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0;
+      scale: 0.4;
+    }
+
+    &
+      :is(
+        .ui-list__title,
+        .ui-list__description,
+        .ui-list__count,
+        .ui-list__cell,
+        .ui-list__arrow,
+        .ui-list__actions,
+        .ui-list-label__text
+      ) {
+      transition: opacity var(--fade-in);
+    }
+
+    & .ui-list-label::after {
+      transition: opacity var(--duration-press) var(--ease);
+    }
+
+    & .ui-list__text[data-counted]::before {
+      transition:
+        opacity var(--fade-in),
+        scale var(--duration-release) var(--spring-release);
+    }
+  }
+
+  .ui-resizable__panel[data-rail][data-collapsed] {
+    &
+      :is(
+        .ui-list__title,
+        .ui-list__description,
+        .ui-list__count,
+        .ui-list__cell,
+        .ui-list__arrow,
+        .ui-list__actions,
+        .ui-list-label__text
+      ) {
+      opacity: 0;
+    }
+
+    & .ui-list__actions > * {
+      pointer-events: none;
+    }
+
+    /* It begins faintly, or it would strike out the heading that fades. */
+    & .ui-list-label::after {
+      opacity: 1;
+      transition: opacity var(--duration-screen) var(--ease-in);
+    }
+
+    & .ui-list__text[data-counted]::before {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  .ui-list__cells:has(> .ui-avatar--tiny) {
+    --list-mark: 24px;
+  }
+
+  .ui-list__cells:has(> .ui-avatar--compact) {
+    --list-mark: 28px;
+  }
+
+  .ui-list__cells:has(> .ui-avatar--small) {
+    --list-mark: 32px;
+  }
+
+  .ui-list__cells:has(> .ui-avatar--regular) {
+    --list-mark: 36px;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ui-list__item {
       transition-property: opacity;
+    }
+
+    .ui-resizable__panel[data-rail] {
+      & .ui-list-label::after,
+      & .ui-list__text[data-counted]::before,
+      & .ui-list-label__text,
+      & .ui-list__row * {
+        transition: none;
+      }
     }
 
     @media (hover: hover) {

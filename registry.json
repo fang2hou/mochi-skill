@@ -1813,6 +1813,7 @@
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/column-room",
+        "fang2hou/mochi/following-plate",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
@@ -2641,7 +2642,7 @@
       "name": "resizable",
       "type": "registry:ui",
       "title": "Resizable panels",
-      "description": "Panels side by side or above each other whose line is drawn by hand and by key, such as a list and its letter: ResizablePanelGroup, ResizablePanel with its sizes in pixels or as a share, ResizableHandle between them. collapsible lets a panel go to nothing, storageKey remembers the sizes.",
+      "description": "Panels side by side or above each other whose line is drawn by hand and by key, such as a list and its letter: ResizablePanelGroup, ResizablePanel with its sizes in pixels or as a share, ResizableHandle between them. collapsible lets a panel go to nothing, and with collapsedSize it becomes a rail instead: a List in it shows only its marks, a count as a dot, a ListLabel as a line. The rail is as wide as the mark with its room on both sides (56 for icons of 16 px in rows with 8 px beside them), and each row takes a Tooltip with its name while onCollapsedChange says so. A rail is right for a few places people know well, each with a clear icon of its own; a list whose rows look alike without their names, such as letters or files, goes to nothing. ResizablePanelHead holds the name of the panel and the button that folds it, storageKey remembers the sizes.",
       "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [

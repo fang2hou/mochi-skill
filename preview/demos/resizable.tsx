@@ -1,15 +1,34 @@
-import { PanelLeft } from "lucide-react";
+import {
+  CalendarDays,
+  ChartNoAxesColumn,
+  FileText,
+  FolderClosed,
+  Inbox,
+  type LucideIcon,
+  MessageSquareText,
+  PanelLeft,
+  Settings,
+  UsersRound,
+} from "lucide-react";
 import { useState } from "react";
 import { Avatar } from "../../registry/ui/avatar";
 import { IconButton } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
-import { List, ListItem, ListRow, ListText } from "../../registry/ui/list";
+import {
+  List,
+  ListItem,
+  ListLabel,
+  ListRow,
+  ListText,
+} from "../../registry/ui/list";
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
+  ResizablePanelHead,
 } from "../../registry/ui/resizable";
 import { ScrollArea } from "../../registry/ui/scroll-area";
+import { Tooltip } from "../../registry/ui/tooltip";
 import {
   Advice,
   type DemoMeta,
@@ -40,6 +59,29 @@ const texts = defineTexts({
     giftNote: "軽い日傘か、前にほしがっていた急須",
     books: "図書館に返す本",
     booksNote: "3冊とも金曜まで",
+    rail: "アイコンだけに変わる",
+    railNote:
+      "最小の幅よりずっと狭くするとアイコンだけになり、名前はツールチップで出ます。",
+    railFold: "メニューをたたむ",
+    railOpen: "メニューを広げる",
+    railPlaces: "メニュー",
+    railHome: "みなと工房",
+    settings: "設定",
+    inbox: "受信箱",
+    inboxNote:
+      "未読が12件あります。いちばん新しいのは、伊藤さんからの納品日の相談です。",
+    calendar: "予定",
+    calendarNote: "今日は11時に打ち合わせ、15時に試作品の確認があります。",
+    voices: "お客様からの声",
+    voicesNote:
+      "新しい声が3件届いています。取っ手が持ちやすくなった、とのことです。",
+    files: "資料",
+    filesNote: "春のカタログの下書きを、昨日の夕方に田中さんが直しました。",
+    railTeam: "チーム",
+    members: "メンバー",
+    membersNote: "7人のうち、今日は鈴木さんがお休みです。",
+    reports: "月次報告",
+    reportsNote: "11月分ができました。12月分は来週の金曜日にまとめます。",
     three: "3つのパネル",
     threeNote: "動かした境目の両側だけが変わります。",
     above: "上下に並べる",
@@ -71,6 +113,10 @@ const texts = defineTexts({
     subject3: "議事録を共有します",
     subject4: "来月の勤務表",
     doText: "一覧と本文のように、幅の好みが人によって違うところに使います。",
+    doRail:
+      "数が少なく、アイコンだけで見分けられる場所は、アイコンの列にできます。",
+    dontRail:
+      "アイコンがどれも同じ一覧は、たたむと区別がつきません。完全に閉じるようにします。",
     dontText:
       "最小の幅を決めないと、中の文字が読めなくなるまで狭くできてしまいます。",
   },
@@ -85,6 +131,26 @@ const texts = defineTexts({
     giftNote: "轻一点的遮阳伞，或者她念叨过的那把茶壶",
     books: "该还图书馆的书",
     booksNote: "三本，周五到期",
+    rail: "收成一列图标",
+    railNote: "拖到远小于最小宽度时只留下图标，名称改由悬停提示显示。",
+    railFold: "收起菜单",
+    railOpen: "展开菜单",
+    railPlaces: "菜单",
+    railHome: "南山工作室",
+    settings: "设置",
+    inbox: "收件箱",
+    inboxNote: "有12封未读，最新一封是赵佳宁来问交货日期的。",
+    calendar: "日程",
+    calendarNote: "今天上午十一点开会，下午三点看样品。",
+    voices: "客户反馈与建议",
+    voicesNote: "新收到3条，都说这次的把手握着更顺手了。",
+    files: "文件",
+    filesNote: "春季画册的初稿，李明昨天傍晚改过一版。",
+    railTeam: "团队",
+    members: "成员",
+    membersNote: "一共七个人，王雨桐今天休假。",
+    reports: "月度报告",
+    reportsNote: "十一月的已经写好，十二月的下周五前整理出来。",
     three: "三个面板",
     threeNote: "只有被拖动的分界线两侧会变化。",
     above: "上下排列",
@@ -114,6 +180,8 @@ const texts = defineTexts({
     subject3: "会议纪要已共享",
     subject4: "下个月的排班表",
     doText: "用在每个人习惯的宽度不同的地方，例如列表与正文。",
+    doRail: "常去的几个地方，图标又各不相同，就可以收成一列图标。",
+    dontRail: "图标都一样的列表收起后无法分辨，应该让面板完全收起。",
     dontText: "不设最小宽度，面板就能窄到里面的文字无法阅读。",
   },
   en: {
@@ -128,6 +196,28 @@ const texts = defineTexts({
     giftNote: "A light umbrella, or the teapot she keeps talking about",
     books: "Library books to return",
     booksNote: "All three by Friday",
+    rail: "Folding to icons",
+    railNote:
+      "Drawn far below its least width the panel keeps only its icons, and each name moves into a tooltip.",
+    railFold: "Collapse the menu",
+    railOpen: "Expand the menu",
+    railPlaces: "Menu",
+    railHome: "Harbour",
+    settings: "Settings",
+    inbox: "Inbox",
+    inboxNote:
+      "Twelve unread. The latest is from Elena, who asks about the delivery date.",
+    calendar: "Calendar",
+    calendarNote: "A meeting at eleven today, and the samples at three.",
+    voices: "Client feedback",
+    voicesNote: "Three new ones, and all of them like the new handle.",
+    files: "Files",
+    filesNote: "Tom went over the draft of the spring catalogue last night.",
+    railTeam: "Team",
+    members: "People",
+    membersNote: "Seven of us. Priya is off today.",
+    reports: "Reports",
+    reportsNote: "November is done. December is due next Friday.",
     three: "Three panels",
     threeNote: "Only the two panels beside the line change.",
     above: "Above each other",
@@ -159,6 +249,10 @@ const texts = defineTexts({
     subject4: "Shifts for next month",
     doText:
       "Use it where people like different widths, such as a list and its letter.",
+    doRail:
+      "A few places people know, each with an icon of its own, can fold to a rail.",
+    dontRail:
+      "Rows that share one icon cannot be told apart in a rail. Let that panel go to nothing.",
     dontText:
       "Without a least width the panel can be drawn until its words can no longer be read.",
   },
@@ -199,6 +293,100 @@ function SideBySide() {
       >
         <h3 style={{ margin: "0 0 var(--space-4)" }}>{t.trip}</h3>
         <p style={{ margin: 0 }}>{t.tripText}</p>
+      </ResizablePanel>
+    </ResizablePanelGroup>
+  );
+}
+
+function FoldingToIcons() {
+  const t = useTexts(texts);
+  const [folded, setFolded] = useState(false);
+  const [place, setPlace] = useState(t.inbox);
+  const places = [
+    { name: t.inbox, icon: Inbox, count: 12, note: t.inboxNote },
+    { name: t.calendar, icon: CalendarDays, note: t.calendarNote },
+    {
+      name: t.voices,
+      icon: MessageSquareText,
+      count: 3,
+      note: t.voicesNote,
+    },
+    { name: t.files, icon: FolderClosed, note: t.filesNote },
+  ];
+  const team = [
+    { name: t.members, icon: UsersRound, note: t.membersNote },
+    { name: t.reports, icon: ChartNoAxesColumn, note: t.reportsNote },
+  ];
+  const row = ({ name, icon, count }: (typeof places)[number]) => (
+    <ListItem key={name}>
+      <Tooltip label={name} side="inline-end" disabled={!folded}>
+        <ListRow selected={name === place} onClick={() => setPlace(name)}>
+          <Icon icon={icon} />
+          <ListText title={name} count={count} />
+        </ListRow>
+      </Tooltip>
+    </ListItem>
+  );
+  return (
+    <ResizablePanelGroup style={{ height: 420 }}>
+      <ResizablePanel
+        collapsible
+        // An icon of 16 px, 12 px beside it in the row and 8 px beside the row, on both sides.
+        collapsedSize={56}
+        defaultSize={232}
+        minSize={176}
+        maxSize={320}
+        collapsed={folded}
+        onCollapsedChange={setFolded}
+        style={{ display: "flex", flexDirection: "column" }}
+      >
+        <ResizablePanelHead
+          action={
+            <IconButton
+              label={folded ? t.railOpen : t.railFold}
+              tone="plain"
+              onClick={() => setFolded(!folded)}
+            >
+              <Icon icon={PanelLeft} />
+            </IconButton>
+          }
+        >
+          {t.railHome}
+        </ResizablePanelHead>
+        <nav
+          aria-label={t.railPlaces}
+          style={{ flex: 1, padding: "0 var(--space-4)" }}
+        >
+          <List size="compact" following>
+            {places.map(row)}
+            <ListItem>
+              <ListLabel>{t.railTeam}</ListLabel>
+            </ListItem>
+            {team.map(row)}
+          </List>
+        </nav>
+        <div style={{ padding: "var(--space-4)" }}>
+          <List size="compact" following>
+            <ListItem>
+              <Tooltip label={t.settings} side="inline-end" disabled={!folded}>
+                <ListRow>
+                  <Icon icon={Settings} />
+                  <ListText title={t.settings} />
+                </ListRow>
+              </Tooltip>
+            </ListItem>
+          </List>
+        </div>
+      </ResizablePanel>
+      <ResizableHandle />
+      <ResizablePanel
+        minSize={140}
+        style={{ padding: "var(--space-8) var(--space-10)" }}
+      >
+        <h3 style={{ margin: "0 0 var(--space-4)" }}>{place}</h3>
+        <p style={{ margin: 0 }}>
+          {[...places, ...team].find(({ name }) => name === place)?.note}
+        </p>
       </ResizablePanel>
     </ResizablePanelGroup>
   );
@@ -385,11 +573,46 @@ function Beside({ least }: { readonly least: number }) {
   );
 }
 
+function Rail({ icons }: { readonly icons: readonly LucideIcon[] }) {
+  const t = useTexts(texts);
+  const names = [t.inbox, t.calendar, t.files];
+  return (
+    <ResizablePanelGroup style={{ height: 160 }}>
+      <ResizablePanel
+        collapsible
+        collapsedSize={56}
+        defaultSize={56}
+        minSize={120}
+        style={{ padding: "var(--space-4)" }}
+      >
+        <List size="compact">
+          {icons.map((icon, index) => (
+            <ListItem key={names[index]}>
+              <ListRow>
+                <Icon icon={icon} />
+                <ListText title={names[index]} />
+              </ListRow>
+            </ListItem>
+          ))}
+        </List>
+      </ResizablePanel>
+      <ResizableHandle />
+      <ResizablePanel
+        minSize={80}
+        style={{ padding: "var(--space-6) var(--space-8)" }}
+      >
+        {t.calendarNote}
+      </ResizablePanel>
+    </ResizablePanelGroup>
+  );
+}
+
 export default function ResizableDemo() {
   const t = useTexts(texts);
   return (
     <Examples>
       <Example title={t.beside} note={t.besideNote} flush of={SideBySide} />
+      <Example title={t.rail} note={t.railNote} flush of={FoldingToIcons} />
       <Example title={t.three} note={t.threeNote} flush of={ThreePanels} />
       <Example title={t.above} flush of={OneAboveTheOther} />
       <Example
@@ -411,6 +634,12 @@ export default function ResizableDemo() {
         </DemoDo>
         <DemoDont note={t.dontText}>
           <Beside least={0} />
+        </DemoDont>
+        <DemoDo note={t.doRail}>
+          <Rail icons={[Inbox, CalendarDays, FolderClosed]} />
+        </DemoDo>
+        <DemoDont note={t.dontRail}>
+          <Rail icons={[FileText, FileText, FileText]} />
         </DemoDont>
       </Advice>
     </Examples>

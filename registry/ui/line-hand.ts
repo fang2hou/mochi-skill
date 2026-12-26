@@ -18,7 +18,7 @@ export interface LineOwner {
   readonly limits: () => LineLimits;
   // Where a double click brings it.
   readonly normal: () => number;
-  // Where it comes back to when the one that has gone opens again.
+  // Where it comes back to when the folded one opens again.
   readonly opened: () => number;
   // Called for every step of the way, in the frame in which it is seen.
   readonly show: (size: number, place: LinePlace) => void;
@@ -46,7 +46,7 @@ export interface LineHand {
 const near = 0.3;
 
 // Moves a line by hand and by key. It follows the hand one to one; whatever it has to make up for, because it was past
-// a limit or because a panel goes or comes back, is a rest that springs to nothing meanwhile.
+// a limit or because a panel folds or opens, is a rest that springs to nothing meanwhile.
 export function lineHand(owner: LineOwner): LineHand {
   let shown: number | undefined;
   let rest = 0;
@@ -104,8 +104,11 @@ export function lineHand(owner: LineOwner): LineHand {
     owner.settle(place);
   };
 
-  const goTo = (wanted: number, folded?: Folded) =>
-    go({ folded, size: restOf(wanted, owner.limits(), folded) });
+  const goTo = (wanted: number, asked?: Folded) => {
+    const limits = owner.limits();
+    const folded = limits.stays ?? asked;
+    go({ folded, size: restOf(wanted, limits, folded) });
+  };
 
   const take = (): Hold => {
     const limits = owner.limits();
