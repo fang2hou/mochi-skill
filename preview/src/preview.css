@@ -493,45 +493,6 @@
   background: var(--color-subtle);
 }
 
-.pv-compare {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-10);
-}
-
-.pv-verdict {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-  margin: 0;
-}
-
-.pv-verdict__stage {
-  display: grid;
-  flex: 1;
-  place-items: center;
-  min-height: 144px;
-  padding: var(--space-10);
-  border-radius: var(--surface-radius-section);
-  corner-shape: squircle;
-  background: var(--color-desk);
-  --surface-color: var(--color-desk);
-}
-
-.pv-verdict figcaption {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-5);
-  padding: 0 var(--space-2);
-}
-
-.pv-verdict p {
-  margin: 0;
-  color: var(--color-text-2);
-  font-size: var(--text-sm);
-  line-height: 20px;
-}
-
 .pv-part {
   display: flex;
   flex-direction: column;
@@ -711,7 +672,7 @@
   }
 
   /* A sample says how wide it would like to be; the page has the last word. */
-  :is(.pv-section__body, .pv-row__items, .pv-verdict__stage) > * {
+  :is(.pv-section__body, .pv-row__items) > * {
     max-width: 100%;
   }
 
@@ -722,10 +683,6 @@
   /* As a column the row no longer gives its items a width to fill, only a height. */
   .pv-row__items {
     flex: none;
-  }
-
-  .pv-compare {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .pv-install__facts {

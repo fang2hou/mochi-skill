@@ -1,6 +1,5 @@
-import { Check, Code2, X } from "lucide-react";
+import { Code2 } from "lucide-react";
 import type { ReactNode } from "react";
-import { Badge } from "../../registry/ui/badge";
 import { IconButton } from "../../registry/ui/button";
 import {
   Collapsible,
@@ -14,6 +13,7 @@ import { CodeBlock } from "./code-block";
 import { useLanguage, useTexts, type Texts } from "./language";
 import { frameTexts } from "./texts";
 
+export { DemoCompare, DemoDo, DemoDont } from "./compare";
 export { Advice, Example, Examples, Variants } from "./example";
 export type { DemoMeta } from "./demos";
 export { defineTexts, useLanguage, useTexts } from "./language";
@@ -138,45 +138,5 @@ export function Wide({ children }: { readonly children: ReactNode }) {
     <ScrollArea horizontal className="pv-wide">
       <div className="pv-wide__content">{children}</div>
     </ScrollArea>
-  );
-}
-
-export function DemoCompare({ children }: { readonly children: ReactNode }) {
-  return <div className="pv-compare">{children}</div>;
-}
-
-interface DemoVerdictProps {
-  // One sentence that says why.
-  readonly note: string;
-  readonly children: ReactNode;
-}
-
-export function DemoDo({ note, children }: DemoVerdictProps) {
-  const t = useTexts(frameTexts);
-  return (
-    <figure className="pv-verdict">
-      <div className="pv-verdict__stage">{children}</div>
-      <figcaption>
-        <Badge tone="success" leading={<Icon icon={Check} size={14} />}>
-          {t.doThis}
-        </Badge>
-        <p>{note}</p>
-      </figcaption>
-    </figure>
-  );
-}
-
-export function DemoDont({ note, children }: DemoVerdictProps) {
-  const t = useTexts(frameTexts);
-  return (
-    <figure className="pv-verdict" data-wrong>
-      <div className="pv-verdict__stage">{children}</div>
-      <figcaption>
-        <Badge tone="danger" leading={<Icon icon={X} size={14} />}>
-          {t.notThis}
-        </Badge>
-        <p>{note}</p>
-      </figcaption>
-    </figure>
   );
 }
