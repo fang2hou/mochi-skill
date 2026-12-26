@@ -176,6 +176,12 @@
     --space-12: 24px;
     --space-16: 32px;
 
+    /* Widths of dialogs. */
+    --width-dialog-small: 420px;
+    --width-dialog-regular: 540px;
+    --width-dialog-large: 720px;
+    --width-dialog-wide: 960px;
+
     /* What lies over what on the page; an order inside one control stays with its rule. */
     --layer-raised: 5;
     --layer-popover: 10;

@@ -4,6 +4,7 @@ import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { X } from "lucide-react";
 import {
   type ComponentProps,
+  type CSSProperties,
   type ReactNode,
   type Ref,
   type RefCallback,
@@ -19,6 +20,7 @@ import {
   usePortalContainer,
   useTriggerRef,
 } from "./portal-host";
+import { ScrollArea, type ScrollAreaProps } from "./scroll-area";
 import { type UiTexts, useUiText } from "./ui-text";
 import { classes } from "./part";
 
@@ -37,7 +39,19 @@ const texts: UiTexts<"close"> = {
 const milliseconds = (token: string) =>
   Number.parseFloat(token) * (token.trim().endsWith("ms") ? 1 : 1000);
 
-// A dialog whose content changes while it is open eases to its new height instead of jumping.
+const boxOf = (element: HTMLElement, view: Window) => {
+  const style = view.getComputedStyle(element);
+  return {
+    width: `${element.offsetWidth}px`,
+    height: `${element.offsetHeight}px`,
+    borderRadius: style.borderTopLeftRadius,
+    "--ui-dialog-padding": style.getPropertyValue("--ui-dialog-padding"),
+    "--ui-dialog-gap": style.getPropertyValue("--ui-dialog-gap"),
+  };
+};
+
+// A dialog whose content or size changes while it is open eases to its new box instead of jumping. With the window it
+// goes along at once.
 export function useEasedHeight<Target extends HTMLElement>(
   ref: Ref<Target> | undefined,
 ): RefCallback<Target> {
@@ -50,23 +64,32 @@ export function useEasedHeight<Target extends HTMLElement>(
       pass(element);
       if (element === null) return undefined;
       const view = element.ownerDocument.defaultView ?? window;
-      let settled: number | undefined;
+      const room = () => `${view.innerWidth} ${view.innerHeight}`;
+      let settled: ReturnType<typeof boxOf> | undefined;
+      let settledIn = room();
       let easing = false;
-      const observer = new view.ResizeObserver(([entry]) => {
-        const height = entry?.borderBoxSize[0]?.blockSize;
-        if (height === undefined || easing) return;
+      const observer = new view.ResizeObserver(() => {
+        if (easing) return;
         const from = settled;
-        settled = height;
+        const to = boxOf(element, view);
+        const resized = settledIn !== room();
+        settled = to;
+        settledIn = room();
         if (
           from === undefined ||
-          Math.abs(height - from) < 1 ||
+          resized ||
+          (from.width === to.width && from.height === to.height) ||
           view.matchMedia("(prefers-reduced-motion: reduce)").matches
         )
           return;
         const style = view.getComputedStyle(element);
         easing = true;
         const motion = element.animate(
-          { height: [`${from}px`, `${height}px`], overflow: ["clip", "clip"] },
+          [from, to].map((box) => ({
+            ...box,
+            maxHeight: "none",
+            overflow: "clip",
+          })),
           {
             duration: milliseconds(
               style.getPropertyValue("--duration-screen") || "240ms",
@@ -126,9 +149,16 @@ export function DialogTrigger({ ref, ...rest }: DialogTriggerProps) {
   return <BaseDialog.Trigger ref={useTriggerRef(ref)} {...rest} />;
 }
 
+export type DialogSize = "small" | "regular" | "large" | "wide" | "full";
+
 export type DialogContentProps = Styled<
   ComponentProps<typeof BaseDialog.Popup>
 > & {
+  // `small` for a short question, `large` for a form in groups, `wide` for two columns, `full` for work that needs the
+  // window. On a phone the last three take the whole screen.
+  readonly size?: DialogSize;
+  // Keeps one height whatever it holds, for tabs, steps or a preview that changes. `full` always does.
+  readonly steady?: boolean;
   readonly container?: PortalContainer;
   readonly keepMounted?: boolean;
   readonly backdropClassName?: string;
@@ -136,6 +166,8 @@ export type DialogContentProps = Styled<
 
 export function DialogContent({
   ref,
+  size = "regular",
+  steady = false,
   className,
   container,
   keepMounted,
@@ -156,7 +188,8 @@ export function DialogContent({
       <BaseDialog.Popup
         ref={useEasedHeight(hold)}
         initialFocus={initialFocus ?? popup}
-        className={classes("ui-dialog", className)}
+        className={classes("ui-dialog", `ui-dialog--${size}`, className)}
+        data-steady={steady || undefined}
         {...rest}
       />
     </BaseDialog.Portal>
@@ -232,11 +265,40 @@ export function DialogDescription({
   );
 }
 
-export type DialogBodyProps = Styled<ComponentProps<"div">>;
+export type DialogBodyProps = Styled<ComponentProps<"div">> & {
+  // Reaches the edges of the dialog, for a table, a picture or columns, which bring their own scroll areas.
+  readonly flush?: boolean;
+  // Columns with a line between them, as `grid-template-columns`; one below the other where the dialog is narrow.
+  readonly columns?: string;
+};
 
 // The part that gives way when the dialog is taller than the window.
-export function DialogBody({ className, ...rest }: DialogBodyProps) {
-  return <div className={classes("ui-dialog__body", className)} {...rest} />;
+export function DialogBody({
+  flush = false,
+  columns,
+  className,
+  style,
+  ...rest
+}: DialogBodyProps) {
+  return (
+    <div
+      className={classes("ui-dialog__body", className)}
+      data-flush={flush || undefined}
+      data-columns={columns === undefined ? undefined : ""}
+      style={{ "--ui-dialog-columns": columns, ...style } as CSSProperties}
+      {...rest}
+    />
+  );
+}
+
+export type DialogScrollProps = ScrollAreaProps;
+
+// What scrolls between the header and the footer, or one column of a flush body. The bar lies at the edge, the content
+// keeps the padding of the dialog.
+export function DialogScroll({ className, ...rest }: DialogScrollProps) {
+  return (
+    <ScrollArea className={classes("ui-dialog__scroll", className)} {...rest} />
+  );
 }
 
 export type DialogFooterProps = Styled<ComponentProps<"footer">>;

@@ -36,6 +36,9 @@ export function Avatar({
     <BaseAvatar.Root
       role={name === undefined ? undefined : "img"}
       aria-label={name}
+      data-letters={
+        tag && !pictured ? Math.min([...text].length, 4) : undefined
+      }
       {...rest}
       className={classes(
         "ui-avatar",

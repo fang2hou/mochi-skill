@@ -32,7 +32,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 - `alert-dialog`: A question before something that cannot be undone; `ConfirmDialog` is the usual form. Not for: news (`toast`), anything that can be undone (do it, and offer the undo in a `toast`).
 - `context-menu`: The same commands on a right click. Not for: the only way to a command; put it into a `menu` too.
-- `dialog`: A short task that has to be finished or left before going on. Not for: a question of yes or no (`alert-dialog`), a detail beside its trigger (`popover`), a long form (a page).
+- `dialog`: A task that has to be finished or left before going on, in five sizes from a short question to nearly the whole window (`size`). Not for: a question of yes or no (`alert-dialog`), a detail beside its trigger (`popover`), a detail with the page still in mind (`drawer`), what needs an address of its own (a page).
 - `drawer`: A detail or a list from the edge, with the page still in mind; the sheet from below on a phone. Not for: a question (`alert-dialog`), a short task (`dialog`).
 - `floating-panel`: A popover the app opens itself, at an element or a place in a text. Not for: a panel with a trigger of its own (`popover`).
 - `menu`: Commands on one thing, behind a button. Not for: a value in a form (`select`), one or two commands there is room for (`button`).
@@ -72,7 +72,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `page`: The frame of a screen that fills the window, in columns; `EntryPage` for a single card.
 - `page-header`: The bar over a screen: where one is, its name, its actions.
 - `pane`: A border around a part of a screen: an error in it leaves the rest working.
-- `scroll-area`: Everything that scrolls, with its fades and its own bar. Not for: the body of a dialog, a menu or a select; they scroll by themselves.
+- `scroll-area`: Everything that scrolls, with its fades and its own bar. Not for: the body of a dialog (`DialogScroll`), a menu or a select, which scroll by themselves.
 - `sidebar`: The pages of an app or a site beside the content, in groups, with search; a drawer by itself in a narrow window (`SidebarProvider` around the page, `SidebarTrigger` in its header). Not for: views of one page (`tabs`), records that open (`list`), commands (`menu`).
 - `stat-tile`: A figure with its name; one of a group may be the main one. Not for: a figure inside a sentence or a row.
 - `surface`: A painted area with the right corners, for a frame of your own. Not for: ordinary content (`card`).

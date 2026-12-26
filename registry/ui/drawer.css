@@ -90,6 +90,11 @@
     will-change: transform;
   }
 
+  .ui-drawer--large {
+    --ui-drawer-width: 640px;
+    --ui-drawer-sheet-width: 960px;
+  }
+
   .ui-drawer--right,
   .ui-drawer--left {
     width: min(var(--ui-drawer-width), 100%);

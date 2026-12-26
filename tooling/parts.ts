@@ -78,8 +78,8 @@ export const partNotes: Readonly<Record<string, PartNote>> = {
     not: "exactly one of a few (`segmented-control`).",
   },
   dialog: {
-    use: "A short task that has to be finished or left before going on.",
-    not: "a question of yes or no (`alert-dialog`), a detail beside its trigger (`popover`), a long form (a page).",
+    use: "A task that has to be finished or left before going on, in five sizes from a short question to nearly the whole window (`size`).",
+    not: "a question of yes or no (`alert-dialog`), a detail beside its trigger (`popover`), a detail with the page still in mind (`drawer`), what needs an address of its own (a page).",
   },
   "alert-dialog": {
     use: "A question before something that cannot be undone; `ConfirmDialog` is the usual form.",
@@ -247,7 +247,7 @@ const id = toast.add({
   },
   "scroll-area": {
     use: "Everything that scrolls, with its fades and its own bar.",
-    not: "the body of a dialog, a menu or a select; they scroll by themselves.",
+    not: "the body of a dialog (`DialogScroll`), a menu or a select, which scroll by themselves.",
   },
   "button-pair": {
     use: "Two actions of one level whose place may get narrow.",

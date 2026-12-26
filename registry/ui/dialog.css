@@ -1,5 +1,18 @@
 @layer theme, base, components, utilities;
 
+/* Registered, so that they pass from one size to another. */
+@property --ui-dialog-padding {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 24px;
+}
+
+@property --ui-dialog-gap {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 20px;
+}
+
 @layer components {
   .ui-dialog__backdrop {
     position: fixed;
@@ -21,22 +34,30 @@
   }
 
   .ui-dialog {
-    --ui-dialog-width: 540px;
+    --ui-dialog-width: var(--width-dialog-regular);
+    --ui-dialog-height: calc(var(--ui-dialog-width) * 0.625);
+    --ui-dialog-padding: var(--space-12);
+    --ui-dialog-gap: var(--space-10);
+    --ui-dialog-measure: 420px;
+    --ui-dialog-line: 1px;
+    --ui-dialog-edge: calc(var(--ui-dialog-line) - var(--ui-dialog-padding));
+    --ui-dialog-radius: var(--surface-radius-dialog);
+    --ui-dialog-drawn-width: min(var(--ui-dialog-width), calc(100vw - 64px));
     position: fixed;
     inset: 0;
     z-index: var(--layer-panel);
     display: flex;
     flex-direction: column;
-    gap: var(--space-10);
+    gap: var(--ui-dialog-gap);
     box-sizing: border-box;
-    width: min(var(--ui-dialog-width), calc(100vw - 64px));
+    width: var(--ui-dialog-drawn-width);
     height: fit-content;
     max-height: calc(100dvh - 96px);
     margin: auto;
     /* It scrolls itself, so its line is a border, which takes its room from the padding. */
-    padding: calc(var(--space-12) - 1px);
-    border: 1px solid var(--color-border-panel);
-    border-radius: var(--surface-radius-dialog);
+    padding: calc(var(--ui-dialog-edge) * -1);
+    border: var(--ui-dialog-line) solid var(--color-border-panel);
+    border-radius: var(--ui-dialog-radius);
     corner-shape: squircle;
     --surface-color: var(--color-popover);
     background: var(--surface-color);
@@ -46,22 +67,57 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     opacity: 0;
-    scale: 0.98;
+    /* The same few pixels of travel at every width. */
+    scale: calc(1 - tan(atan2(11px, var(--ui-dialog-drawn-width))));
     transition:
       opacity var(--fade-out),
-      scale var(--fade-out);
+      scale var(--fade-out),
+      translate var(--fade-out);
   }
 
   .ui-dialog[data-open]:not([data-starting-style]) {
     opacity: 1;
     scale: 1;
+    translate: 0 0;
     transition:
       opacity var(--fade-in),
-      scale var(--fade-in);
+      scale var(--fade-in),
+      translate var(--fade-in);
   }
 
   .ui-dialog[data-closed] {
     pointer-events: none;
+  }
+
+  .ui-dialog--small {
+    --ui-dialog-width: var(--width-dialog-small);
+    --ui-dialog-padding: var(--space-10);
+    --ui-dialog-gap: var(--space-8);
+    --ui-dialog-radius: var(--surface-radius-card);
+  }
+
+  .ui-dialog:is(.ui-dialog--large, .ui-dialog--wide, .ui-dialog--full) {
+    --ui-dialog-padding: 28px;
+    --ui-dialog-gap: var(--space-12);
+    --ui-dialog-measure: 560px;
+  }
+
+  .ui-dialog--large {
+    --ui-dialog-width: var(--width-dialog-large);
+  }
+
+  .ui-dialog--wide {
+    --ui-dialog-width: var(--width-dialog-wide);
+  }
+
+  .ui-dialog--full {
+    --ui-dialog-width: 100vw;
+    --ui-dialog-height: 100dvh;
+    max-height: calc(100dvh - 64px);
+  }
+
+  .ui-dialog:is([data-steady], .ui-dialog--full) {
+    height: var(--ui-dialog-height);
   }
 
   .ui-dialog__header {
@@ -84,6 +140,10 @@
     height: 28px;
     margin-inline-end: var(--space-5);
     color: var(--color-accent);
+  }
+
+  .ui-dialog__icon:empty {
+    display: none;
   }
 
   .ui-dialog__icon--ai {
@@ -115,21 +175,45 @@
     height: 32px;
   }
 
+  /* A title alone is as high as the button beside it, so their middles are on one line. */
+  .ui-dialog__header:has(> .ui-icon-button):not(
+      :has(> .ui-dialog__description)
+    ) {
+    --ui-dialog-head: 36px;
+
+    > .ui-dialog__title {
+      padding-block: calc((var(--ui-dialog-head) - 1lh) / 2);
+    }
+
+    > :is(.ui-dialog__icon, .ui-dialog__close) {
+      grid-row: 1;
+    }
+
+    > .ui-dialog__icon {
+      height: var(--ui-dialog-head);
+    }
+  }
+
   .ui-dialog__description {
-    max-width: 420px;
+    max-width: var(--ui-dialog-measure);
+    /* Under reduced motion every property has a tiny transition, and a new measure would come a frame late. */
+    transition: none;
     margin: 0;
     color: var(--color-text-2);
     font-size: var(--text-md);
     line-height: 22px;
   }
 
-  /* A button in the corner of a surface takes the surface radius less its inset, so the two curves stay parallel. */
+  /* A button in the corner of a surface takes the radius of the surface less its inset, so the two curves stay parallel. */
   .ui-dialog .ui-dialog__close {
     --touch-inline: calc((100% - 44px) / 2);
     grid-column: 3;
     grid-row: 1 / span 2;
     margin-inline-start: var(--space-6);
-    border-radius: var(--surface-radius-control);
+    border-radius: calc(
+      var(--ui-dialog-radius) - var(--ui-dialog-padding) *
+        var(--squircle-offset)
+    );
   }
 
   .ui-dialog__body {
@@ -139,6 +223,95 @@
     min-height: 0;
   }
 
+  .ui-dialog__body[data-flush] {
+    margin-inline: var(--ui-dialog-edge);
+  }
+
+  .ui-dialog__body[data-flush]:first-child {
+    margin-block-start: var(--ui-dialog-edge);
+  }
+
+  .ui-dialog__body[data-flush]:last-child {
+    margin-block-end: var(--ui-dialog-edge);
+  }
+
+  .ui-dialog__body[data-flush]:not(:first-child) {
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .ui-dialog__body[data-flush]:not(:last-child) {
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .ui-dialog__body[data-columns] {
+    display: grid;
+    grid-template: minmax(0, 1fr) / var(--ui-dialog-columns);
+  }
+
+  .ui-dialog__body[data-columns] > * {
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .ui-dialog__body[data-flush][data-columns] > * + * {
+    border-inline-start: 1px solid var(--color-border);
+  }
+
+  .ui-dialog__body[data-columns]:not([data-flush]) {
+    gap: var(--ui-dialog-gap);
+  }
+
+  .ui-dialog:has(> .ui-dialog__body[data-columns]) {
+    container: ui-dialog / inline-size;
+  }
+
+  @container ui-dialog (width < 600px) {
+    .ui-dialog__body[data-columns] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ui-dialog__body[data-columns]:has(> :nth-child(2)) {
+      grid-template-rows: none;
+      grid-auto-rows: max-content;
+      align-content: start;
+      overflow-y: auto;
+    }
+
+    .ui-dialog__body[data-flush][data-columns] > * + * {
+      border-inline-start: 0;
+      border-block-start: 1px solid var(--color-border);
+    }
+  }
+
+  /* The room around the content belongs to what scrolls, so no focus ring is cut off. */
+  .ui-dialog__scroll {
+    --ui-dialog-ring: 4px;
+    flex: 1 1 auto;
+    margin: calc(var(--ui-dialog-ring) * -1) var(--ui-dialog-edge);
+  }
+
+  .ui-dialog__scroll > .ui-scroll-area__viewport {
+    padding: var(--ui-dialog-ring) calc(var(--ui-dialog-edge) * -1 - 16px)
+      var(--ui-dialog-ring) calc(var(--ui-dialog-edge) * -1);
+  }
+
+  .ui-dialog__body[data-flush] > .ui-dialog__scroll {
+    margin: 0;
+  }
+
+  .ui-dialog__body[data-flush]
+    > .ui-dialog__scroll
+    > .ui-scroll-area__viewport {
+    padding-block: var(--ui-dialog-gap);
+  }
+
+  /* A navigation in a column begins at the edge of the title. */
+  .ui-dialog__body[data-flush] > .ui-sidebar {
+    --sidebar-start: calc(var(--ui-dialog-padding) - var(--space-5));
+    width: auto;
+    padding-block: var(--space-6) 0;
+  }
+
   .ui-dialog__footer {
     display: grid;
     grid-auto-columns: minmax(96px, 1fr);
@@ -146,12 +319,43 @@
     gap: var(--space-4);
     flex: none;
     align-self: flex-end;
+    margin-block-start: auto;
   }
 
   @media (max-width: 400px) {
     .ui-dialog__footer {
       grid-auto-columns: minmax(0, 1fr);
       align-self: stretch;
+    }
+  }
+
+  /* Too little room for a card of that size: one surface from edge to edge. */
+  @media (width < 600px), (height < 480px) {
+    .ui-dialog:is(.ui-dialog--large, .ui-dialog--wide, .ui-dialog--full) {
+      --ui-dialog-padding: var(--space-10);
+      --ui-dialog-gap: var(--space-8);
+      --ui-dialog-radius: 0px;
+      --ui-dialog-line: 0px;
+      width: 100%;
+      height: 100dvh;
+      max-height: none;
+      margin: 0;
+      padding: calc(var(--ui-dialog-padding) + env(safe-area-inset-top, 0px))
+        calc(var(--ui-dialog-padding) + env(safe-area-inset-right, 0px))
+        calc(var(--ui-dialog-padding) + env(safe-area-inset-bottom, 0px))
+        calc(var(--ui-dialog-padding) + env(safe-area-inset-left, 0px));
+      scale: none;
+    }
+
+    .ui-dialog:is(.ui-dialog--large, .ui-dialog--wide, .ui-dialog--full):not(
+        [data-open]:not([data-starting-style])
+      ) {
+      translate: 0 12px;
+    }
+
+    .ui-dialog:is(.ui-dialog--large, .ui-dialog--wide, .ui-dialog--full)
+      .ui-dialog__close {
+      border-radius: var(--radius-button);
     }
   }
 }

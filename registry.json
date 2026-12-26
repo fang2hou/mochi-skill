@@ -1023,7 +1023,7 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "A short task that has to be finished or left before going on.",
+      "description": "A task that has to be finished or left before going on, in five sizes from a short question to nearly the whole window (size).",
       "categories": ["overlays"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -1031,6 +1031,7 @@
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
         "fang2hou/mochi/portal-host",
+        "fang2hou/mochi/scroll-area",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text"
       ],

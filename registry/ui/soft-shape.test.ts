@@ -117,6 +117,12 @@ test("the halo is as far from the squashed body all around", () => {
   }
 });
 
+const bendsOf = (curve: Curve) => curvatures(pathOf(curve, 20), 8);
+
+// The sharpest bend against the thickness of the stroke, whose round end is the least that will do.
+const roundness = (all: readonly number[], thick: number) =>
+  1 / sharpest(all) / Math.min(thick, 2);
+
 test("eyes and mouth have no corner in any look, nor on the way to another", () => {
   const states: readonly VoiceState[] = [
     "connecting",
@@ -124,7 +130,7 @@ test("eyes and mouth have no corner in any look, nor on the way to another", () 
     "thinking",
     "speaking",
   ];
-  const shapes = states.flatMap((state) =>
+  const looks = states.flatMap((state) =>
     [0, 0.4, 1].flatMap((voice) =>
       [0, 1].flatMap((joy) => {
         const look = lookOf({ state, deaf: false, voice, joy, since: 0 });
@@ -132,14 +138,29 @@ test("eyes and mouth have no corner in any look, nor on the way to another", () 
       }),
     ),
   );
-  for (const from of shapes)
-    for (const to of shapes.filter((_, index) => index % 5 === 0))
-      for (const share of [0, 0.3, 0.5, 0.7, 0.9]) {
-        const shape = blended(from, to, share);
-        const all = curvatures(pathOf(oval(middle, shape), 20), 24);
-        const thick = shape.over + shape.under;
-        expect(jump(all)).toBeLessThan(0.2);
-        // No bend is sharper than the round end of a stroke of this thickness.
-        expect(1 / sharpest(all)).toBeGreaterThan(Math.min(thick, 2) * 0.2);
-      }
+  const shapes = [
+    ...new Map(looks.map((look) => [JSON.stringify(look), look])).values(),
+  ];
+  // Each shape with itself is the look at rest, with another one half the way between them.
+  for (const [index, from] of shapes.entries())
+    for (const to of shapes.slice(index)) {
+      const shape = blended(from, to, 0.5);
+      const all = bendsOf(oval(middle, shape));
+      expect(jump(all)).toBeLessThan(0.2);
+      expect(roundness(all, shape.over + shape.under)).toBeGreaterThan(0.2);
+    }
+});
+
+test("an eye with corners is found out", () => {
+  const cut = (value: number) => Math.max(-0.7, Math.min(0.7, value));
+  const box = bendsOf((turn) => ({
+    x: 8 * cut(Math.cos(turn)),
+    y: 3 * cut(Math.sin(turn)),
+  }));
+  expect(jump(box)).toBeGreaterThan(0.2);
+  const pointed = bendsOf((turn) => ({
+    x: 8 * Math.cos(turn),
+    y: 3 * Math.sin(turn) * Math.abs(Math.sin(turn)),
+  }));
+  expect(roundness(pointed, 6)).toBeLessThan(0.2);
 });
