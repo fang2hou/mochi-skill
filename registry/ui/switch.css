@@ -1,8 +1,23 @@
 @layer theme, base, components, utilities;
 
+/* Where the two ends of the knob are, in pixels from the side it has when the switch is off. */
+@property --knob-near {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --knob-far {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
 @layer components {
   .ui-switch {
     --switch-width: 40px;
+    --switch-knob: 20;
+    --switch-way: 16;
     --holder-height: 24px;
     --holder-radius: var(--radius-button-compact);
     --holder-inset: 2px;
@@ -28,6 +43,8 @@
 
   .ui-switch--small {
     --switch-width: 32px;
+    --switch-knob: 16;
+    --switch-way: 12;
     --holder-height: 20px;
     --holder-radius: var(--radius-button-tiny);
   }
@@ -65,30 +82,73 @@
     outline-offset: 2px;
   }
 
+  /* The end of the track is a wall: a white knob on a white page would lose its edge without the strip of track around
+     it. Each end of the knob has a way of its own. The one in front keeps pace with `--spring-gentle` up to the wall and
+     gives by a fiftieth of the way there; the one behind has the whole spring and runs on, so the swing squeezes the
+     knob, which bulges a little. The corners are divided by the stretch, so they stay as they are drawn at rest. */
   .ui-switch__thumb {
-    --switch-stretch: 0px;
+    --knob-wall: linear(
+      0,
+      0.077,
+      0.262,
+      0.496,
+      0.729,
+      0.927,
+      1.012,
+      1.02,
+      1.016,
+      1.008,
+      1.002,
+      1 40.7%,
+      1
+    );
+    --knob-side: 1;
+    --knob-stretch: 0;
+    --knob-near: 0;
+    --knob-far: calc(var(--switch-knob) + var(--knob-stretch));
+    --knob-length: calc(
+      (var(--knob-far) - var(--knob-near)) / var(--switch-knob)
+    );
+    --knob-height: calc(1 + min(0.04, max(0, 1 - var(--knob-length)) * 0.28));
 
     display: block;
-    box-sizing: content-box;
     height: 100%;
     aspect-ratio: 1;
-    padding-inline-end: var(--switch-stretch);
-    border-radius: var(--inner-radius);
+    border-radius: calc(var(--inner-radius) / var(--knob-length)) /
+      calc(var(--inner-radius) / var(--knob-height));
     corner-shape: squircle;
     background: var(--color-knob);
+    transform: translateX(calc(var(--knob-near) * var(--knob-side) * 1px))
+      scale(var(--knob-length), var(--knob-height));
+    transform-origin: 0 50%;
     transition:
-      translate var(--duration-gentle) var(--spring-gentle),
-      padding var(--duration-gentle) var(--spring-gentle);
+      --knob-near var(--duration-gentle) var(--knob-wall),
+      --knob-far var(--duration-gentle) var(--spring-gentle);
+  }
+
+  .ui-switch__thumb:dir(rtl) {
+    --knob-side: -1;
+    transform-origin: 100% 50%;
   }
 
   .ui-switch:is(:active, [data-held]):not([data-disabled], [data-readonly])
     .ui-switch__thumb {
-    --switch-stretch: 5px;
+    --knob-stretch: 5;
   }
 
   .ui-switch__thumb[data-checked] {
-    translate: calc(
-      var(--switch-width) - var(--holder-height) - var(--switch-stretch)
-    );
+    --knob-near: calc(var(--switch-way) - var(--knob-stretch));
+    --knob-far: calc(var(--switch-way) + var(--switch-knob));
+    transition-timing-function: var(--spring-gentle), var(--knob-wall);
+  }
+  /* The system paints every ground in one colour, and the knob would be lost on its track. */
+  @media (forced-colors: active) {
+    .ui-switch__thumb {
+      background: ButtonText;
+    }
+
+    .ui-switch[data-disabled] .ui-switch__thumb {
+      background: GrayText;
+    }
   }
 }

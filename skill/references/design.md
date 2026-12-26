@@ -105,6 +105,8 @@ An option is pressed as a whole, wherever on it the press begins. `Choice` lays 
 - Right: `<Choice control={<Radio value="all" />}>すべての更新</Choice>`
 - Wrong: a ripple from the pointer; a padding around the option to make room for a hover ground, which takes the circle off the line of the heading.
 
+A piece that moves in a track, such as the knob of a `Switch`, never covers the edge of the track, however it bounces: the end is a wall, and the swing squeezes the piece instead. In a control of your own leave at least 1.5 px of the track in sight in every frame.
+
 A ground that goes from one item to another changes nothing in the letters it passes. The chosen name turns bold once the ground lies under it, the one left is plain at once, and the room for the bold form is kept. In a row (`SegmentedControl`, `Tabs`) the ground slides the whole way. In a list (`Sidebar`) it is soft: it slides to a row close by, and to one far away it sinks where it is and comes up again beside the new row. One feels how far it came: in the next row it lies down softly, from far away it swings past its row and back, up to a limit. A row of your own with `SelectionThumb` writes its bold look for the chosen item, its colour as `var(--ground-ink, …)`, and gives the name `ui-bold-room` with `data-text`; a list of your own takes `FollowingPlate`, which brings both looks, and keeps 4 px free at its sides.
 
 - Right: `.my-item[data-selected] { font-weight: 700; }`, which the part holds back until the ground is there.
