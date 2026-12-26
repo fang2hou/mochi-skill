@@ -7,6 +7,7 @@ import {
   pathOf,
 } from "../../registry/ui/soft-shape";
 import { CopyCommandWithChoice } from "./copy-command";
+import { JointedText } from "./jointed-text";
 import { useTexts } from "./language";
 import { Wordmark } from "./mark";
 import { usePackageManager } from "./package-manager";
@@ -43,7 +44,9 @@ export function OpeningBanner() {
           <h1>
             <Wordmark />
           </h1>
-          <p>{t.line}</p>
+          <p>
+            <JointedText text={t.line} />
+          </p>
         </div>
         <div ref={mochi} className="pv-banner__mochi" aria-hidden>
           <svg
@@ -59,7 +62,9 @@ export function OpeningBanner() {
           </svg>
         </div>
         <div className="pv-banner__start">
-          <p>{t.ground}</p>
+          <p>
+            <JointedText text={t.ground} />
+          </p>
           <CopyCommandWithChoice command={installCommand(manager, "all")} />
         </div>
       </div>
