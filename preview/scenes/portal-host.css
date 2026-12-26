@@ -1,72 +1,132 @@
-/* The window goes to another place, and what is open in it goes along. */
-.pv-small-window {
-  position: relative;
-  width: 296px;
-  height: 148px;
-  overflow: clip;
-  translate: 36px 0;
-  border-radius: calc(16px * var(--squircle-extent));
+/* A part of a page has come out of it into a small window, which lies over the corner of the large one; its place in the
+   page is empty. What opens in the small window opens there. */
+.pv-scene--portal-host {
+  --small-width: 220px;
+  --small-height: 132px;
+  --place-top: 46px;
+  --place-start: calc(50cqi - 150px);
+  --way: 138px;
+}
+
+.pv-big-window {
+  position: absolute;
+  inset: 14px calc(50cqi - 148px) -24px -24px;
+  border-radius: calc(14px * var(--squircle-extent));
   corner-shape: squircle;
-  background: light-dark(var(--color-surface), var(--color-popover));
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
   box-shadow: var(--shadow-compact);
-  transition: translate 820ms var(--ease-in-out);
 }
 
-.pv-scene--portal-host[data-beat="1"] .pv-small-window {
-  translate: -36px 0;
-}
-
-.pv-small-window__bar {
+.pv-big-window__bar {
   display: flex;
   align-items: center;
   gap: 6px;
-  height: 28px;
-  padding-inline: 14px;
-  background: var(--color-ink);
+  height: 24px;
+  padding-inline-start: 44px;
+  border-bottom: 1px solid var(--color-border);
 }
 
-.pv-small-window__bar > i {
-  width: 9px;
-  height: 9px;
+.pv-big-window__bar > i {
+  width: 8px;
+  height: 8px;
   border-radius: var(--radius-bar);
-  background: var(--color-on-ink);
-  opacity: 0.45;
+  background: var(--color-border-strong);
 }
 
-.pv-small-window__bar > :first-child {
-  background: var(--color-accent-fill);
-  opacity: 1;
+/* What the page says beside it. */
+.pv-big-window__lines {
+  display: grid;
+  gap: 12px;
+  width: calc(50cqi - 140px);
+  padding: 14px 0 0 44px;
+}
+
+.pv-big-window__lines > i {
+  height: 8px;
+  border-radius: var(--radius-bar);
+  background: var(--color-fill);
+}
+
+.pv-big-window__lines > :nth-child(3n + 2) {
+  width: 64%;
+}
+
+.pv-left-place,
+.pv-small-window {
+  position: absolute;
+  inset-block-start: var(--place-top);
+  inset-inline-start: var(--place-start);
+  width: var(--small-width);
+  height: var(--small-height);
+  border-radius: calc(12px * var(--squircle-extent));
+  corner-shape: squircle;
+}
+
+.pv-left-place {
+  display: grid;
+  place-items: center;
+  /* Clear of what the small window covers. */
+  padding-inline-end: calc(var(--small-width) - var(--way));
+  border: 1.5px dashed var(--color-border-hold);
+  background: var(--color-subtle);
+  color: var(--color-text-3);
+}
+
+.pv-small-window {
+  overflow: clip;
+  translate: var(--way) -6px;
+  background: light-dark(var(--color-surface), var(--color-popover));
+  box-shadow: var(--shadow-popover);
+  transition:
+    translate 640ms var(--ease-in-out),
+    box-shadow 640ms var(--ease-in-out);
+}
+
+.pv-small-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-border);
+  border-radius: inherit;
+  corner-shape: inherit;
+}
+
+.pv-scene--portal-host[data-beat="1"] .pv-small-window {
+  translate: 0;
+  box-shadow: none;
+  transition-duration: 420ms;
 }
 
 .pv-small-window > span {
   position: absolute;
-  inset-block-start: 48px;
-  inset-inline-start: 22px;
+  inset-block-start: 14px;
+  inset-inline-start: 16px;
   color: var(--color-text-2);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 20px;
 }
 
 .pv-small-window > strong {
   position: absolute;
-  inset-block-start: 70px;
-  inset-inline-start: 20px;
+  inset-block-start: 38px;
+  inset-inline-start: 15px;
   color: var(--color-text-strong);
-  font-size: 44px;
-  line-height: 52px;
+  font-size: 28px;
+  line-height: 40px;
 }
 
 .pv-small-window > .ui-button {
   position: absolute;
-  inset-block-start: 36px;
-  inset-inline-end: 8px;
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
 }
 
 .pv-small-window > .ui-menu {
   position: absolute;
-  inset-block-start: 72px;
-  inset-inline-end: 8px;
-  width: 116px;
+  inset-block-start: 48px;
+  inset-inline-end: 10px;
+  width: 96px;
   min-width: 0;
   max-height: none;
 }
@@ -76,80 +136,74 @@
   font-size: 13px;
 }
 
-@container pv-scene (width < 220px) {
-  .pv-small-window {
-    width: 136px;
-    height: 106px;
-    translate: 6px 0;
+@container pv-scene (height < 160px) {
+  .pv-scene--portal-host > * {
+    --small-width: 196px;
+    --small-height: 98px;
+    --place-top: 30px;
+    --place-start: calc(50cqi - 158px);
+    --way: 120px;
   }
 
-  .pv-scene--portal-host[data-beat="1"] .pv-small-window {
-    translate: -6px 0;
+  .pv-big-window {
+    inset: 10px calc(50cqi - 124px) -24px -24px;
   }
 
-  .pv-small-window__bar {
-    height: 20px;
+  .pv-big-window__bar {
+    height: 14px;
+    border: 0;
   }
 
-  .pv-small-window__bar > i {
-    width: 7px;
-    height: 7px;
+  .pv-big-window__bar > i {
+    width: 6px;
+    height: 6px;
   }
 
-  .pv-small-window > :is(span, .ui-button),
+  .pv-big-window__lines,
+  .pv-small-window > span,
   .pv-small-window .ui-menu__item:last-child {
     display: none;
   }
 
   .pv-small-window > strong {
-    inset-block-start: 22px;
-    inset-inline-start: 14px;
-    font-size: 28px;
-    line-height: 40px;
-  }
-
-  .pv-small-window > .ui-menu {
-    inset-block-start: 62px;
-    inset-inline: 8px;
-    width: auto;
+    inset-block-start: 29px;
+    inset-inline-start: 12px;
+    font-size: 24px;
   }
 }
 
-/* As wide as two tiles, but as low as a narrow one. */
-@container pv-scene (width >= 220px) and (height < 160px) {
-  .pv-small-window {
-    width: 272px;
-    height: 112px;
-    translate: 14px 0;
+/* The time alone, with what is open in it. */
+@container pv-scene (width < 220px) {
+  .pv-scene--portal-host > * {
+    --small-width: 112px;
+    --small-height: 88px;
+    --place-top: 32px;
+    --place-start: calc(50cqi - 70px);
+    --way: 34px;
   }
 
-  .pv-scene--portal-host[data-beat="1"] .pv-small-window {
-    translate: -14px 0;
+  .pv-big-window {
+    inset-inline-end: calc(50cqi - 58px);
   }
 
-  .pv-small-window__bar {
-    height: 20px;
+  .pv-left-place {
+    place-items: start;
+    padding: 8px;
   }
 
-  .pv-small-window > span {
+  .pv-small-window > .ui-button {
     display: none;
   }
 
   .pv-small-window > strong {
-    inset-block-start: 38px;
-    font-size: 38px;
-  }
-
-  .pv-small-window > .ui-button {
-    inset-block-start: 26px;
+    inset-block-start: 6px;
+    font-size: 24px;
+    line-height: 32px;
   }
 
   .pv-small-window > .ui-menu {
-    inset-block-start: 62px;
-    width: 108px;
-  }
-
-  .pv-small-window .ui-menu__item:last-child {
-    display: none;
+    inset-block-start: 42px;
+    inset-inline: 8px;
+    width: auto;
   }
 }

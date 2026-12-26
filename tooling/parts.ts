@@ -165,7 +165,7 @@ const id = toast.add({
     not: "a question (`alert-dialog`), a short task (`dialog`).",
   },
   "portal-host": {
-    use: "Overlays in another window or frame, such as Picture-in-Picture.",
+    use: "A part of the page in a small window that stays in front (Picture-in-Picture): its menus, tips and dialogs open there and not in the page behind.",
     not: "an ordinary page; nothing is needed there.",
   },
   badge: {
@@ -380,7 +380,7 @@ const id = toast.add({
     use: "How far the light of `confirm-glow` may shine on each side of a control.",
   },
   "steady-corners": {
-    use: "Corners that keep their radius while a box is animated by Motion. The box is never lower than twice its radius.",
+    use: "Corners that keep their radius while Motion stretches a box. Give it to a ground without text and lay the text over it, or the letters are stretched too. The box is never lower than twice its radius.",
   },
   "selection-thumb": {
     use: "The ground that slides to the selected item in a control of your own. Put it first in the track. Give the items `color: var(--ground-ink, var(--color-text-2))` and a radius, say another ink of theirs, such as that of a hover, in `--track-ink`, give the track `isolation: isolate`, and write the bold look for `[data-selected]`: the part holds it back until the ground is there.",

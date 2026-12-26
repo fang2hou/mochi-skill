@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, PictureInPicture2 } from "lucide-react";
 import { Button } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
 import { defineTexts, useTexts } from "../src/language";
@@ -14,15 +14,26 @@ const texts = defineTexts({
 
 export default function PortalHostScene() {
   const t = useTexts(texts);
-  const beat = useBeats(1300);
+  const beat = useBeats(560, 760);
   return (
     <Scene name="portal-host" beat={beat} ground="sunken">
-      <div className="pv-small-window">
-        <div className="pv-small-window__bar">
+      <div className="pv-big-window">
+        <div className="pv-big-window__bar">
           <i />
           <i />
           <i />
         </div>
+        <div className="pv-big-window__lines">
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
+      </div>
+      <div className="pv-left-place">
+        <Icon icon={PictureInPicture2} size={24} />
+      </div>
+      <div className="pv-small-window">
         <span>{t.rest}</span>
         <strong className="ui-tabular">14:20</strong>
         <Button
@@ -33,7 +44,11 @@ export default function PortalHostScene() {
         >
           {t.more}
         </Button>
-        <div className="ui-menu ui-holder">
+        <div
+          className="ui-menu ui-holder ui-pop"
+          data-side="bottom"
+          data-open={beat === 0 ? "" : undefined}
+        >
           {t.later.map((name, index) => (
             <div
               key={name}

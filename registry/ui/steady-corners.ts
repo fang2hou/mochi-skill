@@ -40,6 +40,8 @@ const sameCorners = (a: Corners | undefined, b: Corners | undefined) =>
 
 // A layout animation scales the box, and Motion counter-scales only the radii it holds as pixel values, so
 // the radius the stylesheet resolved is handed to it; otherwise the corners stretch and snap back at the end.
+// Give it to a ground that holds no text: what is in a scaled box is scaled with it, and scaled back it trembles. The
+// text lies over the ground, in a box that is not animated, and what is added is uncovered by a `clipPath`.
 export function useSteadyCorners<T extends Element>(
   forwarded?: Ref<T>,
 ): { readonly ref: RefCallback<T>; readonly style: Corners | undefined } {

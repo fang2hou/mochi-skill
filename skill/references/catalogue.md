@@ -37,7 +37,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `floating-panel`: A popover the app opens itself, at an element or a place in a text. Not for: a panel with a trigger of its own (`popover`).
 - `menu`: Commands on one thing, behind a button. Not for: a value in a form (`select`), one or two commands there is room for (`button`).
 - `popover`: A small panel at its trigger: filters, details, two or three fields. Not for: a list of commands (`menu`), a hint (`tooltip`).
-- `portal-host`: Overlays in another window or frame, such as Picture-in-Picture. Not for: an ordinary page; nothing is needed there.
+- `portal-host`: A part of the page in a small window that stays in front (Picture-in-Picture): its menus, tips and dialogs open there and not in the page behind. Not for: an ordinary page; nothing is needed there.
 - `preview-card`: A look at what lies behind a link, on hover: a mark that tells the kind, the title with one quiet line, a short text, then facts (`FactList`). Each is optional, and the card keeps the distances. Not for: anything one has to press or cannot find elsewhere (`popover`); a `badge` for the kind, which the mark tells.
 - `toast`: News of something that happened elsewhere or can be undone. Not for: the success of the button just pressed (`feedback`), an error in a form (`field`), a lasting state (`notice`).
 - `tooltip`: The name or the shortcut of a control, on hover and focus. Not for: anything the user must read, a link or a button (`popover`); `IconButton` has its tooltip already.
@@ -98,7 +98,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `presence`: Fading and moving out of an element the parts do not cover. Not for: overlays; each brings its motion.
 - `selection-thumb`: The ground that slides to the selected item in a control of your own. Put it first in the track. Give the items `color: var(--ground-ink, var(--color-text-2))` and a radius, say another ink of theirs, such as that of a hover, in `--track-ink`, give the track `isolation: isolate`, and write the bold look for `[data-selected]`: the part holds it back until the ground is there. Not for: `tabs` and `segmented-control`; they have it.
 - `shimmer-text`: A few words that say what is being worked on, with a soft white light passing over them until it is done. `--shimmer-color` gives it a colour of your own. Not for: words that are to be noticed (`badge`, `notice`), text one reads at length.
-- `steady-corners`: Corners that keep their radius while a box is animated by Motion. The box is never lower than twice its radius.
+- `steady-corners`: Corners that keep their radius while Motion stretches a box. Give it to a ground without text and lay the text over it, or the letters are stretched too. The box is never lower than twice its radius.
 
 ## AI agents
 
