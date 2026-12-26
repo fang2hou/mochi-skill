@@ -1,0 +1,44 @@
+/* As the part stacks them: what is new comes in at the edge and lifts the one before it. */
+.pv-scene--toast .ui-toast {
+  --toast-index: 0;
+  --toast-offset-y: 0px;
+  --toast-swipe-movement-x: 0px;
+  --toast-swipe-movement-y: 0px;
+  right: 20px;
+  bottom: 20px;
+  width: calc(100% - 40px);
+  max-width: 340px;
+  transition:
+    translate 420ms var(--ease-out),
+    opacity 240ms var(--ease);
+}
+
+.pv-scene--toast:not([data-beat="1"]) .pv-toast-older {
+  --toast-index: 1;
+  --toast-offset-y: 100%;
+}
+
+.pv-scene--toast[data-beat="1"] .pv-toast {
+  opacity: 0;
+  translate: 0 40px;
+}
+
+.pv-toast .lucide-circle-check > path {
+  stroke-dasharray: 14;
+  transition: stroke-dashoffset 280ms var(--ease-out) 320ms;
+}
+
+.pv-scene--toast[data-beat="1"] .lucide-circle-check > path {
+  stroke-dashoffset: 14;
+  transition: stroke-dashoffset 0s var(--duration-screen);
+}
+
+/* There it runs out over the edge. */
+@container pv-scene (width < 220px) {
+  .pv-scene--toast .ui-toast {
+    right: auto;
+    bottom: 16px;
+    left: 16px;
+    width: 240px;
+  }
+}

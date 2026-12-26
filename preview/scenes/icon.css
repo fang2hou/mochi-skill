@@ -1,0 +1,57 @@
+.pv-gears {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 18px;
+  align-self: end;
+  width: 100%;
+  margin-block-end: 32px;
+  border-block-end: 1px solid var(--color-border-strong);
+  color: var(--color-text-strong);
+}
+
+.pv-gears > span {
+  position: relative;
+  display: block;
+}
+
+.pv-gears svg {
+  display: block;
+  /* The glyph ends a twenty-fourth of its box above the edge; here it stands on the line. */
+  translate: 0 4.1667%;
+  transition: rotate 900ms var(--spring-gentle);
+}
+
+.pv-gears > span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  translate: 0 4.1667%;
+  border: 1px dashed var(--color-text-muted);
+  border-radius: var(--radius-full);
+  opacity: 0;
+  transition: opacity 320ms var(--ease);
+}
+
+.pv-scene[data-beat="1"] .pv-gears svg {
+  rotate: 45deg;
+}
+
+.pv-scene[data-beat="1"] .pv-gears > span::after {
+  opacity: 1;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-gears {
+    gap: 12px;
+    margin-block-end: 24px;
+  }
+
+  .pv-gears > :nth-child(3) {
+    display: none;
+  }
+
+  .pv-gears > :last-child {
+    zoom: 0.75;
+  }
+}

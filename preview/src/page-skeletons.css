@@ -4,6 +4,12 @@
   gap: var(--space-10);
 }
 
+.pv-scene-skeleton {
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+
 .pv-examples-skeleton__places {
   display: flex;
   flex-direction: column;

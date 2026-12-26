@@ -1,0 +1,25 @@
+.pv-scene--voice-level .ui-voice-level {
+  height: 100%;
+}
+
+.pv-scene--voice-level .ui-voice-level__lines > line {
+  stroke-width: 5px;
+  animation: pv-breath 3.6s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes pv-breath {
+  from {
+    transform: scaleY(0.35);
+  }
+}
+
+/* The wave stands still there, but it is still a wave. */
+@media (prefers-reduced-motion: reduce) {
+  .pv-scene--voice-level .ui-voice-level__lines {
+    visibility: visible;
+  }
+
+  .pv-scene--voice-level .ui-voice-level__lines > line {
+    animation: none;
+  }
+}

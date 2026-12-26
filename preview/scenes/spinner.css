@@ -1,0 +1,20 @@
+.pv-scene--spinner .ui-spinner {
+  width: 96px;
+  height: 96px;
+  color: var(--color-accent);
+}
+
+.pv-scene--spinner .ui-spinner__dough {
+  animation-duration: 3.2s;
+}
+
+.pv-scene--spinner .ui-spinner__turn {
+  animation-duration: 9.6s;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--spinner .ui-spinner {
+    width: 72px;
+    height: 72px;
+  }
+}

@@ -91,7 +91,7 @@ const areTilesThere = () => {
     tiles.length > 0 &&
     tiles.every(
       (tile) =>
-        tile.querySelector(".pv-tile__samples") !== null &&
+        tile.querySelector(".pv-tile__samples, .pv-scene") !== null &&
         tile.querySelector("[data-exchanging]") === null,
     )
   );

@@ -2,7 +2,7 @@ import { Glob } from "bun";
 import { rmSync } from "node:fs";
 import { join } from "node:path";
 import { withTextsWritten } from "../preview/source-text";
-import { contractProblems } from "./registry-contracts";
+import { contractProblems, sceneProblems } from "./registry-contracts";
 import {
   buildItems,
   demoMetaOf,
@@ -38,6 +38,10 @@ for (const [file, source] of await sources("preview/demos", "*.tsx")) {
     );
   else demos.set(file.replace(/\.tsx$/, ""), meta);
 }
+
+problems.push(
+  ...sceneProblems(await sources("preview/scenes", "*"), new Set(demos.keys())),
+);
 
 const fontFiles: string[] = [];
 for await (const name of new Glob("*").scan(join(root, "preview/public/fonts")))

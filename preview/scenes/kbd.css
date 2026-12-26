@@ -1,0 +1,36 @@
+.pv-scene--kbd .ui-shortcut {
+  gap: 12px;
+}
+
+.pv-scene--kbd .ui-kbd {
+  min-width: 104px;
+  height: 104px;
+  padding: 0 20px;
+  border-radius: calc(30px * var(--squircle-extent));
+  color: var(--color-text-strong);
+  font-size: 44px;
+  transition:
+    scale var(--duration-release) var(--spring-release),
+    background-color var(--fade-out);
+}
+
+.pv-scene--kbd:is([data-beat="1"], [data-beat="2"]) .ui-kbd:nth-child(2),
+.pv-scene--kbd[data-beat="2"] .ui-kbd:last-child {
+  background: var(--color-tag-hover);
+  scale: 0.94;
+  transition-duration: var(--duration-press);
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--kbd .ui-shortcut {
+    gap: 8px;
+  }
+
+  .pv-scene--kbd .ui-kbd {
+    min-width: 64px;
+    height: 64px;
+    padding: 0 12px;
+    border-radius: calc(18px * var(--squircle-extent));
+    font-size: 28px;
+  }
+}

@@ -1,0 +1,20 @@
+.pv-buttons {
+  display: flex;
+  gap: var(--group-gap);
+  zoom: 1.5;
+}
+
+.pv-buttons > .ui-button--primary {
+  --press-scale: 0.95;
+  min-width: 96px;
+}
+
+.pv-buttons > [data-held] {
+  --press-shade: var(--button-pressed);
+}
+
+@container pv-scene (width < 220px) {
+  .pv-buttons > .ui-button--quiet {
+    display: none;
+  }
+}

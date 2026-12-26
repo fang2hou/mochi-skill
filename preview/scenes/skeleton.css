@@ -1,0 +1,53 @@
+.pv-arriving {
+  display: grid;
+}
+
+.pv-arriving > div {
+  display: flex;
+  grid-area: 1 / 1;
+  gap: 14px;
+  transition: opacity 420ms var(--ease);
+}
+
+.pv-arriving__message {
+  opacity: 0;
+}
+
+.pv-arriving__message strong {
+  color: var(--color-text-3);
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.pv-arriving__message p {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: 18px;
+  line-height: 30px;
+}
+
+.pv-scene--skeleton[data-beat="1"] .pv-arriving__message {
+  opacity: 1;
+}
+
+.pv-scene--skeleton[data-beat="1"] .pv-arriving__shape {
+  opacity: 0;
+}
+
+.pv-arriving .ui-skeleton::before {
+  animation-duration: 3.2s;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-arriving > div > :first-child {
+    display: none;
+  }
+
+  .pv-arriving .ui-skeleton {
+    max-width: 128px;
+  }
+
+  .pv-arriving__message p {
+    font-size: 16px;
+  }
+}

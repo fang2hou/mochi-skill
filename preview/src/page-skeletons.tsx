@@ -107,6 +107,14 @@ export function TileSkeleton() {
   );
 }
 
+export function SceneSkeleton() {
+  return (
+    <div className="pv-scene-skeleton">
+      <Skeleton width="44%" height={36} radius="button" />
+    </div>
+  );
+}
+
 const asked = "min(52%, 320px)";
 
 export function ChatSkeleton() {
