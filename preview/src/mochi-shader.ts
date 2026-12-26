@@ -135,6 +135,8 @@ vec3 bed(vec3 p, vec2 at, float lit) {
     colour = mix(toLinear(night), colour,
       max(step(other, strewn), step(clump, strewn * strewn)) * step(0.002, strewn));
   }
+  // At the upper edge it is as plain as the ground that goes on above it when the page is pulled down.
+  colour = mix(toLinear(night), colour, smoothstep(0.0, 64.0, at.y));
   float covered = max(step(other, dense), step(clump, dense * dense));
   return mix(toLinear(page), colour, covered);
 }

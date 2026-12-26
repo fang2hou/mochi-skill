@@ -156,7 +156,13 @@
 }
 
 @container (width < 480px) {
-  .pv-agents__actions > * {
-    flex: 1 0 auto;
+  .pv-agents__actions > .ui-button {
+    flex: 1 1 auto;
+    max-width: 100%;
+    height: auto;
+    min-height: 36px;
+    padding-block: var(--space-3);
+    line-height: 22px;
+    white-space: normal;
   }
 }
