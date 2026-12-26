@@ -1,0 +1,123 @@
+.pv-themes-page {
+  display: contents;
+}
+
+.pv-themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: var(--space-10) var(--space-8);
+}
+
+.pv-theme {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  border-radius: var(--surface-radius-card);
+  corner-shape: squircle;
+  background: var(--color-desk);
+  cursor: pointer;
+}
+
+.pv-theme .pv-sample {
+  flex: 1;
+}
+
+.pv-maker {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: var(--space-16);
+}
+
+.pv-maker__controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+
+.pv-maker__pairings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.pv-maker__pairings > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--group-gap);
+}
+
+.pv-pairing {
+  display: flex;
+  overflow: hidden;
+  border-radius: var(--radius-button-tiny);
+  corner-shape: squircle;
+}
+
+.pv-pairing i {
+  width: 9px;
+  height: 16px;
+}
+
+.pv-maker__sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.pv-maker__sides > div {
+  padding: var(--space-6);
+  border-radius: var(--surface-radius-card);
+  corner-shape: squircle;
+  background: var(--color-desk);
+}
+
+.pv-ai-choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.pv-use {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.pv-use p {
+  margin: 0;
+}
+
+.pv-use .pv-codeblock {
+  max-height: 260px;
+}
+
+/* A strip to push along where the samples do not stand beside one another. */
+@media (width < 900px) {
+  .pv-maker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pv-maker__controls {
+    max-width: 420px;
+  }
+}
+
+@media (width < 760px) {
+  .pv-strip :is(.pv-themes, .pv-maker__sides) {
+    display: flex;
+    flex-flow: row;
+    gap: var(--space-6);
+    width: max-content;
+  }
+
+  .pv-strip :is(.pv-themes, .pv-maker__sides) > div {
+    width: 292px;
+  }
+
+  .pv-ai-choice {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+}

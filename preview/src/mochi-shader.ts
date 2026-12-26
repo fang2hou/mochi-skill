@@ -17,6 +17,7 @@ uniform vec3 powder;
 uniform vec3 dough;
 uniform vec3 page;
 uniform vec3 night;
+uniform vec3 glimmer;
 uniform bool atNight;
 uniform vec3 press;
 uniform bool smoothEdges;
@@ -26,7 +27,6 @@ const vec3 radii = vec3(2.95, 2.32, 2.5);
 const float foot = 1.12;
 const float turning = 1.1;
 const float tilt = 0.27;
-const vec3 bounce = vec3(0.831, 0.624, 0.266);
 
 vec3 toLinear(vec3 c) {
   return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c));
@@ -35,6 +35,13 @@ vec3 toLinear(vec3 c) {
 vec3 toScreen(vec3 c) {
   c = max(c, 0.0);
   return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
+}
+
+// The light the powder throws back, and how far it tints what it falls on.
+vec3 bounce() { return toLinear(glimmer); }
+vec3 tinted(float share) {
+  vec3 light = bounce();
+  return mix(vec3(1.0), light / dot(light, vec3(0.2126, 0.7152, 0.0722)), share);
 }
 
 float hash(vec3 p) {
@@ -112,7 +119,7 @@ float litBed(vec3 p, vec3 light) {
 }
 
 vec3 bed(vec3 p, vec2 at, float lit) {
-  vec3 colour = toLinear(powder) * mix(bounce * 0.62, vec3(1.0), lit);
+  vec3 colour = toLinear(powder) * mix(bounce() * 0.62, vec3(1.0), lit);
 
   vec2 ground = vec2(p.x, p.z * sin(tilt));
   vec2 cell = floor(at * 1.6);
@@ -163,12 +170,12 @@ vec3 skin(vec3 p, vec2 at, float above, vec3 light, vec3 view) {
     + (0.5 + 0.5 * normal.y) * 0.225
     + facing * vec3(0.15, 0.147, 0.14)
     + clamp(0.4 - 0.6 * normal.y, 0.0, 1.0) * 0.30 * toLinear(powder)
-    + 0.05 * bounce;
+    + 0.05 * bounce();
   float bright = clamp(dot(lit, vec3(0.333)), 0.0, 1.0);
 
-  vec3 colour = toLinear(dough) * mix(vec3(0.955, 0.93, 0.885), vec3(1.0), starch) * lit;
-  colour *= mix(vec3(1.05, 0.965, 0.84), vec3(1.0), smoothstep(0.30, 0.85, bright));
-  colour += 0.10 * (1.0 - starch) * (pow(1.0 - facing, 3.0) * bounce
+  vec3 colour = toLinear(dough) * mix(0.935 * tinted(0.08), vec3(1.0), starch) * lit;
+  colour *= mix(0.98 * tinted(0.25), vec3(1.0), smoothstep(0.30, 0.85, bright));
+  colour += 0.10 * (1.0 - starch) * (pow(1.0 - facing, 3.0) * bounce()
     + pow(max(dot(normal, normalize(light + view)), 0.0), 26.0));
   colour *= 1.0 - 0.10 * smoothstep(0.16, 0.0, above);
 

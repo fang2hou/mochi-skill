@@ -27,8 +27,9 @@ import {
   uiLanguages,
 } from "./demo";
 import { useTexts } from "./language";
-import { useIsDark } from "./side";
+import { useLookVersion } from "./look-passage";
 import { frameTexts } from "./texts";
+import { ThemesSection } from "./themes-section";
 import { tokenTexts } from "./token-texts";
 import "./tokens-page.css";
 
@@ -65,8 +66,8 @@ function readTokens(): Tokens {
 
 function useTokens(): Tokens {
   const [tokens, setTokens] = useState<Tokens>(new Map());
-  const isDark = useIsDark();
-  useLayoutEffect(() => setTokens(readTokens()), [isDark]);
+  const look = useLookVersion();
+  useLayoutEffect(() => setTokens(readTokens()), [look]);
   return tokens;
 }
 
@@ -103,6 +104,7 @@ const semanticPattern = /^--color-(accent|danger|warning|success|ai)/;
 const lettersOn: Readonly<Record<string, string>> = {
   "--color-thumb": "--color-on-thumb",
   "--color-accent": "--color-on-solid",
+  "--color-danger-solid": "--color-on-danger-solid",
   "--color-accent-tint": "--color-on-accent-tint",
   "--color-accent-chip": "--color-on-accent-fill",
   "--color-accent-fill": "--color-on-accent-fill",
@@ -589,6 +591,7 @@ export function TokensPage() {
     >
       {tokens.size === 0 ? null : (
         <article className="pv-page">
+          <ThemesSection />
           <Colours tokens={tokens} />
           <Type tokens={tokens} />
           <Space tokens={tokens} />

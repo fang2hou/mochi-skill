@@ -4,9 +4,9 @@ export const tokenTexts = defineTexts({
   ja: {
     colours: "色",
     coloursNote:
-      "強調は墨の濃さで伝えます。金は地の色にだけ使い、文字には使いません。",
+      "強調は文字の濃さで伝えます。目を引く色は地にだけ使い、文字には使いません。",
     ink: "文字",
-    accent: "墨と金",
+    accent: "主色と目を引く色",
     danger: "危険",
     warning: "注意",
     success: "成功",
@@ -63,9 +63,9 @@ export const tokenTexts = defineTexts({
   },
   zh: {
     colours: "颜色",
-    coloursNote: "强调靠墨色的深浅。金色只作底色，不作文字。",
+    coloursNote: "强调靠文字的深浅。点睛色只作底色，不作文字。",
     ink: "文字",
-    accent: "墨与金",
+    accent: "主色与点睛色",
     danger: "危险",
     warning: "警告",
     success: "成功",
@@ -122,9 +122,9 @@ export const tokenTexts = defineTexts({
   en: {
     colours: "Colours",
     coloursNote:
-      "Ink carries the emphasis. Gold is only ever the ground, never the writing.",
+      "The depth of the ink carries the emphasis. The highlight is only ever the ground, never the writing.",
     ink: "Text",
-    accent: "Ink and gold",
+    accent: "Main colour and highlight",
     danger: "Danger",
     warning: "Warning",
     success: "Success",

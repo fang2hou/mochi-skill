@@ -1,9 +1,62 @@
-/* The colours of a thing, not of the interface: a mochi stays white and its kinako golden, at night a little dimmer. */
-:root {
+/* The colours of a thing: a mochi of the theme on its powder, at night a little dimmer. Written anew in every theme and on
+   every side, for a colour made of tokens is worked out where it is written. */
+:root,
+.dark,
+.light,
+[class*="ui-theme-"] {
   --pv-mochi: light-dark(#ffffff, #f3ece0);
   --pv-mochi-shade: light-dark(#f2efe7, #dfd5c5);
-  --pv-kinako: light-dark(#f3d07d, #dcb263);
-  --pv-kinako-light: light-dark(#ffe5aa, #f1dcae);
-  --pv-kinako-deep: light-dark(#edc154, #dfb35a);
-  --pv-night: light-dark(#f3d07d, #1a1613);
+  --pv-kinako: light-dark(
+    var(--color-accent-fill),
+    color-mix(in oklab, var(--color-accent-fill) 92%, var(--color-desk))
+  );
+  --pv-kinako-light: light-dark(
+    var(--color-hit),
+    color-mix(in oklab, var(--color-accent-fill) 42%, var(--color-knob))
+  );
+  --pv-kinako-deep: light-dark(
+    var(--color-hit-current),
+    color-mix(in oklab, var(--color-hit-current) 92%, var(--color-desk))
+  );
+  --pv-night: light-dark(var(--color-accent-fill), var(--color-surface));
+  --pv-glimmer: color-mix(
+    in oklab,
+    var(--color-accent-fill),
+    var(--color-knob) 20%
+  );
+}
+
+/* Soda, clear and cool. */
+.ui-theme-technology {
+  --pv-mochi: light-dark(#fbfdff, #e6eef8);
+  --pv-mochi-shade: light-dark(#e6eff9, #c8d5e6);
+}
+
+/* The berry shines through the dough; the leaf and the seed are in it. */
+.ui-theme-strawberry {
+  --pv-mochi: light-dark(#fff8f6, #fae2e2);
+  --pv-mochi-shade: light-dark(#ffdfe1, #eabcc0);
+}
+
+.ui-theme-matcha {
+  --pv-mochi: light-dark(#a9c06a, #9db35f);
+  --pv-mochi-shade: light-dark(#94ac55, #869c4a);
+}
+
+.ui-theme-sesame {
+  --pv-mochi: light-dark(#5f5b57, #d6d2cc);
+  --pv-mochi-shade: light-dark(#46423f, #b3aea7);
+}
+
+.ui-theme-own {
+  --pv-mochi: color-mix(
+    in oklab,
+    var(--color-accent-fill) 22%,
+    var(--color-knob)
+  );
+  --pv-mochi-shade: color-mix(
+    in oklab,
+    var(--color-accent-fill) 44%,
+    var(--color-knob)
+  );
 }
