@@ -58,6 +58,8 @@ export function fitSegments(
   const hidden = last === undefined ? 0 : last.start + last.width - room;
   track.toggleAttribute("data-tight", tight);
   track.toggleAttribute("data-overflowing", tight && hidden > 1);
+  // A bundler may turn `:dir()` into a list of languages, so the row says itself which way it runs.
+  track.toggleAttribute("data-reversed", style.direction === "rtl");
   track.style.setProperty("--segments-hidden", `${Math.max(0, hidden)}px`);
   if (!tight) return;
   const shareOf = (length: number) => `${(length / column) * 100}%`;

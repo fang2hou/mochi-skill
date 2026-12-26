@@ -54,10 +54,17 @@
     left: 0;
     opacity: 0;
     pointer-events: none;
+    will-change: opacity;
   }
 
-  .ui-scroll-area[data-scrolling] > .ui-scroll-area__fade {
-    transition: opacity var(--fade-out);
+  /* The distance scrolled says how much of a fade shows. The transition only rounds off a leap: a turn of the
+     wheel, a flick, rows that come or go. */
+  .ui-scroll-area[data-laid] > .ui-scroll-area__fade {
+    transition: opacity var(--fade-in);
+  }
+
+  .ui-scroll-area[data-laid][data-scrolling] > .ui-scroll-area__fade {
+    transition: opacity var(--duration-press) var(--ease-out);
   }
 
   .ui-scroll-area__fade--top {
@@ -92,17 +99,6 @@
       color-mix(in srgb, var(--scroll-fade-color) 1%, transparent) 88%,
       color-mix(in srgb, var(--scroll-fade-color) 0%, transparent) 100%
     );
-  }
-
-  .ui-scroll-area[data-more-above] > .ui-scroll-area__fade--top,
-  .ui-scroll-area[data-more-below] > .ui-scroll-area__fade--bottom {
-    opacity: 1;
-  }
-
-  .ui-scroll-area[data-scrolling][data-more-above] > .ui-scroll-area__fade--top,
-  .ui-scroll-area[data-scrolling][data-more-below]
-    > .ui-scroll-area__fade--bottom {
-    transition: opacity var(--fade-in);
   }
 
   .ui-scroll-area__track {
@@ -221,17 +217,6 @@
       color-mix(in srgb, var(--scroll-fade-color) 25%, transparent) 62%,
       color-mix(in srgb, var(--scroll-fade-color) 0%, transparent) 100%
     );
-  }
-
-  .ui-scroll-area[data-more-left] > .ui-scroll-area__fade--left,
-  .ui-scroll-area[data-more-right] > .ui-scroll-area__fade--right {
-    opacity: 1;
-  }
-
-  .ui-scroll-area[data-scrolling][data-more-left] > .ui-scroll-area__fade--left,
-  .ui-scroll-area[data-scrolling][data-more-right]
-    > .ui-scroll-area__fade--right {
-    transition: opacity var(--fade-in);
   }
 
   .ui-scroll-area > .ui-scroll-area__track--x {

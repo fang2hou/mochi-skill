@@ -10,15 +10,12 @@ import {
   useRef,
 } from "react";
 import { classes } from "./part";
+import { fadeShown, hiddenEnds } from "./scroll-fade";
 import "./scroll-area.css";
 
 const minThumb = 32;
 const trackInset = 6;
 const idleHideMs = 800;
-
-// A bounce at either end reports places outside the content; the bar stays in its track.
-const shareOf = (scrolled: number, overflow: number) =>
-  Math.min(1, Math.max(0, scrolled / overflow));
 
 const toDevicePixel = (length: number) =>
   Math.round(length * devicePixelRatio) / devicePixelRatio;
@@ -51,6 +48,10 @@ export function ScrollArea({
   const lane = useRef<HTMLDivElement>(null);
   const thumb = useRef<HTMLDivElement>(null);
   const thumbX = useRef<HTMLDivElement>(null);
+  const fadeTop = useRef<HTMLDivElement>(null);
+  const fadeBottom = useRef<HTMLDivElement>(null);
+  const fadeLeft = useRef<HTMLDivElement>(null);
+  const fadeRight = useRef<HTMLDivElement>(null);
   const setViewport = useCallback(
     (element: HTMLDivElement | null) => {
       viewport.current = element;
@@ -62,7 +63,7 @@ export function ScrollArea({
   );
 
   // Measured before the first paint and on every resize or mutation in the same frame, so a list shown again
-  // after a tab switch already carries its fades; only scrolling fades them.
+  // after a tab switch already carries its fades. How much of a fade shows depends on the content behind it alone.
   useLayoutEffect(() => {
     const area = root.current;
     const view = viewport.current;
@@ -70,55 +71,95 @@ export function ScrollArea({
     if (area === null || view === null || bar === null) return undefined;
     let frame = 0;
     let idle = 0;
+    let laying = 0;
+    let shown = false;
+    const written = new Map<HTMLElement, string>();
 
+    // What was hidden stands there as it is; only what changes after its first frame moves.
+    const appear = (visible: boolean) => {
+      if (visible === shown) return;
+      shown = visible;
+      cancelAnimationFrame(laying);
+      area.removeAttribute("data-laid");
+      if (!visible) return;
+      laying = requestAnimationFrame(() => {
+        laying = requestAnimationFrame(() =>
+          area.toggleAttribute("data-laid", true),
+        );
+      });
+    };
+    const showFade = (
+      fade: HTMLElement | null,
+      hidden: number,
+      size: number,
+    ) => {
+      if (fade === null || size === 0) return;
+      const opacity = `${fadeShown(hidden, size)}`;
+      if (written.get(fade) === opacity) return;
+      written.set(fade, opacity);
+      fade.style.opacity = opacity;
+    };
+    const placeThumb = (
+      part: HTMLElement,
+      axis: Axis,
+      track: number,
+      inView: number,
+      whole: number,
+      before: number,
+    ) => {
+      const size = toDevicePixel(Math.max(minThumb, (track * inView) / whole));
+      const offset = toDevicePixel(
+        ((track - size) * before) / (whole - inView),
+      );
+      const place = `${size} ${offset}`;
+      if (written.get(part) === place) return;
+      written.set(part, place);
+      part.style[axis === "y" ? "height" : "width"] = `${size}px`;
+      part.style.transform = `translate${axis.toUpperCase()}(${offset}px)`;
+    };
+
+    // Everything is read before anything is written, so scrolling never has the page laid out twice in a frame.
     const measure = () => {
       frame = 0;
-      measureX();
       const { scrollTop, scrollHeight, clientHeight } = view;
-      const overflow = scrollHeight - clientHeight;
-      const scrollable = overflow > 1;
-      area.toggleAttribute("data-scrollable", scrollable);
-      area.toggleAttribute("data-more-above", scrollable && scrollTop > 1);
-      area.toggleAttribute(
-        "data-more-below",
-        scrollable && scrollTop < overflow - 1,
+      const [above, below] = hiddenEnds(scrollTop, scrollHeight - clientHeight);
+      const topSize = fadeTop.current?.offsetHeight ?? 0;
+      const bottomSize = fadeBottom.current?.offsetHeight ?? 0;
+      const across = lane.current;
+      const barX = thumbX.current;
+      const { scrollLeft, scrollWidth, clientWidth } = across ?? view;
+      const overflowX = across === null ? 0 : scrollWidth - clientWidth;
+      const [left, right] = hiddenEnds(
+        scrollLeft,
+        overflowX,
+        overflowX > 1 && getComputedStyle(across ?? view).direction === "rtl",
       );
-      if (!scrollable) return;
+      const leftSize = fadeLeft.current?.offsetWidth ?? 0;
+      const rightSize = fadeRight.current?.offsetWidth ?? 0;
+      const scrollable = above + below > 1;
+      const scrollableX = left + right > 1;
+
+      appear(clientHeight > 0);
+      area.toggleAttribute("data-scrollable", scrollable);
+      area.toggleAttribute("data-scrollable-x", scrollableX);
+      // A track has a length only once the area is said to scroll, which seldom changes.
       const track =
         bar.parentElement?.clientHeight ?? clientHeight - trackInset * 2;
-      const size = toDevicePixel(
-        Math.max(minThumb, (track * clientHeight) / scrollHeight),
-      );
-      const offset = toDevicePixel(
-        (track - size) * shareOf(scrollTop, overflow),
-      );
-      bar.style.height = `${size}px`;
-      bar.style.transform = `translateY(${offset}px)`;
-    };
-    const measureX = () => {
-      const barX = thumbX.current;
-      const across = lane.current;
-      if (barX === null || across === null) return;
-      const { scrollLeft, scrollWidth, clientWidth } = across;
-      const overflow = scrollWidth - clientWidth;
-      const scrollable = overflow > 1;
-      area.toggleAttribute("data-scrollable-x", scrollable);
-      area.toggleAttribute("data-more-left", scrollable && scrollLeft > 1);
-      area.toggleAttribute(
-        "data-more-right",
-        scrollable && scrollLeft < overflow - 1,
-      );
-      if (!scrollable) return;
-      const track =
-        barX.parentElement?.clientWidth ?? clientWidth - trackInset * 2;
-      const size = toDevicePixel(
-        Math.max(minThumb, (track * clientWidth) / scrollWidth),
-      );
-      const offset = toDevicePixel(
-        (track - size) * shareOf(scrollLeft, overflow),
-      );
-      barX.style.width = `${size}px`;
-      barX.style.transform = `translateX(${offset}px)`;
+      const trackX =
+        barX?.parentElement?.clientWidth ?? clientWidth - trackInset * 2;
+
+      area.toggleAttribute("data-more-above", scrollable && above > 1);
+      area.toggleAttribute("data-more-below", scrollable && below > 1);
+      area.toggleAttribute("data-more-left", scrollableX && left > 1);
+      area.toggleAttribute("data-more-right", scrollableX && right > 1);
+      showFade(fadeTop.current, above, topSize);
+      showFade(fadeBottom.current, below, bottomSize);
+      showFade(fadeLeft.current, left, leftSize);
+      showFade(fadeRight.current, right, rightSize);
+      if (scrollable)
+        placeThumb(bar, "y", track, clientHeight, scrollHeight, above);
+      if (scrollableX && barX !== null)
+        placeThumb(barX, "x", trackX, clientWidth, scrollWidth, left);
     };
     const schedule = () => {
       if (frame === 0) frame = requestAnimationFrame(measure);
@@ -156,6 +197,8 @@ export function ScrollArea({
     measure();
     return () => {
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(laying);
+      area.removeAttribute("data-laid");
       window.clearTimeout(idle);
       resize.disconnect();
       mutation.disconnect();
@@ -233,10 +276,12 @@ export function ScrollArea({
         content
       )}
       <div
+        ref={fadeTop}
         className="ui-scroll-area__fade ui-scroll-area__fade--top"
         aria-hidden
       />
       <div
+        ref={fadeBottom}
         className="ui-scroll-area__fade ui-scroll-area__fade--bottom"
         aria-hidden
       />
@@ -250,10 +295,12 @@ export function ScrollArea({
       {horizontal && (
         <>
           <div
+            ref={fadeLeft}
             className="ui-scroll-area__fade ui-scroll-area__fade--left"
             aria-hidden
           />
           <div
+            ref={fadeRight}
             className="ui-scroll-area__fade ui-scroll-area__fade--right"
             aria-hidden
           />

@@ -137,10 +137,10 @@ A ground that goes from one item to another changes nothing in the letters it pa
 
 ## Behaviour
 
-**19. What scrolls is a `ScrollArea` (P)**, so that its fades are there from the first frame and the bar never takes room.
+**19. What scrolls is a `ScrollArea` (P)**, so that its fades are there from the first frame and the bar never takes room. A fade shows as much as there is content hidden behind it: it creeps in with the first pixels and is whole after a little more than its own height. `--scroll-fade-top`, `--scroll-fade-bottom` and `--scroll-fade-side` set the size, and the distance follows.
 
 - Right: `<ScrollArea>…</ScrollArea>`
-- Wrong: `overflow-y: auto`
+- Wrong: `overflow-y: auto`; a fade of your own that is switched on by `data-more-above` or at the first scrolled pixel.
 
 **20. Everything works by keyboard, and the focus shows (P in part).** Own controls have `:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }`.
 

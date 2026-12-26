@@ -113,6 +113,7 @@
         "fang2hou/mochi/run-state",
         "fang2hou/mochi/run-steps",
         "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/scroll-fade",
         "fang2hou/mochi/search-field",
         "fang2hou/mochi/segment-room",
         "fang2hou/mochi/segmented",
@@ -2612,7 +2613,11 @@
       "description": "Everything that scrolls, with its fades and its own bar.",
       "categories": ["layout"],
       "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
+      "registryDependencies": [
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/scroll-fade",
+        "fang2hou/mochi/theme"
+      ],
       "files": [
         {
           "path": "registry/ui/scroll-area.tsx",
@@ -2623,6 +2628,20 @@
           "path": "registry/ui/scroll-area.css",
           "type": "registry:ui",
           "target": "@ui/scroll-area.css"
+        }
+      ]
+    },
+    {
+      "name": "scroll-fade",
+      "type": "registry:ui",
+      "title": "scroll-fade",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/scroll-fade.ts",
+          "type": "registry:ui",
+          "target": "@ui/scroll-fade.ts"
         }
       ]
     },
