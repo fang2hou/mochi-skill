@@ -31,7 +31,7 @@ import {
   type Loudness,
   sprung,
 } from "../../../registry/ui/voice-motion";
-import "./dough-before.css";
+import "./gold-now.css";
 
 // How tall the dough stands at rest. What it gains in height it loses in width.
 const stands: Readonly<Record<VoiceState, number>> = {
@@ -52,6 +52,20 @@ const pathInside = (distance: number) =>
   pathOf(mochi({ wide: 1, tall: 1, out: -distance }), bodyPieces);
 const glossPath = pathInside(5.8);
 const reflectionPath = pathInside(2.9);
+// Everything but a smaller mochi that sits a little to the left and above the foot, so the shade stays close to the edge
+// and is widest at the foot.
+const shadeAtFoot = 6;
+const shadeAtTop = 2.2;
+const litForm = mochi({
+  wide: 0.945,
+  tall: 1 - (shadeAtFoot + shadeAtTop) / mochiHeight,
+  out: 0,
+});
+const litPath = pathOf((turn) => {
+  const { x, y } = litForm(turn);
+  return { x: x - 0.3, y: y - shadeAtFoot };
+}, bodyPieces);
+const shadePath = `M-20 -20H120V88H-20Z${litPath}`;
 
 const standsNow = (state: VoiceState, deaf: boolean) =>
   deaf ? mutedStands : stands[state];
@@ -103,10 +117,7 @@ function shape(path: SVGPathElement | null, d: string) {
   if (path !== null && path.getAttribute("d") !== d) path.setAttribute("d", d);
 }
 
-export interface DoughBeforeProps extends Omit<
-  ComponentProps<"div">,
-  "children"
-> {
+export interface GoldNowProps extends Omit<ComponentProps<"div">, "children"> {
   readonly state: VoiceState;
   // The user's voice while it listens, its own while it speaks.
   readonly level?: Loudness;
@@ -116,10 +127,8 @@ export interface DoughBeforeProps extends Omit<
   readonly size?: number;
 }
 
-// The mochi as the face of an agent one talks with. White and upright it listens, and opens its eyes for the voice it
-// hears; looking up, with a thought over its shoulder, it thinks; golden and with a mouth it speaks. Until it is
-// connected, and while it is muted, it rests with its eyes closed.
-export function DoughBefore({
+// The part as it was: the white is the chosen one, the gold still runs from deep to light.
+export function GoldNow({
   state,
   level = 0,
   muted = false,
@@ -127,7 +136,7 @@ export function DoughBefore({
   className,
   style,
   ...rest
-}: DoughBeforeProps) {
+}: GoldNowProps) {
   const id = useId();
   const body = useRef<HTMLSpanElement>(null);
   const shadow = useRef<SVGSVGElement>(null);
@@ -195,7 +204,7 @@ export function DoughBefore({
     <div
       aria-hidden
       {...rest}
-      className={classes("pv-dough-before", className)}
+      className={classes("pv-gold-now", className)}
       style={{
         ...(size !== undefined && { "--face-size": `${size}px` }),
         ...style,
@@ -203,75 +212,48 @@ export function DoughBefore({
       data-state={state}
       data-deaf={isDeaf || undefined}
     >
-      <span className="pv-dough-before__thought">
+      <span className="pv-gold-now__thought">
         <span />
         <span />
         <span />
       </span>
-      <span className="pv-dough-before__breath">
-        <svg className="pv-dough-before__halo" viewBox={box}>
+      <span className="pv-gold-now__breath">
+        <svg className="pv-gold-now__halo" viewBox={box}>
           <path ref={halo} d={drawn.halo(first)} />
         </svg>
         <svg
           ref={shadow}
-          className="pv-dough-before__shadow"
+          className="pv-gold-now__shadow"
           viewBox={box}
           style={{ transform: drawn.shadow(first) }}
         >
-          <radialGradient id={`${id}shadow`}>
-            <stop />
-            <stop offset="0.4" stopOpacity="0.72" />
-            <stop offset="0.72" stopOpacity="0.24" />
-            <stop offset="1" stopOpacity="0" />
-          </radialGradient>
           <ellipse
-            cx={mochiWidth / 2}
-            cy={mochiHeight - 1.8}
-            rx="45"
-            ry="5.8"
-            fill={`url(#${id}shadow)`}
+            className="pv-gold-now__cast"
+            cx="52"
+            cy="66"
+            rx="43"
+            ry="4.8"
           />
-          <g className="pv-dough-before__gold">
-            <ellipse
-              className="pv-dough-before__gold-shadow"
-              cx="52"
-              cy="66"
-              rx="43"
-              ry="4.8"
-            />
-            <ellipse
-              className="pv-dough-before__gold-patch"
-              cx="56"
-              cy="67.2"
-              rx="25"
-              ry="2.7"
-            />
-          </g>
+          <ellipse
+            className="pv-gold-now__glow"
+            cx="56"
+            cy="67.2"
+            rx="25"
+            ry="2.7"
+          />
         </svg>
         <span
           ref={body}
-          className="pv-dough-before__body"
+          className="pv-gold-now__body"
           style={{ transform: drawn.body(first) }}
         >
-          <svg className="pv-dough-before__dough" viewBox={box}>
+          <svg viewBox={box}>
             <clipPath id={`${id}body`}>
               <path d={bodyPath} />
             </clipPath>
             <radialGradient
-              id={`${id}light`}
-              gradientUnits="userSpaceOnUse"
-              gradientTransform="translate(42 17) scale(1 0.76)"
-              cx="0"
-              cy="0"
-              r="62"
-            >
-              <stop offset="0.12" />
-              <stop offset="0.62" />
-              <stop offset="1" />
-            </radialGradient>
-            <radialGradient
-              id={`${id}honey`}
-              className="pv-dough-before__honey"
+              id={`${id}dough`}
+              className="pv-gold-now__run"
               gradientUnits="userSpaceOnUse"
               gradientTransform="translate(53 76) scale(1 0.9)"
               cx="0"
@@ -282,6 +264,18 @@ export function DoughBefore({
               <stop offset="0.52" />
               <stop offset="1" />
             </radialGradient>
+            <linearGradient
+              id={`${id}shade`}
+              className="pv-gold-now__shades"
+              gradientUnits="userSpaceOnUse"
+              x1="0"
+              y1="0"
+              x2="0"
+              y2={mochiHeight}
+            >
+              <stop offset="0.1" />
+              <stop offset="0.85" />
+            </linearGradient>
             <filter
               id={`${id}soft`}
               filterUnits="userSpaceOnUse"
@@ -290,39 +284,35 @@ export function DoughBefore({
               width={mochiWidth + 40}
               height={mochiHeight + 40}
             >
-              <feGaussianBlur stdDeviation="4.4" />
+              <feGaussianBlur stdDeviation="2.2" />
             </filter>
             <g clipPath={`url(#${id}body)`}>
               <rect
                 width={mochiWidth}
                 height={mochiHeight}
-                fill={`url(#${id}light)`}
+                fill={`url(#${id}dough)`}
               />
-              {/* Along the edge, and moved up a little, so it is deepest at the foot. */}
               <path
-                className="pv-dough-before__shade"
-                d={bodyPath}
-                transform="translate(0 -3.2)"
+                className="pv-gold-now__shade"
+                d={shadePath}
+                fill={`url(#${id}shade)`}
+                fillRule="evenodd"
+                stroke={`url(#${id}shade)`}
                 filter={`url(#${id}soft)`}
               />
-              <g className="pv-dough-before__gold">
-                <rect
-                  width={mochiWidth}
-                  height={mochiHeight}
-                  fill={`url(#${id}honey)`}
-                />
+              <g className="pv-gold-now__gold">
                 <path
-                  className="pv-dough-before__reflection"
+                  className="pv-gold-now__reflection"
                   d={reflectionPath}
                   pathLength={100}
                 />
                 <path
-                  className="pv-dough-before__gloss"
+                  className="pv-gold-now__gloss"
                   d={glossPath}
                   pathLength={100}
                 />
                 <path
-                  className="pv-dough-before__gloss-dot"
+                  className="pv-gold-now__gloss-dot"
                   d={glossPath}
                   pathLength={100}
                 />
@@ -331,7 +321,7 @@ export function DoughBefore({
           </svg>
           <svg
             ref={face}
-            className="pv-dough-before__features"
+            className="pv-gold-now__features"
             viewBox={box}
             style={{ transform: drawn.gaze(first) }}
           >
@@ -339,7 +329,7 @@ export function DoughBefore({
             <path ref={right} d={drawn.right(first)} />
             <path
               ref={mouth}
-              className="pv-dough-before__mouth"
+              className="pv-gold-now__mouth"
               d={drawn.mouth(first)}
             />
           </svg>

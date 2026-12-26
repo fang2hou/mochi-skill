@@ -75,7 +75,7 @@ function isThere(route: string): boolean {
       view === "props"
         ? ".pv-part, [data-broken]"
         : view === "proposals"
-          ? ".pv-white-dough"
+          ? ".pv-gold-dough"
           : ".pv-section, .pv-example, [data-broken]",
     )
   );

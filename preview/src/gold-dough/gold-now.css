@@ -1,0 +1,305 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .pv-gold-now {
+    --face-unit: calc(var(--face-size, 200px) / 100);
+    --face-change: var(--duration-screen) var(--ease-in-out);
+
+    position: relative;
+    container-type: inline-size;
+    flex: none;
+    width: calc(var(--face-unit) * 100);
+    height: calc(var(--face-unit) * 68);
+  }
+
+  .pv-gold-now :is(span, svg) {
+    position: absolute;
+    display: block;
+  }
+
+  .pv-gold-now svg {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .pv-gold-now__breath,
+  .pv-gold-now__body,
+  .pv-gold-now__shadow {
+    inset: 0;
+    transform-origin: 50% 100%;
+  }
+
+  .pv-gold-now
+    :is(.pv-gold-now__body, .pv-gold-now__shadow, .pv-gold-now__features) {
+    will-change: transform;
+  }
+
+  /* As quiet as somebody who sits beside one. */
+  .pv-gold-now__breath {
+    animation: pv-gold-now-breath 2400ms var(--ease-in-out) infinite alternate;
+  }
+
+  /* Round it and as far from it on every side, so it is seen to open for a voice. */
+  .pv-gold-now__halo {
+    fill: var(--color-accent-tint);
+    opacity: 0;
+    transition: opacity var(--face-change);
+  }
+
+  .pv-gold-now[data-state="listening"]:not([data-deaf]) .pv-gold-now__halo {
+    opacity: 1;
+  }
+
+  /* One dough in two colours, drawn flat, which change in place. White, it is pure white with one calm shade that
+     deepens towards the foot; the shade is a deeper amber and no ink, as light goes through dough. Golden, it is drawn
+     like honey: deep above, light towards the foot, where the light comes out again and lies in its shadow. */
+  .pv-gold-now {
+    /* The dough hurries through the pale tones between its two colours, on either way. */
+    --dough-change: var(--duration-screen) cubic-bezier(0.75, 0, 0.5, 0.9);
+    --dough-light: var(--color-knob);
+    --dough: var(--color-knob);
+    --dough-deep: var(--color-knob);
+    --dough-shade: light-dark(
+      oklch(from var(--color-accent-fill) 0.892 0.034 calc(h - 5)),
+      oklch(from var(--color-accent-fill) 0.875 0.048 calc(h - 2))
+    );
+    --dough-shade-high: light-dark(
+      oklch(from var(--color-accent-fill) 0.925 0.026 calc(h - 4)),
+      oklch(from var(--color-accent-fill) 0.89 0.044 calc(h - 1))
+    );
+    --dough-cast: light-dark(
+      oklch(from var(--color-accent-fill) 0.58 0.07 calc(h - 22) / 0.185),
+      color-mix(in oklab, var(--color-desk) 60%, transparent)
+    );
+  }
+
+  .pv-gold-now[data-state="speaking"] {
+    --dough-change: var(--duration-screen) cubic-bezier(0.5, 0.1, 0.25, 1);
+    --dough-light: oklch(
+      from var(--color-accent-fill) calc(l + 0.08) calc(c * 0.95) calc(h + 7)
+    );
+    --dough: light-dark(
+      oklch(
+        from var(--color-accent-fill) calc(l + 0.01) calc(c + 0.042) calc(h + 1)
+      ),
+      oklch(
+        from var(--color-accent-fill) calc(l + 0.03) calc(c + 0.028) calc(h + 2)
+      )
+    );
+    --dough-deep: light-dark(
+      oklch(
+        from var(--color-accent-fill) calc(l - 0.055) calc(c + 0.038)
+          calc(h - 8)
+      ),
+      oklch(
+        from var(--color-accent-fill) calc(l - 0.03) calc(c + 0.034) calc(h - 7)
+      )
+    );
+    --dough-shade: var(--dough-deep);
+    --dough-shade-high: var(--dough-deep);
+    --dough-cast: light-dark(
+      oklch(
+        from var(--color-accent-fill) calc(l + 0.035) calc(c * 0.62) calc(h - 5)
+      ),
+      var(--color-desk)
+    );
+  }
+
+  .pv-gold-now stop {
+    transition: stop-color var(--dough-change);
+  }
+
+  .pv-gold-now__run stop {
+    stop-color: var(--dough);
+  }
+
+  .pv-gold-now__run stop:first-child {
+    stop-color: var(--dough-light);
+  }
+
+  .pv-gold-now__run stop:last-child {
+    stop-color: var(--dough-deep);
+  }
+
+  .pv-gold-now__shades stop {
+    stop-color: var(--dough-shade);
+  }
+
+  .pv-gold-now__shades stop:first-child {
+    stop-color: var(--dough-shade-high);
+  }
+
+  /* It turns to honey while it goes, so the foot is never grey on gold. */
+  .pv-gold-now__shade {
+    stroke-width: 0;
+    transition: opacity var(--dough-change);
+  }
+
+  .pv-gold-now[data-state="speaking"] .pv-gold-now__shade {
+    opacity: 0;
+  }
+
+  .pv-gold-now__cast {
+    fill: var(--dough-cast);
+    transform: scale(0.9);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      fill var(--face-change),
+      transform var(--face-change);
+  }
+
+  .pv-gold-now[data-state="speaking"] .pv-gold-now__cast {
+    transform: none;
+  }
+
+  .pv-gold-now__glow {
+    fill: light-dark(
+      oklch(
+        from var(--color-accent-fill) calc(l + 0.025) calc(c + 0.012)
+          calc(h + 1)
+      ),
+      oklch(
+        from var(--color-accent-fill) calc(l - 0.36) calc(c * 0.68) calc(h - 12)
+      )
+    );
+  }
+
+  :is(.pv-gold-now__gold, .pv-gold-now__glow) {
+    opacity: 0;
+    transition: opacity var(--face-change);
+  }
+
+  .pv-gold-now[data-state="speaking"]
+    :is(.pv-gold-now__gold, .pv-gold-now__glow) {
+    opacity: 1;
+  }
+
+  /* Lines along the outline, which starts at the top and goes round with the clock. */
+  :is(.pv-gold-now__gloss, .pv-gold-now__gloss-dot, .pv-gold-now__reflection) {
+    fill: none;
+    stroke: var(--color-knob);
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+
+  .pv-gold-now__gloss {
+    stroke-dasharray: 7 93;
+    stroke-dashoffset: -86;
+  }
+
+  .pv-gold-now__gloss-dot {
+    stroke-dasharray: 0.01 99.99;
+    stroke-dashoffset: -81.2;
+  }
+
+  .pv-gold-now__reflection {
+    stroke-width: 1.5;
+    stroke-dasharray: 13 87;
+    stroke-dashoffset: -34;
+    opacity: 0.8;
+  }
+
+  /* The smaller it is, the broader the shade is around it, or the white would run into a white page. */
+  @container (width <= 60px) {
+    .pv-gold-now__shade {
+      stroke-width: 3.4;
+    }
+  }
+
+  @container (width < 40px) {
+    .pv-gold-now__shade {
+      stroke-width: 5;
+    }
+  }
+
+  /* So small, only the gloss is still read, and it is broader. */
+  @container (width < 48px) {
+    .pv-gold-now__gloss {
+      stroke-width: 6;
+    }
+
+    :is(.pv-gold-now__gloss-dot, .pv-gold-now__reflection) {
+      display: none;
+    }
+  }
+
+  .pv-gold-now__features {
+    fill: var(--color-ink);
+  }
+
+  .pv-gold-now__mouth {
+    opacity: 0;
+    transition: opacity var(--fade-out);
+  }
+
+  .pv-gold-now[data-state="speaking"] .pv-gold-now__mouth {
+    opacity: 1;
+  }
+
+  /* What it has in mind, over its shoulder. */
+  .pv-gold-now__thought {
+    inset: -16% -14% auto auto;
+    width: 26%;
+    height: 34%;
+  }
+
+  .pv-gold-now__thought > span {
+    border-radius: 50%;
+    background: var(--color-accent-fill);
+    opacity: 0;
+    scale: 0.4;
+    transition:
+      opacity var(--fade-out),
+      scale var(--fade-out);
+  }
+
+  .pv-gold-now__thought > span:nth-child(1) {
+    bottom: 0;
+    left: 0;
+    width: 18%;
+    aspect-ratio: 1;
+  }
+
+  .pv-gold-now__thought > span:nth-child(2) {
+    bottom: 26%;
+    left: 24%;
+    width: 28%;
+    aspect-ratio: 1;
+  }
+
+  .pv-gold-now__thought > span:nth-child(3) {
+    top: 0;
+    right: 0;
+    width: 46%;
+    aspect-ratio: 1;
+  }
+
+  .pv-gold-now[data-state="thinking"] > .pv-gold-now__thought > span {
+    opacity: 1;
+    scale: 1;
+    transition:
+      opacity var(--fade-in),
+      scale var(--duration-release) var(--spring-release);
+  }
+
+  .pv-gold-now[data-state="thinking"]
+    > .pv-gold-now__thought
+    > span:nth-child(2) {
+    transition-delay: 90ms;
+  }
+
+  .pv-gold-now[data-state="thinking"]
+    > .pv-gold-now__thought
+    > span:nth-child(3) {
+    transition-delay: 180ms;
+  }
+
+  @keyframes pv-gold-now-breath {
+    to {
+      transform: scale(1.008, 1.018);
+    }
+  }
+}

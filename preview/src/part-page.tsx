@@ -38,7 +38,7 @@ export const viewOf = (part: string | undefined): PartView =>
   part === "props" || part === "proposals" ? part : "samples";
 
 export const propsCode = pageCode(() => import("./props-view"));
-const proposalsCode = pageCode(() => import("./white-dough/white-dough"));
+const proposalsCode = pageCode(() => import("./gold-dough/gold-dough"));
 const hasProposals = "voice-face";
 
 function Install({ demo }: { readonly demo: Demo }) {

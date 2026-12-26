@@ -1,0 +1,94 @@
+/* The part itself is B. */
+.pv-gold-dough__plain :is(.ui-voice-face__gloss, .ui-voice-face__gloss-dot) {
+  display: none;
+}
+
+.pv-gold-dough__quiet .ui-voice-face__gloss-dot {
+  display: none;
+}
+
+.pv-gold-dough__quiet .ui-voice-face__gloss {
+  stroke-width: 2.8;
+  stroke-dasharray: 4.8 95.2;
+  stroke-dashoffset: -87.1;
+}
+
+@container (width < 48px) {
+  .pv-gold-dough__quiet .ui-voice-face__gloss {
+    stroke-width: 4.4;
+  }
+}
+
+.pv-gold-dough {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  container-type: inline-size;
+}
+
+.pv-gold-dough__states {
+  display: flex;
+  justify-content: center;
+}
+
+.pv-gold-dough__grounds {
+  display: grid;
+  gap: var(--space-10);
+}
+
+.pv-gold-dough__ground {
+  --surface-color: var(--color-surface);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 72px 0;
+  padding: 40px 0 56px;
+  border-radius: var(--surface-radius-section);
+  corner-shape: squircle;
+  background: var(--surface-color);
+}
+
+.pv-gold-dough__ground[data-ground="sunken"] {
+  --surface-color: var(--color-sunken);
+}
+
+.pv-gold-dough__version {
+  display: grid;
+  justify-items: center;
+  gap: 68px;
+  min-width: 0;
+}
+
+.pv-gold-dough__small {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 28px;
+}
+
+.pv-gold-dough__name {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
+/* A halo needs more room than a quarter of the page has. */
+@container (width >= 980px) {
+  .pv-gold-dough__grounds {
+    margin-inline: calc(var(--space-16) * -0.75);
+  }
+}
+
+@container (width < 980px) {
+  .pv-gold-dough__ground {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (width < 500px) {
+  .pv-gold-dough__ground {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

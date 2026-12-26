@@ -50,19 +50,18 @@ const bodyPath = pathOf(mochi(), bodyPieces);
 const pathInside = (distance: number) =>
   pathOf(mochi({ wide: 1, tall: 1, out: -distance }), bodyPieces);
 const glossPath = pathInside(5.8);
-const reflectionPath = pathInside(2.9);
-// Everything but a smaller mochi that sits a little to the left and high above the foot, so what is left of the body is
-// a crescent: widest at the foot, running out along the sides.
-const shadeAtFoot = 9;
-const shadeAtTop = 1.8;
+// Everything but a smaller mochi that sits a little to the left and above the foot, so the shade stays close to the edge
+// and is widest at the foot.
+const shadeAtFoot = 6;
+const shadeAtTop = 2.2;
 const litForm = mochi({
-  wide: 0.94,
+  wide: 0.945,
   tall: 1 - (shadeAtFoot + shadeAtTop) / mochiHeight,
   out: 0,
 });
 const litPath = pathOf((turn) => {
   const { x, y } = litForm(turn);
-  return { x: x - 0.5, y: y - shadeAtFoot };
+  return { x: x - 0.3, y: y - shadeAtFoot };
 }, bodyPieces);
 const shadePath = `M-20 -20H120V88H-20Z${litPath}`;
 
@@ -235,15 +234,8 @@ export function VoiceFace({
             className="ui-voice-face__cast"
             cx="52"
             cy="66"
-            rx="43"
-            ry="4.8"
-          />
-          <ellipse
-            className="ui-voice-face__glow"
-            cx="56"
-            cy="67.2"
-            rx="25"
-            ry="2.7"
+            rx="38.7"
+            ry="4.3"
           />
         </svg>
         <span
@@ -255,22 +247,9 @@ export function VoiceFace({
             <clipPath id={`${id}body`}>
               <path d={bodyPath} />
             </clipPath>
-            <radialGradient
-              id={`${id}dough`}
-              className="ui-voice-face__run"
-              gradientUnits="userSpaceOnUse"
-              gradientTransform="translate(53 76) scale(1 0.9)"
-              cx="0"
-              cy="0"
-              r="84"
-            >
-              <stop offset="0.1" />
-              <stop offset="0.52" />
-              <stop offset="1" />
-            </radialGradient>
             <linearGradient
               id={`${id}shade`}
-              className="ui-voice-face__shades"
+              className="ui-voice-face__run"
               gradientUnits="userSpaceOnUse"
               x1="0"
               y1="0"
@@ -288,13 +267,13 @@ export function VoiceFace({
               width={mochiWidth + 40}
               height={mochiHeight + 40}
             >
-              <feGaussianBlur stdDeviation="1" />
+              <feGaussianBlur stdDeviation="2.2" />
             </filter>
             <g clipPath={`url(#${id}body)`}>
               <rect
+                className="ui-voice-face__dough"
                 width={mochiWidth}
                 height={mochiHeight}
-                fill={`url(#${id}dough)`}
               />
               <path
                 className="ui-voice-face__shade"
@@ -304,23 +283,16 @@ export function VoiceFace({
                 stroke={`url(#${id}shade)`}
                 filter={`url(#${id}soft)`}
               />
-              <g className="ui-voice-face__gold">
-                <path
-                  className="ui-voice-face__reflection"
-                  d={reflectionPath}
-                  pathLength={100}
-                />
-                <path
-                  className="ui-voice-face__gloss"
-                  d={glossPath}
-                  pathLength={100}
-                />
-                <path
-                  className="ui-voice-face__gloss-dot"
-                  d={glossPath}
-                  pathLength={100}
-                />
-              </g>
+              <path
+                className="ui-voice-face__gloss"
+                d={glossPath}
+                pathLength={100}
+              />
+              <path
+                className="ui-voice-face__gloss-dot"
+                d={glossPath}
+                pathLength={100}
+              />
             </g>
           </svg>
           <svg
