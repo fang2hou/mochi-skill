@@ -101,20 +101,20 @@
 
   .ui-field-box__side--end:has(button) {
     align-self: stretch;
-    gap: var(--control-gap);
+    gap: var(--holder-inset);
     border: var(--holder-inset) solid transparent;
     border-inline-start: 0;
   }
 
   .ui-field-box__side--end button {
-    --touch-inline: calc(var(--control-gap) / -2 - var(--press-edge, 0px));
+    --touch-inline: calc(var(--holder-inset) / -2 - var(--press-edge, 0px));
 
     height: 100%;
     border-radius: var(--inner-radius);
   }
 
   .ui-field-box__side--end button:last-child {
-    --touch-inline: calc(var(--control-gap) / -2 - var(--press-edge, 0px))
+    --touch-inline: calc(var(--holder-inset) / -2 - var(--press-edge, 0px))
       calc(var(--holder-inset) * -1 - var(--press-edge, 0px));
   }
 

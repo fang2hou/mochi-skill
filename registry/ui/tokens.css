@@ -223,10 +223,10 @@
 
     --menu-gap: 2px;
 
-    /* A control inside another one: the least room to the edge around it, the same above, below and at the end, and the gap to the control beside it. */
+    /* A control inside another one: the least room to the edge around it, the same above, below and at the end, and the gap to the control beside it on the same ground, as wide as the inset. */
     --control-inset: 4px;
     --control-gap: 4px;
-    /* Between neighbours of one group, such as the buttons of a toolbar, chips or names; two groups stand at least twice as far apart. */
+    /* Between neighbours of one group, without a shared ground, such as chips or names; two groups stand at least twice as far apart. */
     --group-gap: 6px;
     --glass-blur: 24px;
 

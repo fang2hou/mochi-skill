@@ -5,6 +5,7 @@
     --holder-height: 40px;
     --holder-radius: var(--radius-button-group);
     --holder-inset: var(--control-inset);
+    --group-gap: var(--control-gap);
 
     display: flex;
     flex-wrap: wrap;
@@ -103,6 +104,17 @@
 
   .ui-toolbar :is(.ui-toolbar__tool, .ui-toolbar__button) {
     --touch-block: calc(var(--control-inset) * -1 - var(--press-edge, 0px));
+  }
+
+  /* With a neighbour above or below, the gap is shared by halves. */
+  .ui-toolbar:is([data-wrapped], [data-orientation="vertical"])
+    :is(.ui-toolbar__tool, .ui-toolbar__button) {
+    --touch-block: calc(var(--group-gap) / -2 - var(--press-edge, 0px));
+  }
+
+  .ui-toolbar[data-orientation="vertical"]
+    :is(.ui-toolbar__tool, .ui-toolbar__button) {
+    --touch-inline: calc(var(--control-inset) * -1 - var(--press-edge, 0px));
   }
 
   .ui-toolbar__button:active:not([data-disabled]) {

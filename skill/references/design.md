@@ -19,7 +19,7 @@ Each rule can be answered with yes or no. **P** marks what `scripts/review.ts` f
 - Right: a bar with `padding: 4px; border-radius: var(--radius-button-group)` around regular buttons.
 - Wrong: the same radius outside and inside.
 
-A control inside another one, such as a button in a field, keeps the same room above, below and at the end: at least `--control-inset` (4 px), and `--control-gap` to its neighbour. Separate neighbours of one group, such as buttons in a row of tools, chips, badges and names, stand at least `--group-gap` (6 px) apart, and two groups at least twice as far; the segments of a `SegmentedControl` are one control. The parts do it; put such a button into `leading` or `trailing` instead of placing it by hand.
+A control inside another one, such as a button in a field, keeps the same room above, below and at the end: at least `--control-inset` (4 px). Inside one holder with a ground, such as a toolbar, a joined `ToggleGroup` or a `SegmentedControl`, the gap between the controls equals that inset (`--control-gap`). Neighbours of one group without a shared ground, such as chips, badges, names and plain buttons in a row, stand at least `--group-gap` (6 px) apart, and two groups at least twice as far. The parts do it; put such a button into `leading` or `trailing` instead of placing it by hand.
 
 **4. Only tokens paint (P).** No colour, shadow or font size is written by hand. Letters take a token for letters, never that of a ground: `--color-surface` turns dark with the page. On a solid fill they are `--color-on-solid`, on the thumb of a selection `--color-on-thumb`.
 

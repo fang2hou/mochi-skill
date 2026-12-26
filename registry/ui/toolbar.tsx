@@ -20,6 +20,16 @@ type Part<T extends React.ElementType> = Omit<
   "className"
 > & { readonly className?: string };
 
+// A part in another row needs the room above and below it for itself.
+function markRows(toolbar: HTMLElement) {
+  const boxes = [...toolbar.children]
+    .map((child) => child.getBoundingClientRect())
+    .filter(({ height }) => height > 0);
+  const lowestTop = Math.max(...boxes.map(({ top }) => top));
+  const highestBottom = Math.min(...boxes.map(({ bottom }) => bottom));
+  toolbar.toggleAttribute("data-wrapped", lowestTop >= highestBottom);
+}
+
 // A separator parts two groups in one row; where the row breaks beside it, it has nothing to part.
 function hideAtBreaks(toolbar: HTMLElement) {
   const separators = toolbar.querySelectorAll<HTMLElement>(
@@ -36,6 +46,11 @@ function hideAtBreaks(toolbar: HTMLElement) {
     else if (after !== undefined && after.top >= bottom)
       separator.dataset["break"] = "after";
   }
+}
+
+function layOut(toolbar: HTMLElement) {
+  hideAtBreaks(toolbar);
+  markRows(toolbar);
 }
 
 // One stop for the Tab key; the arrow keys move between its parts.
@@ -55,12 +70,12 @@ export function Toolbar({
     [ref],
   );
   useLayoutEffect(() => {
-    if (toolbar.current !== null) hideAtBreaks(toolbar.current);
+    if (toolbar.current !== null) layOut(toolbar.current);
   });
   useLayoutEffect(() => {
     const element = toolbar.current;
     if (element === null) return undefined;
-    const observer = new ResizeObserver(() => hideAtBreaks(element));
+    const observer = new ResizeObserver(() => layOut(element));
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
