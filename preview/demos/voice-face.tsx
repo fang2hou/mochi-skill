@@ -28,6 +28,7 @@ const texts = defineTexts({
     speaking: "話す",
     states: "状態",
     muted: "ミュート中",
+    atRest: "静止",
     sizes: "大きさ",
   },
   zh: {
@@ -40,6 +41,7 @@ const texts = defineTexts({
     speaking: "说",
     states: "状态",
     muted: "已静音",
+    atRest: "静止",
     sizes: "大小",
   },
   en: {
@@ -53,6 +55,7 @@ const texts = defineTexts({
     speaking: "Speaking",
     states: "States",
     muted: "Muted",
+    atRest: "At rest",
     sizes: "Sizes",
   },
 });
@@ -99,6 +102,17 @@ function Muted() {
     <VoiceFace
       state="listening"
       muted
+      size={96}
+      style={{ margin: "20px 28px" }}
+    />
+  );
+}
+
+function AtRest() {
+  return (
+    <VoiceFace
+      state="speaking"
+      atRest
       size={96}
       style={{ margin: "20px 28px" }}
     />
@@ -171,6 +185,7 @@ export default function VoiceFaceDemo() {
       <Example title={t.basic} of={Basic} />
       <Example title={t.states} of={States} />
       <Example title={t.muted} of={Muted} />
+      <Example title={t.atRest} of={AtRest} />
       <Example title={t.sizes} of={Sizes} />
       <Example title={t.scene} note={t.sceneNote} of={Talking} />
     </Examples>

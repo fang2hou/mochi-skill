@@ -12,9 +12,10 @@ Files: `voice-face.tsx`, `voice-face.css`. Comes with: `glide`, `part`, `soft-sh
 
 ## Components
 
-- `VoiceFace`: `state: VoiceState`, `level?: Loudness`, `muted?: boolean`, `size?: number`; plus the props of `<div>`
+- `VoiceFace`: `state: VoiceState`, `level?: Loudness`, `muted?: boolean`, `atRest?: boolean`, `size?: number`; plus the props of `<div>`
   - `level`: The user's voice while it listens, its own while it speaks.
   - `muted`: It hears nothing: the eyes are closed until it has something to say.
+  - `atRest`: A picture of itself, such as one among others to choose from: it does not breathe, blink or follow a voice.
   - `size`: How wide it is, in pixels; without it as wide as `--face-size`.
 
 ## Types

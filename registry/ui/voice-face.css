@@ -45,6 +45,20 @@
     animation: ui-voice-face-breath 2400ms var(--ease-in-out) infinite alternate;
   }
 
+  .ui-voice-face[data-at-rest] {
+    :is(
+      .ui-voice-face__body,
+      .ui-voice-face__shadow,
+      .ui-voice-face__features
+    ) {
+      will-change: auto;
+    }
+
+    .ui-voice-face__breath {
+      animation: none;
+    }
+  }
+
   /* Round it and as far from it on every side, so it is seen to open for a voice. */
   .ui-voice-face__halo {
     fill: var(--color-accent-tint);
