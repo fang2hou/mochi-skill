@@ -2,13 +2,12 @@ import { useState } from "react";
 import { CheckBox, CheckBoxGroup } from "../../registry/ui/check-box";
 import { Choice } from "../../registry/ui/choice";
 import {
-  DemoRow,
-  DemoSection,
   type DemoMeta,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
 } from "../src/demo";
-import "./check-box.css";
 
 export const meta: DemoMeta = {
   title: { ja: "チェックボックス", zh: "复选框", en: "Checkbox" },
@@ -18,9 +17,12 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
-    states: "状態",
+    basic: "基本",
+    checked: "選択済み",
+    mixed: "一部を選択",
+    withDescription: "説明を添える",
+    disabledText: "無効な項目",
     statesNote: "チェックは線を描くように現れ、外すと薄れて消えます。",
-    plainState: "通常",
     invalid: "エラー",
     disabled: "無効",
     choose: "選択する",
@@ -43,9 +45,12 @@ const texts = defineTexts({
     page24: "24ページ",
   },
   zh: {
-    states: "状态",
+    basic: "基本用法",
+    checked: "已选中",
+    mixed: "部分选中",
+    withDescription: "带说明",
+    disabledText: "禁用的选项",
     statesNote: "勾是一笔画出来的，取消时淡出。",
-    plainState: "平常",
     invalid: "出错",
     disabled: "禁用",
     choose: "选择",
@@ -68,9 +73,12 @@ const texts = defineTexts({
     page24: "24 页",
   },
   en: {
-    states: "States",
+    basic: "Basic",
+    checked: "Checked",
+    mixed: "Indeterminate",
+    withDescription: "With a description",
+    disabledText: "A disabled choice",
     statesNote: "The check is drawn, and fades when you clear it.",
-    plainState: "Normal",
     invalid: "Invalid",
     disabled: "Disabled",
     choose: "Select",
@@ -94,64 +102,114 @@ const texts = defineTexts({
   },
 });
 
-export default function CheckBoxDemo() {
+function Basic() {
   const t = useTexts(texts);
-  const parts = [
-    { id: "summary", name: t.points, note: t.page1 },
-    { id: "decisions", name: t.decisions, note: t.page2 },
-    { id: "transcript", name: t.transcript, note: t.page24 },
-  ];
-  const ids = parts.map(({ id }) => id);
+  return <CheckBox label={t.choose} />;
+}
+
+function Checked() {
+  const t = useTexts(texts);
+  return <CheckBox label={t.choose} defaultChecked />;
+}
+
+function Indeterminate() {
+  const t = useTexts(texts);
+  return <CheckBox label={t.all} indeterminate />;
+}
+
+function Invalid() {
+  const t = useTexts(texts);
+  return <CheckBox label={t.agree} data-invalid="" />;
+}
+
+function Disabled() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "flex", gap: "var(--space-8)" }}>
+      <CheckBox label={t.choose} disabled />
+      <CheckBox label={t.choose} disabled defaultChecked />
+      <CheckBox label={t.all} disabled indeterminate />
+    </div>
+  );
+}
+
+function WithText() {
+  const t = useTexts(texts);
+  return <Choice control={<CheckBox defaultChecked />}>{t.before}</Choice>;
+}
+
+function WithDescription() {
+  const t = useTexts(texts);
+  return (
+    <Choice control={<CheckBox />} description={t.beforeNote}>
+      {t.others}
+    </Choice>
+  );
+}
+
+function DisabledWithText() {
+  const t = useTexts(texts);
+  return <Choice control={<CheckBox disabled />}>{t.keep}</Choice>;
+}
+
+function ExportContents() {
+  const t = useTexts(texts);
   const [chosen, setChosen] = useState<string[]>(["summary"]);
   return (
-    <>
-      <DemoSection title={t.states} note={t.statesNote}>
-        <DemoRow label={t.plainState}>
-          <CheckBox label={t.choose} />
-          <CheckBox label={t.choose} defaultChecked />
-          <CheckBox label={t.all} indeterminate />
-        </DemoRow>
-        <DemoRow label={t.invalid}>
-          <CheckBox label={t.agree} data-invalid="" />
-        </DemoRow>
-        <DemoRow label={t.disabled}>
-          <CheckBox label={t.choose} disabled />
-          <CheckBox label={t.choose} disabled defaultChecked />
-          <CheckBox label={t.all} disabled indeterminate />
-        </DemoRow>
-      </DemoSection>
-
-      <DemoSection title={t.withText} note={t.withTextNote}>
-        <Choice control={<CheckBox defaultChecked />}>{t.before}</Choice>
-        <Choice control={<CheckBox />} description={t.beforeNote}>
-          {t.others}
-        </Choice>
-        <Choice control={<CheckBox disabled />}>{t.keep}</Choice>
-      </DemoSection>
-
-      <DemoSection title={t.scene} note={t.sceneNote}>
-        <CheckBoxGroup
-          className="pv-check-box-scene"
-          aria-label={t.contents}
-          value={chosen}
-          onValueChange={setChosen}
-          allValues={ids}
+    <CheckBoxGroup
+      aria-label={t.contents}
+      value={chosen}
+      onValueChange={setChosen}
+      allValues={["summary", "decisions", "transcript"]}
+      style={{ width: 320 }}
+    >
+      <Choice control={<CheckBox parent />}>
+        <strong>{t.all}</strong>
+      </Choice>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--space-4)",
+          paddingInlineStart: "var(--space-12)",
+        }}
+      >
+        <Choice
+          control={<CheckBox name="summary" value="summary" />}
+          description={t.page1}
         >
-          <Choice control={<CheckBox parent />}>
-            <strong>{t.all}</strong>
-          </Choice>
-          {parts.map(({ id, name, note }) => (
-            <Choice
-              key={id}
-              className="pv-check-box-scene__part"
-              control={<CheckBox name={id} value={id} />}
-              description={note}
-            >
-              {name}
-            </Choice>
-          ))}
-        </CheckBoxGroup>
-      </DemoSection>
-    </>
+          {t.points}
+        </Choice>
+        <Choice
+          control={<CheckBox name="decisions" value="decisions" />}
+          description={t.page2}
+        >
+          {t.decisions}
+        </Choice>
+        <Choice
+          control={<CheckBox name="transcript" value="transcript" />}
+          description={t.page24}
+        >
+          {t.transcript}
+        </Choice>
+      </div>
+    </CheckBoxGroup>
+  );
+}
+
+export default function CheckBoxDemo() {
+  const t = useTexts(texts);
+  return (
+    <Examples>
+      <Example title={t.basic} note={t.statesNote} of={Basic} />
+      <Example title={t.checked} of={Checked} />
+      <Example title={t.mixed} of={Indeterminate} />
+      <Example title={t.invalid} of={Invalid} />
+      <Example title={t.disabled} of={Disabled} />
+      <Example title={t.withText} note={t.withTextNote} of={WithText} />
+      <Example title={t.withDescription} of={WithDescription} />
+      <Example title={t.disabledText} of={DisabledWithText} />
+      <Example title={t.scene} note={t.sceneNote} of={ExportContents} />
+    </Examples>
   );
 }

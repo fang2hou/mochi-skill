@@ -36,32 +36,29 @@ Files: `context-menu.tsx`. Comes with: `floating-placement`, `menu`, `part`, `po
 ## Sample
 
 ```tsx
-import { Copy, Link, Pencil } from "lucide-react";
+import { Button } from "./button";
 import {
   ContextMenu,
   ContextMenuContent,
-  ContextMenuItem,
-  ContextMenuShortcut,
+  ContextMenuGroup,
+  ContextMenuLabel,
+  ContextMenuRadioGroup,
+  ContextMenuRadioItem,
   ContextMenuTrigger,
 } from "./context-menu";
-import { Icon } from "./icon";
 
 <ContextMenu>
-  <ContextMenuTrigger>Right-click here</ContextMenuTrigger>
+  <ContextMenuTrigger render={<Button tone="ghost" />}>
+    Right-click here
+  </ContextMenuTrigger>
   <ContextMenuContent>
-    <ContextMenuItem>
-      <Icon icon={Copy} />
-      Copy
-      <ContextMenuShortcut>⌘C</ContextMenuShortcut>
-    </ContextMenuItem>
-    <ContextMenuItem>
-      <Icon icon={Link} />
-      Copy link
-    </ContextMenuItem>
-    <ContextMenuItem disabled>
-      <Icon icon={Pencil} />
-      Edit
-    </ContextMenuItem>
+    <ContextMenuGroup>
+      <ContextMenuLabel>Sort by</ContextMenuLabel>
+      <ContextMenuRadioGroup value={order} onValueChange={setOrder}>
+        <ContextMenuRadioItem value="name">Name</ContextMenuRadioItem>
+        <ContextMenuRadioItem value="date">Date</ContextMenuRadioItem>
+      </ContextMenuRadioGroup>
+    </ContextMenuGroup>
   </ContextMenuContent>
 </ContextMenu>;
 ```

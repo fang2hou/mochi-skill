@@ -22,7 +22,7 @@ import { Button, IconButton } from "./button";
 import { FloatingBar, FloatingBarText } from "./floating-bar";
 import { Icon } from "./icon";
 
-<FloatingBar framed open={shown === "selection"}>
+<FloatingBar framed open={open}>
   <FloatingBarText>3 selected</FloatingBarText>
   <Button tone="quiet" size="small" leading={<Icon icon={FolderInput} />}>
     Move
@@ -35,7 +35,7 @@ import { Icon } from "./icon";
     tone="plain"
     size="small"
     tooltipSide="top"
-    onClick={() => setShown(undefined)}
+    onClick={() => setOpen(false)}
   >
     <Icon icon={X} />
   </IconButton>

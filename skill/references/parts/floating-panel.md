@@ -26,24 +26,27 @@ Files: `floating-panel.tsx`. Comes with: `part`, `popover`, `portal-host`. npm: 
 ## Sample
 
 ```tsx
-import { Button } from "./button";
 import { FloatingPanel } from "./floating-panel";
 
 <FloatingPanel
   open={open}
   anchor={trigger}
   onClose={() => setOpen(false)}
-  label="Delete this meeting?"
+  label="Comment"
+  takesFocus
 >
-  <strong>Delete this meeting?</strong>
-  <span>The March meeting</span>
-  <div>
-    <Button tone="ghost" size="small" autoFocus onClick={() => setOpen(false)}>
-      Cancel
-    </Button>
-    <Button tone="danger" size="small" onClick={() => setOpen(false)}>
-      Delete
-    </Button>
+  <div
+    style={{
+      display: "grid",
+      gap: "var(--space-4)",
+      width: 280,
+      padding: "var(--space-6)",
+    }}
+  >
+    <strong>Comment</strong>
+    <span style={{ color: "var(--color-text-3)", fontSize: "var(--text-sm)" }}>
+      Opened from a menu, it still takes the focus.
+    </span>
   </div>
 </FloatingPanel>;
 ```

@@ -13,13 +13,12 @@ import {
 } from "../../registry/ui/combobox";
 import { Icon } from "../../registry/ui/icon";
 import {
-  DemoRow,
-  DemoSection,
   type DemoMeta,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
 } from "../src/demo";
-import "./combobox.css";
 
 export const meta: DemoMeta = {
   title: { ja: "コンボボックス", zh: "组合框", en: "Combobox" },
@@ -49,7 +48,6 @@ const texts = defineTexts({
     ],
     typing: "入力しながら探す",
     typingNote: "変換を確定する Enter では選択されません。",
-    empty: "空",
     chosen: "選択済み",
     disabled: "無効",
     city: "市",
@@ -98,7 +96,6 @@ const texts = defineTexts({
     ],
     typing: "边输入边找",
     typingNote: "输入法上屏时的 Enter 只确认文字，不会选中。",
-    empty: "空",
     chosen: "已选",
     disabled: "禁用",
     city: "城市",
@@ -147,7 +144,6 @@ const texts = defineTexts({
     ],
     typing: "Search while typing",
     typingNote: "The Enter that confirms an input method never picks an item.",
-    empty: "Empty",
     chosen: "Chosen",
     disabled: "Disabled",
     city: "City",
@@ -184,9 +180,60 @@ type Person = {
   readonly team: string;
 };
 
-export default function ComboboxDemo() {
+function Basic() {
   const t = useTexts(texts);
-  const cities = t.cities;
+  return (
+    <Combobox items={t.cities}>
+      <ComboboxInput
+        placeholder={t.enterCity}
+        aria-label={t.city}
+        style={{ width: 260 }}
+      />
+      <ComboboxContent>
+        {(city: string) => (
+          <ComboboxItem key={city} value={city}>
+            {city}
+          </ComboboxItem>
+        )}
+      </ComboboxContent>
+    </Combobox>
+  );
+}
+
+function Chosen() {
+  const t = useTexts(texts);
+  return (
+    <Combobox items={t.cities} defaultValue={t.cities[4]}>
+      <ComboboxInput aria-label={t.city} style={{ width: 260 }} />
+      <ComboboxContent>
+        {(city: string) => (
+          <ComboboxItem key={city} value={city}>
+            {city}
+          </ComboboxItem>
+        )}
+      </ComboboxContent>
+    </Combobox>
+  );
+}
+
+function Disabled() {
+  const t = useTexts(texts);
+  return (
+    <Combobox items={t.cities} defaultValue={t.cities[9]} disabled>
+      <ComboboxInput aria-label={t.city} style={{ width: 260 }} />
+      <ComboboxContent>
+        {(city: string) => (
+          <ComboboxItem key={city} value={city}>
+            {city}
+          </ComboboxItem>
+        )}
+      </ComboboxContent>
+    </Combobox>
+  );
+}
+
+function Owner() {
+  const t = useTexts(texts);
   const people: readonly Person[] = [
     { value: "sato", label: t.sato, team: t.sales },
     { value: "suzuki", label: t.suzuki, team: t.dev },
@@ -195,119 +242,101 @@ export default function ComboboxDemo() {
     { value: "ito", label: t.ito, team: t.hr },
     { value: "watanabe", label: t.watanabe, team: t.sales },
   ];
-  const [members, setMembers] = useState<Person[]>(people.slice(0, 2));
   return (
-    <>
-      <DemoSection title={t.typing} note={t.typingNote}>
-        <DemoRow label={t.empty}>
-          <Combobox items={cities}>
-            <ComboboxInput
-              className="pv-combobox"
-              aria-label={t.city}
-              placeholder={t.enterCity}
-            />
-            <ComboboxContent>
-              {(city: string) => (
-                <ComboboxItem key={city} value={city}>
-                  {city}
-                </ComboboxItem>
-              )}
-            </ComboboxContent>
-          </Combobox>
-        </DemoRow>
-        <DemoRow label={t.chosen}>
-          <Combobox items={cities} defaultValue={t.cities[4]}>
-            <ComboboxInput className="pv-combobox" aria-label={t.city} />
-            <ComboboxContent>
-              {(city: string) => (
-                <ComboboxItem key={city} value={city}>
-                  {city}
-                </ComboboxItem>
-              )}
-            </ComboboxContent>
-          </Combobox>
-        </DemoRow>
-        <DemoRow label={t.disabled}>
-          <Combobox items={cities} defaultValue={t.cities[9]} disabled>
-            <ComboboxInput className="pv-combobox" aria-label={t.city} />
-            <ComboboxContent>
-              {(city: string) => (
-                <ComboboxItem key={city} value={city}>
-                  {city}
-                </ComboboxItem>
-              )}
-            </ComboboxContent>
-          </Combobox>
-        </DemoRow>
-      </DemoSection>
-
-      <DemoSection title={t.inside} note={t.insideNote}>
-        <Combobox items={people} defaultValue={people[2]}>
-          <ComboboxTrigger className="pv-combobox" aria-label={t.owner}>
-            <ComboboxValue placeholder={t.chooseOwner} />
-          </ComboboxTrigger>
-          <ComboboxContent
-            search={t.byName}
-            empty={t.none}
-            foot={
-              <Button
-                tone="plain"
-                size="small"
-                leading={<Icon icon={Plus} />}
-                className="pv-combobox__add"
-              >
-                {t.invite}
-              </Button>
-            }
+    <Combobox items={people} defaultValue={people[2]}>
+      <ComboboxTrigger aria-label={t.owner} style={{ width: 260 }}>
+        <ComboboxValue placeholder={t.chooseOwner} />
+      </ComboboxTrigger>
+      <ComboboxContent
+        search={t.byName}
+        empty={t.none}
+        foot={
+          <Button
+            tone="plain"
+            size="small"
+            leading={<Icon icon={Plus} />}
+            style={{ width: "100%" }}
           >
-            {(person: Person) => (
-              <ComboboxItem
-                key={person.value}
-                value={person}
-                icon={User}
-                description={person.team}
-              >
-                {person.label}
-              </ComboboxItem>
-            )}
-          </ComboboxContent>
-        </Combobox>
-      </DemoSection>
-
-      <DemoSection title={t.scene} note={t.sceneNote}>
-        <div className="pv-combobox-scene">
-          <Combobox
-            multiple
-            items={people}
-            value={members}
-            onValueChange={setMembers}
+            {t.invite}
+          </Button>
+        }
+      >
+        {(person: Person) => (
+          <ComboboxItem
+            key={person.value}
+            value={person}
+            icon={User}
+            description={person.team}
           >
-            <ComboboxChips<Person>
-              aria-label={t.guests}
-              placeholder={t.addGuest}
+            {person.label}
+          </ComboboxItem>
+        )}
+      </ComboboxContent>
+    </Combobox>
+  );
+}
+
+function Guests() {
+  const t = useTexts(texts);
+  const people: readonly Person[] = [
+    { value: "sato", label: t.sato, team: t.sales },
+    { value: "suzuki", label: t.suzuki, team: t.dev },
+    { value: "takahashi", label: t.takahashi, team: t.design },
+    { value: "tanaka", label: t.tanaka, team: t.dev },
+    { value: "ito", label: t.ito, team: t.hr },
+    { value: "watanabe", label: t.watanabe, team: t.sales },
+  ];
+  const [guests, setGuests] = useState<Person[]>(people.slice(0, 2));
+  return (
+    <div style={{ width: 440 }}>
+      <Combobox
+        multiple
+        items={people}
+        value={guests}
+        onValueChange={setGuests}
+      >
+        <ComboboxChips<Person> aria-label={t.guests} placeholder={t.addGuest}>
+          {(chosen) =>
+            chosen.map((person) => (
+              <ComboboxChip key={person.value}>{person.label}</ComboboxChip>
+            ))
+          }
+        </ComboboxChips>
+        <ComboboxContent>
+          {(person: Person) => (
+            <ComboboxItem
+              key={person.value}
+              value={person}
+              icon={User}
+              description={person.team}
             >
-              {(chosen) =>
-                chosen.map((person) => (
-                  <ComboboxChip key={person.value}>{person.label}</ComboboxChip>
-                ))
-              }
-            </ComboboxChips>
-            <ComboboxContent>
-              {(person: Person) => (
-                <ComboboxItem
-                  key={person.value}
-                  value={person}
-                  icon={User}
-                  description={person.team}
-                >
-                  {person.label}
-                </ComboboxItem>
-              )}
-            </ComboboxContent>
-          </Combobox>
-          <p>{t.sendTo(members.length)}</p>
-        </div>
-      </DemoSection>
-    </>
+              {person.label}
+            </ComboboxItem>
+          )}
+        </ComboboxContent>
+      </Combobox>
+      <p
+        style={{
+          margin: "var(--space-4) var(--space-6) 0",
+          color: "var(--color-text-2)",
+          fontSize: "var(--text-sm)",
+        }}
+      >
+        {t.sendTo(guests.length)}
+      </p>
+    </div>
+  );
+}
+
+export default function ComboboxDemo() {
+  const t = useTexts(texts);
+  return (
+    <Examples>
+      <Example title={t.typing} note={t.typingNote} of={Basic} />
+      <Example title={t.chosen} of={Chosen} />
+      <Example title={t.disabled} of={Disabled} />
+      <Example title={t.inside} note={t.insideNote} of={Owner} />
+      <Example title={t.scene} note={t.sceneNote} of={Guests} />
+    </Examples>
   );
 }

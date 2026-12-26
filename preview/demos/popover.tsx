@@ -1,7 +1,9 @@
 import { Bell, Plus, SlidersHorizontal } from "lucide-react";
 import { useState } from "react";
 import { Button } from "../../registry/ui/button";
+import { Field, FieldLabel } from "../../registry/ui/field";
 import { Icon } from "../../registry/ui/icon";
+import { Input } from "../../registry/ui/input";
 import {
   Popover,
   PopoverClose,
@@ -11,13 +13,12 @@ import {
   PopoverTrigger,
 } from "../../registry/ui/popover";
 import {
-  DemoRow,
-  DemoSection,
   type DemoMeta,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
 } from "../src/demo";
-import "./dialog.css";
 
 export const meta: DemoMeta = {
   title: { ja: "ポップオーバー", zh: "气泡", en: "Popover" },
@@ -27,7 +28,10 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
-    sides: "出てくる向き",
+    basic: "基本",
+    side: "出る向き",
+    align: "揃える位置",
+    emptyText: "何もないとき",
     sidesNote: "ボタンの側から現れて動き、閉じるときは同じ道を戻ります。",
     top: "上",
     bottom: "下",
@@ -58,7 +62,10 @@ const texts = defineTexts({
     ito: "伊藤 葵",
   },
   zh: {
-    sides: "方向",
+    basic: "基本用法",
+    side: "弹出方向",
+    align: "对齐方式",
+    emptyText: "没有内容时",
     sidesNote: "从触发按钮一侧淡入并移动，关闭时原路返回。",
     top: "上",
     bottom: "下",
@@ -89,7 +96,10 @@ const texts = defineTexts({
     ito: "周 可欣",
   },
   en: {
-    sides: "Side and alignment",
+    basic: "Basic",
+    side: "Side",
+    align: "Alignment",
+    emptyText: "Nothing to show",
     sidesNote:
       "It comes from the side of its button and goes back the same way.",
     top: "Top",
@@ -123,6 +133,146 @@ const texts = defineTexts({
   },
 });
 
+function Basic() {
+  const t = useTexts(texts);
+  return (
+    <Popover>
+      <PopoverTrigger render={<Button tone="secondary" />}>
+        {t.notices}
+      </PopoverTrigger>
+      <PopoverContent>
+        <PopoverTitle>{t.notices}</PopoverTitle>
+        <PopoverDescription>{t.two}</PopoverDescription>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
+function Sides() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}>
+      <Popover>
+        <PopoverTrigger render={<Button tone="secondary" />}>
+          {t.top}
+        </PopoverTrigger>
+        <PopoverContent side="top">
+          <PopoverTitle>{t.notices}</PopoverTitle>
+          <PopoverDescription>{t.two}</PopoverDescription>
+        </PopoverContent>
+      </Popover>
+      <Popover>
+        <PopoverTrigger render={<Button tone="secondary" />}>
+          {t.bottom}
+        </PopoverTrigger>
+        <PopoverContent side="bottom">
+          <PopoverTitle>{t.notices}</PopoverTitle>
+          <PopoverDescription>{t.two}</PopoverDescription>
+        </PopoverContent>
+      </Popover>
+      <Popover>
+        <PopoverTrigger render={<Button tone="secondary" />}>
+          {t.left}
+        </PopoverTrigger>
+        <PopoverContent side="left">
+          <PopoverTitle>{t.notices}</PopoverTitle>
+          <PopoverDescription>{t.two}</PopoverDescription>
+        </PopoverContent>
+      </Popover>
+      <Popover>
+        <PopoverTrigger render={<Button tone="secondary" />}>
+          {t.right}
+        </PopoverTrigger>
+        <PopoverContent side="right">
+          <PopoverTitle>{t.notices}</PopoverTitle>
+          <PopoverDescription>{t.two}</PopoverDescription>
+        </PopoverContent>
+      </Popover>
+    </div>
+  );
+}
+
+function Alignment() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}>
+      <Popover>
+        <PopoverTrigger render={<Button tone="secondary" />}>
+          {t.start}
+        </PopoverTrigger>
+        <PopoverContent align="start">
+          <PopoverTitle>{t.notices}</PopoverTitle>
+          <PopoverDescription>{t.two}</PopoverDescription>
+        </PopoverContent>
+      </Popover>
+      <Popover>
+        <PopoverTrigger render={<Button tone="secondary" />}>
+          {t.center}
+        </PopoverTrigger>
+        <PopoverContent align="center">
+          <PopoverTitle>{t.notices}</PopoverTitle>
+          <PopoverDescription>{t.two}</PopoverDescription>
+        </PopoverContent>
+      </Popover>
+      <Popover>
+        <PopoverTrigger render={<Button tone="secondary" />}>
+          {t.end}
+        </PopoverTrigger>
+        <PopoverContent align="end">
+          <PopoverTitle>{t.notices}</PopoverTitle>
+          <PopoverDescription>{t.two}</PopoverDescription>
+        </PopoverContent>
+      </Popover>
+    </div>
+  );
+}
+
+function ViewSettings() {
+  const t = useTexts(texts);
+  return (
+    <Popover>
+      <PopoverTrigger
+        render={
+          <Button
+            tone="secondary"
+            leading={<Icon icon={SlidersHorizontal} />}
+          />
+        }
+      >
+        {t.view}
+      </PopoverTrigger>
+      <PopoverContent padded align="start">
+        <PopoverTitle>{t.view}</PopoverTitle>
+        <PopoverDescription>{t.viewText}</PopoverDescription>
+        <Field>
+          <FieldLabel>{t.days}</FieldLabel>
+          <Input inputMode="numeric" defaultValue="30" />
+        </Field>
+        <PopoverClose render={<Button tone="primary" size="small" />}>
+          {t.apply}
+        </PopoverClose>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
+function Empty() {
+  const t = useTexts(texts);
+  return (
+    <Popover>
+      <PopoverTrigger
+        render={<Button tone="ghost" leading={<Icon icon={Bell} />} />}
+      >
+        {t.notices}
+      </PopoverTrigger>
+      <PopoverContent padded>
+        <PopoverTitle>{t.none}</PopoverTitle>
+        <PopoverDescription>{t.noneText}</PopoverDescription>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
 function Growing() {
   const t = useTexts(texts);
   const people = [t.sato, t.tanaka, t.suzuki, t.takahashi, t.ito];
@@ -136,9 +286,25 @@ function Growing() {
       </PopoverTrigger>
       <PopoverContent padded holdSide align="start">
         <PopoverTitle>{t.guests}</PopoverTitle>
-        <ul className="pv-overlay-list">
+        <ul
+          style={{
+            display: "grid",
+            gap: "var(--space-4)",
+            margin: 0,
+            padding: 0,
+            listStyle: "none",
+          }}
+        >
           {people.slice(0, shown).map((name) => (
-            <li key={name} className="pv-overlay-list__row">
+            <li
+              key={name}
+              style={{
+                padding: "var(--space-4) var(--space-6)",
+                borderRadius: "var(--radius-button)",
+                cornerShape: "squircle",
+                background: "var(--color-subtle)",
+              }}
+            >
               {name}
             </li>
           ))}
@@ -158,94 +324,14 @@ function Growing() {
 
 export default function PopoverDemo() {
   const t = useTexts(texts);
-  const sides = [
-    ["top", t.top],
-    ["bottom", t.bottom],
-    ["left", t.left],
-    ["right", t.right],
-  ] as const;
-  const aligns = [
-    ["start", t.start],
-    ["center", t.center],
-    ["end", t.end],
-  ] as const;
   return (
-    <>
-      <DemoSection title={t.sides} note={t.sidesNote}>
-        <DemoRow name="side">
-          {sides.map(([side, label]) => (
-            <Popover key={side}>
-              <PopoverTrigger render={<Button tone="secondary" />}>
-                {label}
-              </PopoverTrigger>
-              <PopoverContent side={side}>
-                <PopoverTitle>{t.notices}</PopoverTitle>
-                <PopoverDescription>{t.two}</PopoverDescription>
-              </PopoverContent>
-            </Popover>
-          ))}
-        </DemoRow>
-        <DemoRow name="align">
-          {aligns.map(([align, label]) => (
-            <Popover key={align}>
-              <PopoverTrigger render={<Button tone="secondary" />}>
-                {label}
-              </PopoverTrigger>
-              <PopoverContent align={align}>
-                <PopoverTitle>{t.notices}</PopoverTitle>
-                <PopoverDescription>{t.two}</PopoverDescription>
-              </PopoverContent>
-            </Popover>
-          ))}
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.padded} props={["padded"]} note={t.paddedNote}>
-        <DemoRow>
-          <Popover>
-            <PopoverTrigger
-              render={
-                <Button
-                  tone="secondary"
-                  leading={<Icon icon={SlidersHorizontal} />}
-                />
-              }
-            >
-              {t.view}
-            </PopoverTrigger>
-            <PopoverContent padded align="start">
-              <PopoverTitle>{t.view}</PopoverTitle>
-              <PopoverDescription>{t.viewText}</PopoverDescription>
-              <label className="pv-overlay-field">
-                <span className="pv-overlay-field__label">{t.days}</span>
-                <input
-                  className="pv-overlay-input"
-                  inputMode="numeric"
-                  defaultValue="30"
-                />
-              </label>
-              <PopoverClose render={<Button tone="primary" size="small" />}>
-                {t.apply}
-              </PopoverClose>
-            </PopoverContent>
-          </Popover>
-          <Popover>
-            <PopoverTrigger
-              render={<Button tone="ghost" leading={<Icon icon={Bell} />} />}
-            >
-              {t.notices}
-            </PopoverTrigger>
-            <PopoverContent padded>
-              <PopoverTitle>{t.none}</PopoverTitle>
-              <PopoverDescription>{t.noneText}</PopoverDescription>
-            </PopoverContent>
-          </Popover>
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.grows} props={["holdSide"]} note={t.growsNote}>
-        <DemoRow>
-          <Growing />
-        </DemoRow>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.basic} note={t.sidesNote} of={Basic} />
+      <Example title={t.side} of={Sides} />
+      <Example title={t.align} of={Alignment} />
+      <Example title={t.padded} note={t.paddedNote} of={ViewSettings} />
+      <Example title={t.emptyText} of={Empty} />
+      <Example title={t.grows} note={t.growsNote} of={Growing} />
+    </Examples>
   );
 }

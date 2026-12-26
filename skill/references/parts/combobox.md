@@ -49,8 +49,28 @@ import {
   ComboboxItem,
 } from "./combobox";
 
-<Combobox items={cities}>
-  <ComboboxInput aria-label="City" placeholder="Enter a city" />
+<Combobox
+  items={[
+    "Boston",
+    "Chicago",
+    "Dallas",
+    "Denver",
+    "Edinburgh",
+    "Glasgow",
+    "Leeds",
+    "Liverpool",
+    "London",
+    "Manchester",
+    "New York",
+    "Oxford",
+    "Portland",
+    "San Diego",
+    "Seattle",
+    "Toronto",
+  ]}
+  defaultValue="Edinburgh"
+>
+  <ComboboxInput aria-label="City" style={{ width: 260 }} />
   <ComboboxContent>
     {(city: string) => (
       <ComboboxItem key={city} value={city}>

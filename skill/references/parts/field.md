@@ -29,9 +29,9 @@ Files: `field.tsx`, `field.css`. Comes with: `part`. npm: `@base-ui/react@^1.10.
 import { Field, FieldLabel, FieldMessage } from "./field";
 import { Input } from "./input";
 
-<Field>
-  <FieldLabel note="Optional">Display name</FieldLabel>
-  <Input placeholder="For example, Maya" />
-  <FieldMessage />
+<Field style={{ width: 280 }}>
+  <FieldLabel>Space name</FieldLabel>
+  <Input defaultValue="Sales" />
+  <FieldMessage>Every member sees this</FieldMessage>
 </Field>;
 ```

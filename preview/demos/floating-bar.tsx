@@ -4,10 +4,10 @@ import { Button, IconButton } from "../../registry/ui/button";
 import { FloatingBar, FloatingBarText } from "../../registry/ui/floating-bar";
 import { Icon } from "../../registry/ui/icon";
 import {
-  DemoRow,
-  DemoSection,
   type DemoMeta,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
 } from "../src/demo";
 
@@ -55,29 +55,15 @@ const texts = defineTexts({
   },
 });
 
-export default function FloatingBarDemo() {
+function Selection() {
   const t = useTexts(texts);
-
-  const [shown, setShown] = useState<"selection" | "back" | undefined>(
-    "selection",
-  );
-  const show = (next: "selection" | "back") =>
-    setShown((now) => (now === next ? undefined : next));
+  const [open, setOpen] = useState(true);
   return (
-    <DemoSection
-      title={t.centred}
-      props={["framed", "open"]}
-      note={t.centredNote}
-    >
-      <DemoRow>
-        <Button tone="ghost" onClick={() => show("selection")}>
-          {t.selection}
-        </Button>
-        <Button tone="ghost" onClick={() => show("back")}>
-          {t.backButton}
-        </Button>
-      </DemoRow>
-      <FloatingBar framed open={shown === "selection"}>
+    <>
+      <Button tone="ghost" onClick={() => setOpen(!open)}>
+        {t.selection}
+      </Button>
+      <FloatingBar framed open={open}>
         <FloatingBarText>{t.three}</FloatingBarText>
         <Button tone="quiet" size="small" leading={<Icon icon={FolderInput} />}>
           {t.move}
@@ -94,20 +80,42 @@ export default function FloatingBarDemo() {
           tone="plain"
           size="small"
           tooltipSide="top"
-          onClick={() => setShown(undefined)}
+          onClick={() => setOpen(false)}
         >
           <Icon icon={X} />
         </IconButton>
       </FloatingBar>
-      <FloatingBar open={shown === "back"}>
+    </>
+  );
+}
+
+function BackButton() {
+  const t = useTexts(texts);
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button tone="ghost" onClick={() => setOpen(!open)}>
+        {t.backButton}
+      </Button>
+      <FloatingBar open={open}>
         <Button
           tone="ghost"
           leading={<Icon icon={ArrowLeft} />}
-          onClick={() => setShown(undefined)}
+          onClick={() => setOpen(false)}
         >
           {t.back}
         </Button>
       </FloatingBar>
-    </DemoSection>
+    </>
+  );
+}
+
+export default function FloatingBarDemo() {
+  const t = useTexts(texts);
+  return (
+    <Examples>
+      <Example title={t.centred} note={t.centredNote} of={Selection} />
+      <Example title={t.backButton} of={BackButton} />
+    </Examples>
   );
 }

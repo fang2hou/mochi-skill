@@ -23,5 +23,5 @@ Files: `search-field.tsx`, `search-field.css`. Comes with: `field-box`, `icon`, 
 ```tsx
 import { SearchField } from "./search-field";
 
-<SearchField disabled />;
+<SearchField style={{ width: 260 }} />;
 ```

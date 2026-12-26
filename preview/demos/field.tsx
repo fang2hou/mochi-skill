@@ -13,8 +13,13 @@ import { Input } from "../../registry/ui/input";
 import { NumberField } from "../../registry/ui/number-field";
 import { SelectMenu } from "../../registry/ui/select-menu";
 import { Textarea } from "../../registry/ui/textarea";
-import { DemoSection, type DemoMeta, defineTexts, useTexts } from "../src/demo";
-import "./field.css";
+import {
+  type DemoMeta,
+  defineTexts,
+  Example,
+  Examples,
+  useTexts,
+} from "../src/demo";
 
 export const meta: DemoMeta = {
   title: { ja: "フォーム項目", zh: "表单项", en: "Field" },
@@ -24,6 +29,9 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
+    optionalField: "任意の項目",
+    disabled: "無効",
     oneLine: "説明とエラーは同じ行に",
     oneLineNote: "エラーは説明と入れ替わりに現れ、下の内容は動きません。",
     space: "スペース名",
@@ -62,6 +70,9 @@ const texts = defineTexts({
     send: "招待を送る",
   },
   zh: {
+    basic: "基本用法",
+    optionalField: "选填项",
+    disabled: "禁用",
     oneLine: "说明与错误共用一行",
     oneLineNote: "错误淡入取代说明，下面的内容不移动。",
     space: "空间名称",
@@ -100,6 +111,9 @@ const texts = defineTexts({
     send: "发送邀请",
   },
   en: {
+    basic: "Basic",
+    optionalField: "An optional field",
+    disabled: "Disabled",
     oneLine: "Help and error share a line",
     oneLineNote:
       "The error fades in over the help text, and nothing below it moves.",
@@ -140,125 +154,168 @@ const texts = defineTexts({
   },
 });
 
-export default function FieldDemo() {
+function Basic() {
   const t = useTexts(texts);
-  const roles = [
-    { value: "owner", label: t.owner },
-    { value: "editor", label: t.editor },
-    { value: "viewer", label: t.viewer },
-  ] as const;
+  return (
+    <Field style={{ width: 280 }}>
+      <FieldLabel>{t.space}</FieldLabel>
+      <Input defaultValue={t.sales} />
+      <FieldMessage>{t.everyone}</FieldMessage>
+    </Field>
+  );
+}
+
+function Optional() {
+  const t = useTexts(texts);
+  return (
+    <Field style={{ width: 280 }}>
+      <FieldLabel note={t.optional}>{t.display}</FieldLabel>
+      <Input placeholder={t.example} />
+      <FieldMessage />
+    </Field>
+  );
+}
+
+function ErrorInPlace() {
+  const t = useTexts(texts);
   const [wrong, setWrong] = useState(false);
+  return (
+    <div style={{ display: "grid", justifyItems: "start", width: 280 }}>
+      <Field invalid={wrong} style={{ width: "100%" }}>
+        <FieldLabel>{t.space}</FieldLabel>
+        <Input defaultValue={t.sales} />
+        <FieldMessage error={wrong ? t.taken : undefined}>
+          {t.everyone}
+        </FieldMessage>
+      </Field>
+      <Button tone="ghost" size="small" onClick={() => setWrong(!wrong)}>
+        {wrong ? t.clear : t.raise}
+      </Button>
+    </div>
+  );
+}
+
+function Validation() {
+  const t = useTexts(texts);
+  return (
+    <Field
+      validationMode="onBlur"
+      validate={(value) =>
+        typeof value === "string" && /^\d{3}-?\d{4}$/u.test(value)
+          ? null
+          : t.postalWrong
+      }
+      style={{ width: 280 }}
+    >
+      <FieldLabel>{t.postal}</FieldLabel>
+      <Input inputMode="numeric" placeholder="100-0001" />
+      <FieldMessage>{t.postalHelp}</FieldMessage>
+    </Field>
+  );
+}
+
+function Disabled() {
+  const t = useTexts(texts);
+  return (
+    <Field disabled style={{ width: 280 }}>
+      <FieldLabel>{t.plan}</FieldLabel>
+      <Input defaultValue={t.standard} />
+      <FieldMessage>{t.planHelp}</FieldMessage>
+    </Field>
+  );
+}
+
+function Invitation() {
+  const t = useTexts(texts);
   const [email, setEmail] = useState("tanaka@example");
   const [checked, setChecked] = useState(false);
-  const [role, setRole] = useState<(typeof roles)[number]["value"]>("editor");
+  const [role, setRole] = useState("editor");
   const failed = checked && !/^\S+@\S+\.\S+$/u.test(email);
   return (
-    <>
-      <DemoSection title={t.oneLine} note={t.oneLineNote}>
-        <div className="pv-field-pair">
-          <Field invalid={wrong}>
-            <FieldLabel>{t.space}</FieldLabel>
-            <Input defaultValue={t.sales} />
-            <FieldMessage error={wrong ? t.taken : undefined}>
-              {t.everyone}
-            </FieldMessage>
-          </Field>
-          <Field>
-            <FieldLabel note={t.optional}>{t.display}</FieldLabel>
-            <Input placeholder={t.example} />
-            <FieldMessage />
-          </Field>
-        </div>
-        <Button
-          tone="ghost"
-          size="small"
-          className="pv-field-switch"
-          onClick={() => setWrong(!wrong)}
-        >
-          {wrong ? t.clear : t.raise}
-        </Button>
-      </DemoSection>
-
-      <DemoSection title={t.validation} note={t.validationNote}>
-        <div className="pv-field-pair">
-          <Field
-            validationMode="onBlur"
-            validate={(value) =>
-              typeof value === "string" && /^\d{3}-?\d{4}$/u.test(value)
-                ? null
-                : t.postalWrong
-            }
-          >
-            <FieldLabel>{t.postal}</FieldLabel>
-            <Input inputMode="numeric" placeholder="100-0001" />
-            <FieldMessage>{t.postalHelp}</FieldMessage>
-          </Field>
-          <Field disabled>
-            <FieldLabel>{t.plan}</FieldLabel>
-            <Input defaultValue={t.standard} />
-            <FieldMessage>{t.planHelp}</FieldMessage>
-          </Field>
-        </div>
-      </DemoSection>
-
-      <DemoSection title={t.scene}>
-        <form
-          className="pv-field-form"
-          noValidate
-          onSubmit={(event) => {
-            event.preventDefault();
-            setChecked(true);
+    <form
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault();
+        setChecked(true);
+      }}
+      style={{
+        display: "grid",
+        justifyItems: "start",
+        gap: "var(--space-10)",
+        width: 480,
+      }}
+    >
+      <Fieldset style={{ width: "100%" }}>
+        <FieldsetLegend>{t.invite}</FieldsetLegend>
+        <Field invalid={failed}>
+          <FieldLabel>{t.email}</FieldLabel>
+          <Input
+            type="email"
+            value={email}
+            onValueChange={(next) => {
+              setEmail(next);
+              setChecked(false);
+            }}
+          />
+          <FieldMessage error={failed ? t.emailWrong : undefined}>
+            {t.emailHelp}
+          </FieldMessage>
+        </Field>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+            gap: "var(--space-10)",
           }}
         >
-          <Fieldset>
-            <FieldsetLegend>{t.invite}</FieldsetLegend>
-            <Field invalid={failed}>
-              <FieldLabel>{t.email}</FieldLabel>
-              <Input
-                type="email"
-                value={email}
-                onValueChange={(next) => {
-                  setEmail(next);
-                  setChecked(false);
-                }}
-              />
-              <FieldMessage error={failed ? t.emailWrong : undefined}>
-                {t.emailHelp}
-              </FieldMessage>
-            </Field>
-            <div className="pv-field-pair">
-              <Field>
-                <FieldLabel>{t.role}</FieldLabel>
-                <SelectMenu
-                  label={t.role}
-                  value={role}
-                  options={roles}
-                  onValueChange={setRole}
-                />
-              </Field>
-              <Field>
-                <FieldLabel>{t.valid}</FieldLabel>
-                <NumberField defaultValue={14} min={1} max={90} unit={t.days} />
-              </Field>
-            </div>
-            <Field>
-              <FieldLabel note={t.optional}>{t.message}</FieldLabel>
-              <Textarea minRows={2} placeholder={t.addWord} />
-            </Field>
-            <CheckBoxGroup defaultValue={["notice"]} aria-label={t.notices}>
-              <Choice control={<CheckBox name="notice" value="notice" />}>
-                {t.joined}
-              </Choice>
-              <Choice control={<CheckBox name="copy" value="copy" />}>
-                {t.copyMe}
-              </Choice>
-            </CheckBoxGroup>
-          </Fieldset>
-          <Button tone="primary" type="submit" className="pv-field-submit">
-            {t.send}
-          </Button>
-        </form>
-      </DemoSection>
-    </>
+          <Field>
+            <FieldLabel>{t.role}</FieldLabel>
+            <SelectMenu
+              label={t.role}
+              value={role}
+              options={[
+                { value: "owner", label: t.owner },
+                { value: "editor", label: t.editor },
+                { value: "viewer", label: t.viewer },
+              ]}
+              onValueChange={setRole}
+            />
+          </Field>
+          <Field>
+            <FieldLabel>{t.valid}</FieldLabel>
+            <NumberField defaultValue={14} min={1} max={90} unit={t.days} />
+          </Field>
+        </div>
+        <Field>
+          <FieldLabel note={t.optional}>{t.message}</FieldLabel>
+          <Textarea minRows={2} placeholder={t.addWord} />
+        </Field>
+        <CheckBoxGroup defaultValue={["notice"]} aria-label={t.notices}>
+          <Choice control={<CheckBox name="notice" value="notice" />}>
+            {t.joined}
+          </Choice>
+          <Choice control={<CheckBox name="copy" value="copy" />}>
+            {t.copyMe}
+          </Choice>
+        </CheckBoxGroup>
+      </Fieldset>
+      <Button tone="primary" type="submit">
+        {t.send}
+      </Button>
+    </form>
+  );
+}
+
+export default function FieldDemo() {
+  const t = useTexts(texts);
+  return (
+    <Examples>
+      <Example title={t.basic} of={Basic} />
+      <Example title={t.optionalField} of={Optional} />
+      <Example title={t.oneLine} note={t.oneLineNote} of={ErrorInPlace} />
+      <Example title={t.validation} note={t.validationNote} of={Validation} />
+      <Example title={t.disabled} of={Disabled} />
+      <Example title={t.scene} of={Invitation} />
+    </Examples>
   );
 }

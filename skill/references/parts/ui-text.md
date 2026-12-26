@@ -22,7 +22,12 @@ Also exports: `useUiLocale(given?: string): string`, `useUiLanguage(): UiLanguag
 ```tsx
 import { UiTextProvider } from "./ui-text";
 
-<UiTextProvider language={each}>
-  <Sample />
+<UiTextProvider language="ja">
+  <div
+    lang="ja"
+    style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}
+  >
+    <Sample />
+  </div>
 </UiTextProvider>;
 ```

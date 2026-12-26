@@ -1,17 +1,12 @@
-import {
-  Meter,
-  MeterLabel,
-  type MeterTone,
-  MeterValue,
-} from "../../registry/ui/meter";
+import { Meter, MeterLabel, MeterValue } from "../../registry/ui/meter";
 import {
   type DemoMeta,
-  DemoRow,
-  DemoSection,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
+  Variants,
 } from "../src/demo";
-import "./meter.css";
 
 export const meta: DemoMeta = {
   title: { ja: "メーター", zh: "用量条", en: "Meter" },
@@ -21,6 +16,8 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
+    withLabel: "名前と値を添える",
     tones: "色調",
     tonesNote:
       "量がどれだけを占めるかを示します。進み具合には進捗バーを使います。",
@@ -32,6 +29,8 @@ const texts = defineTexts({
     exported: "書き出し",
   },
   zh: {
+    basic: "基本用法",
+    withLabel: "带名称和数值",
     tones: "色调",
     tonesNote: "表示一个量占了多少。表示进展请用进度条。",
     usage: "用量",
@@ -42,6 +41,8 @@ const texts = defineTexts({
     exported: "导出文件",
   },
   en: {
+    basic: "Basic",
+    withLabel: "With a name and a value",
     tones: "Tones",
     tonesNote:
       "Shows how much of something is taken. For progress, use the progress bar.",
@@ -54,42 +55,62 @@ const texts = defineTexts({
   },
 });
 
-const tones: readonly MeterTone[] = [
-  "accent",
-  "success",
-  "ai",
-  "warning",
-  "danger",
-];
+function Basic() {
+  const t = useTexts(texts);
+  return <Meter value={60} label={t.usage} style={{ width: 320 }} />;
+}
+
+function Tones() {
+  const t = useTexts(texts);
+  return (
+    <Variants by="tone" wide>
+      <Meter tone="accent" value={20} label={t.usage} style={{ width: 200 }} />
+      <Meter tone="success" value={36} label={t.usage} style={{ width: 200 }} />
+      <Meter tone="ai" value={52} label={t.usage} style={{ width: 200 }} />
+      <Meter tone="warning" value={68} label={t.usage} style={{ width: 200 }} />
+      <Meter tone="danger" value={84} label={t.usage} style={{ width: 200 }} />
+    </Variants>
+  );
+}
+
+function WithLabel() {
+  const t = useTexts(texts);
+  return (
+    <Meter value={41.2} max={50} style={{ width: 360 }}>
+      <MeterLabel>{t.attached}</MeterLabel>
+      <MeterValue>{() => "41.2 GB"}</MeterValue>
+    </Meter>
+  );
+}
+
+function Storage() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "grid", gap: "var(--space-8)", width: 360 }}>
+      <Meter value={18.4} max={50} tone="accent">
+        <MeterLabel>{t.audio}</MeterLabel>
+        <MeterValue>{() => "18.4 GB"}</MeterValue>
+      </Meter>
+      <Meter value={41.2} max={50} tone="warning">
+        <MeterLabel>{t.attached}</MeterLabel>
+        <MeterValue>{() => "41.2 GB"}</MeterValue>
+      </Meter>
+      <Meter value={2.6} max={50} tone="success">
+        <MeterLabel>{t.exported}</MeterLabel>
+        <MeterValue>{() => "2.6 GB"}</MeterValue>
+      </Meter>
+    </div>
+  );
+}
 
 export default function MeterDemo() {
   const t = useTexts(texts);
-  const storage: readonly (readonly [string, number, MeterTone])[] = [
-    [t.audio, 18.4, "accent"],
-    [t.attached, 41.2, "warning"],
-    [t.exported, 2.6, "success"],
-  ];
   return (
-    <>
-      <DemoSection title={t.tones} props={["tone"]} note={t.tonesNote}>
-        {tones.map((tone, index) => (
-          <DemoRow key={tone} name={tone}>
-            <div className="pv-meter-width">
-              <Meter value={20 + index * 16} tone={tone} label={t.usage} />
-            </div>
-          </DemoRow>
-        ))}
-      </DemoSection>
-      <DemoSection title={t.scene} note={t.sceneNote}>
-        <div className="pv-meter-scene">
-          {storage.map(([name, used, tone]) => (
-            <Meter key={name} value={used} max={50} tone={tone}>
-              <MeterLabel>{name}</MeterLabel>
-              <MeterValue>{() => `${used.toFixed(1)} GB`}</MeterValue>
-            </Meter>
-          ))}
-        </div>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.basic} note={t.tonesNote} of={Basic} />
+      <Example title={t.tones} of={Tones} />
+      <Example title={t.withLabel} of={WithLabel} />
+      <Example title={t.scene} note={t.sceneNote} of={Storage} />
+    </Examples>
   );
 }
