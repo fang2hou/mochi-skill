@@ -56,110 +56,142 @@
     opacity: 1;
   }
 
-  /* One dough in two colours. White, it has a light place above, the shade at its edge and the shadow it casts; the
-     shade is a deeper amber and no ink, as light goes through dough. Golden, it is drawn like honey: deep above, light
-     towards the foot, where the light comes out again and lies in its shadow. The white takes the gold in place below
-     it, so no edge of the white is ever seen around the gold. */
+  /* One dough in two colours, drawn flat: an even body, and a shade that stays close to the edge and is widest at the
+     foot. Light and shade lie at the same places in both, so only their colours change. The shade is a deeper tone of
+     the body and no ink, as light goes through dough. White, it has the warmth of the paper and nothing of the
+     highlight. */
   .ui-voice-face {
-    --dough-shade: oklch(
-      from var(--color-accent-fill) calc(l - 0.1) calc(c * 0.7) calc(h - 6)
-    );
-    --dough-light: var(--color-knob);
-    --dough: color-mix(in oklab, var(--color-knob) 97%, var(--dough-shade));
-    --dough-far: color-mix(in oklab, var(--color-knob) 86%, var(--dough-shade));
-    --dough-edge: color-mix(in oklab, var(--dough-shade) 40%, transparent);
-    --dough-shadow: light-dark(
-      color-mix(in srgb, var(--color-ink) 38%, transparent),
-      var(--color-desk)
-    );
-    --honey-deep: light-dark(
-      oklch(
-        from var(--color-accent-fill) calc(l - 0.055) calc(c + 0.038)
-          calc(h - 8)
+    /* The dough hurries through the pale tones between its two colours, on either way. */
+    --dough-change: var(--duration-screen) cubic-bezier(0.75, 0, 0.5, 0.9);
+    --dough: var(--color-knob);
+    /* In a and b, for a browser may forget the hue of so pale a colour. */
+    --dough-shade: light-dark(
+      oklab(
+        from var(--color-sunken) 0.892 calc(a * 3.1 + b * 0.41) calc(b * 3.02)
       ),
-      oklch(
-        from var(--color-accent-fill) calc(l - 0.03) calc(c + 0.034) calc(h - 7)
+      oklab(
+        from var(--color-knob) 0.875 calc(a * 2.17 + b * 0.17) calc(b * 2.14)
       )
     );
-    --honey: light-dark(
-      oklch(
-        from var(--color-accent-fill) calc(l + 0.01) calc(c + 0.042) calc(h + 1)
+    --dough-shade-high: light-dark(
+      oklab(
+        from var(--color-sunken) 0.925 calc(a * 2.38 + b * 0.27) calc(b * 2.38)
       ),
-      oklch(
-        from var(--color-accent-fill) calc(l + 0.03) calc(c + 0.028) calc(h + 2)
+      oklab(
+        from var(--color-knob) 0.89 calc(a * 1.98 + b * 0.14) calc(b * 1.95)
       )
     );
-    --honey-light: oklch(
-      from var(--color-accent-fill) calc(l + 0.08) calc(c * 0.95) calc(h + 7)
+    --dough-cast: light-dark(
+      oklab(
+        from var(--color-sunken) 0.58 calc(a * 5.88 + b * 2.68) calc(b * 5.88) /
+          0.185
+      ),
+      color-mix(in oklab, var(--color-desk) 60%, transparent)
+    );
+    /* Eyes and mouth stay deep where the main colour is a bright one. */
+    --face-ink: oklab(
+      from var(--color-ink) min(l, 0.34) calc(a * 0.09 / max(0.09, hypot(a, b)))
+        calc(b * 0.09 / max(0.09, hypot(a, b)))
     );
   }
 
+  /* The highlight of the theme as a dough, worked out inside `oklch(from …)`, where l, c and h are those of the colour
+     it comes from. Yellow alone is light and full at once, and its shade turns to amber; every other hue lies deeper
+     and keeps to itself. A pale highlight gets some body, a lemon one goes towards honey, a loud one is held back, and a
+     grey is as warm as sesame. */
   .ui-voice-face[data-state="speaking"] {
-    --dough-light: var(--honey);
-    --dough: var(--honey);
-    --dough-far: var(--honey);
-    --dough-edge: transparent;
-    --dough-shadow: transparent;
+    --honey: clamp(0, cos((h - 86) * 1deg) * 6 - 4.9, 1) *
+      clamp(0, (c - 0.01) * 60, 1);
+    --body: max(
+      0.014,
+      min(
+        (c - 0.022) * (5 + 2.8 * var(--honey)) + 0.014,
+        0.085 + 0.035 * var(--honey)
+      )
+    );
+    --most: 0.11 + 0.04 * var(--honey);
+    --hue: 75 + (h - 75) * clamp(0, (c - 0.024) * 10000, 1) - 0.7 *
+      max(0, h - 88) * var(--honey);
+    --deeper: 1.15 - 0.15 * var(--honey);
+
+    --dough-change: var(--duration-screen) cubic-bezier(0.5, 0.1, 0.25, 1);
+    --dough: light-dark(
+      oklch(
+        from var(--color-accent-fill) calc(l - 0.045 + 0.059 * var(--honey))
+          min(max(c * 1.347, var(--body)), var(--most))
+          calc(var(--hue) + 0.5 * var(--honey))
+      ),
+      oklch(
+        from var(--color-accent-fill) calc(l - 0.02 + 0.052 * var(--honey))
+          min(max(c * 1.2, var(--body)), var(--most))
+          calc(var(--hue) + 1.5 * var(--honey))
+      )
+    );
+    --dough-shade: light-dark(
+      oklch(
+        from var(--dough) calc(l - 0.091) calc(c * (var(--deeper)))
+          calc(h - 10 * var(--honey))
+      ),
+      oklch(
+        from var(--dough) calc(l - 0.087) calc(c * (var(--deeper) + 0.033))
+          calc(h - 10 * var(--honey))
+      )
+    );
+    --dough-shade-high: light-dark(
+      oklch(
+        from var(--dough) calc(l - 0.059) calc(c * (var(--deeper) - 0.007))
+          calc(h - 6.5 * var(--honey))
+      ),
+      oklch(
+        from var(--dough) calc(l - 0.057) calc(c * (var(--deeper) + 0.033))
+          calc(h - 6.5 * var(--honey))
+      )
+    );
+    --dough-cast: light-dark(
+      oklch(
+        from var(--dough) calc(l - 0.164) calc(c * 0.881)
+          calc(h - 12.5 * var(--honey)) / 0.34
+      ),
+      color-mix(in oklab, var(--color-desk) 60%, transparent)
+    );
   }
 
-  .ui-voice-face stop {
-    transition: stop-color var(--face-change);
+  .ui-voice-face__dough {
+    fill: var(--dough);
+    transition: fill var(--dough-change);
   }
 
-  .ui-voice-face__shadow stop {
-    stop-color: var(--dough-shadow);
+  .ui-voice-face__tones stop {
+    stop-color: var(--dough-shade);
+    transition: stop-color var(--dough-change);
   }
 
-  .ui-voice-face__dough stop {
-    stop-color: var(--dough);
-  }
-
-  .ui-voice-face__dough stop:first-child {
-    stop-color: var(--dough-light);
-  }
-
-  .ui-voice-face__dough stop:last-child {
-    stop-color: var(--dough-far);
+  .ui-voice-face__tones stop:first-child {
+    stop-color: var(--dough-shade-high);
   }
 
   .ui-voice-face__shade {
-    fill: none;
-    stroke: var(--dough-edge);
-    stroke-width: 8.5;
-    transition: stroke var(--face-change);
+    stroke-width: 0;
   }
 
-  .ui-voice-face__gold {
-    opacity: 0;
-    transition: opacity var(--face-change);
-  }
-
-  .ui-voice-face[data-state="speaking"] .ui-voice-face__gold {
-    opacity: 1;
-  }
-
-  .ui-voice-face__honey stop {
-    stop-color: var(--honey);
-  }
-
-  .ui-voice-face__honey stop:first-child {
-    stop-color: var(--honey-light);
-  }
-
-  .ui-voice-face__honey stop:last-child {
-    stop-color: var(--honey-deep);
+  .ui-voice-face__shadow ellipse {
+    fill: var(--dough-cast);
+    transition: fill var(--dough-change);
   }
 
   /* Lines along the outline, which starts at the top and goes round with the clock. */
-  :is(
-    .ui-voice-face__gloss,
-    .ui-voice-face__gloss-dot,
-    .ui-voice-face__reflection
-  ) {
+  :is(.ui-voice-face__gloss, .ui-voice-face__gloss-dot) {
     fill: none;
     stroke: var(--color-knob);
     stroke-width: 4;
     stroke-linecap: round;
+    opacity: 0;
+    transition: opacity var(--face-change);
+  }
+
+  .ui-voice-face[data-state="speaking"]
+    :is(.ui-voice-face__gloss, .ui-voice-face__gloss-dot) {
+    opacity: 1;
   }
 
   .ui-voice-face__gloss {
@@ -172,32 +204,17 @@
     stroke-dashoffset: -81.2;
   }
 
-  .ui-voice-face__reflection {
-    stroke-width: 1.5;
-    stroke-dasharray: 13 87;
-    stroke-dashoffset: -34;
-    opacity: 0.8;
+  /* The smaller it is, the broader the shade is around it: a narrow one would look like a line. */
+  @container (width <= 60px) {
+    .ui-voice-face__shade {
+      stroke-width: 3.4;
+    }
   }
 
-  .ui-voice-face__gold-shadow {
-    fill: light-dark(
-      oklch(
-        from var(--color-accent-fill) calc(l + 0.035) calc(c * 0.62) calc(h - 5)
-      ),
-      var(--color-desk)
-    );
-  }
-
-  .ui-voice-face__gold-patch {
-    fill: light-dark(
-      oklch(
-        from var(--color-accent-fill) calc(l + 0.025) calc(c + 0.012)
-          calc(h + 1)
-      ),
-      oklch(
-        from var(--color-accent-fill) calc(l - 0.36) calc(c * 0.68) calc(h - 12)
-      )
-    );
+  @container (width < 40px) {
+    .ui-voice-face__shade {
+      stroke-width: 5;
+    }
   }
 
   /* So small, only the gloss is still read, and it is broader. */
@@ -206,13 +223,13 @@
       stroke-width: 6;
     }
 
-    :is(.ui-voice-face__gloss-dot, .ui-voice-face__reflection) {
+    .ui-voice-face__gloss-dot {
       display: none;
     }
   }
 
   .ui-voice-face__features {
-    fill: var(--color-ink);
+    fill: var(--face-ink);
   }
 
   .ui-voice-face__mouth {

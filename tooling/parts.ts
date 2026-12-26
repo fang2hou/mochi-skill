@@ -461,7 +461,7 @@ const id = toast.add({
     not: "one message by voice (`dictation`), a call between people.",
   },
   "voice-face": {
-    use: "The mochi of a `voice-conversation` alone, at any size: its look says whether the agent listens, thinks or speaks.",
+    use: "The mochi of a `voice-conversation` alone, at any size, drawn flat in two colours: white it listens or thinks, in the highlight of the theme and with a gloss it speaks, honey in ink and gold.",
     not: "an avatar in a list (`avatar`), a sign of work in a line (`spinner`).",
   },
   "voice-level": {
