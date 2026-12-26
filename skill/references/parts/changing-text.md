@@ -19,7 +19,5 @@ Files: `changing-text.tsx`, `changing-text.css`. Comes with: `letter-passage`, `
 ```tsx
 import { ChangingText } from "./changing-text";
 
-<ChangingText
-  text={(count) => `$${(count * 24).toLocaleString("en")}`(count)}
-/>;
+<ChangingText text={replies[reply % replies.length] ?? ""} />;
 ```

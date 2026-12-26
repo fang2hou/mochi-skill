@@ -7,14 +7,17 @@ import {
   ListCell,
   ListHead,
   ListItem,
-  type ListLayout,
   ListRow,
   ListText,
 } from "../../registry/ui/list";
 import { ScrollArea } from "../../registry/ui/scroll-area";
-import { type DemoMeta, DemoSection, defineTexts, useTexts } from "../src/demo";
-import "./desk.css";
-import "./scroll-area.css";
+import {
+  type DemoMeta,
+  defineTexts,
+  Example,
+  Examples,
+  useTexts,
+} from "../src/demo";
 
 export const meta: DemoMeta = {
   title: { ja: "スクロール領域", zh: "滚动区域", en: "Scroll area" },
@@ -24,6 +27,9 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    shrinking: "中身が減るとき",
+    coloured: "色の付いた地の上",
+    sideways: "横スクロール",
     fades: "端のぼかしとスクロールバー",
     fadesNote:
       "端のぼかしは最初から見えています。中身はスクロールバーの手前で終わります。",
@@ -59,9 +65,12 @@ const texts = defineTexts({
     progress: "状況",
     state: "状態",
     day: (day: number) => `12月${day}日`,
-    sales: (team: number) => `営業第${team}部`,
+    teams: ["営業第1部", "営業第2部", "営業第3部"],
   },
   zh: {
+    shrinking: "内容变少时",
+    coloured: "在有颜色的底上",
+    sideways: "横向滚动",
     fades: "淡出与滚动条",
     fadesNote: "边缘的淡出从第一帧就在，内容在滚动条之前结束。",
     header: "固定的标题与横向滚动",
@@ -96,9 +105,12 @@ const texts = defineTexts({
     progress: "进展",
     state: "状态",
     day: (day: number) => `12 月 ${day} 日`,
-    sales: (team: number) => `销售${["一", "二", "三"][team - 1]}部`,
+    teams: ["销售一部", "销售二部", "销售三部"],
   },
   en: {
+    shrinking: "When there is less",
+    coloured: "On a coloured ground",
+    sideways: "Sideways",
     fades: "Fades and scrollbar",
     fadesNote:
       "The fades are there from the first frame, and the content ends before the scrollbar.",
@@ -135,18 +147,121 @@ const texts = defineTexts({
     progress: "Progress",
     state: "State",
     day: (day: number) => `${day} Dec`,
-    sales: (team: number) => `Sales team ${team}`,
+    teams: ["Sales team 1", "Sales team 2", "Sales team 3"],
   },
 });
 
-const layout: ListLayout = {
+const paragraph = {
+  margin: 0,
+  paddingBlock: "var(--space-4)",
+  lineHeight: "24px",
+} as const;
+
+function Basic() {
+  const t = useTexts(texts);
+  return (
+    <Card style={{ width: 360, height: 240 }}>
+      <ScrollArea style={{ height: "100%" }}>
+        <p style={paragraph}>{t.p1}</p>
+        <p style={paragraph}>{t.p2}</p>
+        <p style={paragraph}>{t.p3}</p>
+        <p style={paragraph}>{t.p4}</p>
+        <p style={paragraph}>{t.p5}</p>
+        <p style={paragraph}>{t.p6}</p>
+        <p style={paragraph}>{t.p7}</p>
+        <p style={paragraph}>{t.p8}</p>
+      </ScrollArea>
+    </Card>
+  );
+}
+
+function Shrinking() {
+  const t = useTexts(texts);
+  const [all, setAll] = useState(true);
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "minmax(0, 1fr)",
+        justifyItems: "start",
+        gap: "var(--space-8)",
+      }}
+    >
+      <Card style={{ width: 360, maxWidth: "100%", height: 240 }}>
+        <ScrollArea style={{ height: "100%" }}>
+          <p style={paragraph}>{t.p1}</p>
+          <p style={paragraph}>{t.p2}</p>
+          <p style={paragraph}>{t.p3}</p>
+          {all && (
+            <>
+              <p style={paragraph}>{t.p4}</p>
+              <p style={paragraph}>{t.p5}</p>
+              <p style={paragraph}>{t.p6}</p>
+              <p style={paragraph}>{t.p7}</p>
+              <p style={paragraph}>{t.p8}</p>
+            </>
+          )}
+        </ScrollArea>
+      </Card>
+      <Button tone="ghost" size="small" onClick={() => setAll(!all)}>
+        {all ? t.three : t.all}
+      </Button>
+    </div>
+  );
+}
+
+function OnColour() {
+  const t = useTexts(texts);
+  return (
+    <Card tone="accent" style={{ width: 360, height: 240 }}>
+      <ScrollArea style={{ height: "100%" }}>
+        <p style={paragraph}>{t.p1}</p>
+        <p style={paragraph}>{t.p2}</p>
+        <p style={paragraph}>{t.p3}</p>
+        <p style={paragraph}>{t.p4}</p>
+        <p style={paragraph}>{t.p5}</p>
+        <p style={paragraph}>{t.p6}</p>
+        <p style={paragraph}>{t.p7}</p>
+        <p style={paragraph}>{t.p8}</p>
+      </ScrollArea>
+    </Card>
+  );
+}
+
+function Sideways() {
+  const t = useTexts(texts);
+  return (
+    <Card style={{ width: 360 }}>
+      <ScrollArea horizontal>
+        <div
+          style={{
+            display: "flex",
+            gap: "var(--group-gap)",
+            width: "max-content",
+          }}
+        >
+          <Badge>{t.d1}</Badge>
+          <Badge>{t.d2}</Badge>
+          <Badge>{t.d3}</Badge>
+          <Badge>{t.d4}</Badge>
+          <Badge>{t.d5}</Badge>
+          <Badge>{t.d6}</Badge>
+          <Badge>{t.d7}</Badge>
+          <Badge>{t.d8}</Badge>
+        </div>
+      </ScrollArea>
+    </Card>
+  );
+}
+
+const layout = {
   columns: "minmax(200px, 2fr) 120px 140px 220px 96px",
 };
 
-export default function ScrollAreaDemo() {
+function Projects() {
   const t = useTexts(texts);
-  const paragraphs = [t.p1, t.p2, t.p3, t.p4, t.p5, t.p6, t.p7, t.p8] as const;
-  const deals = [
+  const teams = t.teams;
+  const projects = [
     t.d1,
     t.d2,
     t.d3,
@@ -157,91 +272,61 @@ export default function ScrollAreaDemo() {
     t.d8,
     t.d9,
     t.d10,
-  ] as const;
-  const [count, setCount] = useState<number>(paragraphs.length);
+  ];
   return (
-    <>
-      <DemoSection title={t.fades} note={t.fadesNote}>
-        <div className="pv-desk">
-          <div className="pv-scroll-pair">
-            <Card className="pv-scroll-card">
-              <ScrollArea>
-                {paragraphs.slice(0, count).map((text) => (
-                  <p key={text} className="pv-scroll-text">
-                    {text}
-                  </p>
-                ))}
-              </ScrollArea>
-            </Card>
-            <Card tone="accent" className="pv-scroll-card">
-              <ScrollArea>
-                {paragraphs.map((text) => (
-                  <p key={text} className="pv-scroll-text">
-                    {text}
-                  </p>
-                ))}
-              </ScrollArea>
-            </Card>
-          </div>
-          <Button
-            tone="ghost"
-            size="small"
-            onClick={() =>
-              setCount((now) => (now === 3 ? paragraphs.length : 3))
-            }
-          >
-            {count === 3 ? t.all : t.three}
-          </Button>
-        </div>
-      </DemoSection>
-      <DemoSection
-        title={t.header}
-        props={["header", "horizontal"]}
-        note={t.headerNote}
+    <Card style={{ width: 720, height: 380 }}>
+      <ScrollArea
+        horizontal
+        style={{ height: "100%" }}
+        header={
+          <ListHead {...layout}>
+            <span>{t.name}</span>
+            <span>{t.updated}</span>
+            <span>{t.owner}</span>
+            <span>{t.progress}</span>
+            <span>{t.state}</span>
+          </ListHead>
+        }
       >
-        <div className="pv-desk">
-          <Card className="pv-scroll-table">
-            <ScrollArea horizontal header={<Head />}>
-              <List divided {...layout}>
-                {deals.map((deal, index) => (
-                  <ListItem key={deal}>
-                    <ListRow>
-                      <ListText title={deal} />
-                      <ListCell>{t.day(index + 3)}</ListCell>
-                      <ListCell>{t.sales((index % 3) + 1)}</ListCell>
-                      <ListCell>
-                        {index % 2 === 0 ? t.sent : t.arranging}
-                      </ListCell>
-                      <span>
-                        <Badge
-                          size="row"
-                          tone={index % 2 === 0 ? "success" : "neutral"}
-                        >
-                          {index % 2 === 0 ? t.active : t.preparing}
-                        </Badge>
-                      </span>
-                    </ListRow>
-                  </ListItem>
-                ))}
-              </List>
-            </ScrollArea>
-          </Card>
-        </div>
-      </DemoSection>
-    </>
+        <List divided {...layout}>
+          {projects.map((project, index) => {
+            const active = index % 2 === 0;
+            return (
+              <ListItem key={project}>
+                <ListRow>
+                  <ListText title={project} />
+                  <ListCell>{t.day(index + 3)}</ListCell>
+                  <ListCell>{teams[index % 3]}</ListCell>
+                  <ListCell>{active ? t.sent : t.arranging}</ListCell>
+                  <span>
+                    <Badge size="row" tone={active ? "success" : "neutral"}>
+                      {active ? t.active : t.preparing}
+                    </Badge>
+                  </span>
+                </ListRow>
+              </ListItem>
+            );
+          })}
+        </List>
+      </ScrollArea>
+    </Card>
   );
 }
 
-function Head() {
+export default function ScrollAreaDemo() {
   const t = useTexts(texts);
-
   return (
-    <ListHead {...layout}>
-      <span>{t.name}</span>
-      <span>{t.updated}</span>
-      <span>{t.owner}</span>
-      <span>{t.progress}</span>
-      <span>{t.state}</span>
-    </ListHead>
+    <Examples>
+      <Example title={t.fades} note={t.fadesNote} ground="desk" of={Basic} />
+      <Example title={t.shrinking} ground="desk" of={Shrinking} />
+      <Example title={t.coloured} ground="desk" of={OnColour} />
+      <Example title={t.sideways} ground="desk" of={Sideways} />
+      <Example
+        title={t.header}
+        note={t.headerNote}
+        ground="desk"
+        of={Projects}
+      />
+    </Examples>
   );
 }

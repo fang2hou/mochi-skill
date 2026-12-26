@@ -23,29 +23,12 @@ Files: `card.tsx`, `card.css`. Comes with: `part`, `surface`.
 ## Sample
 
 ```tsx
-import { Pencil } from "lucide-react";
-import { Badge } from "./badge";
-import { IconButton } from "./button";
-import {
-  Card,
-  CardActions,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "./card";
-import { Icon } from "./icon";
+import { Card, CardDescription, CardHeader, CardTitle } from "./card";
 
-<Card>
+<Card style={{ width: 360 }}>
   <CardHeader>
-    <CardTitle trailing={<Badge tone="success">Shared</Badge>}>
-      Minutes
-    </CardTitle>
+    <CardTitle>Minutes</CardTitle>
     <CardDescription>Updated 17 December</CardDescription>
-    <CardActions>
-      <IconButton label="Rename" tone="plain" size="small">
-        <Icon icon={Pencil} />
-      </IconButton>
-    </CardActions>
   </CardHeader>
   Three decisions and five follow-ups. Everyone who attended can edit.
 </Card>;

@@ -24,18 +24,7 @@ Files: `stat-tile.tsx`, `stat-tile.css`. Comes with: `part`, `skeleton`, `surfac
 import { StatGroup, StatTile } from "./stat-tile";
 
 <StatGroup>
-  <StatTile
-    label="Documents"
-    value={loaded ? "128" : undefined}
-    unit="made"
-    main
-  />
-  <StatTile
-    label="Editing"
-    note="12% up"
-    value={loaded ? "46.5" : undefined}
-    unit="hours"
-  />
-  <StatTile label="Cost" value={loaded ? "¥12,400" : undefined} long />
+  <StatTile label="Documents" value="128" unit="made" />
+  <StatTile label="Editing" value="46.5" unit="hours" />
 </StatGroup>;
 ```

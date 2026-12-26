@@ -1,7 +1,12 @@
 import { Button } from "../../registry/ui/button";
 import { ErrorBar } from "../../registry/ui/error-bar";
-import { type DemoMeta, DemoSection, defineTexts, useTexts } from "../src/demo";
-import "./error-bar.css";
+import {
+  type DemoMeta,
+  defineTexts,
+  Example,
+  Examples,
+  useTexts,
+} from "../src/demo";
 
 export const meta: DemoMeta = {
   title: { ja: "エラーバー", zh: "错误条", en: "Error bar" },
@@ -11,6 +16,7 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
     label: "ラベル",
     labelNote: "先頭のラベルは画面の言語に従い、置き換えることもできます。",
     usage: "使用量を読み込めませんでした",
@@ -23,6 +29,7 @@ const texts = defineTexts({
       "議事録を書き出せませんでした。通信状況を確認してから、もう一度お試しください。",
   },
   zh: {
+    basic: "基本用法",
     label: "标签",
     labelNote: "前面的标签跟随界面语言，也可以替换。",
     usage: "未能读取用量",
@@ -34,6 +41,7 @@ const texts = defineTexts({
     failed: "未能导出会议纪要。请检查网络后重试。",
   },
   en: {
+    basic: "Basic",
     label: "Label",
     labelNote:
       "The label in front follows the language of the page and can be replaced.",
@@ -48,27 +56,39 @@ const texts = defineTexts({
   },
 });
 
+function Basic() {
+  const t = useTexts(texts);
+  return <ErrorBar>{t.usage}</ErrorBar>;
+}
+
+function OwnLabel() {
+  const t = useTexts(texts);
+  return <ErrorBar badge={t.offline}>{t.kept}</ErrorBar>;
+}
+
+function ExportFailed() {
+  const t = useTexts(texts);
+  return (
+    <ErrorBar
+      style={{ width: 440 }}
+      action={
+        <Button tone="ghost" size="small">
+          {t.retry}
+        </Button>
+      }
+    >
+      {t.failed}
+    </ErrorBar>
+  );
+}
+
 export default function ErrorBarDemo() {
   const t = useTexts(texts);
   return (
-    <>
-      <DemoSection title={t.label} props={["badge"]} note={t.labelNote}>
-        <ErrorBar>{t.usage}</ErrorBar>
-        <ErrorBar badge={t.offline}>{t.kept}</ErrorBar>
-      </DemoSection>
-      <DemoSection title={t.scene} note={t.sceneNote}>
-        <div className="pv-error-bar-scene">
-          <ErrorBar
-            action={
-              <Button tone="ghost" size="small">
-                {t.retry}
-              </Button>
-            }
-          >
-            {t.failed}
-          </ErrorBar>
-        </div>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.basic} of={Basic} />
+      <Example title={t.label} note={t.labelNote} of={OwnLabel} />
+      <Example title={t.scene} note={t.sceneNote} of={ExportFailed} />
+    </Examples>
   );
 }

@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { SelectMenu } from "../../registry/ui/select-menu";
 import {
-  DemoRow,
-  DemoSection,
   type DemoMeta,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
+  Variants,
 } from "../src/demo";
-import "./select-menu.css";
 
 export const meta: DemoMeta = {
   title: { ja: "表形式のセレクト", zh: "数据选择框", en: "Select menu" },
@@ -17,8 +17,9 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
-    one: "一つの項目を選ぶ",
-    chosenRow: "選択済み",
+    one: "基本",
+    disabled: "無効",
+    sizes: "サイズ",
     notChosen: "未選択",
     noOptions: "選択肢なし",
     place: "場所",
@@ -46,8 +47,9 @@ const texts = defineTexts({
     nextBill: "次回の請求",
   },
   zh: {
-    one: "选择一项",
-    chosenRow: "已选",
+    one: "基本用法",
+    disabled: "禁用",
+    sizes: "尺寸",
     notChosen: "未选",
     noOptions: "没有选项",
     place: "地点",
@@ -75,8 +77,9 @@ const texts = defineTexts({
     nextBill: "下次账单",
   },
   en: {
-    one: "Choosing one",
-    chosenRow: "Chosen",
+    one: "Basic",
+    disabled: "Disabled",
+    sizes: "Sizes",
     notChosen: "Not chosen",
     noOptions: "No options",
     place: "Place",
@@ -105,93 +108,184 @@ const texts = defineTexts({
   },
 });
 
-export default function SelectMenuDemo() {
+function Basic() {
   const t = useTexts(texts);
   const rooms = [
     { value: "north", label: t.north },
     { value: "south", label: t.south },
     { value: "online", label: t.online },
-  ] as const;
+  ];
+  const [room, setRoom] = useState("north");
+  return (
+    <div style={{ display: "grid", width: 220 }}>
+      <SelectMenu
+        label={t.place}
+        value={room}
+        onValueChange={setRoom}
+        options={rooms}
+      />
+    </div>
+  );
+}
+
+function Placeholder() {
+  const t = useTexts(texts);
+  const rooms = [
+    { value: "north", label: t.north },
+    { value: "south", label: t.south },
+    { value: "online", label: t.online },
+  ];
+  const [room, setRoom] = useState<string>();
+  return (
+    <div style={{ display: "grid", width: 220 }}>
+      <SelectMenu
+        label={t.place}
+        placeholder={t.choosePlace}
+        value={room}
+        onValueChange={setRoom}
+        options={rooms}
+      />
+    </div>
+  );
+}
+
+function NoOptions() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "grid", width: 220 }}>
+      <SelectMenu
+        label={t.place}
+        placeholder={t.noPlace}
+        value={undefined}
+        options={[]}
+        onValueChange={() => undefined}
+      />
+    </div>
+  );
+}
+
+function Disabled() {
+  const t = useTexts(texts);
+  const rooms = [
+    { value: "north", label: t.north },
+    { value: "south", label: t.south },
+    { value: "online", label: t.online },
+  ];
+  return (
+    <div style={{ display: "grid", width: 220 }}>
+      <SelectMenu
+        label={t.place}
+        disabled
+        value="north"
+        onValueChange={() => undefined}
+        options={rooms}
+      />
+    </div>
+  );
+}
+
+function Sizes() {
+  const t = useTexts(texts);
+  const rooms = [
+    { value: "north", label: t.north },
+    { value: "south", label: t.south },
+    { value: "online", label: t.online },
+  ];
+  const [room, setRoom] = useState("north");
+  return (
+    <Variants by="size" wide>
+      <SelectMenu
+        size="large"
+        label={t.place}
+        value={room}
+        options={rooms}
+        onValueChange={setRoom}
+      />
+      <SelectMenu
+        size="regular"
+        label={t.place}
+        value={room}
+        options={rooms}
+        onValueChange={setRoom}
+      />
+      <SelectMenu
+        size="small"
+        label={t.place}
+        value={room}
+        options={rooms}
+        onValueChange={setRoom}
+      />
+      <SelectMenu
+        size="compact"
+        label={t.place}
+        value={room}
+        options={rooms}
+        onValueChange={setRoom}
+      />
+    </Variants>
+  );
+}
+
+function Plans() {
+  const t = useTexts(texts);
   const plans = [
-    {
-      value: "light",
-      label: t.light,
-      cells: ["¥980", "10 GB", t.p3],
-    },
+    { value: "light", label: t.light, cells: ["¥980", "10 GB", t.p3] },
     {
       value: "standard",
       label: t.standard,
       tag: t.usual,
       cells: ["¥2,400", "100 GB", t.p20],
     },
-    {
-      value: "team",
-      label: t.team,
-      cells: ["¥7,800", "500 GB", t.p100],
-    },
+    { value: "team", label: t.team, cells: ["¥7,800", "500 GB", t.p100] },
     {
       value: "enterprise",
       label: t.enterprise,
       cells: ["¥24,000", "2 TB", t.unlimited],
     },
-  ] as const;
-  const columns = { unit: t.perMonth, names: [t.price, t.storage, t.people] };
-  const [room, setRoom] = useState<(typeof rooms)[number]["value"]>("north");
-  const [plan, setPlan] = useState<(typeof plans)[number]["value"]>("standard");
-  const [empty, setEmpty] = useState<(typeof rooms)[number]["value"]>();
+  ];
+  const [plan, setPlan] = useState("standard");
   const chosen = plans.find(({ value }) => value === plan);
   return (
-    <>
-      <DemoSection title={t.one}>
-        <DemoRow label={t.chosenRow}>
-          <SelectMenu
-            label={t.place}
-            className="pv-select-menu"
-            value={room}
-            options={rooms}
-            onValueChange={setRoom}
-          />
-        </DemoRow>
-        <DemoRow label={t.notChosen}>
-          <SelectMenu
-            label={t.place}
-            className="pv-select-menu"
-            placeholder={t.choosePlace}
-            value={empty}
-            options={rooms}
-            onValueChange={setEmpty}
-          />
-        </DemoRow>
-        <DemoRow label={t.noOptions}>
-          <SelectMenu
-            label={t.place}
-            className="pv-select-menu"
-            placeholder={t.noPlace}
-            value={undefined}
-            options={[]}
-            onValueChange={() => undefined}
-          />
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.scene} note={t.sceneNote}>
-        <div className="pv-select-menu-plan">
-          <span>
-            <strong>{t.plan}</strong>
-            <span>
-              {t.nextBill} {chosen?.cells[0]}
-            </span>
-          </span>
-          <SelectMenu
-            label={t.plan}
-            className="pv-select-menu"
-            align="end"
-            value={plan}
-            options={plans}
-            columns={columns}
-            onValueChange={setPlan}
-          />
-        </div>
-      </DemoSection>
-    </>
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        gap: "var(--space-8)",
+      }}
+    >
+      <div style={{ display: "grid" }}>
+        <strong>{t.plan}</strong>
+        <span
+          style={{ color: "var(--color-text-2)", fontSize: "var(--text-sm)" }}
+        >
+          {t.nextBill} {chosen?.cells[0]}
+        </span>
+      </div>
+      <div style={{ display: "grid", width: 220 }}>
+        <SelectMenu
+          label={t.plan}
+          align="end"
+          value={plan}
+          options={plans}
+          columns={{ unit: t.perMonth, names: [t.price, t.storage, t.people] }}
+          onValueChange={setPlan}
+        />
+      </div>
+    </div>
+  );
+}
+
+export default function SelectMenuDemo() {
+  const t = useTexts(texts);
+  return (
+    <Examples>
+      <Example title={t.one} of={Basic} />
+      <Example title={t.notChosen} of={Placeholder} />
+      <Example title={t.noOptions} of={NoOptions} />
+      <Example title={t.disabled} of={Disabled} />
+      <Example title={t.sizes} of={Sizes} />
+      <Example title={t.scene} note={t.sceneNote} of={Plans} />
+    </Examples>
   );
 }

@@ -25,5 +25,5 @@ Files: `toggle.tsx`, `toggle.css`. Comes with: `part`, `press`. npm: `@base-ui/r
 ```tsx
 import { Toggle } from "./toggle";
 
-<Toggle disabled>Unread only</Toggle>;
+<Toggle>Unread only</Toggle>;
 ```

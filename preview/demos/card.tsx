@@ -18,9 +18,14 @@ import {
   ListText,
 } from "../../registry/ui/list";
 import { ScrollArea } from "../../registry/ui/scroll-area";
-import { type DemoMeta, DemoSection, defineTexts, useTexts } from "../src/demo";
-import "./desk.css";
-import "./card.css";
+import {
+  type DemoMeta,
+  defineTexts,
+  Example,
+  Examples,
+  useTexts,
+  Variants,
+} from "../src/demo";
 
 export const meta: DemoMeta = {
   title: { ja: "カード", zh: "卡片", en: "Card" },
@@ -30,6 +35,11 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
+    actions: "見出しに操作",
+    footer: "下の操作",
+    accent: "次の一手を示す",
+    danger: "問題を知らせる",
     sizes: "サイズ",
     sizesNote: "large は余白と見出しが一回り大きくなります。",
     minutesTitle: "議事録",
@@ -42,7 +52,6 @@ const texts = defineTexts({
     digest: "毎朝9時に、その日の予定と期限の近い宿題をまとめてお知らせします。",
     later: "あとで",
     accept: "受け取る",
-    tones: "色調",
     nextQuestion: "次に聞くこと",
     skip: "スキップ",
     checked: "確認済み",
@@ -69,6 +78,11 @@ const texts = defineTexts({
     ito: "伊藤",
   },
   zh: {
+    basic: "基本用法",
+    actions: "标题旁的操作",
+    footer: "底部操作",
+    accent: "提示下一步",
+    danger: "指出问题",
     sizes: "尺寸",
     sizesNote: "large 的内边距和标题都大一号。",
     minutesTitle: "会议纪要",
@@ -81,7 +95,6 @@ const texts = defineTexts({
     digest: "每天早上 9 点，汇总当天日程和临近截止的待办通知你。",
     later: "以后再说",
     accept: "接收",
-    tones: "色调",
     nextQuestion: "接下来要问",
     skip: "跳过",
     checked: "已确认",
@@ -107,6 +120,11 @@ const texts = defineTexts({
     ito: "周可欣",
   },
   en: {
+    basic: "Basic",
+    actions: "Actions in the header",
+    footer: "Actions at the foot",
+    accent: "The next step",
+    danger: "Something wrong",
     sizes: "Sizes",
     sizesNote: "The large one has more padding and a larger title.",
     minutesTitle: "Minutes",
@@ -121,7 +139,6 @@ const texts = defineTexts({
       "Every morning at nine, the day’s meetings and whatever is due soon.",
     later: "Later",
     accept: "Turn on",
-    tones: "Tones",
     nextQuestion: "Ask next",
     skip: "Skip",
     checked: "Asked",
@@ -149,118 +166,171 @@ const texts = defineTexts({
   },
 });
 
-export default function CardDemo() {
+function Basic() {
+  const t = useTexts(texts);
+  return (
+    <Card style={{ width: 360 }}>
+      <CardHeader>
+        <CardTitle>{t.minutesTitle}</CardTitle>
+        <CardDescription>{t.updated}</CardDescription>
+      </CardHeader>
+      {t.minutesText}
+    </Card>
+  );
+}
+
+function HeaderActions() {
+  const t = useTexts(texts);
+  return (
+    <Card style={{ width: 360 }}>
+      <CardHeader>
+        <CardTitle trailing={<Badge tone="success">{t.shared}</Badge>}>
+          {t.minutesTitle}
+        </CardTitle>
+        <CardDescription>{t.updated}</CardDescription>
+        <CardActions>
+          <IconButton label={t.rename} tone="plain" size="small">
+            <Icon icon={Pencil} />
+          </IconButton>
+        </CardActions>
+      </CardHeader>
+      {t.minutesText}
+    </Card>
+  );
+}
+
+function WithFooter() {
+  const t = useTexts(texts);
+  return (
+    <Card style={{ width: 360 }}>
+      <CardHeader>
+        <CardTitle>{t.notices}</CardTitle>
+        <CardDescription>{t.noticesText}</CardDescription>
+      </CardHeader>
+      {t.digest}
+      <CardFooter>
+        <Button tone="ghost">{t.later}</Button>
+        <Button tone="primary">{t.accept}</Button>
+      </CardFooter>
+    </Card>
+  );
+}
+
+function Sizes() {
+  const t = useTexts(texts);
+  return (
+    <Variants by="size" wide>
+      <Card size="regular">
+        <CardHeader>
+          <CardTitle>{t.notices}</CardTitle>
+          <CardDescription>{t.noticesText}</CardDescription>
+        </CardHeader>
+        {t.digest}
+      </Card>
+      <Card size="large">
+        <CardHeader>
+          <CardTitle>{t.notices}</CardTitle>
+          <CardDescription>{t.noticesText}</CardDescription>
+        </CardHeader>
+        {t.digest}
+      </Card>
+    </Variants>
+  );
+}
+
+function Accent() {
+  const t = useTexts(texts);
+  return (
+    <Card tone="accent" outlined style={{ width: 420 }}>
+      <CardHeader>
+        <CardTitle>{t.nextQuestion}</CardTitle>
+        <CardActions>
+          <Button tone="surface" size="small">
+            {t.skip}
+          </Button>
+          <Button tone="primary" size="small" leading={<Icon icon={Check} />}>
+            {t.checked}
+          </Button>
+        </CardActions>
+      </CardHeader>
+      {t.question}
+    </Card>
+  );
+}
+
+function Danger() {
+  const t = useTexts(texts);
+  return (
+    <Card tone="danger" outlined style={{ width: 420 }}>
+      <CardHeader>
+        <CardTitle>{t.open}</CardTitle>
+      </CardHeader>
+      {t.mismatch}
+    </Card>
+  );
+}
+
+function Agenda() {
   const t = useTexts(texts);
   const agenda = [
-    [t.i1, t.sato, 10],
-    [t.i2, t.suzuki, 20],
-    [t.i3, t.tanaka, 15],
-    [t.i4, t.takahashi, 15],
-    [t.i5, t.ito, 10],
-    [t.i6, t.sato, 5],
-  ] as const;
+    { title: t.i1, person: t.sato, length: 10 },
+    { title: t.i2, person: t.suzuki, length: 20 },
+    { title: t.i3, person: t.tanaka, length: 15 },
+    { title: t.i4, person: t.takahashi, length: 15 },
+    { title: t.i5, person: t.ito, length: 10 },
+    { title: t.i6, person: t.sato, length: 5 },
+  ];
   return (
-    <>
-      <DemoSection title={t.sizes} props={["size"]} note={t.sizesNote}>
-        <div className="pv-desk">
-          <div className="pv-card-pair">
-            <Card>
-              <CardHeader>
-                <CardTitle trailing={<Badge tone="success">{t.shared}</Badge>}>
-                  {t.minutesTitle}
-                </CardTitle>
-                <CardDescription>{t.updated}</CardDescription>
-                <CardActions>
-                  <IconButton label={t.rename} tone="plain" size="small">
-                    <Icon icon={Pencil} />
-                  </IconButton>
-                </CardActions>
-              </CardHeader>
-              {t.minutesText}
-            </Card>
-            <Card size="large">
-              <CardHeader>
-                <CardTitle>{t.notices}</CardTitle>
-                <CardDescription>{t.noticesText}</CardDescription>
-              </CardHeader>
-              {t.digest}
-              <CardFooter>
-                <Button tone="ghost">{t.later}</Button>
-                <Button tone="primary">{t.accept}</Button>
-              </CardFooter>
-            </Card>
-          </div>
-        </div>
-      </DemoSection>
-      <DemoSection title={t.tones} props={["tone", "outlined"]}>
-        <div className="pv-desk">
-          <div className="pv-card-pair">
-            <Card tone="accent" outlined>
-              <CardHeader>
-                <CardTitle>{t.nextQuestion}</CardTitle>
-                <CardActions>
-                  <Button tone="surface" size="small">
-                    {t.skip}
-                  </Button>
-                  <Button
-                    tone="primary"
-                    size="small"
-                    leading={<Icon icon={Check} />}
-                  >
-                    {t.checked}
-                  </Button>
-                </CardActions>
-              </CardHeader>
-              {t.question}
-            </Card>
-            <Card tone="danger" outlined>
-              <CardHeader>
-                <CardTitle>{t.open}</CardTitle>
-              </CardHeader>
-              {t.mismatch}
-            </Card>
-          </div>
-        </div>
-      </DemoSection>
-      <DemoSection title={t.scene} note={t.sceneNote}>
-        <div className="pv-desk">
-          <Card className="pv-card-scroll">
-            <CardHeader>
-              <CardTitle
-                trailing={
-                  <Badge className="ui-tabular">{t.count(agenda.length)}</Badge>
-                }
-              >
-                {t.agendaTitle}
-              </CardTitle>
-              <CardActions>
-                <Button
-                  tone="secondary"
-                  size="small"
-                  leading={<Icon icon={Plus} />}
-                >
-                  {t.addItem}
-                </Button>
-              </CardActions>
-            </CardHeader>
-            <ScrollArea>
-              <List size="compact" columns="minmax(0, 1fr) 64px 56px">
-                {agenda.map(([title, person, length]) => (
-                  <ListItem key={title}>
-                    <ListRow>
-                      <ListText title={title} />
-                      <ListCell>{person}</ListCell>
-                      <ListCell className="ui-tabular">
-                        {t.minutes(length)}
-                      </ListCell>
-                    </ListRow>
-                  </ListItem>
-                ))}
-              </List>
-            </ScrollArea>
-          </Card>
-        </div>
-      </DemoSection>
-    </>
+    <Card
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        width: 460,
+        height: 340,
+      }}
+    >
+      <CardHeader>
+        <CardTitle
+          trailing={
+            <Badge className="ui-tabular">{t.count(agenda.length)}</Badge>
+          }
+        >
+          {t.agendaTitle}
+        </CardTitle>
+        <CardActions>
+          <Button tone="secondary" size="small" leading={<Icon icon={Plus} />}>
+            {t.addItem}
+          </Button>
+        </CardActions>
+      </CardHeader>
+      <ScrollArea>
+        <List size="compact" columns="minmax(0, 1fr) 64px 56px">
+          {agenda.map(({ title, person, length }) => (
+            <ListItem key={title}>
+              <ListRow>
+                <ListText title={title} />
+                <ListCell>{person}</ListCell>
+                <ListCell className="ui-tabular">{t.minutes(length)}</ListCell>
+              </ListRow>
+            </ListItem>
+          ))}
+        </List>
+      </ScrollArea>
+    </Card>
+  );
+}
+
+export default function CardDemo() {
+  const t = useTexts(texts);
+  return (
+    <Examples>
+      <Example title={t.basic} ground="desk" of={Basic} />
+      <Example title={t.actions} ground="desk" of={HeaderActions} />
+      <Example title={t.footer} ground="desk" of={WithFooter} />
+      <Example title={t.sizes} note={t.sizesNote} ground="desk" of={Sizes} />
+      <Example title={t.accent} ground="desk" of={Accent} />
+      <Example title={t.danger} ground="desk" of={Danger} />
+      <Example title={t.scene} note={t.sceneNote} ground="desk" of={Agenda} />
+    </Examples>
   );
 }

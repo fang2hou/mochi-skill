@@ -21,43 +21,31 @@ Files: `accordion.tsx`, `accordion.css`. Comes with: `icon`, `part`, `press`. np
 ## Sample
 
 ```tsx
-import { CreditCard, Shield, Users } from "lucide-react";
 import {
   Accordion,
   AccordionItem,
   AccordionPanel,
   AccordionTrigger,
 } from "./accordion";
-import { Badge } from "./badge";
-import { Icon } from "./icon";
 
-<Accordion variant="lines" multiple>
-  <AccordionItem value="members">
-    <AccordionTrigger
-      leading={<Icon icon={Users} />}
-      trailing={<Badge>12 people</Badge>}
-    >
-      Members
-    </AccordionTrigger>
-    <AccordionPanel>Two admins, six editors and four viewers.</AccordionPanel>
-  </AccordionItem>
-  <AccordionItem value="payment">
-    <AccordionTrigger leading={<Icon icon={CreditCard} />}>
-      Payment
-    </AccordionTrigger>
+<Accordion defaultValue={["invite"]} style={{ width: 560 }}>
+  <AccordionItem value="invite">
+    <AccordionTrigger>What can invited members do</AccordionTrigger>
     <AccordionPanel>
-      The next bill is on 1 January. The receipt arrives a day later.
+      They can read shared documents and comment on them. To let them edit,
+      change their role in the list of members.
     </AccordionPanel>
   </AccordionItem>
-  <AccordionItem value="security">
-    <AccordionTrigger
-      leading={<Icon icon={Shield} />}
-      trailing={<Badge tone="warning">To check</Badge>}
-    >
-      Security
-    </AccordionTrigger>
+  <AccordionItem value="payment">
+    <AccordionTrigger>Can I change how I pay</AccordionTrigger>
     <AccordionPanel>
-      Three members have not set up two-step sign-in.
+      At any time. The new method applies from the next bill.
+    </AccordionPanel>
+  </AccordionItem>
+  <AccordionItem value="leave">
+    <AccordionTrigger>What happens to my data if I leave</AccordionTrigger>
+    <AccordionPanel>
+      You can restore it for 30 days. After that, everything is deleted.
     </AccordionPanel>
   </AccordionItem>
 </Accordion>;

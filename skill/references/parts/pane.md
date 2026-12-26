@@ -26,7 +26,7 @@ Files: `pane.tsx`. Comes with: `button`, `card`, `error-bar`, `error-reports`, `
 ```tsx
 import { Pane } from "./pane";
 
-<Pane id="usage" name="Usage" frame={frame} onRetry={() => setBroken(false)}>
+<Pane id="usage" name="Usage" frame="bar" onRetry={() => setBroken(false)}>
   {() => <Usage broken={broken} />}
 </Pane>;
 ```

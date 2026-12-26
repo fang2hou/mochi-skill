@@ -1,6 +1,11 @@
 import { type Source, SourceList, SourceMark } from "../../registry/ui/source";
-import { type DemoMeta, DemoSection, defineTexts, useTexts } from "../src/demo";
-import "./source.css";
+import {
+  type DemoMeta,
+  defineTexts,
+  Example,
+  Examples,
+  useTexts,
+} from "../src/demo";
 
 export const meta: DemoMeta = {
   title: { ja: "出典", zh: "引用来源", en: "Source" },
@@ -9,6 +14,8 @@ export const meta: DemoMeta = {
 };
 
 interface SourceTexts {
+  readonly basic: string;
+  readonly list: string;
   readonly scene: string;
   readonly sceneNote: string;
   readonly first: string;
@@ -20,7 +27,9 @@ interface SourceTexts {
 
 const texts = defineTexts<SourceTexts>({
   ja: {
-    scene: "文中の番号と一覧",
+    basic: "文中の番号",
+    list: "一覧だけ",
+    scene: "根拠を示した回答",
     sceneNote:
       "番号にポインターを重ねるかフォーカスすると、根拠になった箇所が現れます。",
     first: "育児休業は、子が1歳になる前日まで取得できます",
@@ -51,7 +60,9 @@ const texts = defineTexts<SourceTexts>({
     ],
   },
   zh: {
-    scene: "句中的编号与列表",
+    basic: "句中的编号",
+    list: "只有列表",
+    scene: "标明依据的回答",
     sceneNote: "悬停或用键盘聚焦编号，就能看到依据的原文。",
     first: "入职满一年的员工，每年有 5 天年假",
     second: "；累计工作满十年的，有 10 天",
@@ -79,7 +90,9 @@ const texts = defineTexts<SourceTexts>({
     ],
   },
   en: {
-    scene: "Numbers in the text, and the list",
+    basic: "A number in the text",
+    list: "The list alone",
+    scene: "An answer with its sources",
     sceneNote:
       "Hover over a number, or move the focus to it, to see the words the statement rests on.",
     first: "You can carry up to five days of leave over into next year",
@@ -110,31 +123,57 @@ const texts = defineTexts<SourceTexts>({
   },
 });
 
+function Basic() {
+  const t = useTexts(texts);
+  const policy: Source = t.sources[0]!;
+  return (
+    <p style={{ margin: 0 }}>
+      {t.first}
+      <SourceMark number={1} source={policy} />
+      {t.end}
+    </p>
+  );
+}
+
+function ListOnly() {
+  const t = useTexts(texts);
+  return <SourceList sources={t.sources} />;
+}
+
+function Answer() {
+  const t = useTexts(texts);
+  const sources: readonly Source[] = t.sources;
+  const [policy, answers, notice] = sources as [Source, Source, Source];
+  return (
+    <div
+      style={{
+        display: "grid",
+        gap: "var(--space-8)",
+        width: 640,
+        lineHeight: "24px",
+      }}
+    >
+      <p style={{ margin: 0 }}>
+        {t.first}
+        <SourceMark number={1} source={policy} />
+        {t.second}
+        <SourceMark number={2} source={answers} />
+        {t.third}
+        <SourceMark number={3} source={notice} />
+        {t.end}
+      </p>
+      <SourceList sources={sources} />
+    </div>
+  );
+}
+
 export default function SourceDemo() {
   const t = useTexts(texts);
-  const [policy, answers, notice] = t.sources as readonly [
-    Source,
-    Source,
-    Source,
-  ];
   return (
-    <DemoSection
-      title={t.scene}
-      props={["SourceMark", "SourceList"]}
-      note={t.sceneNote}
-    >
-      <div className="pv-source-answer">
-        <p>
-          {t.first}
-          <SourceMark number={1} source={policy} />
-          {t.second}
-          <SourceMark number={2} source={answers} />
-          {t.third}
-          <SourceMark number={3} source={notice} />
-          {t.end}
-        </p>
-        <SourceList sources={t.sources} />
-      </div>
-    </DemoSection>
+    <Examples>
+      <Example title={t.basic} note={t.sceneNote} of={Basic} />
+      <Example title={t.list} of={ListOnly} />
+      <Example title={t.scene} of={Answer} />
+    </Examples>
   );
 }

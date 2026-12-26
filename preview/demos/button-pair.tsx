@@ -4,13 +4,12 @@ import { Button } from "../../registry/ui/button";
 import { ButtonPair } from "../../registry/ui/button-pair";
 import { Card, CardHeader, CardTitle } from "../../registry/ui/card";
 import {
-  DemoRow,
-  DemoSection,
   type DemoMeta,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
 } from "../src/demo";
-import "./desk.css";
 
 export const meta: DemoMeta = {
   title: { ja: "ボタンのペア", zh: "按钮对", en: "Button pair" },
@@ -20,9 +19,12 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
-    forms: "三つの形",
-    formsNote:
-      "幅に応じて、二つとも文字、片方だけ矢印、上下に並ぶ形へ変わります。矢印は、重ねるかフォーカスすると文字と入れ替わります。",
+    basic: "基本",
+    arrow: "片方を矢印にする",
+    stacked: "上下に並ぶ",
+    basicNote: "幅が足りれば、二つとも文字で並びます。",
+    arrowNote:
+      "狭い幅では片方が矢印になり、重ねるかフォーカスすると文字と入れ替わります。",
     back: "一覧へ戻る",
     start: "会議を開始",
     scene: "カードの中で",
@@ -31,9 +33,11 @@ const texts = defineTexts({
     width: "幅を切り替える",
   },
   zh: {
-    forms: "三种形态",
-    formsNote:
-      "宽度决定形态：两个都显示文字、一个收成箭头、上下排列。悬停或聚焦时，箭头与文字互换。",
+    basic: "基本用法",
+    arrow: "一个收成箭头",
+    stacked: "上下排列",
+    basicNote: "宽度够时，两个按钮都显示文字。",
+    arrowNote: "较窄时一个收成箭头，悬停或聚焦时箭头与文字互换。",
     back: "返回列表",
     start: "开始会议",
     scene: "在卡片里",
@@ -42,9 +46,12 @@ const texts = defineTexts({
     width: "切换宽度",
   },
   en: {
-    forms: "Three forms",
-    formsNote:
-      "By width: both with text, one as an arrow, or one above the other. Hover or focus swaps the arrow and the text.",
+    basic: "Basic",
+    arrow: "One as an arrow",
+    stacked: "One above the other",
+    basicNote: "With room enough, both show their text.",
+    arrowNote:
+      "In less room one is an arrow, and hover or focus swaps the arrow and the text.",
     back: "Back to the list",
     start: "Start meeting",
     scene: "In a card",
@@ -55,52 +62,79 @@ const texts = defineTexts({
   },
 });
 
-const widths = [360, 200, 140] as const;
-
-function Pair() {
+function Basic() {
   const t = useTexts(texts);
-
   return (
-    <ButtonPair
-      first={{ label: t.back, icon: ArrowLeft, tone: "ghost" }}
-      second={{ label: t.start, icon: ArrowRight, tone: "primary" }}
-    />
+    <div style={{ width: 360 }}>
+      <ButtonPair
+        first={{ label: t.back, icon: ArrowLeft, tone: "ghost" }}
+        second={{ label: t.start, icon: ArrowRight, tone: "primary" }}
+      />
+    </div>
+  );
+}
+
+function WithArrow() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ width: 200 }}>
+      <ButtonPair
+        first={{ label: t.back, icon: ArrowLeft, tone: "ghost" }}
+        second={{ label: t.start, icon: ArrowRight, tone: "primary" }}
+      />
+    </div>
+  );
+}
+
+function Stacked() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ width: 140 }}>
+      <ButtonPair
+        first={{ label: t.back, icon: ArrowLeft, tone: "ghost" }}
+        second={{ label: t.start, icon: ArrowRight, tone: "primary" }}
+      />
+    </div>
+  );
+}
+
+function InACard() {
+  const t = useTexts(texts);
+  const [narrow, setNarrow] = useState(false);
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "minmax(0, 1fr)",
+        justifyItems: "start",
+        gap: "var(--space-8)",
+      }}
+    >
+      <Card style={{ width: narrow ? 280 : 420, maxWidth: "100%" }}>
+        <CardHeader>
+          <CardTitle>{t.prepare}</CardTitle>
+        </CardHeader>
+        {t.prepareText}
+        <ButtonPair
+          first={{ label: t.back, icon: ArrowLeft, tone: "ghost" }}
+          second={{ label: t.start, icon: ArrowRight, tone: "primary" }}
+        />
+      </Card>
+      <Button tone="ghost" size="small" onClick={() => setNarrow(!narrow)}>
+        {t.width}
+      </Button>
+    </div>
   );
 }
 
 export default function ButtonPairDemo() {
   const t = useTexts(texts);
-
-  const [narrow, setNarrow] = useState(false);
   return (
-    <>
-      <DemoSection title={t.forms} note={t.formsNote}>
-        {widths.map((width) => (
-          <DemoRow key={width} measure={`${width}px`}>
-            <div style={{ width }}>
-              <Pair />
-            </div>
-          </DemoRow>
-        ))}
-      </DemoSection>
-      <DemoSection title={t.scene}>
-        <div className="pv-desk">
-          <Card style={{ width: narrow ? 280 : 420, maxWidth: "100%" }}>
-            <CardHeader>
-              <CardTitle>{t.prepare}</CardTitle>
-            </CardHeader>
-            {t.prepareText}
-            <Pair />
-          </Card>
-          <Button
-            tone="ghost"
-            size="small"
-            onClick={() => setNarrow((now) => !now)}
-          >
-            {t.width}
-          </Button>
-        </div>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.basic} note={t.basicNote} of={Basic} />
+      <Example title={t.arrow} note={t.arrowNote} of={WithArrow} />
+      <Example title={t.stacked} of={Stacked} />
+      <Example title={t.scene} ground="desk" of={InACard} />
+    </Examples>
   );
 }

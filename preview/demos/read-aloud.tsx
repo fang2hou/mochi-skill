@@ -8,10 +8,11 @@ import {
 import { ReadAloud, type Reading } from "../../registry/ui/read-aloud";
 import {
   type DemoMeta,
-  DemoRow,
-  DemoSection,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
+  Variants,
 } from "../src/demo";
 
 export const meta: DemoMeta = {
@@ -22,6 +23,7 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
     scene: "回答を聞く",
     sceneNote:
       "停止ボタンは最後に現れるので、ほかのボタンは動きません。声は流れず、6秒で読み終わります。",
@@ -31,6 +33,7 @@ const texts = defineTexts({
     disabled: "無効",
   },
   zh: {
+    basic: "基本用法",
     scene: "听回答",
     sceneNote:
       "停止按钮出现在最后，其他按钮都不会移动。这里没有声音，六秒后读完。",
@@ -39,6 +42,7 @@ const texts = defineTexts({
     disabled: "禁用",
   },
   en: {
+    basic: "Basic",
     scene: "Listen to an answer",
     sceneNote:
       "Stop comes last in the row, so the other buttons stay where they are. There is no sound here; it ends after six seconds.",
@@ -49,8 +53,27 @@ const texts = defineTexts({
   },
 });
 
-const wholeMs = 6000;
-const tickMs = 100;
+function Basic() {
+  const [state, setState] = useState<Reading>("stopped");
+  return <ReadAloud state={state} onStateChange={setState} />;
+}
+
+function States() {
+  const [first, setFirst] = useState<Reading>("stopped");
+  const [second, setSecond] = useState<Reading>("playing");
+  const [third, setThird] = useState<Reading>("paused");
+  return (
+    <Variants by="state">
+      <ReadAloud state={first} onStateChange={setFirst} />
+      <ReadAloud state={second} onStateChange={setSecond} />
+      <ReadAloud state={third} onStateChange={setThird} />
+    </Variants>
+  );
+}
+
+function Disabled() {
+  return <ReadAloud state="stopped" onStateChange={() => undefined} disabled />;
+}
 
 function Answer() {
   const t = useTexts(texts);
@@ -58,10 +81,14 @@ function Answer() {
   const [read, setRead] = useState(0);
   useEffect(() => {
     if (state !== "playing") return undefined;
+    // There is no sound here: a reading takes six seconds.
     const timer = window.setTimeout(() => {
-      if (read + tickMs >= wholeMs) setState("stopped");
-      setRead(read + tickMs >= wholeMs ? 0 : read + tickMs);
-    }, tickMs);
+      if (read < 59) setRead(read + 1);
+      else {
+        setState("stopped");
+        setRead(0);
+      }
+    }, 100);
     return () => window.clearTimeout(timer);
   }, [state, read]);
   return (
@@ -81,32 +108,14 @@ function Answer() {
   );
 }
 
-function State({ initial }: { readonly initial: Reading }) {
-  const [state, setState] = useState(initial);
-  return <ReadAloud state={state} onStateChange={setState} />;
-}
-
 export default function ReadAloudDemo() {
   const t = useTexts(texts);
   return (
-    <>
-      <DemoSection
-        title={t.scene}
-        props={["state", "onStateChange"]}
-        note={t.sceneNote}
-      >
-        <Answer />
-      </DemoSection>
-      <DemoSection title={t.states} props={["disabled"]}>
-        {(["stopped", "playing", "paused"] as const).map((state) => (
-          <DemoRow key={state} name={state}>
-            <State initial={state} />
-          </DemoRow>
-        ))}
-        <DemoRow label={t.disabled} name="disabled">
-          <ReadAloud state="stopped" onStateChange={() => undefined} disabled />
-        </DemoRow>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.basic} of={Basic} />
+      <Example title={t.states} of={States} />
+      <Example title={t.disabled} of={Disabled} />
+      <Example title={t.scene} note={t.sceneNote} of={Answer} />
+    </Examples>
   );
 }

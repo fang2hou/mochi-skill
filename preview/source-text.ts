@@ -27,10 +27,22 @@ export const lineStartOf = (source: string, at: number) =>
 const key = (name: string) =>
   /^[A-Za-z_$][\w$]*$/.test(name) ? name : JSON.stringify(name);
 
+// A function prints its own letters as escapes once it has been compiled.
+const written = (made: (...args: never[]) => unknown) =>
+  made
+    .toString()
+    .replace(
+      /(?<!\\)((?:\\\\)*)\\u(?:([\da-fA-F]{4})|\{([\da-fA-F]+)\})/g,
+      (escape, before: string, four?: string, braced?: string) => {
+        const code = Number.parseInt(four ?? braced ?? "", 16);
+        return code < 0xa0 ? escape : before + String.fromCodePoint(code);
+      },
+    );
+
 function literal(value: unknown, indent = ""): string {
   if (typeof value !== "object" || value === null)
     return typeof value === "function"
-      ? value.toString()
+      ? written(value as (...args: never[]) => unknown)
       : JSON.stringify(value);
   const inner = `${indent}  `;
   const isList = Array.isArray(value);
@@ -194,7 +206,12 @@ export function textEdits(
         typeof value === "function" &&
         parent?.type === "CallExpression"
       ) {
-        const text = calledText(parent, value.toString(), source, texts);
+        const text = calledText(
+          parent,
+          written(value as (...args: never[]) => unknown),
+          source,
+          texts,
+        );
         if (text !== undefined) {
           edits.push({ start: parent.start, end: parent.end, text });
           return;

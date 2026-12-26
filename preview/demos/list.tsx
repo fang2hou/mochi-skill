@@ -1,6 +1,6 @@
 import { FileText, FolderInput, Trash2 } from "lucide-react";
 import { useState } from "react";
-import { Badge, type BadgeTone } from "../../registry/ui/badge";
+import { Badge } from "../../registry/ui/badge";
 import { Button, IconButton } from "../../registry/ui/button";
 import { Card, CardHeader, CardTitle } from "../../registry/ui/card";
 import { Icon } from "../../registry/ui/icon";
@@ -10,16 +10,19 @@ import {
   ListHead,
   ListItem,
   ListLabel,
-  type ListLayout,
   listLeaveMs,
   ListRow,
   ListRowActions,
   ListText,
 } from "../../registry/ui/list";
 import { ScrollArea } from "../../registry/ui/scroll-area";
-import { type DemoMeta, DemoSection, defineTexts, useTexts } from "../src/demo";
-import "./desk.css";
-import "./list.css";
+import {
+  type DemoMeta,
+  defineTexts,
+  Example,
+  Examples,
+  useTexts,
+} from "../src/demo";
 
 export const meta: DemoMeta = {
   title: { ja: "リスト", zh: "列表", en: "List" },
@@ -29,6 +32,13 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
+    compact: "詰めた行",
+    busy: "読み込み中の行",
+    columns: "列と見出し",
+    rowActions: "行の操作",
+    columnsNote: "見出しと行に同じ列の指定を渡します。",
+    rowActionsNote: "ボタンには自分の場所があり、文字を隠しません。",
     actions: "操作のある一覧",
     actionsNote:
       "ボタンには自分の場所があり、文字を隠しません。削除した行はたたまれて消えます。",
@@ -74,6 +84,13 @@ const texts = defineTexts({
     press: "広報部",
   },
   zh: {
+    basic: "基本用法",
+    compact: "紧凑的行",
+    busy: "加载中的行",
+    columns: "分列与表头",
+    rowActions: "行内操作",
+    columnsNote: "表头和行使用同一套列设置。",
+    rowActionsNote: "按钮有自己的位置，不会盖住文字。",
     actions: "带操作的列表",
     actionsNote: "操作按钮有自己的位置，不会盖住文字。删除时，行会收起。",
     choosing: "选择",
@@ -118,6 +135,14 @@ const texts = defineTexts({
     press: "公关部",
   },
   en: {
+    basic: "Basic",
+    compact: "Compact rows",
+    busy: "A busy row",
+    columns: "Columns and a head",
+    rowActions: "Actions on a row",
+    columnsNote: "The head and the rows take the same columns.",
+    rowActionsNote:
+      "The buttons have a place of their own and never cover the text.",
     actions: "A list with actions",
     actionsNote:
       "The buttons have a place of their own and never cover the text. A deleted row folds away.",
@@ -164,170 +189,354 @@ const texts = defineTexts({
   },
 });
 
-const layout: ListLayout = {
-  columns: "minmax(0, 2fr) 104px minmax(0, 1fr) 80px",
+function Basic() {
+  const t = useTexts(texts);
+  return (
+    <List style={{ width: 320 }}>
+      <ListItem>
+        <ListRow>
+          <ListText title={t.sato} description={t.planning} />
+        </ListRow>
+      </ListItem>
+      <ListItem>
+        <ListRow>
+          <ListText title={t.suzuki} description={t.dev} />
+        </ListRow>
+      </ListItem>
+      <ListItem>
+        <ListRow>
+          <ListText title={t.takahashi} description={t.press} />
+        </ListRow>
+      </ListItem>
+    </List>
+  );
+}
+
+function Compact() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ width: 320 }}>
+      <ListLabel>{t.recent}</ListLabel>
+      <List size="compact">
+        <ListItem>
+          <ListRow>
+            <Icon icon={FileText} />
+            <ListText title={t.d1} />
+          </ListRow>
+        </ListItem>
+        <ListItem>
+          <ListRow>
+            <Icon icon={FileText} />
+            <ListText title={t.d2} />
+          </ListRow>
+        </ListItem>
+        <ListItem>
+          <ListRow>
+            <Icon icon={FileText} />
+            <ListText title={t.d3} />
+          </ListRow>
+        </ListItem>
+      </List>
+    </div>
+  );
+}
+
+function Selected() {
+  const t = useTexts(texts);
+  const [person, setPerson] = useState("sato");
+  return (
+    <List style={{ width: 320 }}>
+      <ListItem>
+        <ListRow selected={person === "sato"} onClick={() => setPerson("sato")}>
+          <ListText title={t.sato} description={t.planning} />
+        </ListRow>
+      </ListItem>
+      <ListItem>
+        <ListRow
+          selected={person === "suzuki"}
+          onClick={() => setPerson("suzuki")}
+        >
+          <ListText title={t.suzuki} description={t.dev} />
+        </ListRow>
+      </ListItem>
+      <ListItem>
+        <ListRow
+          selected={person === "takahashi"}
+          onClick={() => setPerson("takahashi")}
+        >
+          <ListText title={t.takahashi} description={t.press} />
+        </ListRow>
+      </ListItem>
+    </List>
+  );
+}
+
+function Busy() {
+  const t = useTexts(texts);
+  return (
+    <List style={{ width: 320 }}>
+      <ListItem>
+        <ListRow busy>
+          <ListText title={t.d1} />
+        </ListRow>
+      </ListItem>
+      <ListItem>
+        <ListRow>
+          <ListText title={t.d3} />
+        </ListRow>
+      </ListItem>
+    </List>
+  );
+}
+
+const layout = {
+  columns: "minmax(0, 2fr) 104px minmax(0, 1fr)",
+  arrow: true,
+};
+
+function Columns() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ width: 640 }}>
+      <ListHead {...layout}>
+        <span>{t.name}</span>
+        <span>{t.updated}</span>
+        <span>{t.owner}</span>
+      </ListHead>
+      <List divided {...layout}>
+        <ListItem>
+          <ListRow>
+            <ListText title={t.d1} />
+            <ListCell className="ui-tabular">{t.day1}</ListCell>
+            <ListCell>{t.sato}</ListCell>
+          </ListRow>
+        </ListItem>
+        <ListItem>
+          <ListRow>
+            <ListText title={t.d3} />
+            <ListCell className="ui-tabular">{t.day3}</ListCell>
+            <ListCell>{t.takahashi}</ListCell>
+          </ListRow>
+        </ListItem>
+        <ListItem>
+          <ListRow>
+            <ListText title={t.d4} />
+            <ListCell className="ui-tabular">{t.day4}</ListCell>
+            <ListCell>{t.tanaka}</ListCell>
+          </ListRow>
+        </ListItem>
+      </List>
+    </div>
+  );
+}
+
+function Actions() {
+  const t = useTexts(texts);
+  return (
+    <List size="compact" actions={1} style={{ width: 320 }}>
+      <ListItem>
+        <ListRow>
+          <ListText title={t.d1} />
+        </ListRow>
+        <ListRowActions>
+          <IconButton label={t.remove} tone="plain" size="compact">
+            <Icon icon={Trash2} />
+          </IconButton>
+        </ListRowActions>
+      </ListItem>
+      <ListItem>
+        <ListRow>
+          <ListText title={t.d2} />
+        </ListRow>
+        <ListRowActions>
+          <IconButton label={t.remove} tone="plain" size="compact">
+            <Icon icon={Trash2} />
+          </IconButton>
+        </ListRowActions>
+      </ListItem>
+    </List>
+  );
+}
+
+function Settings() {
+  const t = useTexts(texts);
+  return (
+    <Card style={{ width: 560 }}>
+      <List divided>
+        <ListItem>
+          <ListRow render={<div />}>
+            <ListText title={t.weekly} description={t.weeklyNote} />
+            <Button tone="ghost" size="small">
+              {t.change}
+            </Button>
+          </ListRow>
+        </ListItem>
+        <ListItem>
+          <ListRow render={<div />}>
+            <ListText title={t.language} description={t.japanese} />
+            <Button tone="ghost" size="small">
+              {t.change}
+            </Button>
+          </ListRow>
+        </ListItem>
+        <ListItem>
+          <ListRow render={<a href="#list" />}>
+            <ListText title={t.terms} description={t.termsNote} />
+          </ListRow>
+        </ListItem>
+      </List>
+    </Card>
+  );
+}
+
+const documentColumns = {
+  columns: "minmax(160px, 2fr) 104px minmax(96px, 1fr) 80px",
   actions: 2,
   arrow: true,
 };
 
-export default function ListDemo() {
+function Documents() {
   const t = useTexts(texts);
-  const documents: readonly (readonly [string, string, string, BadgeTone])[] = [
-    [t.d1, t.day1, t.sato, "success"],
-    [t.d2, t.day2, t.suzuki, "neutral"],
-    [t.d3, t.day3, t.takahashi, "warning"],
-    [t.d4, t.day4, t.tanaka, "neutral"],
-    [t.d5, t.day5, t.ito, "success"],
+  const documents = [
+    {
+      title: t.d1,
+      date: t.day1,
+      owner: t.sato,
+      state: t.public,
+      tone: "success" as const,
+    },
+    {
+      title: t.d2,
+      date: t.day2,
+      owner: t.suzuki,
+      state: t.draft,
+      tone: "neutral" as const,
+    },
+    {
+      title: t.d3,
+      date: t.day3,
+      owner: t.takahashi,
+      state: t.check,
+      tone: "warning" as const,
+    },
+    {
+      title: t.d4,
+      date: t.day4,
+      owner: t.tanaka,
+      state: t.draft,
+      tone: "neutral" as const,
+    },
+    {
+      title: t.d5,
+      date: t.day5,
+      owner: t.ito,
+      state: t.public,
+      tone: "success" as const,
+    },
   ];
-  const states: Partial<Record<BadgeTone, string>> = {
-    success: t.public,
-    neutral: t.draft,
-    warning: t.check,
-  };
-  const people = [
-    [t.sato, t.planning],
-    [t.suzuki, t.dev],
-    [t.takahashi, t.press],
-  ] as const;
-  const [gone, setGone] = useState<ReadonlySet<string>>(new Set());
+  const [gone, setGone] = useState<readonly string[]>([]);
   const [leaving, setLeaving] = useState<string>();
-  const [person, setPerson] = useState<string>(people[0][0]);
   const remove = (title: string) => {
     setLeaving(title);
     window.setTimeout(() => {
-      setGone((now) => new Set(now).add(title));
+      setGone((now) => [...now, title]);
       setLeaving(undefined);
     }, listLeaveMs);
   };
   return (
-    <>
-      <DemoSection title={t.actions} note={t.actionsNote}>
-        <div className="pv-desk">
-          <Card className="pv-list-card">
-            <CardHeader>
-              <CardTitle>{t.documents}</CardTitle>
-            </CardHeader>
-            <ScrollArea
-              header={
-                <ListHead {...layout}>
-                  <span>{t.name}</span>
-                  <span>{t.updated}</span>
-                  <span>{t.owner}</span>
-                  <span>{t.state}</span>
-                </ListHead>
-              }
-            >
-              <List divided {...layout}>
-                {documents
-                  .filter(([title]) => !gone.has(title))
-                  .map(([title, date, owner, tone]) => (
-                    <ListItem key={title} leaving={leaving === title}>
-                      <ListRow>
-                        <ListText title={title} />
-                        <ListCell className="ui-tabular">{date}</ListCell>
-                        <ListCell>{owner}</ListCell>
-                        <span>
-                          <Badge size="row" tone={tone}>
-                            {states[tone]}
-                          </Badge>
-                        </span>
-                      </ListRow>
-                      <ListRowActions>
-                        <IconButton label={t.move} tone="plain" size="compact">
-                          <Icon icon={FolderInput} />
-                        </IconButton>
-                        <IconButton
-                          label={t.remove}
-                          tone="plain"
-                          size="compact"
-                          onClick={() => remove(title)}
-                        >
-                          <Icon icon={Trash2} />
-                        </IconButton>
-                      </ListRowActions>
-                    </ListItem>
-                  ))}
-              </List>
-            </ScrollArea>
-          </Card>
-          <Button
-            tone="ghost"
-            size="small"
-            disabled={gone.size === 0}
-            onClick={() => setGone(new Set())}
-          >
-            {t.undo}
-          </Button>
-        </div>
-      </DemoSection>
-      <DemoSection title={t.choosing} props={["selected", "size"]}>
-        <div className="pv-desk">
-          <Card className="pv-list-side">
-            <div>
-              <ListLabel>{t.owner}</ListLabel>
-              <List>
-                {people.map(([name, team]) => (
-                  <ListItem key={name}>
-                    <ListRow
-                      selected={person === name}
-                      onClick={() => setPerson(name)}
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "minmax(0, 1fr)",
+        justifyItems: "start",
+        gap: "var(--space-8)",
+      }}
+    >
+      <Card
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          width: 860,
+          maxWidth: "100%",
+          height: 380,
+        }}
+      >
+        <CardHeader>
+          <CardTitle>{t.documents}</CardTitle>
+        </CardHeader>
+        <ScrollArea
+          horizontal
+          header={
+            <ListHead {...documentColumns}>
+              <span>{t.name}</span>
+              <span>{t.updated}</span>
+              <span>{t.owner}</span>
+              <span>{t.state}</span>
+            </ListHead>
+          }
+        >
+          <List divided {...documentColumns}>
+            {documents
+              .filter(({ title }) => !gone.includes(title))
+              .map(({ title, date, owner, state, tone }) => (
+                <ListItem key={title} leaving={leaving === title}>
+                  <ListRow>
+                    <ListText title={title} />
+                    <ListCell className="ui-tabular">{date}</ListCell>
+                    <ListCell>{owner}</ListCell>
+                    <span>
+                      <Badge size="row" tone={tone}>
+                        {state}
+                      </Badge>
+                    </span>
+                  </ListRow>
+                  <ListRowActions>
+                    <IconButton label={t.move} tone="plain" size="compact">
+                      <Icon icon={FolderInput} />
+                    </IconButton>
+                    <IconButton
+                      label={t.remove}
+                      tone="plain"
+                      size="compact"
+                      onClick={() => remove(title)}
                     >
-                      <ListText title={name} description={team} />
-                    </ListRow>
-                  </ListItem>
-                ))}
-              </List>
-            </div>
-            <div>
-              <ListLabel>{t.recent}</ListLabel>
-              <List size="compact" actions={1}>
-                {documents.slice(0, 3).map(([title]) => (
-                  <ListItem key={title}>
-                    <ListRow>
-                      <Icon icon={FileText} />
-                      <ListText title={title} />
-                    </ListRow>
-                    <ListRowActions>
-                      <IconButton label={t.remove} tone="plain" size="compact">
-                        <Icon icon={Trash2} />
-                      </IconButton>
-                    </ListRowActions>
-                  </ListItem>
-                ))}
-              </List>
-            </div>
-          </Card>
-        </div>
-      </DemoSection>
-      <DemoSection title={t.own} props={["render"]} note={t.ownNote}>
-        <div className="pv-desk">
-          <Card style={{ width: "min(100%, 560px)" }}>
-            <List divided>
-              <ListItem>
-                <ListRow render={<div />}>
-                  <ListText title={t.weekly} description={t.weeklyNote} />
-                  <Button tone="ghost" size="small">
-                    {t.change}
-                  </Button>
-                </ListRow>
-              </ListItem>
-              <ListItem>
-                <ListRow render={<div />}>
-                  <ListText title={t.language} description={t.japanese} />
-                  <Button tone="ghost" size="small">
-                    {t.change}
-                  </Button>
-                </ListRow>
-              </ListItem>
-              <ListItem>
-                <ListRow render={<a href="#list" />}>
-                  <ListText title={t.terms} description={t.termsNote} />
-                </ListRow>
-              </ListItem>
-            </List>
-          </Card>
-        </div>
-      </DemoSection>
-    </>
+                      <Icon icon={Trash2} />
+                    </IconButton>
+                  </ListRowActions>
+                </ListItem>
+              ))}
+          </List>
+        </ScrollArea>
+      </Card>
+      <Button
+        tone="ghost"
+        size="small"
+        disabled={gone.length === 0}
+        onClick={() => setGone([])}
+      >
+        {t.undo}
+      </Button>
+    </div>
+  );
+}
+
+export default function ListDemo() {
+  const t = useTexts(texts);
+  return (
+    <Examples>
+      <Example title={t.basic} of={Basic} />
+      <Example title={t.compact} of={Compact} />
+      <Example title={t.choosing} of={Selected} />
+      <Example title={t.busy} of={Busy} />
+      <Example title={t.columns} note={t.columnsNote} of={Columns} />
+      <Example title={t.rowActions} note={t.rowActionsNote} of={Actions} />
+      <Example title={t.own} note={t.ownNote} ground="desk" of={Settings} />
+      <Example
+        title={t.actions}
+        note={t.actionsNote}
+        ground="desk"
+        of={Documents}
+      />
+    </Examples>
   );
 }

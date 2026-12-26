@@ -42,7 +42,9 @@ export interface ExampleSource {
 }
 
 const kebab = (name: string) =>
-  name.replace(/(?<=[a-z\d])(?=[A-Z])/g, "-").toLowerCase();
+  name
+    .replace(/(?<=[a-z\d])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/g, "-")
+    .toLowerCase();
 
 const attributeOf = (opening: Node, name: string) =>
   nodesOf(opening["attributes"]).find((each) => nameOf(each["name"]) === name);
