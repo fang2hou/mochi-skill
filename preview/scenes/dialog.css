@@ -58,7 +58,9 @@
     text-align: center;
   }
 
+  /* Nine Japanese letters are a little wider than the room between the paddings. */
   .pv-scene--dialog .ui-dialog__title {
+    margin-inline: -4px;
     font-size: 14px;
     line-height: 20px;
   }

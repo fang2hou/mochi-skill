@@ -41,6 +41,7 @@
 @container pv-scene (width < 220px) {
   .pv-tools {
     inset-block-start: 14px;
+    inset-inline-start: 12px;
     zoom: 1.25;
   }
 }
