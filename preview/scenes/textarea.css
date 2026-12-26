@@ -22,8 +22,8 @@
 
 @container pv-scene (width < 220px) {
   .pv-scene--textarea .ui-textarea {
-    justify-self: start;
-    margin: 16px 0 0 16px;
+    width: calc(100% - 24px);
+    margin-block-start: 20px;
     zoom: 1;
   }
 }

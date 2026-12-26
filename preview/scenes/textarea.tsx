@@ -6,13 +6,13 @@ import "./textarea.css";
 
 const texts = defineTexts({
   ja: {
-    note: "今週もおつかれさま。\nお菓子を買ってきました。",
-    more: "\nご自由にどうぞ！",
+    note: "おつかれさま！\nお菓子あります",
+    more: "\nご自由にどうぞ",
   },
-  zh: { note: "这周大家辛苦了。\n茶水间有蛋糕，", more: "\n自己拿，别客气！" },
+  zh: { note: "大家辛苦了！\n茶水间有蛋糕", more: "\n别客气！" },
   en: {
-    note: "Thanks for this week!\nCake is in the kitchen.",
-    more: "\nHelp yourselves.",
+    note: "Thank you all!\nThere is cake.",
+    more: "\nEnjoy!",
   },
 });
 

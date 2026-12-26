@@ -11,7 +11,11 @@ export default function SkeletonShapeScene() {
         <CardHeader render={<div />}>
           <Skeleton width={112} height={16} />
         </CardHeader>
-        <SkeletonShape shape="chart" count={7} height={150} />
+        <SkeletonShape
+          shape="chart"
+          count={7}
+          style={{ height: "var(--chart)" }}
+        />
       </Card>
     </Scene>
   );

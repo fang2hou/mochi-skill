@@ -44,3 +44,19 @@
     zoom: 1;
   }
 }
+
+/* On a phone the tile is as wide as here but lower. */
+@container pv-scene (width >= 220px) and (height < 150px) {
+  .pv-style {
+    gap: 10px;
+  }
+
+  .pv-style > strong {
+    font-size: 26px;
+    line-height: 36px;
+  }
+
+  .pv-style > .ui-toggle-group {
+    zoom: 1.2;
+  }
+}
