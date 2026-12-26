@@ -19,5 +19,5 @@ Files: `separator.tsx`, `separator.css`. Comes with: `part`. npm: `@base-ui/reac
 ```tsx
 import { Separator } from "./separator";
 
-<Separator />;
+<Separator style={{ width: 360 }} />;
 ```

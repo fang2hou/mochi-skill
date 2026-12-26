@@ -1,7 +1,12 @@
 import { Button } from "../../registry/ui/button";
 import { Separator } from "../../registry/ui/separator";
-import { type DemoMeta, DemoSection, defineTexts, useTexts } from "../src/demo";
-import "./separator.css";
+import {
+  type DemoMeta,
+  defineTexts,
+  Example,
+  Examples,
+  useTexts,
+} from "../src/demo";
 
 export const meta: DemoMeta = {
   title: { ja: "区切り線", zh: "分隔线", en: "Separator" },
@@ -11,7 +16,8 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
-    direction: "向き",
+    basic: "基本",
+    vertical: "縦の線",
     withText: "文字入り",
     twelve: "12件",
     updated: "14:32に更新",
@@ -24,7 +30,8 @@ const texts = defineTexts({
     company: "社内アカウントでログイン",
   },
   zh: {
-    direction: "方向",
+    basic: "基本用法",
+    vertical: "竖线",
     withText: "带文字",
     twelve: "12 项",
     updated: "14:32 更新",
@@ -37,7 +44,8 @@ const texts = defineTexts({
     company: "用公司账号登录",
   },
   en: {
-    direction: "Direction",
+    basic: "Basic",
+    vertical: "Vertical",
     withText: "With text",
     twelve: "12 items",
     updated: "Updated 14:32",
@@ -51,30 +59,56 @@ const texts = defineTexts({
   },
 });
 
+function Basic() {
+  return <Separator style={{ width: 360 }} />;
+}
+
+function Vertical() {
+  const t = useTexts(texts);
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: "var(--space-6)",
+        height: 20,
+        color: "var(--color-text-2)",
+        fontSize: "var(--text-sm)",
+      }}
+    >
+      <span>{t.twelve}</span>
+      <Separator orientation="vertical" />
+      <span>{t.updated}</span>
+      <Separator orientation="vertical" />
+      <span>{t.name}</span>
+    </div>
+  );
+}
+
+function WithText() {
+  const t = useTexts(texts);
+  return <Separator style={{ width: 360 }}>{t.day}</Separator>;
+}
+
+function SigningIn() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "grid", gap: "var(--space-6)", width: 300 }}>
+      <Button tone="primary">{t.email}</Button>
+      <Separator>{t.or}</Separator>
+      <Button tone="ghost">{t.company}</Button>
+    </div>
+  );
+}
+
 export default function SeparatorDemo() {
   const t = useTexts(texts);
   return (
-    <>
-      <DemoSection title={t.direction} props={["orientation"]}>
-        <Separator />
-        <div className="pv-separator-row">
-          <span>{t.twelve}</span>
-          <Separator orientation="vertical" />
-          <span>{t.updated}</span>
-          <Separator orientation="vertical" />
-          <span>{t.name}</span>
-        </div>
-      </DemoSection>
-      <DemoSection title={t.withText} props={["children"]}>
-        <Separator>{t.day}</Separator>
-      </DemoSection>
-      <DemoSection title={t.scene} note={t.sceneNote}>
-        <div className="pv-separator-scene">
-          <Button tone="primary">{t.email}</Button>
-          <Separator>{t.or}</Separator>
-          <Button tone="ghost">{t.company}</Button>
-        </div>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.basic} of={Basic} />
+      <Example title={t.vertical} of={Vertical} />
+      <Example title={t.withText} of={WithText} />
+      <Example title={t.scene} note={t.sceneNote} of={SigningIn} />
+    </Examples>
   );
 }

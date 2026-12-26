@@ -25,5 +25,5 @@ Files: `meter.tsx`, `meter.css`. Comes with: `part`. npm: `@base-ui/react@^1.10.
 ```tsx
 import { Meter } from "./meter";
 
-<Meter value={20 + index * 16} tone={tone} label="Usage" />;
+<Meter value={60} label="Usage" style={{ width: 320 }} />;
 ```

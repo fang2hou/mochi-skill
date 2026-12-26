@@ -28,12 +28,9 @@ Files: `popover.tsx`, `popover.css`. Comes with: `floating-placement`, `part`, `
 ## Sample
 
 ```tsx
-import { SlidersHorizontal } from "lucide-react";
 import { Button } from "./button";
-import { Icon } from "./icon";
 import {
   Popover,
-  PopoverClose,
   PopoverContent,
   PopoverDescription,
   PopoverTitle,
@@ -41,23 +38,12 @@ import {
 } from "./popover";
 
 <Popover>
-  <PopoverTrigger
-    render={
-      <Button tone="secondary" leading={<Icon icon={SlidersHorizontal} />} />
-    }
-  >
-    View settings
+  <PopoverTrigger render={<Button tone="secondary" />}>
+    Notifications
   </PopoverTrigger>
-  <PopoverContent padded align="start">
-    <PopoverTitle>View settings</PopoverTitle>
-    <PopoverDescription>Choose how far back the list goes.</PopoverDescription>
-    <label>
-      <span>Days back</span>
-      <input inputMode="numeric" defaultValue="30" />
-    </label>
-    <PopoverClose render={<Button tone="primary" size="small" />}>
-      Apply
-    </PopoverClose>
+  <PopoverContent>
+    <PopoverTitle>Notifications</PopoverTitle>
+    <PopoverDescription>There are two new sets of minutes.</PopoverDescription>
   </PopoverContent>
 </Popover>;
 ```

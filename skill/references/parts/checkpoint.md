@@ -21,9 +21,5 @@ Files: `checkpoint.tsx`, `checkpoint.css`. Comes with: `button`, `facts`, `marke
 ```tsx
 import { Checkpoint } from "./checkpoint";
 
-<Checkpoint
-  name="Before the table was split by department"
-  at="14:32"
-  onReturn={returned ? undefined : goBack}
-/>;
+<Checkpoint name="Before the table was split by department" at="14:32" />;
 ```

@@ -36,26 +36,19 @@ Files: `message.tsx`, `message.css`. Comes with: `announcement`, `button`, `copy
 ```tsx
 import { Conversation, Message, MessageContent } from "./message";
 
-<Conversation>
+<Conversation style={{ width: "100%", maxWidth: 640 }}>
   <Message from="user">
-    <MessageContent>When do I have to hand in my travel expenses?</MessageContent>
+    <MessageContent>
+      When do I have to hand in my travel expenses?
+    </MessageContent>
   </Message>
   <Message from="agent">
-    <MessageContent>Hand them in within ten days of coming back. Photos of the receipts are fine, as long as the date and the amount can be read. If you travel near the end of the month, the monthly closing date comes first, so send them early to be paid back with your next salary.</MessageContent>
-    <Actions />
+    <MessageContent>
+      Hand them in within ten days of coming back. Photos of the receipts are
+      fine, as long as the date and the amount can be read. If you travel near
+      the end of the month, the monthly closing date comes first, so send them
+      early to be paid back with your next salary.
+    </MessageContent>
   </Message>
-  {asked !== undefined && (
-    <>
-      <Message from="user">
-        <MessageContent>{asked}</MessageContent>
-      </Message>
-      <Message from="agent" writing={reply.writing}>
-        <MessageContent>
-          {function slice() { [native code] }(0, reply.shown)}
-        </MessageContent>
-        <Actions onRetry={answer} />
-      </Message>
-    </>
-  )}
-</Conversation>
+</Conversation>;
 ```

@@ -26,7 +26,10 @@ Files: `code-block.tsx`, `code-block.css`. Comes with: `copy-button`, `part`, `s
 import { CodeBlock } from "./code-block";
 
 <CodeBlock
-  fileName="overdue-invoices.sql"
-  code={`${"-- Invoices more than 30 days overdue, the largest first"}\n${query}`}
+  style={{ width: 640 }}
+  code={`{
+  "schedule": "0 9 * * 1",
+  "remindAfterDays": 30
+}`}
 />;
 ```

@@ -1,19 +1,18 @@
 import { useState } from "react";
 import { Button } from "../../registry/ui/button";
+import { Toggle } from "../../registry/ui/toggle";
+import { ToggleGroup } from "../../registry/ui/toggle-group";
 import {
   UiTextProvider,
   useUiLanguage,
   useUiText,
-  type UiLanguage,
 } from "../../registry/ui/ui-text";
 import {
-  Code,
-  DemoRow,
-  DemoSection,
   type DemoMeta,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
-  uiLanguages,
 } from "../src/demo";
 
 export const meta: DemoMeta = {
@@ -24,6 +23,7 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    reload: "再読み込み",
     each: "四つの言語",
     eachNote:
       "部品が自分で持つ文言です。翻訳ではなく、それぞれの言語で書いています。",
@@ -31,21 +31,21 @@ const texts = defineTexts({
     changeNote:
       "言語は UiTextProvider が決め、どの文言もプロパティで置き換えられます。",
     language: "言語",
-    built: "元の文言",
     one: "一つだけ置き換え",
     without: "Provider なし",
   },
   zh: {
+    reload: "重新加载",
     each: "四种语言",
     eachNote: "组件自带的文字，各自按母语写成，不是翻译。",
     change: "切换与替换",
     changeNote: "由 UiTextProvider 决定语言，每一条都能用属性替换。",
     language: "语言",
-    built: "自带",
     one: "替换一条",
     without: "没有 Provider",
   },
   en: {
+    reload: "Reload",
     each: "Four languages",
     eachNote:
       "The words a component brings itself, written in each language rather than translated.",
@@ -53,7 +53,6 @@ const texts = defineTexts({
     changeNote:
       "UiTextProvider sets the language, and any text can be replaced by a prop.",
     language: "Language",
-    built: "Built in",
     one: "One replaced",
     without: "Without a provider",
   },
@@ -64,13 +63,6 @@ const own = {
   zh: { close: "关闭", previousMonth: "上个月", retry: "重试" },
   ko: { close: "닫기", previousMonth: "이전 달", retry: "다시 시도" },
   en: { close: "Close", previousMonth: "Previous month", retry: "Try again" },
-};
-
-const reload: Readonly<Record<UiLanguage, string>> = {
-  ja: "再読み込み",
-  zh: "重新加载",
-  ko: "새로고침",
-  en: "Reload",
 };
 
 function Sample({ retryLabel }: { readonly retryLabel?: string }) {
@@ -84,56 +76,117 @@ function Sample({ retryLabel }: { readonly retryLabel?: string }) {
   );
 }
 
+function FourLanguages() {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "auto minmax(0, 1fr)",
+        alignItems: "center",
+        gap: "var(--space-5) var(--space-8)",
+      }}
+    >
+      <span>日本語</span>
+      <UiTextProvider language="ja">
+        <div
+          lang="ja"
+          style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}
+        >
+          <Sample />
+        </div>
+      </UiTextProvider>
+      <span>中文</span>
+      <UiTextProvider language="zh">
+        <div
+          lang="zh"
+          style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}
+        >
+          <Sample />
+        </div>
+      </UiTextProvider>
+      <span>한국어</span>
+      <UiTextProvider language="ko">
+        <div
+          lang="ko"
+          style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}
+        >
+          <Sample />
+        </div>
+      </UiTextProvider>
+      <span>English</span>
+      <UiTextProvider language="en">
+        <div
+          lang="en"
+          style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}
+        >
+          <Sample />
+        </div>
+      </UiTextProvider>
+    </div>
+  );
+}
+
+function Switching() {
+  const t = useTexts(texts);
+  const [language, setLanguage] = useState("ja");
+  return (
+    <div
+      style={{ display: "grid", gap: "var(--space-8)", justifyItems: "center" }}
+    >
+      <ToggleGroup
+        label={t.language}
+        value={[language]}
+        onValueChange={([next]) => next && setLanguage(next)}
+      >
+        <Toggle value="ja">日本語</Toggle>
+        <Toggle value="zh">中文</Toggle>
+        <Toggle value="ko">한국어</Toggle>
+        <Toggle value="en">English</Toggle>
+      </ToggleGroup>
+      <UiTextProvider language={language}>
+        <div
+          lang={language}
+          style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}
+        >
+          <Sample />
+        </div>
+      </UiTextProvider>
+    </div>
+  );
+}
+
+function Replacing() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}>
+      <Sample retryLabel={t.reload} />
+    </div>
+  );
+}
+
 function CurrentLanguage() {
   return useUiLanguage();
 }
 
+function WithoutProvider() {
+  return (
+    <p style={{ margin: 0 }}>
+      <code>html lang</code>{" "}
+      <code>
+        <CurrentLanguage />
+      </code>
+    </p>
+  );
+}
+
 export default function UiTextDemo() {
   const t = useTexts(texts);
-  const [language, setLanguage] = useState<UiLanguage>("ja");
   return (
-    <>
-      <DemoSection title={t.each} note={t.eachNote}>
-        {uiLanguages.map(([each, name]) => (
-          <DemoRow key={each} label={name} lang={each}>
-            <UiTextProvider language={each}>
-              <Sample />
-            </UiTextProvider>
-          </DemoRow>
-        ))}
-      </DemoSection>
-
-      <DemoSection title={t.change} note={t.changeNote}>
-        <DemoRow label={t.language}>
-          {uiLanguages.map(([each, name]) => (
-            <Button
-              key={each}
-              tone={language === each ? "secondary" : "plain"}
-              size="small"
-              aria-pressed={language === each}
-              onClick={() => setLanguage(each)}
-            >
-              {name}
-            </Button>
-          ))}
-        </DemoRow>
-        <DemoRow label={t.built} lang={language}>
-          <UiTextProvider language={language}>
-            <Sample />
-          </UiTextProvider>
-        </DemoRow>
-        <DemoRow label={t.one} lang={language}>
-          <UiTextProvider language={language}>
-            <Sample retryLabel={reload[language]} />
-          </UiTextProvider>
-        </DemoRow>
-        <DemoRow label={t.without}>
-          <Code>html lang</Code>
-          <Code>
-            <CurrentLanguage />
-          </Code>
-        </DemoRow>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.each} note={t.eachNote} of={FourLanguages} />
+      <Example title={t.change} note={t.changeNote} of={Switching} />
+      <Example title={t.one} of={Replacing} />
+      <Example title={t.without} of={WithoutProvider} />
+    </Examples>
   );
 }

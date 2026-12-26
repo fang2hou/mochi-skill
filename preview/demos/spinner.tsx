@@ -5,17 +5,16 @@ import { Button } from "../../registry/ui/button";
 import { Card } from "../../registry/ui/card";
 import { EmptyState } from "../../registry/ui/empty-state";
 import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
-import { Icon, type IconSize } from "../../registry/ui/icon";
+import { Icon } from "../../registry/ui/icon";
 import { Input } from "../../registry/ui/input";
 import { Spinner } from "../../registry/ui/spinner";
 import {
   type DemoMeta,
-  DemoRow,
-  DemoSection,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
 } from "../src/demo";
-import "./spinner.css";
 
 export const meta: DemoMeta = {
   title: { ja: "スピナー", zh: "加载指示", en: "Spinner" },
@@ -25,16 +24,16 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    sizes: "サイズ",
+    sizesNote: "12、14、16、20、24 px。",
+    leading: "ボタンの先頭",
     form: "かたち",
     formNote:
       "お餅をこねるように、細く伸びてから、ふっくらまとまります。隣の文字と同じ色です。",
     enlarged: "拡大",
-    placed: "置く場所",
-    placedNote: "読み上げるのは隣の言葉です。単体で使うときは名前を付けます。",
     button: "ボタン",
     badge: "バッジ",
     field: "入力欄",
-    alone: "単体",
     refresh: "最新の状態に更新",
     checking: "確認中",
     sending: "送信中",
@@ -53,16 +52,16 @@ const texts = defineTexts({
     noneText: "取引先の名前か、契約した年を変えてみてください。",
   },
   zh: {
+    sizes: "尺寸",
+    sizesNote: "12、14、16、20、24 px。",
+    leading: "按钮开头",
     form: "形态",
     formNote:
       "像揉年糕一样，先拉得细长，再收成软软的一团。颜色与旁边的文字相同。",
     enlarged: "放大",
-    placed: "放在哪里",
-    placedNote: "屏幕朗读念的是旁边的文字；单独使用时要给它一个名称。",
     button: "按钮",
     badge: "徽标",
     field: "输入框",
-    alone: "单独使用",
     refresh: "刷新状态",
     checking: "确认中",
     sending: "发送中",
@@ -81,17 +80,16 @@ const texts = defineTexts({
     noneText: "换一个客户名称或签约年份试试。",
   },
   en: {
+    sizes: "Sizes",
+    sizesNote: "12, 14, 16, 20 and 24 px.",
+    leading: "Before a label",
     form: "Form",
     formNote:
       "It is kneaded like dough: pulled long and thin, then gathered into a soft lump. It takes the colour of the text beside it.",
     enlarged: "Enlarged",
-    placed: "Where it goes",
-    placedNote:
-      "A screen reader reads the words beside it; on its own it needs a name.",
     button: "Button",
     badge: "Badge",
     field: "Field",
-    alone: "Alone",
     refresh: "Refresh status",
     checking: "Checking",
     sending: "Sending",
@@ -112,83 +110,107 @@ const texts = defineTexts({
   },
 });
 
-const sizes: readonly IconSize[] = [12, 14, 16, 20, 24];
-const tones = ["neutral", "accent", "warning", "success", "ai"] as const;
-const searchMs = 4000;
-
-const wait = (ms: number) =>
-  new Promise<void>((resolve) => {
-    window.setTimeout(resolve, ms);
-  });
-
-export default function SpinnerDemo() {
+function Basic() {
   const t = useTexts(texts);
-  const refreshing = useFeedback();
+  return <Spinner size={20} label={t.loading} />;
+}
+
+function Sizes() {
   return (
-    <>
-      <DemoSection title={t.form} props={["size"]} note={t.formNote}>
-        {sizes.map((size) => (
-          <DemoRow key={size} name={String(size)}>
-            <Spinner size={size} />
-          </DemoRow>
-        ))}
-        <DemoRow label={t.enlarged}>
-          <span className="pv-spinner-large">
-            <Spinner size={24} />
-          </span>
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.placed} props={["label"]} note={t.placedNote}>
-        <DemoRow label={t.button}>
-          <FeedbackButton
-            tone="primary"
-            feedback={refreshing.state}
-            workingLabel={t.checking}
-            leading={<Icon icon={RefreshCw} />}
-            onClick={() => void refreshing.run(() => wait(2600))}
-          >
-            {t.refresh}
-          </FeedbackButton>
-          <Button tone="ghost" leading={<Spinner />} disabled>
-            {t.sending}
-          </Button>
-          <Button tone="ai" size="small" leading={<Spinner />}>
-            {t.checking}
-          </Button>
-        </DemoRow>
-        <DemoRow label={t.badge}>
-          {tones.map((tone) => (
-            <Badge key={tone} tone={tone} leading={<Spinner size={12} />}>
-              {t.syncing}
-            </Badge>
-          ))}
-          <Badge size="row" tone="ai" leading={<Spinner size={14} />}>
-            {t.syncing}
-          </Badge>
-        </DemoRow>
-        <DemoRow label={t.field}>
-          <Input
-            className="pv-spinner-field"
-            aria-label={t.address}
-            defaultValue={t.addressValue}
-            trailing={<Spinner label={t.addressNote} />}
-          />
-          <Input
-            size="compact"
-            className="pv-spinner-field"
-            aria-label={t.address}
-            defaultValue={t.addressValue}
-            trailing={<Spinner size={12} label={t.addressNote} />}
-          />
-        </DemoRow>
-        <DemoRow label={t.alone}>
-          <Spinner size={20} label={t.loading} />
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.scene} note={t.sceneNote}>
-        <ContractSearch />
-      </DemoSection>
-    </>
+    <div
+      style={{ display: "flex", alignItems: "center", gap: "var(--space-12)" }}
+    >
+      <Spinner size={12} />
+      <Spinner size={14} />
+      <Spinner size={16} />
+      <Spinner size={20} />
+      <Spinner size={24} />
+    </div>
+  );
+}
+
+function Enlarged() {
+  return (
+    <Spinner
+      size={24}
+      style={{ width: 72, height: 72, color: "var(--color-accent)" }}
+    />
+  );
+}
+
+function InButton() {
+  const t = useTexts(texts);
+  const { state, run } = useFeedback();
+  const refresh = () => new Promise<void>((done) => setTimeout(done, 2600));
+  return (
+    <FeedbackButton
+      tone="primary"
+      feedback={state}
+      workingLabel={t.checking}
+      leading={<Icon icon={RefreshCw} />}
+      onClick={() => void run(refresh)}
+    >
+      {t.refresh}
+    </FeedbackButton>
+  );
+}
+
+function Leading() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}>
+      <Button tone="ghost" leading={<Spinner />} disabled>
+        {t.sending}
+      </Button>
+      <Button tone="ai" size="small" leading={<Spinner />}>
+        {t.checking}
+      </Button>
+    </div>
+  );
+}
+
+function InBadge() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}>
+      <Badge tone="neutral" leading={<Spinner size={12} />}>
+        {t.syncing}
+      </Badge>
+      <Badge tone="accent" leading={<Spinner size={12} />}>
+        {t.syncing}
+      </Badge>
+      <Badge tone="warning" leading={<Spinner size={12} />}>
+        {t.syncing}
+      </Badge>
+      <Badge tone="success" leading={<Spinner size={12} />}>
+        {t.syncing}
+      </Badge>
+      <Badge tone="ai" leading={<Spinner size={12} />}>
+        {t.syncing}
+      </Badge>
+      <Badge size="row" tone="ai" leading={<Spinner size={14} />}>
+        {t.syncing}
+      </Badge>
+    </div>
+  );
+}
+
+function InField() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "grid", gap: "var(--space-5)", width: 200 }}>
+      <Input
+        aria-label={t.address}
+        defaultValue={t.addressValue}
+        trailing={<Spinner label={t.addressNote} />}
+      />
+      <Input
+        size="compact"
+        aria-label={t.address}
+        defaultValue={t.addressValue}
+        trailing={<Spinner size={12} label={t.addressNote} />}
+      />
+    </div>
   );
 }
 
@@ -197,12 +219,27 @@ function ContractSearch() {
   const [searching, setSearching] = useState(true);
   useEffect(() => {
     if (!searching) return undefined;
-    const timer = window.setTimeout(() => setSearching(false), searchMs);
+    const timer = window.setTimeout(() => setSearching(false), 4000);
     return () => window.clearTimeout(timer);
   }, [searching]);
   return (
-    <Card outlined className="pv-spinner-scene">
-      <div className="pv-spinner-scene__head">
+    <Card
+      outlined
+      style={{
+        display: "grid",
+        gap: "var(--space-8)",
+        width: "100%",
+        maxWidth: 420,
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "var(--space-6)",
+        }}
+      >
         <strong>{t.contracts}</strong>
         <Button
           tone="ghost"
@@ -232,5 +269,21 @@ function ContractSearch() {
         />
       )}
     </Card>
+  );
+}
+
+export default function SpinnerDemo() {
+  const t = useTexts(texts);
+  return (
+    <Examples>
+      <Example title={t.form} note={t.formNote} of={Basic} />
+      <Example title={t.sizes} note={t.sizesNote} of={Sizes} />
+      <Example title={t.enlarged} of={Enlarged} />
+      <Example title={t.button} of={InButton} />
+      <Example title={t.leading} of={Leading} />
+      <Example title={t.badge} of={InBadge} />
+      <Example title={t.field} of={InField} />
+      <Example title={t.scene} note={t.sceneNote} of={ContractSearch} />
+    </Examples>
   );
 }

@@ -2,8 +2,10 @@ import type { VirtualElement } from "@floating-ui/dom";
 import { Bold, Highlighter, MessageSquare, Trash2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { Button, IconButton } from "../../registry/ui/button";
+import { Field, FieldLabel } from "../../registry/ui/field";
 import { FloatingPanel } from "../../registry/ui/floating-panel";
 import { Icon } from "../../registry/ui/icon";
+import { Input } from "../../registry/ui/input";
 import {
   Menu,
   MenuContent,
@@ -11,14 +13,12 @@ import {
   MenuTrigger,
 } from "../../registry/ui/menu";
 import {
-  DemoRow,
-  DemoSection,
   type DemoMeta,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
 } from "../src/demo";
-import "./dialog.css";
-import "./floating-panel.css";
 
 export const meta: DemoMeta = {
   title: { ja: "フローティングパネル", zh: "浮动面板", en: "Floating panel" },
@@ -122,7 +122,6 @@ const texts = defineTexts({
 
 function Confirm() {
   const t = useTexts(texts);
-
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   return (
@@ -141,22 +140,41 @@ function Confirm() {
         anchor={trigger}
         onClose={() => setOpen(false)}
         label={t.removeTitle}
-        className="pv-floating-panel"
       >
-        <strong>{t.removeTitle}</strong>
-        <span className="pv-overlay-note">{t.which}</span>
-        <div className="pv-floating-panel__actions">
-          <Button
-            tone="ghost"
-            size="small"
-            autoFocus
-            onClick={() => setOpen(false)}
+        <div
+          style={{
+            display: "grid",
+            gap: "var(--space-4)",
+            width: 280,
+            padding: "var(--space-6)",
+          }}
+        >
+          <strong>{t.removeTitle}</strong>
+          <span
+            style={{ color: "var(--color-text-3)", fontSize: "var(--text-sm)" }}
           >
-            {t.cancel}
-          </Button>
-          <Button tone="danger" size="small" onClick={() => setOpen(false)}>
-            {t.removeIt}
-          </Button>
+            {t.which}
+          </span>
+          <div
+            style={{
+              display: "grid",
+              gridAutoFlow: "column",
+              gridAutoColumns: "minmax(0, 1fr)",
+              gap: "var(--space-4)",
+            }}
+          >
+            <Button
+              tone="ghost"
+              size="small"
+              autoFocus
+              onClick={() => setOpen(false)}
+            >
+              {t.cancel}
+            </Button>
+            <Button tone="danger" size="small" onClick={() => setOpen(false)}>
+              {t.removeIt}
+            </Button>
+          </div>
         </div>
       </FloatingPanel>
     </>
@@ -165,7 +183,6 @@ function Confirm() {
 
 function Draft() {
   const t = useTexts(texts);
-
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const trigger = useRef<HTMLButtonElement>(null);
@@ -186,30 +203,44 @@ function Draft() {
         label={t.saveTemplate}
         placement="top-start"
         holdsDraft
-        className="pv-floating-panel"
       >
-        <label className="pv-overlay-field">
-          <span className="pv-overlay-field__label">{t.templateName}</span>
-          <input
-            className="pv-overlay-input"
-            value={name}
-            placeholder={t.weekly}
-            autoFocus
-            onChange={(event) => setName(event.target.value)}
-          />
-        </label>
-        <div className="pv-floating-panel__actions">
-          <Button tone="ghost" size="small" onClick={() => setOpen(false)}>
-            {t.giveUp}
-          </Button>
-          <Button
-            tone="primary"
-            size="small"
-            disabled={name.trim() === ""}
-            onClick={() => setOpen(false)}
+        <div
+          style={{
+            display: "grid",
+            gap: "var(--space-4)",
+            width: 280,
+            padding: "var(--space-6)",
+          }}
+        >
+          <Field>
+            <FieldLabel>{t.templateName}</FieldLabel>
+            <Input
+              value={name}
+              placeholder={t.weekly}
+              autoFocus
+              onValueChange={setName}
+            />
+          </Field>
+          <div
+            style={{
+              display: "grid",
+              gridAutoFlow: "column",
+              gridAutoColumns: "minmax(0, 1fr)",
+              gap: "var(--space-4)",
+            }}
           >
-            {t.save}
-          </Button>
+            <Button tone="ghost" size="small" onClick={() => setOpen(false)}>
+              {t.giveUp}
+            </Button>
+            <Button
+              tone="primary"
+              size="small"
+              disabled={name.trim() === ""}
+              onClick={() => setOpen(false)}
+            >
+              {t.save}
+            </Button>
+          </div>
         </div>
       </FloatingPanel>
     </>
@@ -218,7 +249,6 @@ function Draft() {
 
 function FromMenu() {
   const t = useTexts(texts);
-
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   return (
@@ -240,10 +270,22 @@ function FromMenu() {
         onClose={() => setOpen(false)}
         label={t.comment}
         takesFocus
-        className="pv-floating-panel"
       >
-        <strong>{t.comment}</strong>
-        <span className="pv-overlay-note">{t.commentText}</span>
+        <div
+          style={{
+            display: "grid",
+            gap: "var(--space-4)",
+            width: 280,
+            padding: "var(--space-6)",
+          }}
+        >
+          <strong>{t.comment}</strong>
+          <span
+            style={{ color: "var(--color-text-3)", fontSize: "var(--text-sm)" }}
+          >
+            {t.commentText}
+          </span>
+        </div>
       </FloatingPanel>
     </>
   );
@@ -251,7 +293,6 @@ function FromMenu() {
 
 function AtText() {
   const t = useTexts(texts);
-
   const [open, setOpen] = useState(false);
   const anchor = useRef<VirtualElement | null>(null);
   const text = useRef<HTMLParagraphElement>(null);
@@ -277,9 +318,9 @@ function AtText() {
     <>
       <p
         ref={text}
-        className="pv-floating-text"
         onPointerUp={place}
         onKeyUp={(event) => event.key.startsWith("Arrow") && place()}
+        style={{ maxWidth: 560, margin: 0, lineHeight: "26px" }}
       >
         {t.passage}
       </p>
@@ -291,7 +332,7 @@ function AtText() {
         placement="top"
         gap={8}
       >
-        <div className="pv-floating-tools">
+        <div style={{ display: "flex", gap: "var(--control-gap)" }}>
           <IconButton
             label={t.bold}
             size="small"
@@ -321,29 +362,12 @@ function AtText() {
 
 export default function FloatingPanelDemo() {
   const t = useTexts(texts);
-
   return (
-    <>
-      <DemoSection title={t.app} props={["open", "anchor"]} note={t.appNote}>
-        <DemoRow>
-          <Confirm />
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.draft} props={["holdsDraft"]} note={t.draftNote}>
-        <DemoRow>
-          <Draft />
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.menu} props={["takesFocus"]} note={t.menuNote}>
-        <DemoRow>
-          <FromMenu />
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.text} note={t.textNote}>
-        <DemoRow>
-          <AtText />
-        </DemoRow>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.app} note={t.appNote} of={Confirm} />
+      <Example title={t.draft} note={t.draftNote} of={Draft} />
+      <Example title={t.menu} note={t.menuNote} of={FromMenu} />
+      <Example title={t.text} note={t.textNote} of={AtText} />
+    </Examples>
   );
 }

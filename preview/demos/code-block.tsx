@@ -1,6 +1,11 @@
 import { CodeBlock, CodeCommand } from "../../registry/ui/code-block";
-import { type DemoMeta, DemoSection, defineTexts, useTexts } from "../src/demo";
-import "./code-block.css";
+import {
+  type DemoMeta,
+  defineTexts,
+  Example,
+  Examples,
+  useTexts,
+} from "../src/demo";
 
 export const meta: DemoMeta = {
   title: { ja: "コード", zh: "代码块", en: "Code block" },
@@ -10,6 +15,8 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
+    longCommand: "長いコマンド",
     file: "ファイル名つき",
     fileNote: "長い行は折り返さず、横にスクロールします。",
     painted: "色分け",
@@ -22,6 +29,8 @@ const texts = defineTexts({
     comment: "-- 支払期日を30日以上過ぎた請求書を、金額の大きい順に",
   },
   zh: {
+    basic: "基本用法",
+    longCommand: "较长的命令",
     file: "带文件名",
     fileNote: "长行不折行，可以横向滚动。",
     painted: "语法着色",
@@ -34,6 +43,8 @@ const texts = defineTexts({
     comment: "-- 逾期超过 30 天的发票，按金额从大到小",
   },
   en: {
+    basic: "Basic",
+    longCommand: "A long command",
     file: "With a file name",
     fileNote: "Long lines are not broken; they scroll sideways.",
     painted: "Painted",
@@ -48,6 +59,18 @@ const texts = defineTexts({
   },
 });
 
+function Basic() {
+  return (
+    <CodeBlock
+      style={{ width: 640 }}
+      code={`{
+  "schedule": "0 9 * * 1",
+  "remindAfterDays": 30
+}`}
+    />
+  );
+}
+
 const query = `SELECT invoices.number, customers.name, invoices.amount, invoices.due_on, current_date - invoices.due_on AS days_overdue
 FROM invoices
 JOIN customers ON customers.id = invoices.customer_id
@@ -55,70 +78,86 @@ WHERE invoices.paid_on IS NULL
   AND invoices.due_on < current_date - 30
 ORDER BY invoices.amount DESC;`;
 
-const config = `{
+function WithFileName() {
+  const t = useTexts(texts);
+  return (
+    <CodeBlock
+      style={{ width: 640 }}
+      fileName={t.query}
+      code={`${t.comment}\n${query}`}
+    />
+  );
+}
+
+function Painted() {
+  return (
+    <CodeBlock
+      style={{ width: 640 }}
+      fileName="reminder.json"
+      code={`{
   "schedule": "0 9 * * 1",
   "remindAfterDays": 30
-}`;
+}`}
+    >
+      {"{\n  "}
+      <span data-kind="keyword">"schedule"</span>:{" "}
+      <span data-kind="string">"0 9 * * 1"</span>
+      {",\n  "}
+      <span data-kind="keyword">"remindAfterDays"</span>:{" "}
+      <span data-kind="constant">30</span>
+      {"\n}"}
+    </CodeBlock>
+  );
+}
 
-const rows = Array.from(
-  { length: 24 },
-  (_, index) =>
-    `2026-12-${String(index + 1).padStart(2, "0")},INV-${4100 + index * 7},${(index * 3700 + 18200) % 96000}`,
-);
-const table = ["date,number,amount", ...rows].join("\n");
+const table = [
+  "date,number,amount",
+  ...Array.from(
+    { length: 24 },
+    (_, index) =>
+      `2026-12-${String(index + 1).padStart(2, "0")},INV-${4100 + index * 7},${(index * 3700 + 18200) % 96000}`,
+  ),
+].join("\n");
 
-const exportCommand =
-  "psql --host db.internal --dbname accounting --csv --file overdue-invoices.sql --output overdue-invoices-2026-12.csv";
+function LongCode() {
+  return (
+    <CodeBlock
+      style={{ width: 640 }}
+      fileName="overdue-invoices-2026-12.csv"
+      maxRows={8}
+      code={table}
+    />
+  );
+}
+
+function Command() {
+  return (
+    <CodeCommand
+      style={{ width: 640 }}
+      command="git switch -c overdue-report"
+    />
+  );
+}
+
+function LongCommand() {
+  return (
+    <CodeCommand
+      style={{ width: 640 }}
+      command="psql --host db.internal --dbname accounting --csv --file overdue-invoices.sql --output overdue-invoices-2026-12.csv"
+    />
+  );
+}
 
 export default function CodeBlockDemo() {
   const t = useTexts(texts);
   return (
-    <>
-      <DemoSection
-        title={t.file}
-        props={["CodeBlock", "fileName"]}
-        note={t.fileNote}
-      >
-        <CodeBlock
-          className="pv-code-block"
-          fileName={t.query}
-          code={`${t.comment}\n${query}`}
-        />
-      </DemoSection>
-      <DemoSection title={t.painted} props={["children"]} note={t.paintedNote}>
-        <CodeBlock
-          className="pv-code-block"
-          fileName="reminder.json"
-          code={config}
-        >
-          {"{\n  "}
-          <span data-kind="keyword">"schedule"</span>:{" "}
-          <span data-kind="string">"0 9 * * 1"</span>
-          {",\n  "}
-          <span data-kind="keyword">"remindAfterDays"</span>:{" "}
-          <span data-kind="constant">30</span>
-          {"\n}"}
-        </CodeBlock>
-      </DemoSection>
-      <DemoSection title={t.long} props={["maxRows"]} note={t.longNote}>
-        <CodeBlock
-          className="pv-code-block"
-          fileName="overdue-invoices-2026-12.csv"
-          maxRows={8}
-          code={table}
-        />
-      </DemoSection>
-      <DemoSection
-        title={t.command}
-        props={["CodeCommand"]}
-        note={t.commandNote}
-      >
-        <CodeCommand
-          className="pv-code-block"
-          command="git switch -c overdue-report"
-        />
-        <CodeCommand className="pv-code-block" command={exportCommand} />
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.basic} of={Basic} />
+      <Example title={t.file} note={t.fileNote} of={WithFileName} />
+      <Example title={t.painted} note={t.paintedNote} of={Painted} />
+      <Example title={t.long} note={t.longNote} of={LongCode} />
+      <Example title={t.command} of={Command} />
+      <Example title={t.longCommand} note={t.commandNote} of={LongCommand} />
+    </Examples>
   );
 }

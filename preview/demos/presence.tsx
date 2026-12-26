@@ -6,16 +6,14 @@ import {
   presenceProps,
   usePresence,
 } from "../../registry/ui/presence";
-import "../../registry/ui/popover.css";
+import { Surface } from "../../registry/ui/surface";
 import {
-  DemoRow,
-  DemoSection,
   type DemoMeta,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
 } from "../src/demo";
-import "./dialog.css";
-import "./presence.css";
 
 export const meta: DemoMeta = {
   title: { ja: "表示と退場", zh: "出场与退场", en: "Presence" },
@@ -68,7 +66,7 @@ function OwnPanel({
   const presence = usePresence(open);
   useAnchoredPopover(anchor, panel, presence.mounted, { placement });
   return (
-    <span className="pv-presence-anchor">
+    <span style={{ position: "relative" }}>
       <Button
         ref={anchor}
         tone="secondary"
@@ -78,32 +76,49 @@ function OwnPanel({
         {label}
       </Button>
       {presence.mounted && (
-        <div
+        <Surface
           ref={panel}
-          className={`ui-popover ${popMotion} pv-presence-panel`}
+          outlined
+          radius="control"
+          className={popMotion}
           {...presenceProps(presence.closing)}
+          style={{
+            display: "grid",
+            gap: "var(--space-2)",
+            width: 240,
+            padding: "var(--space-6)",
+            boxShadow: "var(--shadow-popover)",
+            zIndex: "var(--layer-panel)",
+          }}
         >
           <strong>{t.panel}</strong>
-          <span className="pv-overlay-note">{t.stays}</span>
-        </div>
+          <span
+            style={{ color: "var(--color-text-3)", fontSize: "var(--text-sm)" }}
+          >
+            {t.stays}
+          </span>
+        </Surface>
       )}
     </span>
+  );
+}
+
+function Panels() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}>
+      <OwnPanel placement="bottom-start" label={t.below} />
+      <OwnPanel placement="top-start" label={t.above} />
+      <OwnPanel placement="right-start" label={t.right} />
+    </div>
   );
 }
 
 export default function PresenceDemo() {
   const t = useTexts(texts);
   return (
-    <DemoSection
-      title={t.own}
-      props={["usePresence", "presenceProps", "useAnchoredPopover"]}
-      note={t.ownNote}
-    >
-      <DemoRow>
-        <OwnPanel placement="bottom-start" label={t.below} />
-        <OwnPanel placement="top-start" label={t.above} />
-        <OwnPanel placement="right-start" label={t.right} />
-      </DemoRow>
-    </DemoSection>
+    <Examples>
+      <Example title={t.own} note={t.ownNote} of={Panels} />
+    </Examples>
   );
 }

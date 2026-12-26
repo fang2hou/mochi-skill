@@ -24,5 +24,5 @@ Files: `spinner.tsx`, `spinner.css`. Comes with: `icon`, `part`.
 ```tsx
 import { Spinner } from "./spinner";
 
-<Spinner size={24} />;
+<Spinner size={20} label="Loading" />;
 ```
