@@ -5,7 +5,7 @@ One subject on the page with a title, content and actions.
 Not for: a card inside a card (`surface` or space), each row of a list (`list`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/card
+bunx shadcn@latest add fang2hou/mochi/card
 ```
 
 Files: `card.tsx`, `card.css`. Comes with: `part`, `surface`.

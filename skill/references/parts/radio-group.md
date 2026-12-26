@@ -5,7 +5,7 @@ One of 2 to 5 options that need a sentence each.
 Not for: options of one word (`segmented-control`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/radio-group
+bunx shadcn@latest add fang2hou/mochi/radio-group
 ```
 
 Files: `radio-group.tsx`, `radio-group.css`. Comes with: `part`, `press`. npm: `@base-ui/react@^1.10.0`.

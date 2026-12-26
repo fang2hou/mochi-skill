@@ -5,7 +5,7 @@ One sentence said politely by a screen reader when something changes that has no
 Not for: an error (`error-bar`), news (`toast`); both are announced already.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/announcement
+bunx shadcn@latest add fang2hou/mochi/announcement
 ```
 
 Files: `announcement.tsx`.

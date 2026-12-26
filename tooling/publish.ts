@@ -2,7 +2,8 @@ import { $ } from "bun";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { type EarlierFiles, filesToKeep } from "./earlier-files";
+import { brand } from "./brand";
+import { type EarlierFiles, filesInUse, filesToKeep } from "./earlier-files";
 
 const root = join(import.meta.dir, "..");
 const site = join(root, "preview/dist");
@@ -46,6 +47,7 @@ const recorded = await git("show", `${published}:${record}`).nothrow().quiet();
 const earlier = (
   recorded.exitCode === 0 ? recorded.json() : {}
 ) as EarlierFiles;
+const index = await git("show", `${published}:index.html`).text();
 
 const scratch = await mkdtemp(join(tmpdir(), "mochi-site-"));
 try {
@@ -57,7 +59,7 @@ try {
   await ofSite("add", "--all", "--force", ".", ":(exclude,glob)**/.DS_Store");
   const built = (await ofSite("ls-files", "--", "assets").text()).trim();
   const kept = filesToKeep(
-    [...blobs.keys()],
+    filesInUse([...blobs.keys()], earlier, index, brand.site),
     new Set(built.split("\n")),
     earlier,
     new Date(),

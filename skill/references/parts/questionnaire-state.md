@@ -3,7 +3,7 @@
 When a question counts as answered, what is sent of the form, the answer in words, and which question comes next.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/questionnaire-state
+bunx shadcn@latest add fang2hou/mochi/questionnaire-state
 ```
 
 Files: `questionnaire-state.ts`. Comes with: `locale`.

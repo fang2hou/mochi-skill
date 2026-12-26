@@ -1,6 +1,6 @@
 # mochi
 
-**See every part at work: <https://fang2hou.github.io/mochi-skill/>**
+**See every part at work: <https://fang2hou.github.io/mochi/>**
 
 A component library and design system of its own: React 19 components on [Base UI](https://base-ui.com), plain CSS, distributed the shadcn way. A project runs one command, gets the source files into one folder, and may change them.
 
@@ -12,7 +12,7 @@ What it is for is the feel: squircle corners that stay parallel, optical icon si
 
 ## Set up with your agent
 
-Copy this prompt and hand it to your agent. It installs mochi in the project at hand, adds the skill, connects MCP and checks the result. The [site](https://fang2hou.github.io/mochi-skill/) has it in Japanese and Chinese too.
+Copy this prompt and hand it to your agent. It installs mochi in the project at hand, adds the skill, connects MCP and checks the result. The [site](https://fang2hou.github.io/mochi/) has it in Japanese and Chinese too.
 
 <details>
 <summary>The prompt</summary>
@@ -21,8 +21,8 @@ Copy this prompt and hand it to your agent. It installs mochi in the project at 
 Set up mochi in this project and get yourself ready to work with it.
 
 mochi is a library of React 19 components on Base UI with plain CSS. The shadcn CLI copies their source into the project.
-Repository: https://github.com/fang2hou/mochi-skill
-Every part at work: https://fang2hou.github.io/mochi-skill/
+Repository: https://github.com/fang2hou/mochi
+Every part at work: https://fang2hou.github.io/mochi/
 
 Ground rules
 - Look at the project first and follow the way it is written.
@@ -64,7 +64,7 @@ If there is one, leave it as it is, add --path src/mochi to the command in step 
 
 3. Add the first part and the theme
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/button --yes
+bunx shadcn@latest add fang2hou/mochi/button --yes
 ```
 Import the theme once in the entry file (src/main.tsx, or app/layout.tsx in Next.js), before the project's own styles and after Tailwind if it is used.
 ```ts
@@ -74,10 +74,10 @@ import "./ui/base.css";
 Set lang on <html> to the language of the product.
 
 4. Install the skill
-If the project already has mochi-skill, this command replaces it, so ask me first. Run the one for the agent you are:
-- Claude Code: bunx skills add fang2hou/mochi-skill --agent claude-code --yes
-- Codex: bunx skills add fang2hou/mochi-skill --agent codex --yes
-- Cursor: bunx skills add fang2hou/mochi-skill --agent cursor --yes
+If the project already has the mochi skill, this command replaces it, so ask me first. Run the one for the agent you are:
+- Claude Code: bunx skills add fang2hou/mochi --agent claude-code --yes
+- Codex: bunx skills add fang2hou/mochi --agent codex --yes
+- Cursor: bunx skills add fang2hou/mochi --agent cursor --yes
 - Any other agent: the same command, with its name from https://github.com/vercel-labs/skills/blob/main/docs/agents.md after --agent.
 
 5. Connect MCP
@@ -90,10 +90,10 @@ The shadcn MCP server reads the parts of mochi straight from GitHub; components.
 - Any other agent: follow its official documentation to add a stdio server named shadcn, with the command npx and the arguments shadcn@latest and mcp.
 
 6. Check the result
-- bunx shadcn@latest list fang2hou/mochi-skill lists the parts.
+- bunx shadcn@latest list fang2hou/mochi lists the parts.
 - The folder named in the output of step 4 has a SKILL.md.
 - The project passes its type check and builds.
-- The MCP server may not work until you have been restarted and I have approved it. Tell me what to do. Once it works, use it to search the registry fang2hou/mochi-skill for dialog.
+- The MCP server may not work until you have been restarted and I have approved it. Tell me what to do. Once it works, use it to search the registry fang2hou/mochi for dialog.
 
 Finish with the files you created or changed, what you left alone and what is left for me to do. Read the skill before you build anything with mochi.
 ````
@@ -106,17 +106,17 @@ Or set it up yourself. Without Bun, use `npx` in place of `bunx`.
 
 [The skill](skill/SKILL.md) teaches your agent which part to pick, how to change it and which design rules to keep. Use it to build, change or review a page. It has a page with the props and a sample of every part, and a program that finds breaches of the design in source.
 
-| Agent       | Command                                                          | Goes into        |
-| ----------- | ---------------------------------------------------------------- | ---------------- |
-| Claude Code | `bunx skills add fang2hou/mochi-skill --agent claude-code --yes` | `.claude/skills` |
-| Codex       | `bunx skills add fang2hou/mochi-skill --agent codex --yes`       | `.agents/skills` |
-| Cursor      | `bunx skills add fang2hou/mochi-skill --agent cursor --yes`      | `.agents/skills` |
+| Agent       | Command                                                    | Goes into        |
+| ----------- | ---------------------------------------------------------- | ---------------- |
+| Claude Code | `bunx skills add fang2hou/mochi --agent claude-code --yes` | `.claude/skills` |
+| Codex       | `bunx skills add fang2hou/mochi --agent codex --yes`       | `.agents/skills` |
+| Cursor      | `bunx skills add fang2hou/mochi --agent cursor --yes`      | `.agents/skills` |
 
-For any other agent, `bunx skills add fang2hou/mochi-skill` asks where the skill should go.
+For any other agent, `bunx skills add fang2hou/mochi` asks where the skill should go.
 
 ### MCP
 
-Your agent searches the parts of mochi through the [shadcn MCP server](https://ui.shadcn.com/docs/mcp) and adds what it finds. Use it to see what there is. The server reads the registry straight from GitHub, so `components.json` needs no entry for it; name the registry when you ask: "Find a date picker in fang2hou/mochi-skill".
+Your agent searches the parts of mochi through the [shadcn MCP server](https://ui.shadcn.com/docs/mcp) and adds what it finds. Use it to see what there is. The server reads the registry straight from GitHub, so `components.json` needs no entry for it; name the registry when you ask: "Find a date picker in fang2hou/mochi".
 
 | Agent       | Command                                                          | Written to                                    | Then                                                                    |
 | ----------- | ---------------------------------------------------------------- | --------------------------------------------- | ----------------------------------------------------------------------- |
@@ -159,9 +159,9 @@ A project that already uses stock shadcn keeps its own `components.json` and pas
 **2. Add parts.**
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/all        # everything
-bunx shadcn@latest add fang2hou/mochi-skill/dialog     # one part, with what it imports and its npm packages
-bunx shadcn@latest list fang2hou/mochi-skill           # what there is
+bunx shadcn@latest add fang2hou/mochi/all        # everything
+bunx shadcn@latest add fang2hou/mochi/dialog     # one part, with what it imports and its npm packages
+bunx shadcn@latest list fang2hou/mochi           # what there is
 ```
 
 **3. Load the theme once**, before anything else, in the entry file (`src/main.tsx`, or `app/layout.tsx` in Next.js):
@@ -174,7 +174,7 @@ import "./ui/base.css";
 Each component imports its own sheet, so there is nothing else to wire.
 
 - **Page height.** `base.css` gives `html` and `body` the full height and no browser scrollbar; panes scroll in a `ScrollArea`. Give the root element its height too: `#root { height: 100%; }`.
-- **Fonts.** `bunx shadcn@latest add fang2hou/mochi-skill/fonts` brings `fonts.css` (import it beside the theme) and the licence. The CLI carries text files only, so it prints the three `curl` commands that fetch the M PLUS 1p files into `public/fonts`.
+- **Fonts.** `bunx shadcn@latest add fang2hou/mochi/fonts` brings `fonts.css` (import it beside the theme) and the licence. The CLI carries text files only, so it prints the three `curl` commands that fetch the M PLUS 1p files into `public/fonts`.
 - **Fonts for Chinese and Korean** are items of their own, so a project takes only what it shows: `fonts-zh` (IBM Plex Sans SC, 18 MB in 648 parts) and `fonts-ko` (IBM Plex Sans KR, 3 MB in 282 parts). A page loads only the parts whose characters it shows. Import `fonts-zh.css` or `fonts-ko.css` beside the theme and run the commands the CLI prints; they unpack the official files into `public/fonts`. A page in one of these languages needs no M PLUS 1p. Without the item the system font of the language is used.
 - **Marking the language.** Set `lang` on `<html>`, and on any piece of text in another language: `<span lang="zh">李晓明</span>`. The face, the line breaking and the spacing follow from it.
 - **Language.** Text a component brings itself exists in Japanese, Simplified Chinese, Korean and English. It follows `<html lang>`; `UiTextProvider` from `ui-text` sets it explicitly (do that under server rendering), and every text can be replaced by a prop.
@@ -187,7 +187,7 @@ The sheets use Tailwind's layer names (`theme, base, components, utilities`), so
 ### Beside stock shadcn components
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/shadcn-bridge --path src/kit
+bunx shadcn@latest add fang2hou/mochi/shadcn-bridge --path src/kit
 ```
 
 `shadcn-bridge.css` maps their variables (`--background`, `--primary`, `--border`, `--radius`, …) to the tokens. Import it after the project's own global sheet.
@@ -195,8 +195,8 @@ bunx shadcn@latest add fang2hou/mochi-skill/shadcn-bridge --path src/kit
 ## Take updates
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/button --diff        # what differs, file by file
-bunx shadcn@latest add fang2hou/mochi-skill/button --overwrite   # take it
+bunx shadcn@latest add fang2hou/mochi/button --diff        # what differs, file by file
+bunx shadcn@latest add fang2hou/mochi/button --overwrite   # take it
 ```
 
 `--diff` compares the registry with the files in the project and writes nothing; `all` instead of a name covers everything. `--overwrite` replaces whole files, so commit first: `git diff` then shows exactly what came in, and `git checkout -p` puts back the project's own edits. Files that did not change are skipped. `…/button#<commit>` installs a fixed state.
@@ -237,6 +237,6 @@ mochi is under the [MIT licence](LICENSE). It does not cover the letters of the 
 
 ## Licences of others
 
-The preview comes with M PLUS 1p and IBM Plex Sans, both under the SIL Open Font License; each folder of [preview/public/fonts](preview/public/fonts) has its `OFL.txt`. The licences of the npm packages in the published preview are in its [licenses.md](https://fang2hou.github.io/mochi-skill/licenses.md), and those of the few lines of code taken from others in [THIRD_PARTY_NOTICES.md](preview/public/THIRD_PARTY_NOTICES.md).
+The preview comes with M PLUS 1p and IBM Plex Sans, both under the SIL Open Font License; each folder of [preview/public/fonts](preview/public/fonts) has its `OFL.txt`. The licences of the npm packages in the published preview are in its [licenses.md](https://fang2hou.github.io/mochi/licenses.md), and those of the few lines of code taken from others in [THIRD_PARTY_NOTICES.md](preview/public/THIRD_PARTY_NOTICES.md).
 
 The letters of the name mochi, in [brand](brand), in [tooling/brand.ts](tooling/brand.ts) and wherever the preview shows them, are drawn from the font Tokyo Matcha by Khurasan and are not covered by the MIT licence. The font itself is not part of this repository.

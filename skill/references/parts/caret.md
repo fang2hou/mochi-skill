@@ -3,7 +3,7 @@
 The drawn text cursor in an editor of your own.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/caret
+bunx shadcn@latest add fang2hou/mochi/caret
 ```
 
 Files: `caret.ts`, `caret.css`.

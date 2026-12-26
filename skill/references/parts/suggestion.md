@@ -5,7 +5,7 @@ Short prompts that one press sends, at the start of a conversation or after an a
 Not for: filters (`toggle-group`), commands (`menu`), a choice the agent waits for (`approval`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/suggestion
+bunx shadcn@latest add fang2hou/mochi/suggestion
 ```
 
 Files: `suggestion.tsx`, `suggestion.css`. Comes with: `button`, `icon`, `part`, `ui-text`. npm: `lucide-react@^1.91.0`.

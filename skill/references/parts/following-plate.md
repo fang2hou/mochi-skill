@@ -5,7 +5,7 @@ The ground that follows the pointer and the one that slides to the current row, 
 Not for: `sidebar`; it has it. A row of segments or tabs (`selection-thumb`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/following-plate
+bunx shadcn@latest add fang2hou/mochi/following-plate
 ```
 
 Files: `following-plate.tsx`, `following-plate.css`. Comes with: `ground-arrival`, `plate-motion`, `press`, `sliding-ground`. npm: `motion@^14.14.0`.

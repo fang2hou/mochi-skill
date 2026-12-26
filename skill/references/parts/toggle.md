@@ -5,7 +5,7 @@ One button that stays pressed: a filter, a pin.
 Not for: a setting in a form (`switch`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/toggle
+bunx shadcn@latest add fang2hou/mochi/toggle
 ```
 
 Files: `toggle.tsx`, `toggle.css`. Comes with: `part`, `press`. npm: `@base-ui/react@^1.10.0`.

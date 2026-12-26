@@ -5,7 +5,7 @@ A month open on the page, in any locale: names, first day of the week and days o
 Not for: a date in a form (`date-picker`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/calendar
+bunx shadcn@latest add fang2hou/mochi/calendar
 ```
 
 Files: `calendar.tsx`, `calendar.css`. Comes with: `button`, `calendar-days`, `icon`, `part`, `press`, `time-format`, `ui-text`. npm: `lucide-react@^1.91.0`.

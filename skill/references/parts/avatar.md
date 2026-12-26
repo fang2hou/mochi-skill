@@ -3,7 +3,7 @@
 A person, as a picture, a short name or initials; several in an `AvatarGroup`.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/avatar
+bunx shadcn@latest add fang2hou/mochi/avatar
 ```
 
 Files: `avatar.tsx`, `avatar.css`. Comes with: `avatar-initials`, `part`. npm: `@base-ui/react@^1.10.0`.

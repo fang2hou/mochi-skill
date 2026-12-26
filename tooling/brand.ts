@@ -1,7 +1,7 @@
 export const brand = {
   name: "mochi",
-  repository: "fang2hou/mochi-skill",
-  site: "https://fang2hou.github.io/mochi-skill/",
+  repository: "fang2hou/mochi",
+  site: "https://fang2hou.github.io/mochi/",
 } as const;
 
 export interface Piece {

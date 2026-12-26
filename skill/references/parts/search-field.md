@@ -3,7 +3,7 @@
 A text that filters or searches, with a clear button.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/search-field
+bunx shadcn@latest add fang2hou/mochi/search-field
 ```
 
 Files: `search-field.tsx`, `search-field.css`. Comes with: `field-box`, `icon`, `input`, `is-composing`, `part`, `press`, `ui-text`. npm: `lucide-react@^1.91.0`.

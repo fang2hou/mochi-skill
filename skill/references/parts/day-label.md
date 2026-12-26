@@ -3,7 +3,7 @@
 A date in words with its weekday.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/day-label
+bunx shadcn@latest add fang2hou/mochi/day-label
 ```
 
 Files: `day-label.tsx`, `day-label.css`. Comes with: `calendar-days`, `part`, `time-format`, `ui-text`.

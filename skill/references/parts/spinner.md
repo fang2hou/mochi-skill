@@ -5,7 +5,7 @@ The turning mark for work without a known end, in the text colour and the sizes 
 Not for: content whose shape is known (`skeleton`), work that can be measured (`progress-bar`), a press on a button (`feedback` brings it).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/spinner
+bunx shadcn@latest add fang2hou/mochi/spinner
 ```
 
 Files: `spinner.tsx`, `spinner.css`. Comes with: `icon`, `part`.

@@ -5,7 +5,7 @@ The same as `select` from an array of options, with columns of figures to compar
 Not for: options with a layout of their own (`select`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/select-menu
+bunx shadcn@latest add fang2hou/mochi/select-menu
 ```
 
 Files: `select-menu.tsx`. Comes with: `badge`, `field-box`, `option-list`, `select`. npm: `lucide-react@^1.91.0`.

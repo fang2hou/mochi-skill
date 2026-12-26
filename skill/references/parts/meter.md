@@ -5,7 +5,7 @@ A measured share of a limit: storage, a quota.
 Not for: progress (`progress-bar`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/meter
+bunx shadcn@latest add fang2hou/mochi/meter
 ```
 
 Files: `meter.tsx`, `meter.css`. Comes with: `part`. npm: `@base-ui/react@^1.10.0`.

@@ -3,7 +3,7 @@
 How far the light of `confirm-glow` may shine on each side of a control.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/light-room
+bunx shadcn@latest add fang2hou/mochi/light-room
 ```
 
 Files: `light-room.ts`.

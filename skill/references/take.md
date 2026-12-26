@@ -49,9 +49,9 @@ The repository is public: no account, token or GitHub CLI is needed. The shadcn 
 ## Add parts
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/dialog fang2hou/mochi-skill/field --yes
-bunx shadcn@latest add fang2hou/mochi-skill/all --yes     # everything
-bunx shadcn@latest list fang2hou/mochi-skill              # what there is
+bunx shadcn@latest add fang2hou/mochi/dialog fang2hou/mochi/field --yes
+bunx shadcn@latest add fang2hou/mochi/all --yes     # everything
+bunx shadcn@latest list fang2hou/mochi              # what there is
 ```
 
 - What a part needs, files and npm packages, comes with it. Name all the parts you need in one command.
@@ -63,10 +63,10 @@ bunx shadcn@latest list fang2hou/mochi-skill              # what there is
 
 ## Find parts through MCP
 
-The shadcn MCP server works with this registry as it is; `components.json` needs no entry. If the agent has the server, pass `fang2hou/mochi-skill` as the registry:
+The shadcn MCP server works with this registry as it is; `components.json` needs no entry. If the agent has the server, pass `fang2hou/mochi` as the registry:
 
-- `search_items_in_registries` with `registries: ["fang2hou/mochi-skill"]` finds a part by its name or purpose.
-- `view_items_in_registries` and `get_add_command_for_items` take `fang2hou/mochi-skill/dialog`.
+- `search_items_in_registries` with `registries: ["fang2hou/mochi"]` finds a part by its name or purpose.
+- `view_items_in_registries` and `get_add_command_for_items` take `fang2hou/mochi/dialog`.
 
 It shows neither props nor samples; those are in `references/parts/<name>.md`.
 
@@ -96,5 +96,5 @@ Rules of the project need nothing more as long as they paint with tokens. A colo
 ## Beside other things
 
 - **Tailwind v4**: utilities override the parts, `<Button className="w-48" />`. Some token names are Tailwind's too (`--text-sm` is 13px here); import the theme later so that ours hold. Its `dark:` follows the system only; where the project sets the class, add `@custom-variant dark (&:where(.dark, .dark *));` to its sheet. `bg-[var(--color-…)]` turns by itself.
-- **Stock shadcn parts**: `add fang2hou/mochi-skill/shadcn-bridge --path src/mochi`, and import `shadcn-bridge.css` after the project's global sheet.
+- **Stock shadcn parts**: `add fang2hou/mochi/shadcn-bridge --path src/mochi`, and import `shadcn-bridge.css` after the project's global sheet.
 - **Next.js**: files that need it begin with `"use client"`.

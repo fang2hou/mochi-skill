@@ -3,7 +3,7 @@
 The label, the description and the card around a check box, radio or switch.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/choice
+bunx shadcn@latest add fang2hou/mochi/choice
 ```
 
 Files: `choice.tsx`, `choice.css`. Comes with: `part`, `press`.

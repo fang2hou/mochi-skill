@@ -5,7 +5,7 @@ A point between two turns of a conversation one can return to.
 Not for: the days of a list (`day-label`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/checkpoint
+bunx shadcn@latest add fang2hou/mochi/checkpoint
 ```
 
 Files: `checkpoint.tsx`, `checkpoint.css`. Comes with: `button`, `facts`, `marker`, `part`, `ui-text`. npm: `lucide-react@^1.91.0`.

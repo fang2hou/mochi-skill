@@ -5,7 +5,7 @@ The place of a list with nothing in it, and the first step.
 Not for: loading (`skeleton`), a failure (`error-bar`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/empty-state
+bunx shadcn@latest add fang2hou/mochi/empty-state
 ```
 
 Files: `empty-state.tsx`, `empty-state.css`. Comes with: `icon`, `part`. npm: `lucide-react@^1.91.0`.

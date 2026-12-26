@@ -14,7 +14,7 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const repository = "fang2hou/mochi-skill";
+const repository = "fang2hou/mochi";
 const partsFolder = "registry/ui";
 
 export interface Finding {

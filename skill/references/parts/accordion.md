@@ -5,7 +5,7 @@ Several parts of a kind, each under its heading.
 Not for: content most people need; show it.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/accordion
+bunx shadcn@latest add fang2hou/mochi/accordion
 ```
 
 Files: `accordion.tsx`, `accordion.css`. Comes with: `icon`, `part`, `press`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

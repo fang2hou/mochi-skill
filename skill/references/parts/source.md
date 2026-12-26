@@ -5,7 +5,7 @@ Where a statement comes from: the small number in the sentence with its card (`S
 Not for: an ordinary link in a text (`preview-card`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/source
+bunx shadcn@latest add fang2hou/mochi/source
 ```
 
 Files: `source.tsx`, `source.css`. Comes with: `part`, `press`, `preview-card`, `ui-text`.

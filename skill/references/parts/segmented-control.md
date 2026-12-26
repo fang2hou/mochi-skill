@@ -5,7 +5,7 @@ One of 2 to 4 short options, all in sight: a view, a mode, a period.
 Not for: whole panels of content (`tabs`), several at once (`toggle-group`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/segmented-control
+bunx shadcn@latest add fang2hou/mochi/segmented-control
 ```
 
 Files: `segmented-control.tsx`. Comes with: `icon`, `segmented`, `selection-thumb`, `skeleton`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

@@ -5,7 +5,7 @@ A setting that is on or off and takes effect at once.
 Not for: a choice confirmed with a button (`check-box`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/switch
+bunx shadcn@latest add fang2hou/mochi/switch
 ```
 
 Files: `switch.tsx`, `switch.css`. Comes with: `part`, `press`. npm: `@base-ui/react@^1.10.0`.

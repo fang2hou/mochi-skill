@@ -5,7 +5,7 @@ A label, a description and an error around one control; `Fieldset` around severa
 Not for: a control that has its label beside it (`check-box`, `radio-group`, `switch`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi-skill/field
+bunx shadcn@latest add fang2hou/mochi/field
 ```
 
 Files: `field.tsx`, `field.css`. Comes with: `part`. npm: `@base-ui/react@^1.10.0`.
