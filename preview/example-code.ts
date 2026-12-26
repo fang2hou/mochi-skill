@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { basename, dirname, join } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { promisify } from "node:util";
 import type { Plugin } from "vite";
 import type { RegistryItem } from "../tooling/registry-items";
@@ -17,8 +17,10 @@ import {
   languages,
   lineStartOf,
   names,
+  namesIn,
   textEdits,
   textsOf,
+  uiFolder,
   type Edit,
 } from "./source-text";
 import {
@@ -93,6 +95,35 @@ function strangers(
   return [...found];
 }
 
+const sheetOf = (statement: Node) => {
+  const from = String(nodeOf(statement["source"])?.["value"]);
+  return from.endsWith(".css") ? from : undefined;
+};
+
+const classesOfSheet = async (file: string, from: string) =>
+  new Set(
+    (await readFile(resolve(dirname(file), from), "utf8")).match(
+      /(?<=\.)ui-[\w-]+/g,
+    ),
+  );
+
+function classesIn(root: Node): readonly string[] {
+  const found: string[] = [];
+  walk(root, (node) => {
+    const text =
+      node.type === "TemplateElement"
+        ? (node["value"] as { readonly raw: string }).raw
+        : node.type === "Literal"
+          ? String(node["value"])
+          : "";
+    found.push(...(text.match(/(?<![\w-])ui-[\w-]+/g) ?? []));
+  });
+  return found;
+}
+
+const lineOf = (source: string, at: number) =>
+  source.slice(0, at).split("\n").length;
+
 const run = promisify(execFile);
 
 async function formatted(
@@ -144,6 +175,16 @@ export async function examplesOf(
   const imports = statements.filter(
     (each) => each.type === "ImportDeclaration",
   );
+  const sheets = new Map<Node, ReadonlySet<string>>();
+  for (const statement of imports) {
+    const from = sheetOf(statement);
+    if (from === undefined) continue;
+    if (!from.startsWith(uiFolder))
+      throw new Error(
+        `${file}:${lineOf(source, statement.start)}: \`${from}\` is a sheet which only this preview has`,
+      );
+    sheets.set(statement, await classesOfSheet(file, from));
+  }
   const fromPreview = new Set(
     imports
       .filter((each) =>
@@ -192,33 +233,54 @@ export async function examplesOf(
         fail(`uses \`${stranger}\`, which only this preview has`);
     }
 
+    const classes = [...picked].flatMap(classesIn);
+    const wanted = imports.filter((each) => {
+      const sheet = sheets.get(each);
+      return sheet === undefined || classes.some((one) => sheet.has(one));
+    });
     const id = kebab(name);
     for (const language of languages) {
       const parts = own
         .filter((each) => picked.has(each))
         .map((each) => {
+          const edits = [
+            ...frameEdits(each),
+            ...textEdits(each, texts[language], source),
+          ];
+          const left = namesIn(each).find(
+            (one) =>
+              nameOf(one) === "t" &&
+              !edits.some(
+                ({ start, end }) => start <= one.start && one.end <= end,
+              ),
+          );
+          if (left !== undefined)
+            fail(
+              `uses its texts in line ${lineOf(source, left.start)} in a way that cannot be written out`,
+            );
           const text = dedent(
             edited(
               source,
               { start: lineStartOf(source, each.start), end: each.end },
-              [
-                ...frameEdits(each),
-                ...textEdits(each, texts[language], source),
-              ],
+              edits,
             ),
           );
           return each === component && each.type === "FunctionDeclaration"
             ? `export ${text}`
             : text;
         });
-      const code = [importLines(imports, used).join("\n"), ...parts].join(
+      const code = [importLines(wanted, used).join("\n"), ...parts].join(
         "\n\n",
       );
       const path = `${language}/${id}.tsx`;
       if (codes.has(path)) fail("stands on the page twice");
-      for (const statement of parse(path, code))
-        if (names(statement).has("t"))
-          fail("uses its texts in a way that cannot be written out");
+      try {
+        parse(path, code);
+      } catch (error) {
+        fail(
+          `in line ${lineOf(source, component.start)} is no code once its texts are written out: ${String(error)}`,
+        );
+      }
       codes.set(path, code);
     }
     return { id, at: nodeOf(element["name"])!.end };

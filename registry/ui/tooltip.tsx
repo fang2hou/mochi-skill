@@ -1,7 +1,12 @@
 "use client";
 
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
-import type { ComponentProps, ReactElement, ReactNode } from "react";
+import type {
+  ComponentProps,
+  CSSProperties,
+  ReactElement,
+  ReactNode,
+} from "react";
 import { viewportMargin } from "./floating-placement";
 import {
   type PortalContainer,
@@ -125,6 +130,7 @@ export interface TooltipProps {
   readonly defaultOpen?: boolean;
   readonly onOpenChange?: TooltipRootProps["onOpenChange"];
   readonly className?: string;
+  readonly style?: CSSProperties;
   readonly container?: PortalContainer | null;
 }
 
@@ -140,6 +146,7 @@ export function Tooltip({
   defaultOpen,
   onOpenChange,
   className,
+  style,
   container,
 }: TooltipProps) {
   return (
@@ -154,6 +161,7 @@ export function Tooltip({
         side={side}
         align={align}
         className={className}
+        style={style}
         container={container}
       >
         {label}

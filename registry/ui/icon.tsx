@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import type { CSSProperties } from "react";
 import "./icon.css";
 
 export type IconSize = 12 | 14 | 16 | 20 | 24;
@@ -19,6 +20,7 @@ interface IconProps {
   readonly size?: IconSize;
   readonly opticalScale?: number;
   readonly className?: string;
+  readonly style?: CSSProperties;
 }
 
 export function Icon({
@@ -26,6 +28,7 @@ export function Icon({
   size = 16,
   opticalScale = 1,
   className,
+  style,
 }: IconProps) {
   return (
     <Glyph
@@ -33,7 +36,7 @@ export function Icon({
       size={size}
       strokeWidth={strokeBySize[size]}
       absoluteStrokeWidth
-      style={opticalScale === 1 ? undefined : { scale: opticalScale }}
+      style={opticalScale === 1 ? style : { scale: opticalScale, ...style }}
       className={classes(className)}
     />
   );
@@ -42,13 +45,15 @@ export function Icon({
 interface GlyphProps {
   readonly size?: IconSize;
   readonly className?: string;
+  readonly style?: CSSProperties;
 }
 
-export function PauseGlyph({ size = 20, className }: GlyphProps) {
+export function PauseGlyph({ size = 20, className, style }: GlyphProps) {
   return (
     <svg
       aria-hidden
       className={classes(className)}
+      style={style}
       width={size}
       height={size}
       viewBox="0 0 24 24"
@@ -62,11 +67,12 @@ export function PauseGlyph({ size = 20, className }: GlyphProps) {
   );
 }
 
-export function StopGlyph({ size = 20, className }: GlyphProps) {
+export function StopGlyph({ size = 20, className, style }: GlyphProps) {
   return (
     <svg
       aria-hidden
       className={classes(className)}
+      style={style}
       width={size}
       height={size}
       viewBox="0 0 24 24"

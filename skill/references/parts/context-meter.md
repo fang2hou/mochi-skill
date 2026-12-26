@@ -12,7 +12,7 @@ Files: `context-meter.tsx`, `context-meter.css`. Comes with: `context-use`, `fac
 
 ## Components
 
-- `ContextMeter`: `used: number`, `limit: number`, `parts?: readonly (readonly [name: string, amount: number])[]`, `note?: ReactNode`, `label?: string`, `side?: PreviewCardContentProps["side"]`, `align?: PreviewCardContentProps["align"]`, `className?: string`
+- `ContextMeter`: `used: number`, `limit: number`, `parts?: readonly (readonly [name: string, amount: number])[]`, `note?: ReactNode`, `label?: string`, `side?: PreviewCardContentProps["side"]`, `align?: PreviewCardContentProps["align"]`, `className?: string`, `style?: CSSProperties`
   - `parts`: What takes the room: the conversation, files, instructions.
   - `note`: Under the parts, such as what to do when little is left.
 

@@ -12,7 +12,7 @@ Files: `message-editor.tsx`, `message-editor.css`. Comes with: `announcement`, `
 
 ## Components
 
-- `MessageEditor`: `initial: string`, `onSend: (text: string) => void`, `onCancel: () => void`, `label?: string`, `sendLabel?: string`, `cancelLabel?: string`, `className?: string`
+- `MessageEditor`: `initial: string`, `onSend: (text: string) => void`, `onCancel: () => void`, `label?: string`, `sendLabel?: string`, `cancelLabel?: string`, `className?: string`, `style?: CSSProperties`
   - `onSend`: Enter or the button; never without a word.
   - `onCancel`: Escape or the button.
 - `EditableContent`: `text: string`, `onSend: (text: string) => void`, `editLabel?: string`, `sendLabel?: string`, `cancelLabel?: string`; plus the props of `<div>`

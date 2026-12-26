@@ -82,11 +82,7 @@ const texts = defineTexts({
 
 function Basic() {
   const t = useTexts(texts);
-  return (
-    <div style={{ display: "flex", width: 320 }}>
-      <ProgressBar value={40} label={t.loading} />
-    </div>
-  );
+  return <ProgressBar value={40} label={t.loading} style={{ width: 320 }} />;
 }
 
 function Tones() {
@@ -117,36 +113,36 @@ function Labelled() {
 function Empty() {
   const t = useTexts(texts);
   return (
-    <div style={{ display: "flex", width: 320 }}>
-      <ProgressBar value={0} label={t.loading} />
-    </div>
+    <Variants by="value">
+      <ProgressBar value={0} label={t.loading} style={{ width: 320 }} />
+    </Variants>
   );
 }
 
 function BarelyBegun() {
   const t = useTexts(texts);
   return (
-    <div style={{ display: "flex", width: 320 }}>
-      <ProgressBar value={2} label={t.loading} />
-    </div>
+    <Variants by="value">
+      <ProgressBar value={2} label={t.loading} style={{ width: 320 }} />
+    </Variants>
   );
 }
 
 function Complete() {
   const t = useTexts(texts);
   return (
-    <div style={{ display: "flex", width: 320 }}>
-      <ProgressBar value={100} label={t.loading} />
-    </div>
+    <Variants by="value">
+      <ProgressBar value={100} label={t.loading} style={{ width: 320 }} />
+    </Variants>
   );
 }
 
 function UnknownLength() {
   const t = useTexts(texts);
   return (
-    <div style={{ display: "flex", width: 320 }}>
-      <ProgressBar value={null} label={t.loading} />
-    </div>
+    <Variants by="value">
+      <ProgressBar value={null} label={t.loading} style={{ width: 320 }} />
+    </Variants>
   );
 }
 

@@ -2,7 +2,12 @@
 
 import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
 import type { LucideIcon } from "lucide-react";
-import { type ComponentProps, type ReactNode, useRef } from "react";
+import {
+  type ComponentProps,
+  type CSSProperties,
+  type ReactNode,
+  useRef,
+} from "react";
 import { Button, type ButtonTone } from "./button";
 import {
   DialogCloseButton,
@@ -126,6 +131,7 @@ export interface ConfirmDialogProps {
   // While the confirmed work runs: nothing closes the dialog and its buttons rest.
   readonly locked?: boolean;
   readonly className?: string;
+  readonly style?: CSSProperties;
   readonly container?: PortalContainer;
 }
 
@@ -148,6 +154,7 @@ export function ConfirmDialog({
   closeLabel,
   locked = false,
   className,
+  style,
   container,
 }: ConfirmDialogProps) {
   const text = useUiText(texts, { cancel: cancelLabel });
@@ -162,6 +169,7 @@ export function ConfirmDialog({
     >
       <AlertDialogContent
         className={className}
+        style={style}
         container={container}
         initialFocus={cancel}
       >

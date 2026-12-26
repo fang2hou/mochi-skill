@@ -13,7 +13,7 @@ export const languages = ["ja", "zh", "en"] as const;
 
 export type Language = (typeof languages)[number];
 
-const uiFolder = "../../registry/ui/";
+export const uiFolder = "../../registry/ui/";
 
 export interface Edit {
   readonly start: number;
@@ -76,6 +76,12 @@ export function dedent(text: string): string {
 
 export function names(node: Node): ReadonlySet<string> {
   const found = new Set<string>();
+  for (const each of namesIn(node)) found.add(nameOf(each));
+  return found;
+}
+
+export function namesIn(node: Node): readonly Node[] {
+  const found: Node[] = [];
   walk(node, (each, parent) => {
     if (each.type !== "Identifier" && each.type !== "JSXIdentifier") return;
     const isOnlyAName =
@@ -86,17 +92,20 @@ export function names(node: Node): ReadonlySet<string> {
       (parent?.type === "Property" &&
         parent["key"] === each &&
         parent["shorthand"] !== true);
-    if (!isOnlyAName) found.add(nameOf(each));
+    if (!isOnlyAName) found.push(each);
   });
   return found;
 }
 
+// The type a constant is given is used by it, not declared.
 export function declared(statement: Node): readonly string[] {
   const node = declarationOf(statement);
   if (node.type !== "VariableDeclaration") return [nameOf(node["id"])];
   return nodesOf(node["declarations"]).flatMap((each) => {
     const target = nodeOf(each["id"]);
-    return target === undefined ? [] : [...names(target)];
+    return target === undefined
+      ? []
+      : [...names({ ...target, typeAnnotation: undefined })];
   });
 }
 
@@ -110,6 +119,14 @@ interface Resolved {
   readonly node: Node;
   readonly value: unknown;
 }
+
+// Of a text or a list only what it holds; its methods stay in the code, behind the value written out.
+const held = (value: unknown, name: string): unknown =>
+  value !== null &&
+  value !== undefined &&
+  Object.prototype.hasOwnProperty.call(value, name)
+    ? (value as Readonly<Record<string, unknown>>)[name]
+    : undefined;
 
 // Follows `t.rows[0].title` as far as it is known before the page runs.
 function resolve(chain: readonly Node[], texts: unknown): Resolved | undefined {
@@ -129,9 +146,7 @@ function resolve(chain: readonly Node[], texts: unknown): Resolved | undefined {
     } else {
       const property = nodeOf(node["property"]);
       if (node["computed"] === true && property?.type !== "Literal") break;
-      value = (value as Record<string, unknown> | undefined)?.[
-        nameOf(property)
-      ];
+      value = held(value, nameOf(property));
     }
     if (value === undefined) break;
     result = { node, value };
@@ -237,7 +252,10 @@ export function textEdits(
       edits.push({
         start: found.node.start,
         end: found.node.end,
-        text: literal(found.value),
+        text:
+          typeof value === "number" && parent?.type === "MemberExpression"
+            ? `(${value})`
+            : literal(value),
       });
       return;
     }
@@ -271,7 +289,9 @@ export function importLines(
 ): readonly string[] {
   return imports.flatMap((statement) => {
     const from = String(nodeOf(statement["source"])?.["value"]);
-    if (from.startsWith("../src/") || from.endsWith(".css")) return [];
+    if (from.startsWith("../src/")) return [];
+    if (nodesOf(statement["specifiers"]).length === 0)
+      return [`import "${from.replace(uiFolder, "./ui/")}";`];
     const wanted = nodesOf(statement["specifiers"]).filter((each) =>
       used.has(nameOf(each["local"])),
     );

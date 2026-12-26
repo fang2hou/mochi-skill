@@ -12,7 +12,7 @@ Files: `select-menu.tsx`. Comes with: `badge`, `field-box`, `option-list`, `sele
 
 ## Components
 
-- `SelectMenu`: `label: string`, `value: Value | undefined`, `options: readonly SelectMenuOption<Value>[]`, `onValueChange: (value: Value) => void`, `placeholder?: string`, `columns?: OptionColumnsProps`, `size?: FieldSize`, `side?: OptionSide`, `align?: OptionAlign`, `sideOffset?: number`, `disabled?: boolean`, `className?: string`, `menuClassName?: string`
+- `SelectMenu`: `label: string`, `value: Value | undefined`, `options: readonly SelectMenuOption<Value>[]`, `onValueChange: (value: Value) => void`, `placeholder?: string`, `columns?: OptionColumnsProps`, `size?: FieldSize`, `side?: OptionSide`, `align?: OptionAlign`, `sideOffset?: number`, `disabled?: boolean`, `className?: string`, `style?: CSSProperties`, `menuClassName?: string`
   - `onValueChange`: Also told when the option already chosen is chosen again.
   - `columns`: With these the menu is a table: what the figures are per, then the name of each figure.
 

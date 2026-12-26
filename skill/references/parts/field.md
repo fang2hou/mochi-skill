@@ -17,7 +17,7 @@ Files: `field.tsx`, `field.css`. Comes with: `part`. npm: `@base-ui/react@^1.10.
   - `note`: Stands after the label: 任意, a badge, a count.
 - `FieldDescription`: `className?: string`; plus the props of Base UI `Field.Description`
 - `FieldError`: `className?: string`; plus the props of Base UI `Field.Error`
-- `FieldMessage`: `children?: ReactNode`, `error?: string`, `className?: string`
+- `FieldMessage`: `children?: ReactNode`, `error?: string`, `className?: string`, `style?: CSSProperties`
   - `children`: What to know before typing. The error takes its place.
   - `error`: An error found outside the field; without it the field's own validation speaks.
 - `Fieldset`: `className?: string`; plus the props of Base UI `Fieldset.Root`

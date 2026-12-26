@@ -12,9 +12,9 @@ Files: `icon.tsx`, `icon.css`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
-- `Icon`: `icon: LucideIcon`, `size?: IconSize`, `opticalScale?: number`, `className?: string`
-- `PauseGlyph`: `size?: IconSize`, `className?: string`
-- `StopGlyph`: `size?: IconSize`, `className?: string`
+- `Icon`: `icon: LucideIcon`, `size?: IconSize`, `opticalScale?: number`, `className?: string`, `style?: CSSProperties`
+- `PauseGlyph`: `size?: IconSize`, `className?: string`, `style?: CSSProperties`
+- `StopGlyph`: `size?: IconSize`, `className?: string`, `style?: CSSProperties`
 
 ## Types
 

@@ -12,7 +12,7 @@ Files: `inline-field.tsx`, `inline-field.css`. Comes with: `is-composing`, `part
 
 ## Components
 
-- `InlineField`: `id?: string`, `label?: string`, `initial: string`, `placeholder?: string`, `maxLength?: number`, `focusOnMount?: boolean`, `selectAll?: boolean`, `singleLine?: boolean`, `saveOnBlur?: boolean`, `className?: string`, `ref?: Ref<HTMLTextAreaElement>`, `onValueChange?: (value: string) => void`, `onSave?: (value: string) => void`, `onCancel?: () => void`
+- `InlineField`: `id?: string`, `label?: string`, `initial: string`, `placeholder?: string`, `maxLength?: number`, `focusOnMount?: boolean`, `selectAll?: boolean`, `singleLine?: boolean`, `saveOnBlur?: boolean`, `className?: string`, `style?: CSSProperties`, `ref?: Ref<HTMLTextAreaElement>`, `onValueChange?: (value: string) => void`, `onSave?: (value: string) => void`, `onCancel?: () => void`
 
 ## Sample
 

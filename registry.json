@@ -34,6 +34,7 @@
         "fang2hou/mochi/choice",
         "fang2hou/mochi/code-block",
         "fang2hou/mochi/collapsible",
+        "fang2hou/mochi/column-room",
         "fang2hou/mochi/combobox",
         "fang2hou/mochi/composer",
         "fang2hou/mochi/composer-keys",
@@ -747,6 +748,21 @@
           "path": "registry/ui/collapsible.css",
           "type": "registry:ui",
           "target": "@ui/collapsible.css"
+        }
+      ]
+    },
+    {
+      "name": "column-room",
+      "type": "registry:ui",
+      "title": "column-room",
+      "description": "Finds how many columns of a list can be read in the room it has. The title stays, and the last columns go first.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/column-room.ts",
+          "type": "registry:ui",
+          "target": "@ui/column-room.ts"
         }
       ]
     },
@@ -1747,6 +1763,7 @@
       "categories": ["layout"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
+        "fang2hou/mochi/column-room",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",

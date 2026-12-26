@@ -1,6 +1,6 @@
 "use client";
 
-import { type ComponentProps, useState } from "react";
+import { type ComponentProps, type CSSProperties, useState } from "react";
 import { classes } from "./part";
 import { pressClass } from "./press";
 import {
@@ -44,6 +44,7 @@ export interface SourceMarkProps {
   readonly side?: PreviewCardContentProps["side"];
   readonly label?: string;
   readonly className?: string;
+  readonly style?: CSSProperties;
 }
 
 // The small number after a statement. It leads to the source; without an address a press shows the card.
@@ -53,6 +54,7 @@ export function SourceMark({
   side,
   label,
   className,
+  style,
 }: SourceMarkProps) {
   const [open, setOpen] = useState(false);
   const word = useUiText(
@@ -85,6 +87,7 @@ export function SourceMark({
             pressClass,
             className,
           )}
+          style={style}
         >
           {number}
         </PreviewCardTrigger>

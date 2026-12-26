@@ -13,6 +13,8 @@ const languages = ["ja", "zh", "en"] as const;
 const inkSamples = { ja: "国", zh: "国", en: "H" } as const;
 const tabsPerLanguage = 4;
 const patienceMs = 15_000;
+// A page that never answers would hold up everything after it.
+const limitMs = 240_000;
 
 const args = process.argv.slice(2);
 if (args.some((each) => each !== "--webkit")) {
@@ -71,6 +73,18 @@ function isThere(route: string): boolean {
   );
 }
 
+const start = performance.now();
+// Where each tab stands, until it is through.
+const standing = new Map<string, string>();
+setTimeout(() => {
+  for (const problem of [...problems].sort()) console.error(problem);
+  const places = [...standing.values()].join(", ");
+  console.error(
+    `Not done after ${limitMs / 1000} s. Still open: ${places || "no page, only the browser"}`,
+  );
+  process.exit(1);
+}, limitMs);
+
 const site = serveSite(join(root, "preview/dist"));
 const browser = await (
   args.includes("--webkit")
@@ -81,10 +95,11 @@ const browser = await (
   process.exit(1);
 });
 
-async function visit(
-  language: (typeof languages)[number],
-  own: readonly string[],
-) {
+async function visit(language: (typeof languages)[number], tab: number) {
+  const own = routes.filter((_, index) => index % tabsPerLanguage === tab);
+  const stand = (route: string) =>
+    standing.set(`${language} ${tab}`, `#/${route} (${language})`);
+  stand(own[0] ?? "");
   const context = await browser.newContext({ reducedMotion: "reduce" });
   const page = await context.newPage();
   let at = own[0] ?? "";
@@ -94,6 +109,7 @@ async function visit(
   await page.goto(`${site.address}?lang=${language}#/${at}`);
   for (const route of own) {
     at = route;
+    stand(route);
     await page.evaluate((next) => {
       location.hash = `#/${next}`;
     }, route);
@@ -109,17 +125,12 @@ async function visit(
     }
   }
   await context.close();
+  standing.delete(`${language} ${tab}`);
 }
 
-const start = performance.now();
 await Promise.all(
   languages.flatMap((language) =>
-    Array.from({ length: tabsPerLanguage }, (_, tab) =>
-      visit(
-        language,
-        routes.filter((_, index) => index % tabsPerLanguage === tab),
-      ),
-    ),
+    Array.from({ length: tabsPerLanguage }, (_, tab) => visit(language, tab)),
   ),
 );
 await browser.close();

@@ -10,6 +10,6 @@ Files: `copy-button.tsx`, `copy-button.css`. Comes with: `feedback`, `icon`, `pa
 
 ## Components
 
-- `CopyButton`: `text: string | (() => string)`, `tone?: "plain" | "quiet"`, `labelled?: boolean`, `label?: string`, `copyingLabel?: string`, `copiedLabel?: string`, `className?: string`
+- `CopyButton`: `text: string | (() => string)`, `tone?: "plain" | "quiet"`, `labelled?: boolean`, `label?: string`, `copyingLabel?: string`, `copiedLabel?: string`, `className?: string`, `style?: CSSProperties`
   - `text`: What lands in the clipboard; a function is asked at the press.
   - `labelled`: Shows the word beside the icon.

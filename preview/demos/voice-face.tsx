@@ -107,20 +107,26 @@ function Muted() {
 
 function Sizes() {
   return (
-    <div
-      style={{
-        display: "flex",
-        flexWrap: "wrap",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 56,
-        padding: "20px 28px",
-      }}
-    >
-      <VoiceFace state="speaking" level={0.5} size={40} />
-      <VoiceFace state="speaking" level={0.5} size={72} />
-      <VoiceFace state="speaking" level={0.5} size={140} />
-    </div>
+    <Variants by="size">
+      <VoiceFace
+        state="speaking"
+        level={0.5}
+        size={40}
+        style={{ margin: "12px 16px" }}
+      />
+      <VoiceFace
+        state="speaking"
+        level={0.5}
+        size={72}
+        style={{ margin: "20px 28px" }}
+      />
+      <VoiceFace
+        state="speaking"
+        level={0.5}
+        size={140}
+        style={{ margin: "32px 40px" }}
+      />
+    </Variants>
   );
 }
 

@@ -16,7 +16,7 @@ Files: `alert-dialog.tsx`. Comes with: `button`, `dialog`, `icon`, `part`, `port
   - `locked`: Neither Escape nor a close button closes it; only `open` does.
 - `AlertDialogTrigger`: plus the props of Base UI `AlertDialog.Trigger`
 - `AlertDialogContent`: `className?: string`, `container?: PortalContainer`, `backdropClassName?: string`; plus the props of Base UI `AlertDialog.Popup`
-- `ConfirmDialog`: `open: boolean`, `title: ReactNode`, `body?: ReactNode`, `confirmLabel: ReactNode`, `onConfirm: () => void`, `onCancel: () => void`, `icon?: LucideIcon`, `tone?: Extract<ButtonTone, "primary" | "danger" | "warning">`, `cancelLabel?: string`, `closeLabel?: string`, `locked?: boolean`, `className?: string`, `container?: PortalContainer`
+- `ConfirmDialog`: `open: boolean`, `title: ReactNode`, `body?: ReactNode`, `confirmLabel: ReactNode`, `onConfirm: () => void`, `onCancel: () => void`, `icon?: LucideIcon`, `tone?: Extract<ButtonTone, "primary" | "danger" | "warning">`, `cancelLabel?: string`, `closeLabel?: string`, `locked?: boolean`, `className?: string`, `style?: CSSProperties`, `container?: PortalContainer`
   - `locked`: While the confirmed work runs: nothing closes the dialog and its buttons rest.
 - `AlertDialogBody`: `className?: string`, `flush?: boolean`, `columns?: string`; plus the props of `<div>`
   - `flush`: Reaches the edges of the dialog, for a table, a picture or columns, which bring their own scroll areas.

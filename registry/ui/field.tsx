@@ -2,7 +2,12 @@
 
 import { Field as BaseField } from "@base-ui/react/field";
 import { Fieldset as BaseFieldset } from "@base-ui/react/fieldset";
-import { type ComponentProps, type ReactNode, useState } from "react";
+import {
+  type ComponentProps,
+  type CSSProperties,
+  type ReactNode,
+  useState,
+} from "react";
 import { classes } from "./part";
 import "./field.css";
 
@@ -73,6 +78,7 @@ export interface FieldMessageProps {
   // An error found outside the field; without it the field's own validation speaks.
   readonly error?: string;
   readonly className?: string;
+  readonly style?: CSSProperties;
 }
 
 // The line under a field. It is there from the beginning, so an error comes and goes without moving what is below.
@@ -80,11 +86,16 @@ export function FieldMessage({
   children,
   error,
   className,
+  style,
 }: FieldMessageProps) {
   const [last, setLast] = useState(error);
   if (error !== undefined && error !== last) setLast(error);
   return (
-    <div className={classes("ui-field__message", className)} aria-live="polite">
+    <div
+      className={classes("ui-field__message", className)}
+      style={style}
+      aria-live="polite"
+    >
       {children !== undefined && (
         <FieldDescription>{children}</FieldDescription>
       )}

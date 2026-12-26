@@ -12,7 +12,7 @@ Files: `source.tsx`, `source.css`. Comes with: `part`, `press`, `preview-card`, 
 
 ## Components
 
-- `SourceMark`: `source: Source`, `number: number`, `side?: PreviewCardContentProps["side"]`, `label?: string`, `className?: string`
+- `SourceMark`: `source: Source`, `number: number`, `side?: PreviewCardContentProps["side"]`, `label?: string`, `className?: string`, `style?: CSSProperties`
   - `number`: Its place in the list under the answer, from 1.
 - `SourceList`: `sources: readonly Source[]`, `label?: string`; plus the props of `<section>`
 

@@ -14,6 +14,7 @@ import {
   Example,
   Examples,
   useTexts,
+  Variants,
 } from "../src/demo";
 
 export const meta: DemoMeta = {
@@ -25,7 +26,6 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     sizes: "サイズ",
-    sizesNote: "12、14、16、20、24 px。",
     leading: "ボタンの先頭",
     form: "かたち",
     formNote:
@@ -53,7 +53,6 @@ const texts = defineTexts({
   },
   zh: {
     sizes: "尺寸",
-    sizesNote: "12、14、16、20、24 px。",
     leading: "按钮开头",
     form: "形态",
     formNote:
@@ -81,7 +80,6 @@ const texts = defineTexts({
   },
   en: {
     sizes: "Sizes",
-    sizesNote: "12, 14, 16, 20 and 24 px.",
     leading: "Before a label",
     form: "Form",
     formNote:
@@ -117,15 +115,13 @@ function Basic() {
 
 function Sizes() {
   return (
-    <div
-      style={{ display: "flex", alignItems: "center", gap: "var(--space-12)" }}
-    >
+    <Variants by="size">
       <Spinner size={12} />
       <Spinner size={14} />
       <Spinner size={16} />
       <Spinner size={20} />
       <Spinner size={24} />
-    </div>
+    </Variants>
   );
 }
 
@@ -277,7 +273,7 @@ export default function SpinnerDemo() {
   return (
     <Examples>
       <Example title={t.form} note={t.formNote} of={Basic} />
-      <Example title={t.sizes} note={t.sizesNote} of={Sizes} />
+      <Example title={t.sizes} of={Sizes} />
       <Example title={t.enlarged} of={Enlarged} />
       <Example title={t.button} of={InButton} />
       <Example title={t.leading} of={Leading} />

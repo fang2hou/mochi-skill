@@ -6,9 +6,14 @@ import {
   createContext,
   type CSSProperties,
   type ReactNode,
+  type RefObject,
   use,
+  useLayoutEffect,
   useMemo,
+  useRef,
+  useState,
 } from "react";
+import { columnsWithin, tracksOf } from "./column-room";
 import { Icon } from "./icon";
 import { classes, type PartProps, usePart } from "./part";
 import { pressClass } from "./press";
@@ -16,12 +21,47 @@ import "./list.css";
 
 export interface ListLayout {
   // The columns every row and the head share, as `grid-template-columns`. Without them the parts of a row follow each
-  // other.
+  // other. The first column that stretches is the title: it stays readable, and where there is too little room the last
+  // columns go one after another, so the least important one stands last.
   readonly columns?: string;
   // How many compact icon buttons a row can show. Their slot is kept free in every row, so nothing lies under them.
   readonly actions?: number;
   // Every row ends in an arrow: it opens something.
   readonly arrow?: boolean;
+}
+
+interface Shown {
+  readonly columns: string | undefined;
+  readonly count: number | undefined;
+}
+
+// The columns there is room for. The cells of a row and those of the head are equally wide, so both show the same ones.
+function useColumns(
+  box: RefObject<HTMLElement | null>,
+  columns: string | undefined,
+): Shown {
+  const tracks = useMemo(() => tracksOf(columns), [columns]);
+  const [count, setCount] = useState<number>();
+  useLayoutEffect(() => {
+    const own = box.current;
+    if (own === null || tracks.length === 0) return undefined;
+    const measure = () => {
+      const cells = own.querySelector(".ui-list__cells");
+      if (cells === null || cells.clientWidth === 0) return;
+      const gap = Number.parseFloat(getComputedStyle(cells).columnGap) || 0;
+      setCount(columnsWithin(tracks, gap, cells.clientWidth));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(own);
+    return () => observer.disconnect();
+  }, [box, tracks]);
+  if (tracks.length === 0) return { columns, count: undefined };
+  const shown = tracks.slice(0, count);
+  return {
+    columns: shown.map(({ size }) => size).join(" "),
+    count: shown.length < tracks.length ? shown.length : undefined,
+  };
 }
 
 const ListContext = createContext<ListLayout>({});
@@ -32,8 +72,8 @@ const layoutStyle = ({ columns, actions = 0 }: ListLayout) =>
     "--list-actions": actions,
   }) as CSSProperties;
 
-const layoutAttributes = ({ columns, arrow }: ListLayout) => ({
-  "data-columns": columns === undefined ? undefined : "",
+const layoutAttributes = ({ columns, arrow }: ListLayout, count?: number) => ({
+  "data-columns": columns === undefined ? undefined : (count ?? ""),
   "data-arrow": arrow ? "" : undefined,
 });
 
@@ -49,27 +89,27 @@ export function List({
   arrow,
   divided = false,
   size = "regular",
-  className,
   style,
+  ref,
   ...rest
 }: ListProps) {
-  const layout = useMemo(
-    () => ({ columns, actions, arrow }),
-    [columns, actions, arrow],
-  );
-  return (
-    <ListContext value={layout}>
-      <ul
-        role="list"
-        className={classes("ui-list", className)}
-        {...layoutAttributes(layout)}
-        data-divided={divided || undefined}
-        data-size={size}
-        style={{ ...layoutStyle(layout), ...style }}
-        {...rest}
-      />
-    </ListContext>
-  );
+  const box = useRef<HTMLUListElement>(null);
+  const shown = useColumns(box, columns);
+  const layout = { columns: shown.columns, actions, arrow };
+  const context = useMemo(() => ({ arrow }), [arrow]);
+  const attributes = {
+    role: "list",
+    ...layoutAttributes(layout, shown.count),
+    "data-divided": divided || undefined,
+    "data-size": size,
+    style: { ...layoutStyle(layout), ...style },
+  };
+  const list = usePart("ul", "ui-list", {
+    ...attributes,
+    ...rest,
+    ref: ref === undefined ? box : [ref, box],
+  } as PartProps<"li">);
+  return <ListContext value={context}>{list}</ListContext>;
 }
 
 export interface ListHeadProps extends ComponentProps<"div">, ListLayout {}
@@ -79,22 +119,24 @@ export function ListHead({
   columns,
   actions,
   arrow,
-  className,
   style,
+  ref,
   children,
   ...rest
 }: ListHeadProps) {
-  const layout = { columns, actions, arrow };
-  return (
-    <div
-      className={classes("ui-list-head ui-chrome", className)}
-      {...layoutAttributes(layout)}
-      style={{ ...layoutStyle(layout), ...style }}
-      {...rest}
-    >
-      <div className="ui-list__cells">{children}</div>
-    </div>
-  );
+  const box = useRef<HTMLDivElement>(null);
+  const shown = useColumns(box, columns);
+  const layout = { columns: shown.columns, actions, arrow };
+  const attributes = {
+    ...layoutAttributes(layout, shown.count),
+    style: { ...layoutStyle(layout), ...style },
+  };
+  return usePart("div", "ui-list-head ui-chrome", {
+    ...attributes,
+    ...rest,
+    ref: ref === undefined ? box : [ref, box],
+    children: <div className="ui-list__cells">{children}</div>,
+  } as PartProps<"div">);
 }
 
 export interface ListItemProps extends ComponentProps<"li"> {

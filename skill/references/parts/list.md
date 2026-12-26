@@ -8,17 +8,17 @@ Not for: figures to compare (`table`).
 bunx shadcn@latest add fang2hou/mochi/list
 ```
 
-Files: `list.tsx`, `list.css`. Comes with: `icon`, `part`, `press`. npm: `lucide-react@^1.91.0`.
+Files: `list.tsx`, `list.css`. Comes with: `column-room`, `icon`, `part`, `press`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
 - `List`: `divided?: boolean`, `size?: "regular" | "compact"`, `columns?: string`, `actions?: number`, `arrow?: boolean`; plus the props of `<ul>`
   - `divided`: Lines between the rows, for long lists of records; otherwise a small gap.
-  - `columns`: The columns every row and the head share, as `grid-template-columns`. Without them the parts of a row follow each other.
+  - `columns`: The columns every row and the head share, as `grid-template-columns`. Without them the parts of a row follow each other. The first column that stretches is the title: it stays readable, and where there is too little room the last columns go one after another, so the least important one stands last.
   - `actions`: How many compact icon buttons a row can show. Their slot is kept free in every row, so nothing lies under them.
   - `arrow`: Every row ends in an arrow: it opens something.
 - `ListHead`: `columns?: string`, `actions?: number`, `arrow?: boolean`; plus the props of `<div>`
-  - `columns`: The columns every row and the head share, as `grid-template-columns`. Without them the parts of a row follow each other.
+  - `columns`: The columns every row and the head share, as `grid-template-columns`. Without them the parts of a row follow each other. The first column that stretches is the title: it stays readable, and where there is too little room the last columns go one after another, so the least important one stands last.
   - `actions`: How many compact icon buttons a row can show. Their slot is kept free in every row, so nothing lies under them.
   - `arrow`: Every row ends in an arrow: it opens something.
 - `ListItem`: `leaving?: boolean`; plus the props of `<li>`
