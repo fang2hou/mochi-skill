@@ -4,6 +4,7 @@ import {
   importsOf,
   layerOrder,
   needsClientDirective,
+  sceneProblems,
 } from "./registry-contracts";
 
 test("imports are found in every form", () => {
@@ -125,6 +126,16 @@ test("a sheet that decides by itself what can be marked is named", () => {
   expect(sheet("base.css", `.ui-chrome ${none}`)).toEqual([]);
   expect(sheet("a.css", `.ui-a[data-swiping] ${none}`)).toEqual([]);
   expect(sheet("a.css", `.ui-a ${none}`)).toHaveLength(1);
+});
+
+test("a scene without a part, a sheet without a scene and a scene that loads a demo are named", () => {
+  const parts = new Set(["a", "b"]);
+  const problems = (files: Readonly<Record<string, string>>) =>
+    sceneProblems(new Map(Object.entries(files)), parts);
+  expect(problems({ "a.tsx": 'import "./a.css";', "a.css": "" })).toEqual([]);
+  expect(problems({ "c.tsx": "" })).toHaveLength(1);
+  expect(problems({ "b.css": "" })).toHaveLength(1);
+  expect(problems({ "a.tsx": 'import A from "../demos/a";' })).toHaveLength(1);
 });
 
 test("only values from React, Motion and Base UI ask for the client directive", () => {

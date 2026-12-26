@@ -1,0 +1,60 @@
+.pv-upload {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px 10px;
+  align-items: baseline;
+  width: calc(100% - 56px);
+  max-width: 340px;
+  color: var(--color-text-strong);
+  font-size: 18px;
+  line-height: 26px;
+}
+
+.pv-upload > .ui-icon {
+  align-self: center;
+}
+
+.pv-upload > .ui-progress {
+  grid-column: 1 / -1;
+}
+
+.pv-upload .ui-progress__track {
+  height: 12px;
+}
+
+.pv-upload > strong {
+  white-space: nowrap;
+}
+
+.pv-upload > .ui-tabular {
+  font-weight: 700;
+}
+
+.pv-upload > .pv-upload__left {
+  grid-column: 1 / -1;
+  color: var(--color-text-3);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.pv-upload .ui-progress__fill {
+  transition: translate 700ms var(--ease-out);
+}
+
+@container pv-scene (width < 220px) {
+  .pv-upload {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    width: calc(100% - 32px);
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .pv-upload > .ui-icon {
+    display: none;
+  }
+
+  .pv-upload > .pv-upload__left {
+    font-size: 12px;
+  }
+}

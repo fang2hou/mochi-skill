@@ -1,0 +1,80 @@
+.pv-team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  /* So that no name of the first or the last row is cut through. */
+  translate: 0 18px;
+  zoom: 1.5;
+}
+
+.pv-team > div {
+  display: flex;
+  gap: 8px;
+}
+
+.pv-team > div:nth-child(odd) {
+  translate: 30px;
+}
+
+.pv-face {
+  width: 48px;
+  height: 48px;
+}
+
+.pv-face__skin {
+  fill: var(--color-knob);
+}
+
+.pv-face__hair {
+  fill: var(--color-ink);
+}
+
+.pv-face__shirt {
+  fill: var(--color-accent-line);
+}
+
+.pv-face__smile {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+}
+
+/* The one with the face says hello, and it goes around. */
+.pv-team .ui-avatar,
+.pv-face__head {
+  transition:
+    translate 420ms var(--spring-gentle),
+    rotate 420ms var(--spring-gentle);
+}
+
+.pv-face__head {
+  transform-origin: 24px 34px;
+}
+
+.pv-scene--avatar[data-beat="1"] {
+  .pv-face__head {
+    rotate: 9deg;
+  }
+
+  .ui-avatar {
+    translate: 0 -4px;
+    transition-delay: 140ms;
+  }
+
+  .pv-team__one {
+    transition-delay: 0s;
+  }
+
+  .pv-team__one + .ui-avatar,
+  .ui-avatar:has(+ .pv-team__one) {
+    transition-delay: 70ms;
+  }
+}
+
+@container pv-scene (width < 220px) {
+  .pv-team {
+    zoom: 1;
+  }
+}

@@ -1,0 +1,41 @@
+.pv-file {
+  position: absolute;
+  inset: 16px 20px auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--color-text-strong);
+}
+
+.pv-scene--menu .ui-menu {
+  position: absolute;
+  inset-block-start: 58px;
+  inset-inline-end: 20px;
+  width: 208px;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-file {
+    inset: 8px 12px auto;
+    justify-content: flex-end;
+  }
+
+  .pv-file > strong {
+    display: none;
+  }
+
+  .pv-scene--menu .ui-menu {
+    inset-block-start: 48px;
+    inset-inline-end: 12px;
+    width: 140px;
+  }
+}
+
+.pv-scene--menu .pv-scene__pointer {
+  inset-block-start: 22px;
+  inset-inline-end: 40px;
+  transition: translate 300ms var(--ease-in-out);
+}

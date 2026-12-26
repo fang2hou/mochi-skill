@@ -1,0 +1,69 @@
+.pv-letter {
+  position: absolute;
+  inset: 18px 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pv-letter > i {
+  width: 100%;
+  height: 12px;
+  border-radius: var(--radius-bar);
+  background: var(--color-border-hover);
+}
+
+.pv-letter > :first-child {
+  width: 42%;
+  height: 20px;
+  background: var(--color-accent-fill);
+}
+
+.pv-letter > :nth-child(4) {
+  width: 72%;
+}
+
+/* The browser cuts what lies behind the frost only by the corners of the frost itself. */
+.pv-scene--dialog .ui-dialog__backdrop {
+  --glass-blur: 5px;
+  border-radius: var(--surface-radius-section);
+  corner-shape: squircle;
+}
+
+.pv-scene--dialog .ui-dialog {
+  --ui-dialog-width: 248px;
+  max-height: none;
+  translate: 0 20px;
+  transition:
+    opacity var(--fade-out),
+    translate var(--fade-out);
+}
+
+.pv-scene--dialog .ui-dialog[data-open] {
+  translate: 0;
+  transition:
+    opacity 240ms var(--ease-out),
+    translate 420ms var(--ease-out);
+}
+
+.pv-scene--dialog .ui-dialog__footer {
+  align-self: stretch;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--dialog .ui-dialog {
+    --ui-dialog-width: 144px;
+    --ui-dialog-padding: 12px;
+    --ui-dialog-gap: 12px;
+    text-align: center;
+  }
+
+  .pv-scene--dialog .ui-dialog__title {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .pv-scene--dialog :is(.ui-dialog__description, .ui-button--ghost) {
+    display: none;
+  }
+}

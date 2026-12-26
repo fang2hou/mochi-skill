@@ -1,27 +1,18 @@
-import { ArrowRight } from "lucide-react";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { componentsJson, themeImports } from "../../tooling/agent-setup";
 import { installCommand } from "../../tooling/brand";
-import { Exchange } from "../../registry/ui/exchange";
-import { Icon } from "../../registry/ui/icon";
-import { useLazyCode } from "../../registry/ui/lazy-code";
-import { pressClass } from "../../registry/ui/press";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { AgentSetup } from "./agent-setup";
 import { CodeBlock } from "./code-block";
 import { CopyCommandWithChoice } from "./copy-command";
-import { DemoBoundary } from "./demo-boundary";
 import { demos, groupNames, groups, type Demo } from "./demos";
-import { ExamplesAlone } from "./example";
-import { JointedText } from "./jointed-text";
 import { useLanguage, useTexts } from "./language";
-import { nothingToLoad } from "./loading";
 import { OpeningBanner } from "./opening-banner";
 import { OpeningWall } from "./opening-wall";
 import { usePackageManager } from "./package-manager";
-import { TileSkeleton } from "./page-skeletons";
 import { fullRows } from "./row-sums";
 import { openingTexts } from "./texts";
+import { Tile } from "./tile";
 import "./opening-page.css";
 
 const sides = `:root {
@@ -73,62 +64,6 @@ const spansOf = (count: number, most: 2 | 3) =>
   fullRows(count, most).flatMap((tiles) =>
     Array.from({ length: tiles }, () => 6 / tiles),
   );
-
-interface TileProps {
-  readonly demo: Demo;
-  readonly style: CSSProperties;
-}
-
-function Tile({ demo, style }: TileProps) {
-  const language = useLanguage();
-  const tile = useRef<HTMLDivElement>(null);
-  const [near, setNear] = useState(false);
-  const Samples = useLazyCode(near ? demo.code : nothingToLoad);
-  useEffect(() => {
-    const element = tile.current;
-    if (element === null) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((each) => each.isIntersecting)) return;
-        setNear(true);
-        observer.disconnect();
-      },
-      { rootMargin: "300px" },
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-  return (
-    <div ref={tile} className={`pv-tile ${pressClass}`} style={style}>
-      <div className="pv-tile__stage" aria-hidden inert>
-        <div className="pv-tile__zoom">
-          <Exchange
-            value={demo.name}
-            loading={!Samples}
-            skeleton={<TileSkeleton />}
-          >
-            {Samples ? (
-              <div className="pv-tile__samples">
-                <DemoBoundary name={demo.name}>
-                  <ExamplesAlone>
-                    <Samples key={language} />
-                  </ExamplesAlone>
-                </DemoBoundary>
-              </div>
-            ) : null}
-          </Exchange>
-        </div>
-      </div>
-      <a className="pv-tile__name ui-chrome" href={`#/${demo.name}`}>
-        <strong>
-          <JointedText text={demo.title[language]} />
-        </strong>
-        <code>{demo.name}</code>
-        <Icon icon={ArrowRight} size={16} />
-      </a>
-    </div>
-  );
-}
 
 function Tiles({ demos: shown }: { readonly demos: readonly Demo[] }) {
   const threes = spansOf(shown.length, 3);

@@ -183,6 +183,25 @@ export function resolveSibling(
   return [base, `${base}.tsx`, `${base}.ts`].find((name) => names.has(name));
 }
 
+// The scenes of the opening page: each belongs to a part with a demo and leaves the page of its examples alone, which
+// would be loaded with it.
+export function sceneProblems(
+  files: ReadonlyMap<string, string>,
+  parts: ReadonlySet<string>,
+): readonly string[] {
+  return [...files].flatMap(([file, source]) => {
+    const name = file.replace(/\.(?:tsx|css)$/, "");
+    const problems: string[] = [];
+    if (!parts.has(name))
+      problems.push(`preview/scenes/${file}: there is no part ${name}`);
+    else if (!files.has(`${name}.tsx`))
+      problems.push(`preview/scenes/${file}: there is no scene ${name}.tsx`);
+    if (importsOf(source).some((path) => path.includes("/demos/")))
+      problems.push(`preview/scenes/${file}: a scene never loads a demo`);
+    return problems;
+  });
+}
+
 export function contractProblems(
   files: ReadonlyMap<string, string>,
 ): readonly string[] {

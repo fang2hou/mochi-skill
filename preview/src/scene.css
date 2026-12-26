@@ -1,0 +1,41 @@
+.pv-scene {
+  --surface-color: var(--color-surface);
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  height: 100%;
+  overflow: hidden;
+  container: pv-scene / size;
+  background: var(--surface-color);
+  color: var(--color-text);
+  transition: background-color 480ms var(--ease);
+}
+
+.pv-scene[data-ground="desk"] {
+  --surface-color: var(--color-desk);
+}
+
+.pv-scene[data-ground="sunken"] {
+  --surface-color: var(--color-subtle);
+}
+
+.pv-scene[data-ground="gold"] {
+  --surface-color: var(--color-accent-tint);
+}
+
+/* What lives by moving rests as long as nobody sees it. */
+.pv-tile__stage:not([data-live]) .pv-scene *,
+.pv-tile__stage:not([data-live]) .pv-scene *::before,
+.pv-tile__stage:not([data-live]) .pv-scene *::after {
+  animation-play-state: paused;
+}
+
+.pv-scene__pointer {
+  position: absolute;
+  z-index: var(--layer-tooltip);
+  fill: var(--color-text-strong);
+  stroke: var(--color-surface);
+  stroke-width: 1.5px;
+  filter: drop-shadow(var(--shadow-raised));
+}
