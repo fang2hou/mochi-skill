@@ -1,4 +1,4 @@
-import { CalendarDays, FileText } from "lucide-react";
+import { Calendar, FileText } from "lucide-react";
 import type { ReactNode } from "react";
 import { Avatar } from "../../registry/ui/avatar";
 import { FactList } from "../../registry/ui/facts";
@@ -274,7 +274,7 @@ function InAText() {
         to={t.weekly}
         mark={
           <Avatar name={t.meeting}>
-            <Icon icon={CalendarDays} size={20} />
+            <Icon icon={Calendar} size={20} />
           </Avatar>
         }
         title={t.weekly}
@@ -299,7 +299,7 @@ function Above() {
         <PreviewCardHead
           mark={
             <Avatar name={t.meeting}>
-              <Icon icon={CalendarDays} size={20} />
+              <Icon icon={Calendar} size={20} />
             </Avatar>
           }
         >

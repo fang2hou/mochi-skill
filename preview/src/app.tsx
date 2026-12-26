@@ -1,14 +1,13 @@
 import {
-  Blocks,
-  Gauge,
-  MessagesSquare,
+  House,
   Monitor,
   Moon,
-  Palette,
+  SwatchBook,
   SlidersHorizontal,
   Sun,
 } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { AgentIcon } from "../../registry/ui/agent-icons";
 import { Badge } from "../../registry/ui/badge";
 import { IconButton } from "../../registry/ui/button";
 import { Exchange } from "../../registry/ui/exchange";
@@ -124,7 +123,7 @@ function Navigation() {
             <SidebarGroup>
               <SidebarItem
                 href="#/"
-                icon={Blocks}
+                icon={House}
                 current={
                   current === undefined &&
                   route !== "tokens" &&
@@ -135,14 +134,14 @@ function Navigation() {
               </SidebarItem>
               <SidebarItem
                 href="#/tokens"
-                icon={Palette}
+                icon={SwatchBook}
                 current={route === "tokens"}
               >
                 {t.tokens}
               </SidebarItem>
               <SidebarItem
                 href="#/chat"
-                icon={MessagesSquare}
+                icon={AgentIcon}
                 trailing={<Badge>{t.example}</Badge>}
                 current={route === "chat"}
                 {...loadsAhead(chatCode)}
@@ -270,7 +269,6 @@ function Head({ navigation }: HeadProps) {
       </div>
       <div className="pv-head__tools">
         <div className="pv-head__speed" title={t.speed}>
-          <Icon icon={Gauge} size={16} />
           <SegmentedControl
             label={t.speed}
             size="compact"

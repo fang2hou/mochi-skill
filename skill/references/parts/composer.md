@@ -8,7 +8,7 @@ Not for: a comment or a field in a form (`textarea`).
 npx shadcn@latest add fang2hou/mochi/composer
 ```
 
-Files: `composer.tsx`, `composer.css`. Comes with: `button`, `composer-keys`, `icon`, `part`, `presence`, `spoken-text`, `textarea`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `composer.tsx`, `composer.css`. Comes with: `agent-icons`, `button`, `composer-keys`, `icon`, `part`, `presence`, `spoken-text`, `textarea`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

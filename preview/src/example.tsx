@@ -1,4 +1,4 @@
-import { Link2 } from "lucide-react";
+import { Link } from "lucide-react";
 import { animate, type AnimationPlaybackControls } from "motion/react";
 import {
   Children,
@@ -20,6 +20,7 @@ import { Icon } from "../../registry/ui/icon";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { StableText } from "../../registry/ui/stable-text";
 import { installCommand } from "../../tooling/brand";
+import { packageCommand } from "../../tooling/package-managers";
 import { painted } from "./code-block";
 import { DemoCompare } from "./compare";
 import { Code } from "./demo";
@@ -135,10 +136,19 @@ function ExampleCode({ code, fileName }: CodeProps) {
   );
 }
 
-// The parts the install command of the page does not bring.
-function Needs({ parts }: { readonly parts: readonly string[] }) {
+interface NeedsProps {
+  readonly parts: readonly string[];
+  readonly packages: readonly string[];
+}
+
+// The parts and npm packages the install command of the page does not bring.
+function Needs({ parts, packages }: NeedsProps) {
   const t = useTexts(frameTexts);
   const manager = usePackageManager();
+  const commands = [
+    ...(parts.length > 0 ? [installCommand(manager, ...parts)] : []),
+    ...(packages.length > 0 ? [packageCommand(manager, ...packages)] : []),
+  ];
   return (
     <div className="pv-example__needs">
       <span className="ui-chrome">{t.alsoNeeds}</span>
@@ -154,11 +164,13 @@ function Needs({ parts }: { readonly parts: readonly string[] }) {
             )}
           </li>
         ))}
+        {packages.map((name) => (
+          <li key={name}>
+            <Code>{name}</Code>
+          </li>
+        ))}
       </ul>
-      <CopyButton
-        text={installCommand(manager, ...parts)}
-        label={t.copyInstall}
-      />
+      <CopyButton text={commands.join("\n")} label={t.copyInstall} />
     </div>
   );
 }
@@ -179,7 +191,7 @@ function Section({ id, title, note, children }: SectionProps) {
         <h2 className="pv-example__title ui-chrome">
           <a href={`#/${part}/${id}`} className="ui-touch">
             {title}
-            <Icon icon={Link2} size={16} />
+            <Icon icon={Link} size={16} />
           </a>
         </h2>
         {note === undefined ? null : <p>{note}</p>}
@@ -201,7 +213,7 @@ interface ExampleProps {
   // The build fills in these three.
   readonly id?: string;
   readonly code?: Texts<string>;
-  readonly needs?: readonly string[];
+  readonly needs?: NeedsProps;
 }
 
 export function Example({
@@ -212,7 +224,7 @@ export function Example({
   flush = false,
   id = "",
   code,
-  needs = [],
+  needs,
 }: ExampleProps) {
   const language = useLanguage();
   const stage = (
@@ -232,7 +244,9 @@ export function Example({
         {code && (
           <ExampleCode code={code[language]} fileName={`src/${id}.tsx`} />
         )}
-        {needs.length > 0 && <Needs parts={needs} />}
+        {needs && needs.parts.length + needs.packages.length > 0 && (
+          <Needs {...needs} />
+        )}
       </div>
     </Section>
   );

@@ -5,7 +5,7 @@ import {
   Package,
   Strikethrough,
   Underline,
-  User,
+  UserRound,
 } from "lucide-react";
 import { useState } from "react";
 import { Icon } from "../../registry/ui/icon";
@@ -128,7 +128,7 @@ function WithIcon() {
       <Toggle value="product" leading={<Icon icon={Package} />}>
         {t.product}
       </Toggle>
-      <Toggle value="person" leading={<Icon icon={User} />}>
+      <Toggle value="person" leading={<Icon icon={UserRound} />}>
         {t.person}
       </Toggle>
     </ToggleGroup>

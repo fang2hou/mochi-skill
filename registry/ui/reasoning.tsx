@@ -1,7 +1,7 @@
 "use client";
 
-import { Brain } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
+import { ThinkingIcon } from "./agent-icons";
 import { classes } from "./part";
 import {
   RunLine,
@@ -63,7 +63,7 @@ export function Reasoning({
       <RunLine
         strong
         state={state}
-        icon={Brain}
+        icon={ThinkingIcon}
         text={label}
         variants={thinking ? [text.done] : []}
         since={since}

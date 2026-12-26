@@ -6,8 +6,23 @@ export const partNotes: Readonly<Record<string, PartNote>> = {
     not: "work the user waits for (`feedback`), an on and off state (`toggle`).",
   },
   icon: {
-    use: "Every Lucide icon, at one of five sizes with a stroke that fits.",
-    not: "an icon on a tinted tile; the one exception is the mark of a `preview-card`.",
+    use: "Every Lucide icon, at one of five sizes with a stroke that fits. The outline of `lucide-react` is the rule; from `lucide-extended-react` come the filled one for what is on (`pressedIcon` of a `toggle`) and the duotone one for a large, quiet place such as an `empty-state`, from 20 px up and best in the light.",
+    not: "an icon on a tinted tile; the one exception is the mark of a `preview-card`; an agent, thinking or a voice (`agent-icons`).",
+  },
+  "agent-icons": {
+    use: "The signs of an agent and of what AI wrote (`AgentIcon`), another agent it hands work to (`SubAgentIcon`), thinking (`ThinkingIcon`) and a spoken conversation (`VoiceIcon`), for screens of your own; the parts have them already. `AgentFilledIcon` stands for an agent without a logo among logos. They go through `Icon`.",
+    not: "a tool call (`Wrench`) or dictation (`Mic`); stars, a brain or a robot beside them.",
+    sample: `import { AgentIcon } from "./agent-icons";
+import { Button } from "./button";
+import { Icon } from "./icon";
+
+<Button tone="ai" leading={<Icon icon={AgentIcon} />}>
+  Polish
+</Button>`,
+  },
+  "state-icon": {
+    use: "The outline of an icon that fades to its filled form in one place, right inside a button of your own with `aria-pressed`: `<StateIcon off={…} on={…} />`.",
+    not: "a `toggle`, which has it as `pressedIcon`; icons with two meanings, such as play and pause.",
   },
   "ui-text": {
     use: "The language of the texts the parts bring (Japanese, Chinese, Korean, English; any other reads English) and the locale of the dates: `UiTextProvider`, or `<html lang>` alone.",

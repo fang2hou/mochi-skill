@@ -1,7 +1,7 @@
 "use client";
 
-import { Bot } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
+import { SubAgentIcon } from "./agent-icons";
 import { classes } from "./part";
 import {
   RunLine,
@@ -65,7 +65,7 @@ export function SubAgent({
     <div {...rest} className={classes("ui-sub-agent", className)}>
       <RunLine
         state={state}
-        icon={Bot}
+        icon={SubAgentIcon}
         lead={name}
         text={text}
         since={since}

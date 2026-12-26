@@ -1,4 +1,4 @@
-import { CircleStop, RotateCcw } from "lucide-react";
+import { CircleStop, RotateCw } from "lucide-react";
 import { type ReactNode, memo, useState } from "react";
 import { Approval } from "../../registry/ui/approval";
 import { Attachment, AttachmentList } from "../../registry/ui/attachment";
@@ -265,7 +265,7 @@ export const ChatAnswer = memo(function ChatAnswer({
               <Button
                 tone="quiet"
                 size="compact"
-                leading={<Icon icon={RotateCcw} size={14} />}
+                leading={<Icon icon={RotateCw} size={14} />}
                 onClick={retry}
               >
                 {t.again}

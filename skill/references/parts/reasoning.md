@@ -8,7 +8,7 @@ Not for: the answer itself (`message`), work in steps (`run-steps`).
 npx shadcn@latest add fang2hou/mochi/reasoning
 ```
 
-Files: `reasoning.tsx`, `reasoning.css`. Comes with: `part`, `run-line`, `scroll-area`, `ui-text`, `use-follow-end`. npm: `lucide-react@^1.91.0`.
+Files: `reasoning.tsx`, `reasoning.css`. Comes with: `agent-icons`, `part`, `run-line`, `scroll-area`, `ui-text`, `use-follow-end`.
 
 ## Components
 

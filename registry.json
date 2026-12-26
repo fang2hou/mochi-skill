@@ -10,6 +10,7 @@
       "description": "Every component, hook and helper, with the theme.",
       "registryDependencies": [
         "fang2hou/mochi/accordion",
+        "fang2hou/mochi/agent-icons",
         "fang2hou/mochi/alert-dialog",
         "fang2hou/mochi/announcement",
         "fang2hou/mochi/approval",
@@ -136,6 +137,7 @@
         "fang2hou/mochi/spoken-text",
         "fang2hou/mochi/stable-text",
         "fang2hou/mochi/stat-tile",
+        "fang2hou/mochi/state-icon",
         "fang2hou/mochi/steady-corners",
         "fang2hou/mochi/sub-agent",
         "fang2hou/mochi/suggestion",
@@ -147,6 +149,7 @@
         "fang2hou/mochi/text-change",
         "fang2hou/mochi/textarea",
         "fang2hou/mochi/theme",
+        "fang2hou/mochi/thumb-icons",
         "fang2hou/mochi/time-format",
         "fang2hou/mochi/time-range-picker",
         "fang2hou/mochi/time-slots",
@@ -192,6 +195,22 @@
           "path": "registry/ui/accordion.css",
           "type": "registry:ui",
           "target": "@ui/accordion.css"
+        }
+      ]
+    },
+    {
+      "name": "agent-icons",
+      "type": "registry:ui",
+      "title": "Agent icons",
+      "description": "The signs of an agent and of what AI wrote (AgentIcon), another agent it hands work to (SubAgentIcon), thinking (ThinkingIcon) and a spoken conversation (VoiceIcon), for screens of your own; the parts have them already. AgentFilledIcon stands for an agent without a logo among logos. They go through Icon.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/agent-icons.ts",
+          "type": "registry:ui",
+          "target": "@ui/agent-icons.ts"
         }
       ]
     },
@@ -807,6 +826,7 @@
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
+        "fang2hou/mochi/agent-icons",
         "fang2hou/mochi/button",
         "fang2hou/mochi/composer-keys",
         "fang2hou/mochi/icon",
@@ -1603,7 +1623,7 @@
       "name": "icon",
       "type": "registry:ui",
       "title": "Icon",
-      "description": "Every Lucide icon, at one of five sizes with a stroke that fits.",
+      "description": "Every Lucide icon, at one of five sizes with a stroke that fits. The outline of lucide-react is the rule; from lucide-extended-react come the filled one for what is on (pressedIcon of a toggle) and the duotone one for a large, quiet place such as an empty-state, from 20 px up and best in the light.",
       "categories": ["basics"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": ["fang2hou/mochi/theme"],
@@ -1880,7 +1900,9 @@
         "fang2hou/mochi/feedback",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/state-icon",
         "fang2hou/mochi/theme",
+        "fang2hou/mochi/thumb-icons",
         "fang2hou/mochi/ui-text"
       ],
       "files": [
@@ -2038,6 +2060,7 @@
       "categories": ["layout"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
+        "fang2hou/mochi/agent-icons",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
         "fang2hou/mochi/surface",
@@ -2490,8 +2513,9 @@
       "title": "Reasoning",
       "description": "What an agent thinks: open while the words come, one line afterwards.",
       "categories": ["agents"],
-      "dependencies": ["lucide-react@^1.91.0"],
+      "dependencies": [],
       "registryDependencies": [
+        "fang2hou/mochi/agent-icons",
         "fang2hou/mochi/part",
         "fang2hou/mochi/run-line",
         "fang2hou/mochi/scroll-area",
@@ -3164,6 +3188,26 @@
       ]
     },
     {
+      "name": "state-icon",
+      "type": "registry:ui",
+      "title": "state-icon",
+      "description": "The outline of an icon that fades to its filled form in one place, right inside a button of your own with aria-pressed: <StateIcon off={…} on={…} />.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/state-icon.tsx",
+          "type": "registry:ui",
+          "target": "@ui/state-icon.tsx"
+        },
+        {
+          "path": "registry/ui/state-icon.css",
+          "type": "registry:ui",
+          "target": "@ui/state-icon.css"
+        }
+      ]
+    },
+    {
       "name": "steady-corners",
       "type": "registry:ui",
       "title": "Steady corners",
@@ -3185,8 +3229,9 @@
       "title": "Sub-agent",
       "description": "Another agent that was given a part of the work: its task, its own steps and its report.",
       "categories": ["agents"],
-      "dependencies": ["lucide-react@^1.91.0"],
+      "dependencies": [],
       "registryDependencies": [
+        "fang2hou/mochi/agent-icons",
         "fang2hou/mochi/part",
         "fang2hou/mochi/run-line",
         "fang2hou/mochi/run-state",
@@ -3424,6 +3469,20 @@
       ]
     },
     {
+      "name": "thumb-icons",
+      "type": "registry:ui",
+      "title": "thumb-icons",
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/thumb-icons.ts",
+          "type": "registry:ui",
+          "target": "@ui/thumb-icons.ts"
+        }
+      ]
+    },
+    {
       "name": "time-format",
       "type": "registry:ui",
       "title": "time-format",
@@ -3520,6 +3579,7 @@
       "registryDependencies": [
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
+        "fang2hou/mochi/state-icon",
         "fang2hou/mochi/theme"
       ],
       "files": [

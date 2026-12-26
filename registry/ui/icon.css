@@ -5,4 +5,10 @@
     flex: none;
     display: block;
   }
+
+  /* The second tone of a duotone icon, which its package draws as a thin film of the first. */
+  .ui-icon > [opacity] {
+    fill: var(--color-accent-tint);
+    opacity: 1;
+  }
 }

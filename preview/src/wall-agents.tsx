@@ -1,4 +1,4 @@
-import { ChevronDown, Paperclip, RotateCcw } from "lucide-react";
+import { ChevronDown, Paperclip, RotateCw } from "lucide-react";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { Approval, type Decision } from "../../registry/ui/approval";
 import { Attachment, AttachmentList } from "../../registry/ui/attachment";
@@ -331,7 +331,7 @@ export function RunPiece() {
         <Button
           tone="secondary"
           disabled={!finished}
-          leading={<Icon icon={RotateCcw} size={16} />}
+          leading={<Icon icon={RotateCw} size={16} />}
           onClick={() => {
             setOpen(true);
             setDone(0);

@@ -97,6 +97,6 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 ## What not to use
 
 - The browser's own `<select>`, date inputs, `alert`, `confirm`, `title` tooltips and scrollbars. A part covers each.
-- Another library of components or icons beside mochi. Icons are Lucide, through `Icon`.
+- Another library of components or icons beside mochi. Icons are Lucide, through `Icon`: the outlines of `lucide-react`, and from `lucide-extended-react` the filled ones for what is on and the duotone ones for a large, quiet place.
 - A card in a card, a dialog over a dialog, a tooltip with something to press.
 - Helpers (`part`, `field-box`, `option-list`, `segmented`, …). They come with the parts that need them.

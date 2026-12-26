@@ -10,7 +10,7 @@ import {
   Plus,
   Share2,
   Upload,
-  Users,
+  UsersRound,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Avatar } from "../../registry/ui/avatar";
@@ -836,7 +836,7 @@ function WithNavigation() {
       ],
     },
     {
-      icon: Users,
+      icon: UsersRound,
       name: t.members,
       rows: [
         [t.guests, t.guestsText],
@@ -916,7 +916,9 @@ function FromEdgeToEdge() {
   return (
     <Dialog onOpenChange={(open) => open && setChosen(undefined)}>
       <DialogTrigger
-        render={<Button tone="secondary" leading={<Icon icon={Users} />} />}
+        render={
+          <Button tone="secondary" leading={<Icon icon={UsersRound} />} />
+        }
       >
         {t.handOver}
       </DialogTrigger>

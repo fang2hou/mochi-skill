@@ -4,6 +4,7 @@ import { Toggle as BaseToggle } from "@base-ui/react/toggle";
 import type { ReactNode } from "react";
 import { classes } from "./part";
 import { pressClass } from "./press";
+import { StateIcon } from "./state-icon";
 import "./toggle.css";
 
 export type ToggleSize = "regular" | "small" | "compact" | "tiny";
@@ -18,6 +19,8 @@ export interface ToggleProps<Value extends string> extends Omit<
   readonly tone?: ToggleTone;
   readonly size?: ToggleSize;
   readonly leading?: ReactNode;
+  // The filled form of the icon in `leading`, or of the only one, for as long as it is on.
+  readonly pressedIcon?: ReactNode;
   readonly count?: number;
   readonly className?: string;
 }
@@ -27,12 +30,19 @@ export function Toggle<Value extends string>({
   tone = "outline",
   size = "regular",
   leading,
+  pressedIcon,
   count,
   className,
   children,
   ...rest
 }: ToggleProps<Value>) {
   const text = typeof children === "string" ? children : undefined;
+  const withPressed = (icon: ReactNode) =>
+    pressedIcon === undefined ? (
+      icon
+    ) : (
+      <StateIcon off={icon} on={pressedIcon} />
+    );
   return (
     <BaseToggle<Value>
       aria-label={label}
@@ -46,9 +56,13 @@ export function Toggle<Value extends string>({
       )}
       {...rest}
     >
-      {leading}
+      {leading !== undefined && withPressed(leading)}
       {text === undefined ? (
-        children
+        leading === undefined ? (
+          withPressed(children)
+        ) : (
+          children
+        )
       ) : (
         <span className="ui-toggle__label ui-bold-room" data-text={text}>
           {text}

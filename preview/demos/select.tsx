@@ -1,5 +1,12 @@
 import type { CSSProperties } from "react";
-import { BookOpen, Calendar, FileText, Globe, Lock, Users } from "lucide-react";
+import {
+  BookOpen,
+  Calendar,
+  FileText,
+  Globe,
+  Lock,
+  UsersRound,
+} from "lucide-react";
 import { Badge } from "../../registry/ui/badge";
 import type { FieldSize } from "../../registry/ui/field-box";
 import { Icon } from "../../registry/ui/icon";
@@ -307,7 +314,7 @@ function Descriptions() {
         <SelectItem value="private" icon={Lock} description={t.mineNote}>
           {t.mine}
         </SelectItem>
-        <SelectItem value="team" icon={Users} description={t.teamNote}>
+        <SelectItem value="team" icon={UsersRound} description={t.teamNote}>
           {t.team}
         </SelectItem>
         <SelectItem

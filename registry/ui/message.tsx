@@ -1,6 +1,6 @@
 "use client";
 
-import { RotateCcw, ThumbsDown, ThumbsUp } from "lucide-react";
+import { RotateCw, ThumbsDown, ThumbsUp } from "lucide-react";
 import {
   type ComponentProps,
   createContext,
@@ -17,6 +17,8 @@ import { CopyButton, type CopyButtonProps } from "./copy-button";
 import { Thinking } from "./feedback";
 import { Icon } from "./icon";
 import { classes } from "./part";
+import { StateIcon } from "./state-icon";
+import { ThumbsDownFilledIcon, ThumbsUpFilledIcon } from "./thumb-icons";
 import { useUiText } from "./ui-text";
 import "./message.css";
 
@@ -205,7 +207,7 @@ export function MessageRetry({ label, ...rest }: MessageRetryProps) {
   );
   return (
     <IconButton label={text.label} size="compact" tone="plain" {...rest}>
-      <Icon icon={RotateCcw} />
+      <Icon icon={RotateCw} />
     </IconButton>
   );
 }
@@ -221,8 +223,8 @@ export interface MessageRatingProps {
 }
 
 const ratings = [
-  ["good", ThumbsUp],
-  ["bad", ThumbsDown],
+  ["good", ThumbsUp, ThumbsUpFilledIcon],
+  ["bad", ThumbsDown, ThumbsDownFilledIcon],
 ] as const;
 
 export function MessageRating({
@@ -240,7 +242,7 @@ export function MessageRating({
     },
     { good: goodLabel, bad: badLabel },
   );
-  return ratings.map(([rating, icon]) => (
+  return ratings.map(([rating, icon, filled]) => (
     <IconButton
       key={rating}
       label={text[rating]}
@@ -249,7 +251,7 @@ export function MessageRating({
       aria-pressed={value === rating}
       onClick={() => onValueChange(value === rating ? undefined : rating)}
     >
-      <Icon icon={icon} />
+      <StateIcon off={<Icon icon={icon} />} on={<Icon icon={filled} />} />
     </IconButton>
   ));
 }

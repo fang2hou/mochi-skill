@@ -6,11 +6,11 @@ import {
   Pin,
   Plus,
   Settings,
-  Sparkles,
   Trash2,
   X,
 } from "lucide-react";
 import { useState } from "react";
+import { AgentIcon } from "../../registry/ui/agent-icons";
 import { Button, IconButton } from "../../registry/ui/button";
 import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import { Icon } from "../../registry/ui/icon";
@@ -389,7 +389,7 @@ function DialogActions() {
         </IconButton>
         <Button
           tone="ai"
-          leading={<Icon icon={Sparkles} />}
+          leading={<Icon icon={AgentIcon} />}
           style={{ flex: 1 }}
         >
           {t.polish}

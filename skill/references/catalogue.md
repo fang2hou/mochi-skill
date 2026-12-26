@@ -5,7 +5,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 ## Basics
 
 - `button`: Anything a press sets off; `IconButton` where the icon alone is understood, with its name as `label`. Not for: work the user waits for (`feedback`), an on and off state (`toggle`).
-- `icon`: Every Lucide icon, at one of five sizes with a stroke that fits. Not for: an icon on a tinted tile; the one exception is the mark of a `preview-card`.
+- `icon`: Every Lucide icon, at one of five sizes with a stroke that fits. The outline of `lucide-react` is the rule; from `lucide-extended-react` come the filled one for what is on (`pressedIcon` of a `toggle`) and the duotone one for a large, quiet place such as an `empty-state`, from 20 px up and best in the light. Not for: an icon on a tinted tile; the one exception is the mark of a `preview-card`; an agent, thinking or a voice (`agent-icons`).
 - `ui-text`: The language of the texts the parts bring (Japanese, Chinese, Korean, English; any other reads English) and the locale of the dates: `UiTextProvider`, or `<html lang>` alone. Not for: the texts of the app itself.
 
 ## Inputs
@@ -101,6 +101,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 ## AI agents
 
+- `agent-icons`: The signs of an agent and of what AI wrote (`AgentIcon`), another agent it hands work to (`SubAgentIcon`), thinking (`ThinkingIcon`) and a spoken conversation (`VoiceIcon`), for screens of your own; the parts have them already. `AgentFilledIcon` stands for an agent without a logo among logos. They go through `Icon`. Not for: a tool call (`Wrench`) or dictation (`Mic`); stars, a brain or a robot beside them.
 - `approval`: The agent asks before it acts, in the flow of the conversation; the answer stays where the buttons were. A field takes what should be done instead (`withoutWords` leaves it out). Not for: a question about the user's own press (`alert-dialog`).
 - `attachment`: A file that goes with a message: its name, size, upload and failure, with a small picture where there is one; several in an `AttachmentList`. Not for: the files of a folder (`list`).
 - `chat-thread`: The scrolling conversation with an agent: a question goes to the top and its answer grows below it, the view follows until the reader scrolls up, earlier messages load above without a jump. Not for: a few turns on a page that scrolls anyway (`Conversation` from `message`), a list of records (`list`).
@@ -162,6 +163,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `soft-plates`: The plates of a list, moved by the browser alone along the way that `soft-ground` works out.
 - `soft-shape`: Closed curves without a corner, as the `d` of a path: the outline of the mochi and what lies at one distance around it, and ovals whose halves move on their own.
 - `spoken-text`: Text that comes with a voice: settled words in full ink, uncertain ones or those still to be said quieter.
+- `state-icon`: The outline of an icon that fades to its filled form in one place, right inside a button of your own with `aria-pressed`: `<StateIcon off={…} on={…} />`. Not for: a `toggle`, which has it as `pressedIcon`; icons with two meanings, such as play and pause.
 - `text-change`: Which letters two texts share, and the way of each letter from the one to the other, from any moment of an earlier change.
 - `time-format`: Clock times, durations and dates in any locale.
 - `use-auto-height`: The height of a text box that follows its content.

@@ -1,13 +1,13 @@
 import {
   Archive,
-  CalendarDays,
+  Calendar,
   CircleUserRound,
   FileText,
   Inbox,
   NotebookPen,
   Settings,
   Star,
-  Users,
+  UsersRound,
 } from "lucide-react";
 import { useState } from "react";
 import { Icon } from "../../registry/ui/icon";
@@ -147,7 +147,7 @@ function Basic() {
               {t.inbox}
             </SidebarItem>
             <SidebarItem
-              icon={CalendarDays}
+              icon={Calendar}
               current={place === "today"}
               onClick={() => setPlace("today")}
             >
@@ -181,7 +181,7 @@ function Groups() {
           </SidebarGroup>
           <SidebarGroup heading={t.team}>
             <SidebarItem icon={FileText}>{t.minutes}</SidebarItem>
-            <SidebarItem icon={Users}>{t.members}</SidebarItem>
+            <SidebarItem icon={UsersRound}>{t.members}</SidebarItem>
           </SidebarGroup>
         </SidebarContent>
       </Sidebar>
@@ -199,7 +199,7 @@ function WithCounts() {
             <SidebarItem icon={Inbox} trailing={12} current>
               {t.inbox}
             </SidebarItem>
-            <SidebarItem icon={CalendarDays} trailing={3}>
+            <SidebarItem icon={Calendar} trailing={3}>
               {t.today}
             </SidebarItem>
             <SidebarItem icon={Star} trailing={128}>
@@ -289,7 +289,7 @@ function Narrow() {
               {t.inbox}
             </SidebarItem>
             <SidebarItem icon={Star}>{t.starred}</SidebarItem>
-            <SidebarItem icon={Users}>{t.members}</SidebarItem>
+            <SidebarItem icon={UsersRound}>{t.members}</SidebarItem>
           </SidebarGroup>
         </SidebarContent>
       </Sidebar>
@@ -319,16 +319,16 @@ function AppWindow() {
           <SidebarContent>
             <SidebarGroup heading={t.mine}>
               <SidebarItem icon={Inbox} trailing={12} {...item(t.inbox)} />
-              <SidebarItem
-                icon={CalendarDays}
-                trailing={3}
-                {...item(t.today)}
-              />
+              <SidebarItem icon={Calendar} trailing={3} {...item(t.today)} />
               <SidebarItem icon={NotebookPen} {...item(t.drafts)} />
             </SidebarGroup>
             <SidebarGroup heading={t.team}>
               <SidebarItem icon={FileText} trailing={46} {...item(t.minutes)} />
-              <SidebarItem icon={Users} trailing={9} {...item(t.members)} />
+              <SidebarItem
+                icon={UsersRound}
+                trailing={9}
+                {...item(t.members)}
+              />
             </SidebarGroup>
             <SidebarGroup heading={t.more}>
               <SidebarItem icon={Archive} {...item(t.archive)} />

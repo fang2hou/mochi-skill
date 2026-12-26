@@ -207,6 +207,7 @@ Each component imports its own sheet, so there is nothing else to wire.
 - **Marking the language.** Set `lang` on `<html>`, and on any piece of text in another language: `<span lang="zh">李晓明</span>`. The face, the line breaking and the spacing follow from it.
 - **Language.** Text a component brings itself exists in Japanese, Simplified Chinese, Korean and English. It follows `<html lang>`; `UiTextProvider` from `ui-text` sets it explicitly (do that under server rendering), and every text can be replaced by a prop.
 - **Next.js.** Files that use hooks, context or Base UI start with `"use client";`. `Icon` does not, so a server component can pass it a Lucide icon.
+- **Icons.** `lucide-react` comes with the parts, and its outlines are the rule. `lucide-extended-react` adds two forms of the same icons, and `Icon` takes both: filled for what is switched on (`pressedIcon` of `Toggle`), duotone for large, quiet places such as an empty state, from 20 px up and best in the light. No part needs it; add it with `npm install lucide-extended-react`. The signs of an agent, a sub-agent, thinking and voice are an item of their own, `agent-icons`.
 
 ### With Tailwind v4
 
@@ -265,6 +266,6 @@ mochi is under the [MIT licence](LICENSE). It does not cover the letters of the 
 
 ## Licences of others
 
-The preview comes with M PLUS 1p and IBM Plex Sans, both under the SIL Open Font License; each folder of [preview/public/fonts](preview/public/fonts) has its `OFL.txt`. The licences of the npm packages in the published preview are in its [licenses.md](https://mochi.fang2hou.com/licenses.md), and those of the few lines of code taken from others in [THIRD_PARTY_NOTICES.md](preview/public/THIRD_PARTY_NOTICES.md).
+The preview comes with M PLUS 1p and IBM Plex Sans, both under the SIL Open Font License; each folder of [preview/public/fonts](preview/public/fonts) has its `OFL.txt`. The licences of the npm packages in the published preview are in its [licenses.md](https://mochi.fang2hou.com/licenses.md), and those of the few lines of code taken from others in [THIRD_PARTY_NOTICES.md](preview/public/THIRD_PARTY_NOTICES.md). The two filled thumbs in [thumb-icons.ts](registry/ui/thumb-icons.ts) come from lucide-extended under the ISC licence, which stands in the file and so goes along into a project.
 
 The letters of the name mochi, in [brand](brand), in [tooling/brand.ts](tooling/brand.ts) and wherever the preview shows them, are drawn from the font Tokyo Matcha by Khurasan and are not covered by the MIT licence. The font itself is not part of this repository.

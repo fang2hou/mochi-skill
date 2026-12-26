@@ -3,10 +3,10 @@ import {
   CircleCheck,
   Info,
   type LucideIcon,
-  Sparkles,
   TriangleAlert,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import { AgentIcon } from "./agent-icons";
 import { Icon } from "./icon";
 import { classes } from "./part";
 import { Surface, type SurfaceProps } from "./surface";
@@ -18,7 +18,7 @@ export type NoticeTone =
 const icons: Record<NoticeTone, LucideIcon> = {
   neutral: Info,
   accent: Info,
-  ai: Sparkles,
+  ai: AgentIcon,
   success: CircleCheck,
   warning: TriangleAlert,
   danger: CircleAlert,
