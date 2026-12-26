@@ -15,8 +15,11 @@
   }
 
   /* Its content keeps the least size it was given: where the panel is smaller, on its way to nothing, the content moves
-     out with the line and is not squeezed. */
+     out with the line and is not squeezed. In a panel that folds to a size of its own the content stands still, and
+     `--panel-short` says how much of it the edge covers. */
   .ui-resizable__panel {
+    --panel-short: 0px;
+
     display: flex;
     min-width: 0;
     min-height: 0;
@@ -31,5 +34,59 @@
     flex: 1 0 0;
     min-width: 0;
     min-height: 0;
+  }
+
+  .ui-resizable__head {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    margin-inline-end: var(--panel-short);
+  }
+
+  .ui-resizable__name {
+    flex: 1;
+    min-width: 0;
+    overflow: clip;
+  }
+
+  /* It keeps the room it has at the least size: the button covers it, and it is never set anew. */
+  .ui-resizable__title {
+    display: block;
+    margin-inline-end: calc(var(--panel-short) * -1);
+    padding-inline-start: var(--space-10);
+    overflow: hidden;
+    font-size: var(--text-md);
+    line-height: 22px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    transition: opacity var(--fade-in);
+  }
+
+  /* As wide as the rail, so the middle of its button is that of the rail. */
+  .ui-resizable__action {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--panel-rail, 56px);
+  }
+
+  .ui-resizable__panel[data-rail][data-collapsed] .ui-resizable__title {
+    opacity: 0;
+    transition: opacity var(--fade-out);
+  }
+
+  /* The rows go up to the edge, or the marks would not stand in the middle of the rail. The bar lies in the room beside
+     them. */
+  .ui-resizable__panel[data-rail]
+    .ui-scroll-area
+    > .ui-scroll-area__viewport.ui-scroll-area__viewport {
+    margin-inline-end: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-resizable__panel[data-rail] .ui-resizable__title.ui-resizable__title {
+      transition: none;
+    }
   }
 }

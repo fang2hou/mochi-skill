@@ -14,6 +14,7 @@ import {
   useState,
 } from "react";
 import { columnsWithin, tracksOf } from "./column-room";
+import { FollowingPlate } from "./following-plate";
 import { Icon } from "./icon";
 import { classes, type PartProps, usePart } from "./part";
 import { pressClass } from "./press";
@@ -28,6 +29,11 @@ export interface ListLayout {
   readonly actions?: number;
   // Every row ends in an arrow: it opens something.
   readonly arrow?: boolean;
+}
+
+interface Rows {
+  readonly arrow: boolean | undefined;
+  readonly following: boolean;
 }
 
 interface Shown {
@@ -64,7 +70,10 @@ function useColumns(
   };
 }
 
-const ListContext = createContext<ListLayout>({});
+const ListContext = createContext<Rows>({
+  arrow: false,
+  following: false,
+});
 
 const layoutStyle = ({ columns, actions = 0 }: ListLayout) =>
   ({
@@ -81,6 +90,9 @@ export interface ListProps extends ComponentProps<"ul">, ListLayout {
   // Lines between the rows, for long lists of records; otherwise a small gap.
   readonly divided?: boolean;
   readonly size?: "regular" | "compact";
+  // For the places of an app: one ground slides to the chosen row and one follows the pointer, as in the sidebar. Keep
+  // 4 px free at both sides.
+  readonly following?: boolean;
 }
 
 export function List({
@@ -89,14 +101,16 @@ export function List({
   arrow,
   divided = false,
   size = "regular",
+  following = false,
   style,
   ref,
+  children,
   ...rest
 }: ListProps) {
   const box = useRef<HTMLUListElement>(null);
   const shown = useColumns(box, columns);
   const layout = { columns: shown.columns, actions, arrow };
-  const context = useMemo(() => ({ arrow }), [arrow]);
+  const context = useMemo(() => ({ arrow, following }), [arrow, following]);
   const attributes = {
     role: "list",
     ...layoutAttributes(layout, shown.count),
@@ -108,6 +122,12 @@ export function List({
     ...attributes,
     ...rest,
     ref: ref === undefined ? box : [ref, box],
+    children: (
+      <>
+        {following && <FollowingPlate />}
+        {children}
+      </>
+    ),
   } as PartProps<"li">);
   return <ListContext value={context}>{list}</ListContext>;
 }
@@ -175,13 +195,14 @@ export function ListRow({
   render = <button type="button" />,
   ...rest
 }: ListRowProps) {
-  const { arrow = false } = use(ListContext);
+  const { arrow = false, following } = use(ListContext);
   const attributes = {
     "data-selected": selected ? "" : undefined,
     "aria-current": selected || undefined,
     "aria-busy": busy || undefined,
   };
-  return usePart("button", `ui-list__row ${pressClass}`, {
+  const name = classes("ui-list__row", following && "ui-plate-row", pressClass);
+  return usePart("button", name, {
     ...attributes,
     ...rest,
     render,
@@ -207,21 +228,40 @@ export function ListRowActions({
   return usePart("div", "ui-list__actions", { ...attributes, ...rest });
 }
 
-interface ListTextProps extends Omit<ComponentProps<"span">, "title"> {
+export interface ListTextProps extends Omit<ComponentProps<"span">, "title"> {
   readonly title: ReactNode;
   readonly description?: ReactNode;
+  // How many wait there. It goes before the title would be cut, and is a dot at the mark where the panel is a rail.
+  readonly count?: ReactNode;
 }
 
 // A title with a line below it; both truncate.
 export function ListText({
   title,
   description,
+  count,
   className,
   ...rest
 }: ListTextProps) {
+  const { following } = use(ListContext);
+  const isName = following && description === undefined;
   return (
-    <span className={classes("ui-list__text ui-ink-box", className)} {...rest}>
-      <span className="ui-list__title">{title}</span>
+    <span
+      className={classes("ui-list__text ui-ink-box", className)}
+      data-counted={count === undefined ? undefined : ""}
+      {...rest}
+    >
+      <span className="ui-list__line">
+        <span
+          className={classes("ui-list__title", isName && "ui-bold-room")}
+          data-text={isName && typeof title === "string" ? title : undefined}
+        >
+          {title}
+        </span>
+        {count !== undefined && (
+          <span className="ui-list__count ui-tabular">{count}</span>
+        )}
+      </span>
       {description !== undefined && (
         <span className="ui-list__description">{description}</span>
       )}
@@ -233,8 +273,14 @@ export function ListCell({ className, ...rest }: ComponentProps<"span">) {
   return <span className={classes("ui-list__cell", className)} {...rest} />;
 }
 
-export function ListLabel({ className, ...rest }: ComponentProps<"div">) {
+export function ListLabel({
+  className,
+  children,
+  ...rest
+}: ComponentProps<"div">) {
   return (
-    <div className={classes("ui-list-label ui-chrome", className)} {...rest} />
+    <div className={classes("ui-list-label ui-chrome", className)} {...rest}>
+      <span className="ui-list-label__text">{children}</span>
+    </div>
   );
 }

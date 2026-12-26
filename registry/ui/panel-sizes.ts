@@ -9,6 +9,8 @@ export interface PanelWish {
   readonly min: PanelSize;
   readonly max: PanelSize | undefined;
   readonly folded: boolean;
+  // In pixels, how large it is once folded: nothing, or a rail of icons.
+  readonly foldsTo: number;
 }
 
 export const pixelsOf = (size: PanelSize, room: number): number =>
@@ -83,17 +85,38 @@ function shareOut(
   return given;
 }
 
+// Where the room is less than all the least sizes, panels that fold to a size of their own do so, the first ones first.
+// One that would go to nothing stays. The wishes themselves are kept for a wider window.
+export function foldedIn(
+  room: number,
+  wishes: readonly PanelWish[],
+): readonly PanelWish[] {
+  const leastOf = (wish: PanelWish) =>
+    wish.folded ? wish.foldsTo : boundsOf(wish, room).least;
+  let fitting = wishes;
+  for (const [index, wish] of wishes.entries()) {
+    if (sum(fitting.map(leastOf)) <= room + 0.5) break;
+    if (!wish.folded && wish.foldsTo > 0 && leastOf(wish) > wish.foldsTo)
+      fitting = fitting.with(index, { ...wish, folded: true });
+  }
+  return fitting;
+}
+
 // How wide the panels are in this room. Their wishes stay as they are, so what a narrow window takes comes back.
 export function sizesIn(
   room: number,
-  wishes: readonly PanelWish[],
+  wished: readonly PanelWish[],
 ): readonly number[] {
+  const wishes = foldedIn(room, wished);
   const bounds = wishes.map((wish) =>
-    wish.folded ? { least: 0, most: 0 } : boundsOf(wish, room),
+    wish.folded
+      ? { least: wish.foldsTo, most: wish.foldsTo }
+      : boundsOf(wish, room),
   );
   const takers = takersOf(wishes);
-  const sizes = wishes.map(({ size }, index) => {
+  const sizes = wishes.map(({ size, folded, foldsTo }, index) => {
     const { least, most } = bounds[index] ?? { least: 0, most: 0 };
+    if (folded) return foldsTo;
     return size === undefined || takers.includes(index)
       ? 0
       : clamp(pixelsOf(size, room), least, most);
@@ -167,8 +190,10 @@ export function wishesAfter(
 export interface LineLimits {
   readonly least: number;
   readonly most: number;
-  // Where the line stands when the panel before it, or the one after it, has gone.
+  // Where the line stands when the panel before it, or the one after it, is folded.
   readonly foldsAt?: { readonly before?: number; readonly after?: number };
+  // The one that is folded because there is no room for its least size, whatever the hand does.
+  readonly stays?: Exclude<Folded, undefined>;
 }
 
 export type Folded = "before" | "after" | undefined;
@@ -185,15 +210,16 @@ export const give = (over: number): number =>
   Math.sign(over) *
   ((mostGiven * Math.abs(over)) / (Math.abs(over) + mostGiven * 4));
 
-// So a hand that rests where a panel goes does not call it back at once.
+// So a hand that rests where a panel folds does not call it back at once.
 const backBy = 16;
 
-// Well below its least size, that is halfway to nothing.
+// Well below its least size, that is halfway to the size it folds to.
 function foldedAt(
   wanted: number,
-  { least, most, foldsAt = {} }: LineLimits,
+  { least, most, foldsAt = {}, stays }: LineLimits,
   now: Folded,
 ): Folded {
+  if (stays !== undefined) return stays;
   const { before, after } = foldsAt;
   if (before !== undefined) {
     const middle = (before + least) / 2 + (now === "before" ? backBy : 0);
@@ -225,20 +251,33 @@ export function restOf(
   return at ?? clamp(wanted, Math.min(least, most), most);
 }
 
+export interface LineSide extends Bounds {
+  readonly foldsTo?: number | undefined;
+}
+
+const isTooWide = ({ least, foldsTo = 0 }: LineSide, room: number) =>
+  foldsTo > 0 && least > room + 0.5;
+
 // Which sizes a line between two panels can reach.
 export function limitsBetween(
   whole: number,
-  before: Bounds & { readonly folds: boolean },
-  after: Bounds & { readonly folds: boolean },
+  before: LineSide,
+  after: LineSide,
 ): LineLimits {
   const least = Math.max(before.least, whole - after.most);
   const most = Math.min(before.most, whole - after.least);
+  const stays = isTooWide(before, whole - after.least)
+    ? "before"
+    : isTooWide(after, whole - before.least)
+      ? "after"
+      : undefined;
   return {
     least: Math.min(least, Math.max(most, 0)),
     most: Math.max(most, 0),
     foldsAt: {
-      ...(before.folds && { before: 0 }),
-      ...(after.folds && { after: whole }),
+      ...(before.foldsTo !== undefined && { before: before.foldsTo }),
+      ...(after.foldsTo !== undefined && { after: whole - after.foldsTo }),
     },
+    ...(stays && { stays }),
   };
 }
