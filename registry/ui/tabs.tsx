@@ -14,6 +14,7 @@ import { layerClass } from "./exchange";
 import { type LayerStage, layerStage } from "./exchange-layers";
 import { plainText } from "./option-list";
 import { classes } from "./part";
+import { segmentRowClass } from "./segment-room";
 import { segmentClass, segmentedClass, type SegmentedSize } from "./segmented";
 import { SelectionThumb } from "./selection-thumb";
 import "./tabs.css";
@@ -88,8 +89,10 @@ export function TabsList({
       activateOnFocus={activateOnFocus}
       {...rest}
     >
-      <SelectionThumb group={thumbGroup} />
-      {children}
+      <div className={segmentRowClass}>
+        <SelectionThumb group={thumbGroup} />
+        {children}
+      </div>
     </BaseTabs.List>
   );
 }

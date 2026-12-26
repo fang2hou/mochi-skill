@@ -31,6 +31,7 @@
     --thumb-radius: var(--segment-radius, var(--radius-button));
 
     position: absolute;
+    z-index: 0;
     top: 0;
     left: 0;
     transform: translateX(var(--ground-shift)) scaleX(var(--ground-stretch));
@@ -50,6 +51,18 @@
     @media (prefers-reduced-motion: no-preference) {
       scale: var(--press-scale);
     }
+  }
+
+  .ui-selection-thumb[data-laid]
+    ~ :is([data-selected], [data-active], [data-checked]) {
+    --ground-cover: 100%;
+  }
+
+  /* The letters have a layer of their own above it, always. Without one Safari paints the items of a row that scrolls
+     into the row itself, below the thumb, all but those it finds the thumb to lie under at that moment. */
+  .ui-selection-thumb ~ :not(input) {
+    z-index: 1;
+    will-change: scale;
   }
 
   .ui-selection-thumb ~ * {

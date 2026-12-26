@@ -8,7 +8,7 @@ Not for: whole panels of content (`tabs`), several at once (`toggle-group`).
 npx shadcn@latest add fang2hou/mochi/segmented-control
 ```
 
-Files: `segmented-control.tsx`. Comes with: `icon`, `segmented`, `selection-thumb`, `skeleton`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `segmented-control.tsx`. Comes with: `icon`, `segment-room`, `segmented`, `selection-thumb`, `skeleton`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
 
 ## Components
 

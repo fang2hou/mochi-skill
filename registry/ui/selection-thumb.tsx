@@ -11,7 +11,7 @@ import {
 } from "./ground-arrival";
 import { thumbFeel } from "./plate-motion";
 import { pressScale } from "./press";
-import { fitSegments, showSegment } from "./segment-room";
+import { fitSegments, segmentRowClass, showSegment } from "./segment-room";
 import { GroundRide, SlidingGround } from "./sliding-ground";
 import "./selection-thumb.css";
 
@@ -177,8 +177,10 @@ function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
     );
 
   const resize = new ResizeObserver(layOut);
-  // Items in a row without room have a fixed width, so a new name shows in its label alone. In the next frame, for they
-  // are larger than what has just called.
+  // The items of a fitted row have the width it gave them, so a new name shows in its text, before the next paint.
+  const names = new MutationObserver(layOut);
+  // A font that arrives shows in the size of a label alone. In the next frame, for they are larger than what has just
+  // called.
   let frame = 0;
   const labels = new ResizeObserver(() => {
     cancelAnimationFrame(frame);
@@ -192,16 +194,25 @@ function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
     choose();
     press();
   });
+  const fitted = track.classList.contains(segmentRowClass);
   // Both are called before the next paint, so the background never lags a frame behind the label.
   const watch = () => {
     resize.disconnect();
+    names.disconnect();
     labels.disconnect();
     changes.disconnect();
     resize.observe(track);
     changes.observe(track, { childList: true });
     for (const child of track.children) {
       if (child === thumb || child instanceof HTMLInputElement) continue;
-      resize.observe(child);
+      // A width that the row gave itself is no reason to measure it again.
+      if (fitted)
+        names.observe(child, {
+          characterData: true,
+          childList: true,
+          subtree: true,
+        });
+      else resize.observe(child);
       for (const label of child.children) labels.observe(label);
       changes.observe(child, { attributeFilter: [...selectedBy, "data-held"] });
     }
@@ -213,6 +224,7 @@ function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
   return () => {
     cancelAnimationFrame(frame);
     resize.disconnect();
+    names.disconnect();
     labels.disconnect();
     changes.disconnect();
   };

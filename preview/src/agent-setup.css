@@ -166,3 +166,10 @@
     white-space: normal;
   }
 }
+
+/* With their marks the three names need 320 px, and names are what one chooses by. */
+@container (width < 320px) {
+  .pv-agents__controls > :first-child .ui-segmented__item > svg {
+    display: none;
+  }
+}
