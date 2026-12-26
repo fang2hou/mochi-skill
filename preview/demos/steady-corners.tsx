@@ -67,59 +67,64 @@ const texts = defineTexts({
 });
 
 const box = {
+  position: "relative",
+  boxSizing: "border-box",
   width: 360,
   maxWidth: "100%",
   minHeight: 72,
   padding: "var(--space-8) var(--space-10)",
-  overflow: "hidden",
 } as const;
 
+// It lies over the ground and not in it, so nothing that stretches the ground touches a letter.
 function Content({ open }: { readonly open: boolean }) {
   const t = useTexts(texts);
   return (
-    <>
-      <motion.strong layout="position">{t.candidate}</motion.strong>
+    <div style={{ position: "relative" }}>
+      <strong>{t.candidate}</strong>
       <AnimatePresence initial={false} mode="popLayout">
         {open && (
           <motion.p
-            layout="position"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            initial={{ opacity: 0, clipPath: "inset(0% 0% 100% 0%)" }}
+            animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)" }}
+            exit={{ opacity: 0, clipPath: "inset(0% 0% 100% 0%)" }}
+            transition={leading}
             style={{ margin: "var(--space-4) 0 0" }}
           >
             {t.candidateText}
           </motion.p>
         )}
       </AnimatePresence>
-    </>
+    </div>
   );
 }
 
 function Basic() {
   const t = useTexts(texts);
   const [open, setOpen] = useState(false);
-  const corners = useSteadyCorners<HTMLElement>();
+  const corners = useSteadyCorners<HTMLDivElement>();
   return (
     <div
       style={{
         display: "grid",
         gridTemplateColumns: "minmax(0, 1fr)",
+        alignContent: "start",
         justifyItems: "center",
         gap: "var(--space-8)",
+        minHeight: 216,
       }}
     >
       <Button tone="ghost" onClick={() => setOpen(!open)}>
         {t.toggle}
       </Button>
-      <Surface
-        tone="accent"
-        radius="control"
-        style={box}
-        render={<motion.section layout transition={leading} {...corners} />}
-      >
+      <section style={box}>
+        <Surface
+          tone="accent"
+          radius="control"
+          style={{ position: "absolute", inset: 0 }}
+          render={<motion.div layout transition={leading} {...corners} />}
+        />
         <Content open={open} />
-      </Surface>
+      </section>
     </div>
   );
 }
@@ -127,13 +132,15 @@ function Basic() {
 function Compared() {
   const t = useTexts(texts);
   const [open, setOpen] = useState(false);
-  const corners = useSteadyCorners<HTMLElement>();
+  const corners = useSteadyCorners<HTMLDivElement>();
   return (
     <div
       style={{
         display: "grid",
         gridTemplateColumns: "minmax(0, 1fr)",
+        gridTemplateRows: "auto auto 164px auto 164px",
         justifyItems: "center",
+        alignItems: "start",
         gap: "var(--space-8)",
       }}
     >
@@ -141,23 +148,25 @@ function Compared() {
         {t.toggle}
       </Button>
       <span>{t.with}</span>
-      <Surface
-        tone="accent"
-        radius="control"
-        style={box}
-        render={<motion.section layout transition={leading} {...corners} />}
-      >
+      <section style={box}>
+        <Surface
+          tone="accent"
+          radius="control"
+          style={{ position: "absolute", inset: 0 }}
+          render={<motion.div layout transition={leading} {...corners} />}
+        />
         <Content open={open} />
-      </Surface>
+      </section>
       <span>{t.without}</span>
-      <Surface
-        tone="accent"
-        radius="control"
-        style={box}
-        render={<motion.section layout transition={leading} />}
-      >
+      <section style={box}>
+        <Surface
+          tone="accent"
+          radius="control"
+          style={{ position: "absolute", inset: 0 }}
+          render={<motion.div layout transition={leading} />}
+        />
         <Content open={open} />
-      </Surface>
+      </section>
     </div>
   );
 }

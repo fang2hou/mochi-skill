@@ -49,6 +49,18 @@ function roomIn(page: HTMLElement): number {
   return page.clientWidth - lengthOf(paddingLeft) - lengthOf(paddingRight);
 }
 
+// Heard on the page when it begins to move or turns round. What is laid out from the far edge of the page can go by
+// `move` to where it will be once the page has its room of `to` px; until then it is laid out in a room of `laid` px.
+export const pageMoves = "ui-page-moves";
+
+export interface PageMoves {
+  readonly laid: number;
+  readonly to: number;
+  // How far the page stands from its own edge, now and at the end.
+  readonly shift: { readonly from: number; readonly to: number };
+  readonly move: Animation;
+}
+
 export interface PageMove {
   // The sidebar has just begun to go or to come.
   readonly turn: () => void;
@@ -108,14 +120,14 @@ export function pageMove(
       each.currentTime = times[index] ?? 0;
 
     const narrowed = (width: number) =>
-      `${shiftOf(aside, Math.max(wide - width, 0))}px`;
+      shiftOf(aside, Math.max(wide - width, 0));
     const from =
-      before === undefined && isWidening ? narrowed(roomIn(page)) : now;
+      before === undefined && isWidening
+        ? narrowed(roomIn(page))
+        : lengthOf(now);
+    const shift = isWidening ? 0 : narrowed(last);
     going = content.animate(
-      [
-        { "--page-shift": from },
-        { "--page-shift": isWidening ? "0px" : narrowed(last) },
-      ],
+      [{ "--page-shift": `${from}px` }, { "--page-shift": `${shift}px` }],
       {
         duration: endOf(sidebar),
         easing: sidebar.effect?.getTiming().easing ?? "linear",
@@ -123,6 +135,13 @@ export function pageMove(
       },
     );
     going.onfinish = stop;
+    const detail: PageMoves = {
+      laid: wide,
+      to: last,
+      shift: { from, to: shift },
+      move: going,
+    };
+    page.dispatchEvent(new CustomEvent(pageMoves, { detail }));
     if (before !== undefined) {
       before.onfinish = null;
       before.cancel();

@@ -1,6 +1,5 @@
 /* A map, the classic part that is too heavy to come with the page: what is not here yet keeps its place as a shape. */
-.pv-map,
-.pv-map__plates {
+.pv-map {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -10,7 +9,7 @@
 .pv-map {
   background: var(--color-subtle);
   fill: none;
-  stroke: light-dark(var(--color-surface), var(--color-border-strong));
+  stroke: var(--color-border-strong);
   stroke-width: 9px;
 }
 
@@ -39,38 +38,60 @@
   stroke: none;
 }
 
+/* Six equal plates that run beyond the tile. One frame lies over each, whether its piece of the map has come or not. */
 .pv-map__plates {
+  position: absolute;
+  inset: -14px;
   display: grid;
   grid-template: 1fr 1fr / 1fr 1fr 1fr;
 }
 
-.pv-map__plates > .ui-skeleton {
+.pv-map__plates > div {
+  position: relative;
+  overflow: clip;
+}
+
+/* When the last piece is there, the gaps close and the corners straighten. */
+.pv-map__plates > div::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: calc(12px * var(--squircle-extent));
+  corner-shape: squircle;
+  box-shadow: 0 0 0 24px var(--color-surface);
+  transition:
+    inset 480ms var(--ease-in-out),
+    border-radius 480ms var(--ease-in-out),
+    box-shadow 480ms var(--ease-in-out);
+}
+
+.pv-scene--lazy-code[data-beat="2"] .pv-map__plates > div::after {
+  inset: 0;
+  border-radius: 0;
+  box-shadow: 0 0 0 24px transparent;
+}
+
+.pv-map__plates .ui-skeleton {
   --skeleton-bar: 100% !important;
+  position: absolute;
+  inset: 0;
   align-items: stretch;
   width: auto !important;
   height: auto !important;
-  border: 2px solid var(--color-surface);
   border-radius: 0;
   background: var(--color-surface);
   transition: opacity 420ms var(--ease);
 }
 
-.pv-map__plates > .ui-skeleton::before {
-  border-radius: 10px;
-}
-
-.pv-map__plates > :is(:nth-child(1), :nth-child(2), :nth-child(4)) {
+.pv-map__plates > :is(:nth-child(1), :nth-child(2), :nth-child(4)) > *,
+.pv-scene--lazy-code:not([data-beat="0"]) .ui-skeleton {
   opacity: 0;
 }
 
-.pv-scene--lazy-code[data-beat="1"] .ui-skeleton {
-  opacity: 0;
-}
-
-.pv-scene--lazy-code[data-beat="1"] .ui-skeleton:nth-child(3) {
+.pv-scene--lazy-code[data-beat="1"] :nth-child(3) > .ui-skeleton {
   transition-delay: 260ms;
 }
 
-.pv-scene--lazy-code[data-beat="1"] .ui-skeleton:nth-child(6) {
-  transition-delay: 480ms;
+.pv-scene--lazy-code[data-beat="1"] :nth-child(6) > .ui-skeleton {
+  transition-delay: 520ms;
 }

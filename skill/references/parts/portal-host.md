@@ -1,6 +1,6 @@
 # portal-host
 
-Overlays in another window or frame, such as Picture-in-Picture.
+A part of the page in a small window that stays in front (Picture-in-Picture): its menus, tips and dialogs open there and not in the page behind.
 
 Not for: an ordinary page; nothing is needed there.
 
@@ -27,7 +27,7 @@ Also exports: `foreignBody( element: Element | null | undefined, ): HTMLElement 
 ```tsx
 import { PortalHost } from "./portal-host";
 
-<PortalHost container={body}>
+<PortalHost container={small.document.body}>
   <Overlays />
 </PortalHost>;
 ```
