@@ -6,7 +6,7 @@ import {
   SlidersHorizontal,
   Sun,
 } from "lucide-react";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { AgentIcon } from "../../registry/ui/agent-icons";
 import { Badge } from "../../registry/ui/badge";
 import { IconButton } from "../../registry/ui/button";
@@ -60,24 +60,9 @@ function Navigation() {
   const t = useTexts(frameTexts);
   const language = useLanguage();
   const [word, setWord] = useState("");
-  const field = useRef<HTMLDivElement>(null);
   const shown = findDemos(word);
   const searching = word.trim() !== "";
   const { setOpen } = useSidebar();
-
-  useEffect(() => {
-    const focusField = (event: KeyboardEvent) => {
-      const typing =
-        event.target instanceof HTMLElement &&
-        event.target.closest("input, textarea, select, [contenteditable]") !==
-          null;
-      if (event.key !== "/" || typing || event.isComposing) return;
-      event.preventDefault();
-      field.current?.querySelector("input")?.focus();
-    };
-    addEventListener("keydown", focusField);
-    return () => removeEventListener("keydown", focusField);
-  }, []);
 
   const linkTo = (demo: Demo) => (
     <SidebarItem
@@ -94,7 +79,7 @@ function Navigation() {
   return (
     <Sidebar className="pv-nav" label={t.navigation}>
       <SidebarSearch
-        ref={field}
+        focusKey="/"
         label={t.search}
         value={word}
         onValueChange={setWord}
@@ -248,7 +233,7 @@ function Settings() {
 }
 
 interface HeadProps {
-  // The button that opens the navigation where the page is too narrow for it.
+  // The button of the sidebar.
   readonly navigation?: ReactNode;
 }
 
@@ -309,7 +294,7 @@ export function App() {
       ?.setAttribute("content", description);
   }, [language]);
   return (
-    <SidebarProvider>
+    <SidebarProvider collapsible resizable storageKey="preview-sidebar">
       <div className="pv-frame">
         <Head navigation={<SidebarTrigger />} />
         <Exchange

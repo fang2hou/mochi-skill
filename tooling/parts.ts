@@ -291,14 +291,27 @@ const id = toast.add({
     use: "Rows that open something, with a state and actions of their own.",
     not: "figures to compare (`table`).",
   },
+  resizable: {
+    use: "Panels side by side or above each other whose line is drawn by hand and by key, such as a list and its letter: `ResizablePanelGroup`, `ResizablePanel` with its sizes in pixels or as a share, `ResizableHandle` between them. `collapsible` lets a panel go to nothing, `storageKey` remembers the sizes.",
+    not: "the pages of an app beside the content (`sidebar`, which has it); columns that fit the window by themselves (`page`).",
+    sample: `<ResizablePanelGroup storageKey="letters" style={{ height: 440 }}>
+  <ResizablePanel defaultSize={280} minSize={200} maxSize={420} collapsible>
+    <LetterList />
+  </ResizablePanel>
+  <ResizableHandle />
+  <ResizablePanel minSize={320}>
+    <Letter />
+  </ResizablePanel>
+</ResizablePanelGroup>`,
+  },
   sidebar: {
-    use: "The pages of an app or a site beside the content, in groups, with search; a drawer by itself in a narrow window (`SidebarProvider` around the page, `SidebarTrigger` in its header).",
-    sample: `<SidebarProvider>
+    use: "The pages of an app or a site beside the content, in groups, with search; `SidebarProvider` around the page, `SidebarTrigger` in its header. With `collapsible` the button and Cmd or Ctrl with B hide it, and while it is hidden it comes in over the page when the pointer goes to its edge. With `resizable` its width is drawn at the edge. `storageKey` remembers both, and in a narrow window it is a drawer by itself.",
+    sample: `<SidebarProvider collapsible resizable storageKey="app-sidebar">
   <header>
     <SidebarTrigger />
   </header>
   <Sidebar label="ノートの場所">
-    <SidebarSearch value={word} onValueChange={setWord} />
+    <SidebarSearch focusKey="/" value={word} onValueChange={setWord} />
     <SidebarContent>
       <SidebarGroup heading="自分用">
         <SidebarItem href="/inbox" icon={Inbox} trailing={12} current>

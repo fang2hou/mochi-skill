@@ -1,0 +1,127 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* It takes no room but that of its line. What answers the pointer lies over both panels: less of it over the one at the
+     left, where the bar of a scroll area stands at the edge, more over the one at the right, which begins with room. */
+  .ui-panel-line {
+    --line-reach-left: 4px;
+    --line-reach-right: 8px;
+
+    position: relative;
+    z-index: 1;
+    flex: none;
+    align-self: stretch;
+    border: 0 solid var(--line-color, var(--color-border));
+    outline: none;
+    cursor: col-resize;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ui-panel-line[data-ruled] {
+    border-inline-start-width: 1px;
+  }
+
+  .ui-panel-line[data-panels="vertical"] {
+    cursor: row-resize;
+  }
+
+  .ui-panel-line[data-panels="vertical"][data-ruled] {
+    border-inline-start-width: 0;
+    border-block-start-width: 1px;
+  }
+
+  .ui-panel-line[aria-disabled] {
+    pointer-events: none;
+  }
+
+  .ui-panel-line::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    right: calc(var(--line-reach-right) * -1);
+    left: calc(var(--line-reach-left) * -1);
+  }
+
+  .ui-panel-line[data-panels="vertical"]::before {
+    inset: -6px 0;
+  }
+
+  @media (pointer: coarse) {
+    .ui-panel-line {
+      --line-reach-left: 22px;
+      --line-reach-right: 22px;
+    }
+
+    .ui-panel-line[data-panels="vertical"]::before {
+      inset-block: -22px;
+    }
+  }
+
+  .ui-panel-line__grip {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 36px;
+    border-radius: var(--radius-bar);
+    background: var(--color-border-hold);
+    opacity: 0;
+    translate: -50% -50%;
+    pointer-events: none;
+    transition:
+      opacity var(--fade-out),
+      scale var(--duration-release) var(--spring-release);
+  }
+
+  .ui-panel-line[data-panels="vertical"] > .ui-panel-line__grip {
+    width: 36px;
+    height: 4px;
+  }
+
+  /* It waits a moment, so a pointer that only crosses the line does not light it up. */
+  @media (hover: hover) {
+    .ui-panel-line:hover > .ui-panel-line__grip {
+      opacity: 1;
+      transition:
+        opacity var(--fade-in) 100ms,
+        scale var(--duration-release) var(--spring-release);
+    }
+  }
+
+  /* A finger does not hover: what can be drawn says so by itself. */
+  @media (hover: none) {
+    .ui-panel-line:not([aria-disabled]) > .ui-panel-line__grip {
+      opacity: 0.6;
+    }
+  }
+
+  .ui-panel-line[data-drawn] > .ui-panel-line__grip {
+    opacity: 1;
+    scale: 1.5 1;
+    transition:
+      opacity var(--duration-press) var(--ease-out),
+      scale var(--duration-press) var(--ease-out);
+  }
+
+  .ui-panel-line[data-panels="vertical"][data-drawn] > .ui-panel-line__grip {
+    scale: 1 1.5;
+  }
+
+  .ui-panel-line:focus-visible > .ui-panel-line__grip {
+    opacity: 1;
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .ui-panel-line__veil {
+    position: fixed;
+    inset: 0;
+    z-index: var(--layer-tooltip);
+    cursor: col-resize;
+  }
+
+  .ui-panel-line__veil[data-panels="vertical"] {
+    cursor: row-resize;
+  }
+}

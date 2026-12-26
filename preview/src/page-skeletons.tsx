@@ -1,3 +1,4 @@
+import { Sidebar } from "../../registry/ui/sidebar";
 import { SkeletonGroup, SkeletonShape } from "../../registry/ui/skeleton-shape";
 import { Skeleton } from "../../registry/ui/skeleton";
 import { Wide } from "./demo";
@@ -120,12 +121,14 @@ const asked = "min(52%, 320px)";
 export function ChatSkeleton() {
   return (
     <SkeletonGroup className="pv-below">
-      <div className="pv-chat-skeleton__list">
-        <Skeleton height={36} radius="button" />
-        {[72, 58, 80, 64, 76, 54, 68].map((width) => (
-          <Skeleton key={width} width={`${width}%`} height={12} line={32} />
-        ))}
-      </div>
+      <Sidebar>
+        <div className="pv-chat-skeleton__list">
+          <Skeleton height={36} radius="button" />
+          {[72, 58, 80, 64, 76, 54, 68].map((width) => (
+            <Skeleton key={width} width={`${width}%`} height={12} line={32} />
+          ))}
+        </div>
+      </Sidebar>
       <div className="pv-sheet">
         <div className="pv-talk">
           <div className="pv-talk__head">

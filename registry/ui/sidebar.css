@@ -1,6 +1,185 @@
 @layer theme, base, components, utilities;
 
+/* How much of its room it takes beside the page. */
+@property --sidebar-room {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+/* How far it has come in over the page. */
+@property --sidebar-in {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* How much it is a sheet of its own and not a part of the ground beside the page. */
+@property --sidebar-lift {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* How much of its ground is painted: all of it while the page may lie under it, none beside the page. */
+@property --sidebar-ground {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 @layer components {
+  /* The room beside the page. The sheet hangs on its inner edge, so both go as one. */
+  .ui-sidebar-place {
+    --sidebar-around: var(--surface-color, var(--color-desk));
+
+    position: relative;
+    z-index: var(--layer-raised);
+    display: flex;
+    flex: none;
+    justify-content: flex-end;
+    width: calc(var(--sidebar-room) * var(--sidebar-width, 272px));
+    min-width: 0;
+    min-height: 0;
+    transition: --sidebar-room var(--duration-screen) var(--ease-in-out);
+  }
+
+  .ui-sidebar-place:not([data-stand="beside"]) {
+    --sidebar-room: 0;
+  }
+
+  .ui-sidebar-sheet {
+    --sidebar-gap: var(--space-4);
+    --sidebar-way: calc(
+      var(--sidebar-in) * (var(--sidebar-width, 272px) + var(--sidebar-gap))
+    );
+    --surface-color: color-mix(
+      in srgb,
+      var(--color-popover) calc(var(--sidebar-lift) * 100%),
+      var(--sidebar-around)
+    );
+    --line-color: color-mix(
+      in srgb,
+      var(--color-border-panel) calc(var(--sidebar-lift) * 100%),
+      transparent
+    );
+    --line-fade: 0s;
+
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    width: var(--sidebar-width, 272px);
+    min-height: 0;
+    margin-block: calc(
+        var(--sidebar-lift) * var(--sidebar-gap-above, var(--sidebar-gap))
+      )
+      calc(var(--sidebar-lift) * var(--sidebar-gap));
+    border-radius: calc(var(--sidebar-lift) * var(--surface-radius-section));
+    corner-shape: squircle;
+    transform: translateX(var(--sidebar-way));
+    transition:
+      --sidebar-in var(--duration-screen) var(--ease-in-out),
+      --sidebar-lift var(--duration-screen) var(--ease-in-out),
+      --sidebar-ground 0s var(--duration-screen);
+  }
+
+  .ui-sidebar-sheet:dir(rtl) {
+    transform: translateX(calc(var(--sidebar-way) * -1));
+  }
+
+  .ui-sidebar-sheet::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    corner-shape: inherit;
+    box-shadow: var(--shadow-compact);
+    opacity: var(--sidebar-lift);
+  }
+
+  .ui-sidebar-place[data-stand="over"] > .ui-sidebar-sheet {
+    --sidebar-in: 1;
+    --sidebar-lift: 1;
+    --sidebar-ground: 1;
+    --plate-hover: var(--color-row-hover);
+
+    will-change: transform;
+    transition:
+      --sidebar-in var(--duration-screen) var(--ease-out),
+      --sidebar-lift var(--duration-screen) var(--ease-out);
+  }
+
+  /* It leaves as it is, and turns into a sheet only once nobody sees it. */
+  .ui-sidebar-place[data-stand="hidden"] > .ui-sidebar-sheet {
+    --sidebar-lift: 1;
+    --sidebar-ground: 1;
+
+    visibility: hidden;
+    transition:
+      --sidebar-in var(--duration-screen) var(--ease-in-out),
+      --sidebar-lift 0s var(--duration-screen),
+      --sidebar-ground 0s var(--duration-screen),
+      visibility 0s var(--duration-screen);
+  }
+
+  /* The hand that has drawn it away may bring it back. */
+  .ui-sidebar-place[data-stand="hidden"][data-drawn] > .ui-sidebar-sheet {
+    visibility: visible;
+  }
+
+  /* Called from nowhere to stand beside the page, it is never a sheet. */
+  .ui-sidebar-place[data-stand="beside"][data-stood="hidden"]
+    > .ui-sidebar-sheet {
+    transition: --sidebar-in var(--duration-screen) var(--ease-in-out);
+  }
+
+  .ui-sidebar-place:not([data-stand="beside"])
+    > .ui-sidebar-sheet
+    > .ui-sidebar {
+    overflow: clip;
+  }
+
+  /* Its corners are round until it lies beside the page, where what a control shows may pass its edge again. */
+  .ui-sidebar-place[data-stand="beside"][data-stood="over"]
+    > .ui-sidebar-sheet
+    > .ui-sidebar {
+    animation: ui-sidebar-lands var(--duration-screen);
+  }
+
+  @keyframes ui-sidebar-lands {
+    from,
+    to {
+      overflow: clip;
+    }
+  }
+
+  .ui-sidebar-sheet > .ui-panel-line {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+  }
+
+  /* It stands beside the page most of the time, which is no reason for its button to look pressed. */
+  @media (hover: hover) {
+    .ui-sidebar-trigger.ui-icon-button[aria-expanded="true"]:not(
+        :hover,
+        [data-held]
+      ) {
+      --press-shade: 0%;
+    }
+  }
+
+  @media (hover: none) {
+    .ui-sidebar-trigger.ui-icon-button[aria-expanded="true"]:not([data-held]) {
+      --press-shade: 0%;
+    }
+  }
+
+  .ui-sidebar__sign:dir(rtl) {
+    scale: -1 1;
+  }
+
   .ui-sidebar {
     --sidebar-start: var(--space-6);
     --sidebar-end: var(--space-8);
@@ -10,10 +189,23 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
-    width: var(--sidebar-width, 256px);
+    width: var(--sidebar-width, 272px);
     min-width: 0;
     min-height: 0;
     padding-bottom: var(--space-4);
+  }
+
+  .ui-sidebar-sheet > .ui-sidebar {
+    flex: 1 1 auto;
+    width: auto;
+    padding-top: calc(var(--sidebar-lift) * var(--space-6));
+    border-radius: inherit;
+    corner-shape: inherit;
+    background: color-mix(
+      in srgb,
+      var(--surface-color) calc(var(--sidebar-ground) * 100%),
+      transparent
+    );
   }
 
   .ui-sidebar__header,
@@ -121,21 +313,30 @@
     opacity: 0.55;
   }
 
-  .ui-sidebar__label,
-  .ui-sidebar__trailing {
-    overflow: hidden;
-    text-overflow: ellipsis;
+  /* What stands at the end wraps where both do not fit, and the second line is not seen: so it is there whole or not at
+     all, and the name has the room. */
+  .ui-sidebar__words {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--space-4);
+    min-width: 0;
+    height: var(--sidebar-row);
+    overflow: clip;
     white-space: nowrap;
   }
 
   .ui-sidebar__label {
     min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  /* Gives way before the label does, down to the room of a count. */
   .ui-sidebar__trailing {
-    flex: 1 1 0;
-    min-width: 3ch;
+    flex: none;
+    margin-inline-start: auto;
     color: color-mix(
       in srgb,
       var(--plate-current-ink, var(--color-on-accent-tint)) var(--plate-cover),
@@ -143,12 +344,11 @@
     );
     font-size: var(--text-2xs);
     font-weight: 400;
-    text-align: end;
   }
 
-  /* A badge is never cut: here the label gives way. */
-  .ui-sidebar__trailing:has(.ui-badge) {
-    flex: 1 0 auto;
+  /* A state stays, and the name gives way to it. */
+  .ui-sidebar__words:has(.ui-badge, .ui-spinner) {
+    flex-wrap: nowrap;
   }
 
   .ui-sidebar__none {

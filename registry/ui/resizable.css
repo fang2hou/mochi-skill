@@ -1,0 +1,35 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-resizable {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    isolation: isolate;
+  }
+
+  .ui-resizable[data-panels="vertical"] {
+    flex-direction: column;
+  }
+
+  /* Its content keeps the least size it was given: where the panel is smaller, on its way to nothing, the content moves
+     out with the line and is not squeezed. */
+  .ui-resizable__panel {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    overflow: clip;
+  }
+
+  .ui-resizable[data-panels="vertical"] > .ui-resizable__panel {
+    flex-direction: column;
+  }
+
+  .ui-resizable__content {
+    flex: 1 0 0;
+    min-width: 0;
+    min-height: 0;
+  }
+}

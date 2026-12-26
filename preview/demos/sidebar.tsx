@@ -47,8 +47,12 @@ const texts = defineTexts({
     searched: "検索付き",
     narrowNote:
       "画面が breakpoint より狭いと、ボタンで開くドロワーになります。項目を選ぶと閉じ、フォーカスはボタンに戻ります。",
+    hiding: "隠す・広げる",
+    hidingNote:
+      "collapsible を付けると、ボタンで隠せます。隠れている間は、左端にポインターを寄せるとページの上に出てきます。resizable を付けると、右の境目をドラッグして幅を変えられます。",
     whole: "アプリの画面",
-    wholeNote: "900 px より狭い画面では、サイドバーがドロワーに変わります。",
+    wholeNote:
+      "900 px より狭い画面では、サイドバーがドロワーに変わります。storageKey を付けると、幅と隠したかどうかを覚えます。",
     narrow: "幅の狭い画面",
     navigation: "ノートの場所",
     notes: "ノート",
@@ -77,8 +81,12 @@ const texts = defineTexts({
     searched: "带搜索",
     narrowNote:
       "窗口窄于 breakpoint 时会变成用按钮打开的抽屉。选中一项后自动关闭，焦点回到按钮。",
+    hiding: "隐藏与调整宽度",
+    hidingNote:
+      "加上 collapsible 可以用按钮隐藏，隐藏后把指针移到左边缘，侧边栏会浮现在页面上方。加上 resizable 可以拖动右侧的分界线调整宽度。",
     whole: "完整的应用界面",
-    wholeNote: "窗口窄于 900 px 时，侧边栏变成抽屉。",
+    wholeNote:
+      "窗口窄于 900 px 时，侧边栏变成抽屉。加上 storageKey 会记住宽度和隐藏状态。",
     narrow: "窄屏",
     navigation: "笔记位置",
     notes: "笔记",
@@ -107,9 +115,12 @@ const texts = defineTexts({
     searched: "With a search",
     narrowNote:
       "Below breakpoint it becomes a drawer with a button to open it. Choosing an item closes it, and the focus returns to the button.",
+    hiding: "Hiding and widening",
+    hidingNote:
+      "With collapsible the button hides it; while it is hidden, move the pointer to the left edge and it comes in over the page. With resizable its right edge can be dragged to change the width.",
     whole: "The window of an app",
     wholeNote:
-      "In a window narrower than 900 px the sidebar turns into a drawer.",
+      "In a window narrower than 900 px the sidebar turns into a drawer. With storageKey it remembers its width and whether it is hidden.",
     narrow: "In a narrow window",
     navigation: "Places for notes",
     notes: "Notes",
@@ -297,6 +308,61 @@ function Narrow() {
   );
 }
 
+function HideAndWiden() {
+  const t = useTexts(texts);
+  const [place, setPlace] = useState("today");
+  return (
+    <SidebarProvider
+      collapsible
+      resizable
+      breakpoint={0}
+      defaultWidth={220}
+      minWidth={160}
+      maxWidth={320}
+    >
+      <div style={{ background: "var(--color-desk)" }}>
+        <header style={{ padding: "var(--space-5) var(--space-6)" }}>
+          <SidebarTrigger />
+        </header>
+        <div style={{ display: "flex", height: 280 }}>
+          <Sidebar label={t.navigation}>
+            <SidebarContent>
+              <SidebarGroup>
+                <SidebarItem
+                  icon={Inbox}
+                  trailing={12}
+                  current={place === "inbox"}
+                  onClick={() => setPlace("inbox")}
+                >
+                  {t.inbox}
+                </SidebarItem>
+                <SidebarItem
+                  icon={Calendar}
+                  trailing={3}
+                  current={place === "today"}
+                  onClick={() => setPlace("today")}
+                >
+                  {t.today}
+                </SidebarItem>
+                <SidebarItem
+                  icon={Star}
+                  current={place === "starred"}
+                  onClick={() => setPlace("starred")}
+                >
+                  {t.starred}
+                </SidebarItem>
+              </SidebarGroup>
+            </SidebarContent>
+          </Sidebar>
+          <main style={{ flex: 1, padding: "0 var(--space-10)" }}>
+            {t.page}
+          </main>
+        </div>
+      </div>
+    </SidebarProvider>
+  );
+}
+
 function AppWindow() {
   const t = useTexts(texts);
   const [place, setPlace] = useState(t.today);
@@ -306,50 +372,49 @@ function AppWindow() {
     children: name,
   });
   return (
-    <SidebarProvider>
-      <div
-        style={{
-          display: "flex",
-          height: 460,
-          paddingTop: "var(--space-10)",
-          background: "var(--color-desk)",
-        }}
-      >
-        <Sidebar label={t.navigation}>
-          <SidebarContent>
-            <SidebarGroup heading={t.mine}>
-              <SidebarItem icon={Inbox} trailing={12} {...item(t.inbox)} />
-              <SidebarItem icon={Calendar} trailing={3} {...item(t.today)} />
-              <SidebarItem icon={NotebookPen} {...item(t.drafts)} />
-            </SidebarGroup>
-            <SidebarGroup heading={t.team}>
-              <SidebarItem icon={FileText} trailing={46} {...item(t.minutes)} />
-              <SidebarItem
-                icon={UsersRound}
-                trailing={9}
-                {...item(t.members)}
-              />
-            </SidebarGroup>
-            <SidebarGroup heading={t.more}>
-              <SidebarItem icon={Archive} {...item(t.archive)} />
-              <SidebarItem icon={Settings} {...item(t.settings)} />
-            </SidebarGroup>
-          </SidebarContent>
-        </Sidebar>
-        <main style={{ flex: 1, padding: "0 var(--space-8)" }}>
-          <header
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "var(--space-3)",
-              height: 40,
-            }}
-          >
-            <SidebarTrigger />
-            <strong>{place}</strong>
-          </header>
-          <p>{t.page}</p>
-        </main>
+    <SidebarProvider collapsible resizable>
+      <div style={{ background: "var(--color-desk)" }}>
+        <header
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "var(--space-3)",
+            padding: "var(--space-5) var(--space-6)",
+          }}
+        >
+          <SidebarTrigger />
+          <strong>{place}</strong>
+        </header>
+        <div style={{ display: "flex", height: 400 }}>
+          <Sidebar label={t.navigation}>
+            <SidebarContent>
+              <SidebarGroup heading={t.mine}>
+                <SidebarItem icon={Inbox} trailing={12} {...item(t.inbox)} />
+                <SidebarItem icon={Calendar} trailing={3} {...item(t.today)} />
+                <SidebarItem icon={NotebookPen} {...item(t.drafts)} />
+              </SidebarGroup>
+              <SidebarGroup heading={t.team}>
+                <SidebarItem
+                  icon={FileText}
+                  trailing={46}
+                  {...item(t.minutes)}
+                />
+                <SidebarItem
+                  icon={UsersRound}
+                  trailing={9}
+                  {...item(t.members)}
+                />
+              </SidebarGroup>
+              <SidebarGroup heading={t.more}>
+                <SidebarItem icon={Archive} {...item(t.archive)} />
+                <SidebarItem icon={Settings} {...item(t.settings)} />
+              </SidebarGroup>
+            </SidebarContent>
+          </Sidebar>
+          <main style={{ flex: 1, padding: "0 var(--space-10)" }}>
+            {t.page}
+          </main>
+        </div>
       </div>
     </SidebarProvider>
   );
@@ -364,6 +429,7 @@ export default function SidebarDemo() {
       <Example title={t.counted} ground="desk" of={WithCounts} />
       <Example title={t.framed} ground="desk" of={HeaderAndFooter} />
       <Example title={t.searched} ground="desk" of={WithSearch} />
+      <Example title={t.hiding} note={t.hidingNote} flush of={HideAndWiden} />
       <Example title={t.narrow} note={t.narrowNote} of={Narrow} />
       <Example title={t.whole} note={t.wholeNote} flush of={AppWindow} />
     </Examples>
