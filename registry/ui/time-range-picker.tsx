@@ -111,7 +111,7 @@ export function TimeRangePicker({
     <div
       lang={givenLocale}
       {...rest}
-      className={classes("ui-time-range", className)}
+      className={classes("ui-time-range ui-chrome", className)}
       data-long-units={!hasOwnWords(locale) || undefined}
     >
       <TimeColumn

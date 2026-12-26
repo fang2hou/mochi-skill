@@ -70,7 +70,11 @@ export function TableHead({
   return (
     <th
       scope={scope}
-      className={classes("ui-table__head", className)}
+      className={classes(
+        "ui-table__head",
+        scope === "col" && "ui-word",
+        className,
+      )}
       data-numeric={numeric || undefined}
       {...rest}
     />

@@ -226,7 +226,7 @@ function Colours({ tokens }: TokensProps) {
         for (const [name] of members) rest.delete(name);
         return (
           <div key={family} className="pv-tokens__family">
-            <h4>{t[family]}</h4>
+            <h4 className="ui-chrome">{t[family]}</h4>
             <div className="pv-swatches">
               {members.map(([name, value]) => (
                 <Swatch key={name} name={name} value={value} tokens={tokens} />

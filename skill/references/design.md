@@ -152,6 +152,11 @@ A finger is not a pointer that hovers: after a tap `:hover` stays on what was ta
 - Right: `<Input onEnter={send} />`
 - Wrong: `if (event.key === "Enter") send();`
 
+A page feels cheap when its own headings can be marked like a text. The parts take care of theirs. In what you build around them, the names that lead or operate (the heading of a group, a label, the name of a column, a step) take the class `ui-chrome`, which holds for all that is in the element, and what somebody may want to copy (messages, values, errors, titles of documents) stays as it is. Inside a name `ui-content` gives it back. Do not put `ui-chrome` around a whole page.
+
+- Right: `<h2 className="my-group ui-chrome">今日</h2>`
+- Wrong: `user-select: none` on `body`, or on a card with an error in it.
+
 **22. Every control has a name** in the language of the product: a `FieldLabel`, or `label` or `aria-label` where no text is seen. A placeholder is an example, not a name.
 
 - Right: `<IconButton label="閉じる"><Icon icon={X} /></IconButton>`

@@ -124,7 +124,7 @@ export type FieldsetLegendProps = Styled<
 export function FieldsetLegend({ className, ...rest }: FieldsetLegendProps) {
   return (
     <BaseFieldset.Legend
-      className={classes("ui-fieldset__legend", className)}
+      className={classes("ui-fieldset__legend ui-chrome", className)}
       {...rest}
     />
   );

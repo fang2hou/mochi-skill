@@ -228,7 +228,7 @@ export function MessageVersions({
       role="group"
       aria-label={`${text.label} ${current}/${count}`}
       {...rest}
-      className={classes("ui-message-versions", className)}
+      className={classes("ui-message-versions ui-chrome", className)}
     >
       <IconButton
         label={text.previous}

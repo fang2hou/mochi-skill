@@ -166,6 +166,12 @@ function waitsForEmptiness({ body }: Rule): boolean {
   );
 }
 
+// What can be marked is decided by the classes in `base.css` alone. A state in which something is dragged may say it too.
+const decidesMarking = ({ selector, body }: Rule) =>
+  !selector.startsWith("@") &&
+  !selector.includes("[data-swiping]") &&
+  /(?:^|[\s;-])(?:user-select|touch-callout)\s*:/.test(body);
+
 const isCode = (name: string) => /\.tsx?$/.test(name);
 const isTest = (name: string) => /\.test\.tsx?$/.test(name);
 
@@ -199,6 +205,10 @@ export function contractProblems(
         if (waitsForEmptiness(rule))
           problems.push(
             `${name}: "${rule.selector}" waits until its place is empty; let the old and the new overlap`,
+          );
+        if (name !== "base.css" && decidesMarking(rule))
+          problems.push(
+            `${name}: "${rule.selector}" must leave what can be marked to ui-chrome, ui-word and ui-content`,
           );
         if (changesInk(rule))
           problems.push(

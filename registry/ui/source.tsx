@@ -67,7 +67,7 @@ export function SourceMark({
   ).label;
   const { title, place, excerpt, href } = source;
   return (
-    <span className="ui-source-mark__hold" data-unspoken>
+    <span className="ui-source-mark__hold ui-chrome" data-unspoken>
       {/* Keeps the number on the line of the word before it. */}
       {"\u2060"}
       <PreviewCard open={open} onOpenChange={setOpen}>
@@ -133,7 +133,10 @@ export function SourceList({
         {sources.map(({ title, place, href }, index) => {
           const content = (
             <>
-              <span className="ui-source-list__number ui-tabular" aria-hidden>
+              <span
+                className="ui-source-list__number ui-tabular ui-chrome"
+                aria-hidden
+              >
                 {index + 1}
               </span>
               <span className="ui-source-list__lines ui-ink-box">

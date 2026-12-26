@@ -35,5 +35,5 @@ export function Chip({
       </>
     ),
   };
-  return usePart("span", classes("ui-chip", `ui-chip--${tone}`), props);
+  return usePart("span", classes("ui-chip ui-word", `ui-chip--${tone}`), props);
 }

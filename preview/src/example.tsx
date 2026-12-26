@@ -105,7 +105,7 @@ function ExampleCode({ code, fileName }: CodeProps) {
       }
     >
       <div className="pv-example__bar">
-        <code>{fileName}</code>
+        <code className="ui-chrome">{fileName}</code>
         <CopyButton text={code} labelled />
       </div>
       <ScrollArea horizontal id={id} className="pv-example__lines">
@@ -139,7 +139,7 @@ function Needs({ parts }: { readonly parts: readonly string[] }) {
   const t = useTexts(frameTexts);
   return (
     <div className="pv-example__needs">
-      <span>{t.alsoNeeds}</span>
+      <span className="ui-chrome">{t.alsoNeeds}</span>
       <ul>
         {parts.map((part) => (
           <li key={part}>
@@ -171,7 +171,7 @@ function Section({ id, title, note, children }: SectionProps) {
   return (
     <section className="pv-example" data-example={id}>
       <header className="pv-example__head">
-        <h2 className="pv-example__title">
+        <h2 className="pv-example__title ui-chrome">
           <a href={`#/${part}/${id}`} className="ui-touch">
             {title}
             <Icon icon={Link2} size={16} />
@@ -274,7 +274,7 @@ export function Variants({ by, wide = false, children }: VariantsProps) {
         return (
           <div className="pv-variant">
             <div className="pv-variant__sample">{child}</div>
-            <code>{name}</code>
+            <code className="ui-chrome">{name}</code>
           </div>
         );
       })}
@@ -356,7 +356,7 @@ function Places({ places, current }: PlacesProps) {
     });
   }, [current]);
   return (
-    <nav className="pv-places" aria-label={t.onThisPage}>
+    <nav className="pv-places ui-chrome" aria-label={t.onThisPage}>
       <span className="ui-label pv-places__label" aria-hidden>
         {t.onThisPage}
       </span>

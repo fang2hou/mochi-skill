@@ -267,7 +267,9 @@ export function Composer({
         cover={
           isCovered &&
           (written + uncertain === "" ? (
-            <span className="ui-composer__hint">{text.placeholder}</span>
+            <span className="ui-composer__hint ui-chrome">
+              {text.placeholder}
+            </span>
           ) : (
             <SpokenText text={written} rest={uncertain} />
           ))
@@ -320,7 +322,7 @@ export function Composer({
           </>
         }
       />
-      <span className="ui-composer__drop" aria-hidden>
+      <span className="ui-composer__drop ui-chrome" aria-hidden>
         {text.drop}
       </span>
     </div>

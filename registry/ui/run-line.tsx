@@ -225,7 +225,11 @@ export function RunLine({
       {detail === undefined ? (
         <div className="ui-run-line__row">{line}</div>
       ) : (
-        <Collapsible open={open} onOpenChange={onOpenChange}>
+        <Collapsible
+          open={open}
+          onOpenChange={onOpenChange}
+          className="ui-chrome"
+        >
           <CollapsibleTrigger
             render={
               <button
@@ -236,7 +240,7 @@ export function RunLine({
           >
             {line}
           </CollapsibleTrigger>
-          <CollapsiblePanel className="ui-run-line__detail">
+          <CollapsiblePanel className="ui-run-line__detail ui-content">
             {detail}
           </CollapsiblePanel>
         </Collapsible>

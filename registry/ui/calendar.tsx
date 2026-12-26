@@ -192,7 +192,7 @@ export function Calendar({
     <div
       lang={givenLocale}
       {...rest}
-      className={classes("ui-calendar", className)}
+      className={classes("ui-calendar ui-chrome", className)}
     >
       <div className="ui-calendar__head">
         <IconButton

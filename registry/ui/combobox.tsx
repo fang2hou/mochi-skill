@@ -212,7 +212,7 @@ export function ComboboxChip({
   const text = useUiText(texts, { remove: removeLabel });
   return (
     <BaseCombobox.Chip
-      className={classes("ui-combobox-chip ui-holder", className)}
+      className={classes("ui-combobox-chip ui-holder ui-chrome", className)}
       {...rest}
     >
       <span className="ui-combobox-chip__text">{children}</span>

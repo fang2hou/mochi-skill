@@ -6,7 +6,7 @@ The bar over a screen: where one is, its name, its actions.
 bunx shadcn@latest add fang2hou/mochi/page-header
 ```
 
-Files: `page-header.tsx`, `page-header.css`. Comes with: `button`, `header-room`, `icon`, `inline-field`, `part`, `skeleton`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `page-header.tsx`, `page-header.css`. Comes with: `button`, `header-room`, `icon`, `inline-field`, `marked-text`, `part`, `skeleton`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
 
 ## Components
 

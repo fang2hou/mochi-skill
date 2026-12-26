@@ -114,7 +114,7 @@ function Tile({ demo, style }: TileProps) {
           </Exchange>
         </div>
       </div>
-      <a className="pv-tile__name" href={`#/${demo.name}`}>
+      <a className="pv-tile__name ui-chrome" href={`#/${demo.name}`}>
         <strong>{demo.title[language]}</strong>
         <code>{demo.name}</code>
         <Icon icon={ArrowRight} size={16} />
@@ -154,12 +154,12 @@ export function OpeningPage() {
         <AgentSetup />
         <OpeningWall key={language} />
         <section className="pv-opening__section">
-          <h2>{t.start}</h2>
+          <h2 className="ui-chrome">{t.start}</h2>
           <Start />
         </section>
         {groups.map((group) => (
           <section key={group} className="pv-opening__section">
-            <h2>{groupNames[language][group]}</h2>
+            <h2 className="ui-chrome">{groupNames[language][group]}</h2>
             <Tiles demos={demos.filter((demo) => demo.group === group)} />
           </section>
         ))}

@@ -57,7 +57,6 @@
 
   .ui-plate-row {
     position: relative;
-    user-select: none;
     --touch-block: calc(var(--menu-gap) / -2);
     --touch-inline: 0px;
     /* The ink fades for as long as the plate is on its way. */

@@ -52,7 +52,7 @@ export interface ThinkingProps extends Omit<
 
 export function Thinking({ label, className, ...rest }: ThinkingProps) {
   return (
-    <span {...rest} className={classes("ui-thinking", className)}>
+    <span {...rest} className={classes("ui-thinking ui-chrome", className)}>
       {label}
       <span className="ui-thinking__dots" aria-hidden>
         <span />

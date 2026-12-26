@@ -31,6 +31,9 @@ export function FloatingBarText({
   ...rest
 }: ComponentProps<"span">) {
   return (
-    <span className={classes("ui-floating-bar__text", className)} {...rest} />
+    <span
+      className={classes("ui-floating-bar__text ui-chrome", className)}
+      {...rest}
+    />
   );
 }

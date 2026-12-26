@@ -160,7 +160,7 @@ export function Attachment({
         label={`${text.uploading} ${name}`}
       />
       {progress !== null && (
-        <span className="ui-attachment__share ui-tabular" aria-hidden>
+        <span className="ui-attachment__share ui-tabular ui-chrome" aria-hidden>
           {Math.round(progress)}%
         </span>
       )}

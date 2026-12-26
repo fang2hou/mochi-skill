@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { chromium, type Page, webkit } from "playwright-core";
 import { serveSite } from "./built-site";
 import { offCentre } from "./ink-centre";
+import { markedNames } from "./marked-names";
 
 // Opens every page of the built preview in every language and names whatever goes wrong there.
 const root = join(import.meta.dir, "..");
@@ -102,6 +103,7 @@ async function visit(
       if ((await broken.count()) > 0) report(await broken.first().innerText());
       for (const lines of await page.evaluate(offCentre, inkSamples[language]))
         report(lines);
+      for (const name of await page.evaluate(markedNames)) report(name);
     } catch {
       report("The page does not appear");
     }

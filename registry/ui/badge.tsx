@@ -35,7 +35,7 @@ export function Badge({
   };
   return usePart(
     "span",
-    classes("ui-badge", `ui-badge--${tone}`, `ui-badge--${size}`),
+    classes("ui-badge ui-word", `ui-badge--${tone}`, `ui-badge--${size}`),
     props,
   );
 }

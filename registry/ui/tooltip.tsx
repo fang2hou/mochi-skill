@@ -95,7 +95,7 @@ export function TooltipContent({
         collisionPadding={viewportMargin}
       >
         <BaseTooltip.Popup
-          className={classes("ui-tooltip", className)}
+          className={classes("ui-tooltip ui-chrome", className)}
           {...rest}
         />
       </BaseTooltip.Positioner>

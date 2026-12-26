@@ -18,7 +18,7 @@ export const segmentedClass = ({
   className,
 }: SegmentedLook) =>
   classes(
-    "ui-segmented ui-holder",
+    "ui-segmented ui-holder ui-chrome",
     `ui-segmented--${size}`,
     fill && "ui-segmented--fill",
     className,

@@ -1,4 +1,4 @@
-import { type PartProps, usePart } from "./part";
+import { classes, type PartProps, usePart } from "./part";
 import "./shimmer-text.css";
 
 export interface ShimmerTextProps extends PartProps<"span"> {
@@ -8,5 +8,9 @@ export interface ShimmerTextProps extends PartProps<"span"> {
 
 export function ShimmerText({ active = true, ...rest }: ShimmerTextProps) {
   const props = { ...rest, "data-active": active || undefined };
-  return usePart("span", "ui-shimmer-text", props);
+  return usePart(
+    "span",
+    classes("ui-shimmer-text", active && "ui-chrome"),
+    props,
+  );
 }

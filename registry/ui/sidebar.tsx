@@ -149,7 +149,7 @@ export function Sidebar({ label, className, ...rest }: SidebarProps) {
   const { narrow, open, setOpen, trigger } = use(SidebarContext);
   const navigation = (
     <nav
-      className={classes("ui-sidebar", className)}
+      className={classes("ui-sidebar ui-chrome", className)}
       aria-label={text.navigation}
       {...rest}
     />
@@ -159,7 +159,7 @@ export function Sidebar({ label, className, ...rest }: SidebarProps) {
     <Drawer side="left" open={open} onOpenChange={setOpen}>
       <DrawerContent className="ui-sidebar-drawer" finalFocus={trigger}>
         <DrawerHeader>
-          <DrawerTitle>{text.navigation}</DrawerTitle>
+          <DrawerTitle className="ui-chrome">{text.navigation}</DrawerTitle>
           <DrawerClose />
         </DrawerHeader>
         {navigation}

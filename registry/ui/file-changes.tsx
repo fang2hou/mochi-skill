@@ -54,7 +54,7 @@ function Lines({ added = 0, removed = 0 }: LinesProps) {
     en: { added: "Lines added", removed: "Lines removed" },
   });
   return (
-    <span className="ui-file-changes__lines ui-tabular">
+    <span className="ui-file-changes__lines ui-tabular ui-chrome">
       {added > 0 && (
         <span data-lines="added">
           <span className="ui-spoken">{text.added} </span>

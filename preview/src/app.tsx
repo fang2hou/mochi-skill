@@ -258,7 +258,7 @@ function Head({ navigation }: HeadProps) {
   const { chosen, choose } = useLanguageChoice();
   const speed = useSpeed();
   return (
-    <header className="pv-head">
+    <header className="pv-head ui-chrome">
       <div className="pv-head__start">
         {navigation === undefined ? null : (
           <div className="pv-head__navigation">{navigation}</div>

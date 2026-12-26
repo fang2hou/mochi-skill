@@ -73,7 +73,7 @@ export function Reasoning({
         detail={
           isEmpty ? undefined : (
             <ScrollArea viewportRef={follow} className="ui-reasoning__scroll">
-              <div className="ui-reasoning__text">{children}</div>
+              <div className="ui-reasoning__text ui-content">{children}</div>
             </ScrollArea>
           )
         }

@@ -163,7 +163,6 @@
     font-weight: 500;
     white-space: nowrap;
     cursor: pointer;
-    user-select: none;
   }
 
   .ui-segmented__item > :is(svg, .ui-skeleton) {

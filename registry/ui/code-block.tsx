@@ -55,7 +55,14 @@ export function CodeBlock({
       style={{ "--code-max-rows": maxRows, ...style } as CSSProperties}
     >
       <figcaption className="ui-code-block__head">
-        <span className="ui-code-block__name">{name}</span>
+        <span
+          className={classes(
+            "ui-code-block__name",
+            fileName === undefined && "ui-chrome",
+          )}
+        >
+          {name}
+        </span>
         <CopyButton text={code} label={copyLabel} />
       </figcaption>
       <ScrollArea horizontal className="ui-code-block__scroll">

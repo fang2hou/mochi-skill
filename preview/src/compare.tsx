@@ -39,7 +39,7 @@ export function DemoDo({ note, children }: DemoVerdictProps) {
     <figure className="pv-verdict">
       <div className="pv-example__stage">{children}</div>
       <figcaption>
-        <span className="pv-verdict__word">
+        <span className="pv-verdict__word ui-chrome">
           <Icon icon={Check} size={14} />
           {t.doThis}
         </span>
@@ -55,7 +55,7 @@ export function DemoDont({ note, children }: DemoVerdictProps) {
     <figure className="pv-verdict" data-wrong>
       <div className="pv-example__stage">{children}</div>
       <figcaption>
-        <span className="pv-verdict__word">
+        <span className="pv-verdict__word ui-chrome">
           <Icon icon={X} size={14} />
           {t.notThis}
         </span>
