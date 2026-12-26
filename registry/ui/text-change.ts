@@ -23,35 +23,164 @@ export interface TextChange {
   readonly gaps: readonly Gap[];
 }
 
-// Beyond this many comparisons a middle is taken as a whole; it is no short text any more.
-const mostPairs = 40_000;
-
-interface Block {
-  readonly old: number;
-  readonly next: number;
-  readonly length: number;
+interface Word {
+  // Two figures in one place are the same word; their digits are compared by themselves.
+  readonly name: string;
+  readonly isFigure: boolean;
+  readonly at: number;
+  readonly letters: readonly string[];
+  // How much a reader sees in it. Spaces and signs of punctuation are nothing to hold on to.
+  readonly weight: number;
 }
 
-// The longest run both have. One in the same place always counts; another only where it is the better part of the
-// shorter side, so that no chance letter flies across a word.
-function commonBlock(
+const words = new Intl.Segmenter(undefined, { granularity: "word" });
+const figure = /(\d(?:[\d.,]*\d)?)/;
+const unread = /^[\s\p{P}]*$/u;
+
+function wordsOf(all: readonly string[]): readonly Word[] {
+  let at = 0;
+  return all
+    .join("")
+    .split(figure)
+    .flatMap((part, index) =>
+      index % 2 === 1
+        ? [part]
+        : Array.from(words.segment(part), ({ segment }) => segment),
+    )
+    .map((text) => {
+      const isFigure = figure.test(text);
+      const letters = lettersOf(text);
+      const word = {
+        name: isFigure ? "0" : text,
+        isFigure,
+        at,
+        letters,
+        weight: letters.filter((letter) => !unread.test(letter)).length,
+      };
+      at += letters.length;
+      return word;
+    });
+}
+
+const weigh = (all: readonly Word[]) =>
+  all.reduce((sum, { weight }) => sum + weight, 0);
+
+type Pair = readonly [old: Word, next: Word];
+
+// Beyond this many comparisons a middle passes as a whole; it is no short text any more.
+const mostPairs = 40_000;
+
+// The words both have in the same order, as many letters of them as there can be.
+function commonWords(
+  old: readonly Word[],
+  next: readonly Word[],
+): readonly Pair[] {
+  const same = (a: number, b: number) => old[a]?.name === next[b]?.name;
+  let start = 0;
+  while (start < old.length && start < next.length && same(start, start))
+    start++;
+  let end = 0;
+  while (
+    end < old.length - start &&
+    end < next.length - start &&
+    same(old.length - end - 1, next.length - end - 1)
+  )
+    end++;
+  const pairs: Pair[] = [];
+  const join = (a: number, b: number) => {
+    const [one, other] = [old[a], next[b]];
+    if (one && other) pairs.push([one, other]);
+  };
+  for (let at = 0; at < start; at++) join(at, at);
+  const oldEnd = old.length - end;
+  const nextEnd = next.length - end;
+  if ((oldEnd - start) * (nextEnd - start) <= mostPairs) {
+    const best = Array.from({ length: oldEnd + 1 }, () =>
+      Array.from({ length: nextEnd + 1 }, () => 0),
+    );
+    const bestAt = (a: number, b: number) => best[a]?.[b] ?? 0;
+    // A little more than its letters, so that a sign between two words goes with them.
+    const worth = (a: number) => (old[a]?.weight ?? 0) + 0.01;
+    for (let a = oldEnd - 1; a >= start; a--)
+      for (let b = nextEnd - 1; b >= start; b--) {
+        const row = best[a];
+        if (row !== undefined)
+          row[b] = Math.max(
+            bestAt(a + 1, b),
+            bestAt(a, b + 1),
+            same(a, b) ? bestAt(a + 1, b + 1) + worth(a) : 0,
+          );
+      }
+    let a = start;
+    let b = start;
+    while (a < oldEnd && b < nextEnd)
+      if (same(a, b) && bestAt(a, b) === bestAt(a + 1, b + 1) + worth(a))
+        join(a++, b++);
+      else if (bestAt(a, b) === bestAt(a + 1, b)) a++;
+      else b++;
+  }
+  for (let at = end; at > 0; at--) join(old.length - at, next.length - at);
+  return pairs;
+}
+
+const follows = ([old, next]: Pair, [oldAfter, nextAfter]: Pair) =>
+  old.at + old.letters.length === oldAfter.at &&
+  next.at + next.letters.length === nextAfter.at;
+
+// Fewer letters than this between two changes are a particle or a chance.
+const leastBetween = 3;
+
+// What a reader sees as the same: whole words, and only where the two texts have most of theirs in common. Otherwise
+// nothing is held, and the one passes over to the other as a whole.
+function heldWords(
+  old: readonly Word[],
+  next: readonly Word[],
+): readonly Pair[] {
+  const runs: Pair[][] = [];
+  for (const pair of commonWords(old, next)) {
+    const last = runs.at(-1)?.at(-1);
+    if (last !== undefined && follows(last, pair)) runs.at(-1)?.push(pair);
+    else runs.push([pair]);
+  }
+  const held = runs.filter((run) => {
+    const weight = weigh(run.map(([word]) => word));
+    const isEdge =
+      (run[0]?.[0] === old[0] && run[0]?.[1] === next[0]) ||
+      (run.at(-1)?.[0] === old.at(-1) && run.at(-1)?.[1] === next.at(-1));
+    return (
+      weight >= (isEdge ? 1 : leastBetween) ||
+      run.some(([{ isFigure }]) => isFigure)
+    );
+  });
+  const shared = held
+    .flat()
+    .reduce((sum, [one, other]) => sum + one.weight + other.weight, 0);
+  return shared * 2 >= weigh(old) + weigh(next) ? held.flat() : [];
+}
+
+// Digits that begin or end both figures, and in figures of one length every digit in its place.
+function heldDigits(
   old: readonly string[],
   next: readonly string[],
-): Block | undefined {
-  if (old.length * next.length > mostPairs) return undefined;
-  const least = Math.max(3, Math.min(old.length, next.length) / 2);
-  let best: Block | undefined;
-  let above: readonly number[] = [];
-  for (let at = 0; at < old.length; at++) {
-    const row = next.map((letter, to) =>
-      letter === old[at] ? (to === 0 ? 0 : (above[to - 1] ?? 0)) + 1 : 0,
+): readonly Span[] {
+  if (old.length === next.length)
+    return old.flatMap((digit, at): readonly Span[] =>
+      digit === next[at] ? [[at, at]] : [],
     );
-    for (const [to, length] of row.entries())
-      if (length > (best?.length ?? 0) && (at === to || length >= least))
-        best = { old: at - length + 1, next: to - length + 1, length };
-    above = row;
-  }
-  return best;
+  const most = Math.min(old.length, next.length);
+  let start = 0;
+  while (start < most && old[start] === next[start]) start++;
+  let end = 0;
+  while (end < most - start && old.at(-end - 1) === next.at(-end - 1)) end++;
+  // A last digit alone would travel through all that go.
+  if (end * 4 < Math.max(old.length, next.length) - start - end) end = 0;
+  return [
+    ...Array.from({ length: start }, (_, at): Span => [at, at]),
+    ...Array.from({ length: end }, (_, at): Span => [
+      old.length - end + at,
+      next.length - end + at,
+    ]),
+  ];
 }
 
 const ofFigure = /^[\d.,]$/;
@@ -72,45 +201,23 @@ export function textChange(
   old: readonly string[],
   next: readonly string[],
 ): TextChange {
-  const kept: Span[] = [];
+  const kept = heldWords(wordsOf(old), wordsOf(next)).flatMap(([one, other]) =>
+    heldDigits(one.letters, other.letters).map(([from, to]): Span => [
+      one.at + from,
+      other.at + to,
+    ]),
+  );
   const gaps: Gap[] = [];
-  const compare = ([a, b]: Span, [c, d]: Span) => {
-    let start = 0;
-    while (a + start < b && c + start < d && old[a + start] === next[c + start])
-      kept.push([a + start, c + start++]);
-    let end = 0;
-    while (
-      b - end > a + start &&
-      d - end > c + start &&
-      old[b - end - 1] === next[d - end - 1]
-    )
-      end++;
-    // A full stop or a last digit alone would fly far behind what changes before it.
-    const oldRest = b - a - start - end;
-    const nextRest = d - c - start - end;
-    if (oldRest !== nextRest && end < Math.max(oldRest, nextRest) / 4) end = 0;
-    const oldSpan: Span = [a + start, b - end];
-    const nextSpan: Span = [c + start, d - end];
-    const block = commonBlock(old.slice(...oldSpan), next.slice(...nextSpan));
-    if (block !== undefined) {
-      const at = oldSpan[0] + block.old;
-      const to = nextSpan[0] + block.next;
-      compare([oldSpan[0], at], [nextSpan[0], to]);
-      for (let step = 0; step < block.length; step++)
-        kept.push([at + step, to + step]);
-      compare(
-        [at + block.length, oldSpan[1]],
-        [to + block.length, nextSpan[1]],
-      );
-    } else if (oldSpan[0] < oldSpan[1] || nextSpan[0] < nextSpan[1])
+  let [from, to] = [0, 0];
+  for (const [oldAt, nextAt] of [...kept, [old.length, next.length] as const]) {
+    const gap = { old: [from, oldAt], next: [to, nextAt] } as const;
+    if (from < oldAt || to < nextAt)
       gaps.push({
-        old: oldSpan,
-        next: nextSpan,
-        rises: !(figureAt(next, nextSpan) < figureAt(old, oldSpan)),
+        ...gap,
+        rises: !(figureAt(next, gap.next) < figureAt(old, gap.old)),
       });
-    for (let step = end; step > 0; step--) kept.push([b - step, d - step]);
-  };
-  compare([0, old.length], [0, next.length]);
+    [from, to] = [oldAt + 1, nextAt + 1];
+  }
   return { kept, gaps };
 }
 

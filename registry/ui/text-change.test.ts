@@ -20,17 +20,25 @@ function marked(old: string, next: string): string {
     .replaceAll("][", "");
 }
 
-test("letters both texts have are kept", () => {
+test("words both texts have are kept, and the digits of a figure", () => {
   expect(marked("12人が参加", "13人が参加")).toBe("1[3]人が参加");
-  expect(marked("99人", "100人")).toBe("[100]人");
-  expect(marked("3月12日", "4月5日")).toBe("[4]月[5]日");
+  expect(marked("99人が参加", "100人が参加")).toBe("[100]人が参加");
+  expect(marked("3月12日までに返信", "4月5日までに返信")).toBe(
+    "[4]月[5]日までに返信",
+  );
+  expect(marked("15,360円", "16,640円")).toBe("1[6],[64]0円");
+  expect(marked("¥33,000", "¥0")).toBe("¥[0]");
   expect(marked("", "12")).toBe("[12]");
+  expect(marked("ボタン", "ボタンのペア")).toBe("ボタン[のペア]");
+  expect(marked("Goes into .claude/skills.", "Goes into .agents/skills.")).toBe(
+    "Goes into .[agents]/skills.",
+  );
   expect(
     marked(
       "claude mcp add --scope project shadcn -- npx shadcn@latest mcp",
       "codex mcp add shadcn -- npx shadcn@latest mcp",
     ),
-  ).toBe("c[odex] mcp add shadcn -- npx shadcn@latest mcp");
+  ).toBe("[codex] mcp add shadcn -- npx shadcn@latest mcp");
 });
 
 test("a letter of several signs is one", () => {
@@ -38,12 +46,29 @@ test("a letter of several signs is one", () => {
   expect(marked("か", "が")).toBe("[が]");
 });
 
-test("no chance letter flies across a word", () => {
-  expect(marked("四半期の振り返り", "採用の面談")).toBe("[採用の面談]");
-  expect(marked("¥33,000", "¥0")).toBe("¥[0]");
-  expect(marked("Approved.", "Not yet needed here.")).toBe(
-    "[Not yet needed here.]",
-  );
+test("two texts with little in common pass over as a whole", () => {
+  const notes = [
+    [
+      "Written to .mcp.json. Approve shadcn the next time Claude Code starts.",
+      "Written to ~/.codex/config.toml, for all your projects. Restart Codex afterwards.",
+      "For tools that read mcpServers; Pi takes it in .pi/mcp.json. OpenCode has a form of its own, shown in its documentation.",
+    ],
+    ["休業のお知らせ", "毎朝の受注の確認", "保守の見積もりの比較"],
+    [
+      "写入 .mcp.json。下次启动时，请允许使用 shadcn。",
+      "写入 ~/.codex/config.toml，对所有项目生效。添加后请重启 Codex。",
+    ],
+  ];
+  for (const texts of notes)
+    for (const old of texts)
+      for (const next of texts)
+        if (old !== next) expect(marked(old, next)).toBe(`[${next}]`);
+});
+
+test("a particle or a sign between two changes is not held", () => {
+  expect(
+    marked("東京の会議室を予約しました", "大阪の応接室を予約しました"),
+  ).toBe("[大阪の応接]室を予約しました");
 });
 
 test("a figure says whether it rises", () => {
