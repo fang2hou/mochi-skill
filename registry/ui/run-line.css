@@ -4,6 +4,7 @@
   .ui-run-line {
     --run-ink: var(--color-text-2);
     --run-weight: 400;
+    --detail-line: 1px;
 
     position: relative;
     min-width: 0;
@@ -156,8 +157,9 @@
     rotate: 0deg;
   }
 
+  /* What opens stays clear of the plate of the row, hovered, pressed or in focus. */
   .ui-run-line__detail > .ui-collapsible__content {
-    padding: 0 var(--space-4) var(--space-4) 32px;
+    padding: var(--space-4) var(--space-4) var(--space-4) 32px;
   }
 
   /* In a turn the icon stands in line with the words, not the plate of the hover. */
