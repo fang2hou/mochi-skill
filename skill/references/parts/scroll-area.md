@@ -8,7 +8,7 @@ Not for: the body of a dialog (`DialogScroll`), a menu or a select, which scroll
 npx shadcn@latest add fang2hou/mochi/scroll-area
 ```
 
-Files: `scroll-area.tsx`, `scroll-area.css`. Comes with: `part`.
+Files: `scroll-area.tsx`, `scroll-area.css`. Comes with: `part`, `scroll-fade`.
 
 ## Components
 

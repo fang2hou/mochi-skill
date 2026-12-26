@@ -41,7 +41,7 @@ Motion (13 to 18)
 
 Behaviour (19 to 22)
 
-- [ ] `ScrollArea` for what scrolls; focus seen and in order; Enter and Escape wait for the input method.
+- [ ] `ScrollArea` for what scrolls, and no fade that comes at a stroke; focus seen and in order; Enter and Escape wait for the input method.
 - [ ] A drag across the page marks its content and none of its headings of groups, labels and names of controls (`ui-chrome`).
 - [ ] Empty, loading and failed states exist, and failure says what to do.
 - [ ] Texts are natural in the language of the product, and name the action: 削除する, not はい.

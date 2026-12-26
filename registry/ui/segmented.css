@@ -80,48 +80,52 @@
     );
   }
 
-  /* The fades lie in what scrolls, and the scrolling itself carries them along. */
+  /* The fades lie in what scrolls: the scrolling itself carries them along and shows as much of them as there is
+     hidden behind them, on the curve of `scroll-fade`. A timeline of scrolling stretches any duration to its range,
+     but none at all, which a bundler may write out, would stand at the end. */
   @supports (animation-timeline: scroll()) {
-    .ui-segmented[data-overflowing]:dir(ltr)::before,
-    .ui-segmented[data-overflowing]:dir(ltr)::after {
-      animation: ui-segmented-start linear both;
+    .ui-segmented[data-overflowing] {
+      --fade-reach: 40px;
+      --fade-way: var(--segments-hidden);
+    }
+
+    .ui-segmented[data-overflowing][data-reversed] {
+      --fade-way: calc(var(--segments-hidden) * -1);
+    }
+
+    .ui-segmented[data-overflowing]::before,
+    .ui-segmented[data-overflowing]::after {
+      animation:
+        ui-segmented-along 1s linear both,
+        ui-segmented-appear 1s cubic-bezier(0.3333, 0, 0.6667, 1) both;
       animation-timeline: scroll(nearest inline);
+      animation-range:
+        normal,
+        0px var(--fade-reach);
     }
 
-    .ui-segmented[data-overflowing]:dir(ltr)::after {
-      animation-name: ui-segmented-end;
+    .ui-segmented[data-overflowing]:not([data-reversed])::after,
+    .ui-segmented[data-overflowing][data-reversed]::before {
+      animation-direction: normal, reverse;
+      animation-range:
+        normal,
+        calc(100% - var(--fade-reach)) 100%;
     }
   }
 
-  @keyframes ui-segmented-start {
+  @keyframes ui-segmented-along {
+    to {
+      transform: translateX(var(--fade-way));
+    }
+  }
+
+  @keyframes ui-segmented-appear {
     from {
       opacity: 0;
-      transform: none;
-    }
-
-    12% {
-      opacity: 1;
     }
 
     to {
       opacity: 1;
-      transform: translateX(var(--segments-hidden));
-    }
-  }
-
-  @keyframes ui-segmented-end {
-    from {
-      opacity: 1;
-      transform: none;
-    }
-
-    88% {
-      opacity: 1;
-    }
-
-    to {
-      opacity: 0;
-      transform: translateX(var(--segments-hidden));
     }
   }
 
