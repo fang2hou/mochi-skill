@@ -23,5 +23,5 @@ Files: `time-range-picker.tsx`, `time-range-picker.css`. Comes with: `locale`, `
 ```tsx
 import { TimeRangePicker } from "./time-range-picker";
 
-<TimeRangePicker range={range} onChange={setRange} lang={language} />;
+<TimeRangePicker range={range} onChange={setRange} style={{ height: 280 }} />;
 ```

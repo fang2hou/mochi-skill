@@ -1,9 +1,9 @@
 import { ContextMeter } from "../../registry/ui/context-meter";
 import {
-  type DemoMeta,
-  DemoRow,
-  DemoSection,
+  Example,
+  Examples,
   defineTexts,
+  type DemoMeta,
   useTexts,
 } from "../src/demo";
 
@@ -14,7 +14,6 @@ export const meta: DemoMeta = {
 };
 
 interface MeterTexts {
-  readonly states: string;
   readonly statesNote: string;
   readonly enough: string;
   readonly low: string;
@@ -28,7 +27,6 @@ interface MeterTexts {
 
 const texts = defineTexts<MeterTexts>({
   ja: {
-    states: "残りの量",
     statesNote:
       "重ねるか押すと内訳が開きます。80%で琥珀色、95%で赤に変わります。",
     enough: "余裕があるとき",
@@ -42,7 +40,6 @@ const texts = defineTexts<MeterTexts>({
       "次の返事から、古いやり取りは要約に置き換わります。大事な内容は新しい会話に移してください。",
   },
   zh: {
-    states: "剩余空间",
     statesNote: "悬停或点击可以看到明细。用到 80% 变成琥珀色，95% 变成红色。",
     enough: "还很充足",
     low: "剩余不多",
@@ -55,7 +52,6 @@ const texts = defineTexts<MeterTexts>({
       "从下一次回复起，较早的内容会被压缩成摘要。重要的内容请放到新对话里。",
   },
   en: {
-    states: "How much is left",
     statesNote:
       "Hover or press to see what takes the room. It turns amber at 80% and red at 95%.",
     enough: "Plenty of room",
@@ -71,46 +67,63 @@ const texts = defineTexts<MeterTexts>({
   },
 });
 
+function Basic() {
+  const t = useTexts(texts);
+  return (
+    <ContextMeter
+      align="start"
+      used={84_000}
+      limit={200_000}
+      parts={[
+        [t.conversation, 46_000],
+        [t.files, 32_000],
+        [t.instructions, 6000],
+      ]}
+    />
+  );
+}
+
+function AlmostUsed() {
+  const t = useTexts(texts);
+  return (
+    <ContextMeter
+      align="start"
+      used={168_000}
+      limit={200_000}
+      parts={[
+        [t.conversation, 71_000],
+        [t.files, 91_000],
+        [t.instructions, 6000],
+      ]}
+      note={t.lowNote}
+    />
+  );
+}
+
+function Full() {
+  const t = useTexts(texts);
+  return (
+    <ContextMeter
+      align="start"
+      used={194_000}
+      limit={200_000}
+      parts={[
+        [t.conversation, 97_000],
+        [t.files, 91_000],
+        [t.instructions, 6000],
+      ]}
+      note={t.fullNote}
+    />
+  );
+}
+
 export default function ContextMeterDemo() {
   const t = useTexts(texts);
-  const partsOf = (conversation: number, files: number) =>
-    [
-      [t.conversation, conversation],
-      [t.files, files],
-      [t.instructions, 6000],
-    ] as const;
   return (
-    <DemoSection
-      title={t.states}
-      props={["used", "limit", "parts", "note"]}
-      note={t.statesNote}
-    >
-      <DemoRow label={t.enough}>
-        <ContextMeter
-          align="start"
-          used={84_000}
-          limit={200_000}
-          parts={partsOf(46_000, 32_000)}
-        />
-      </DemoRow>
-      <DemoRow label={t.low}>
-        <ContextMeter
-          align="start"
-          used={168_000}
-          limit={200_000}
-          parts={partsOf(71_000, 91_000)}
-          note={t.lowNote}
-        />
-      </DemoRow>
-      <DemoRow label={t.full}>
-        <ContextMeter
-          align="start"
-          used={194_000}
-          limit={200_000}
-          parts={partsOf(97_000, 91_000)}
-          note={t.fullNote}
-        />
-      </DemoRow>
-    </DemoSection>
+    <Examples>
+      <Example title={t.enough} note={t.statesNote} of={Basic} />
+      <Example title={t.low} of={AlmostUsed} />
+      <Example title={t.full} of={Full} />
+    </Examples>
   );
 }

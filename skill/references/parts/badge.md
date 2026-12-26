@@ -21,11 +21,7 @@ Files: `badge.tsx`, `badge.css`. Comes with: `part`.
 ## Sample
 
 ```tsx
-import { Check } from "lucide-react";
 import { Badge } from "./badge";
-import { Icon } from "./icon";
 
-<Badge tone="success" size="row" leading={<Icon icon={Check} size={14} />}>
-  Saved
-</Badge>;
+<Badge tone="success">Done</Badge>;
 ```

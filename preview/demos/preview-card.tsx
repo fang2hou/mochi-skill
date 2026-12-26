@@ -6,7 +6,6 @@ import { Icon } from "../../registry/ui/icon";
 import {
   PreviewCard,
   PreviewCardContent,
-  type PreviewCardContentProps,
   PreviewCardDetail,
   PreviewCardHead,
   PreviewCardText,
@@ -14,13 +13,12 @@ import {
   PreviewCardTrigger,
 } from "../../registry/ui/preview-card";
 import {
-  DemoRow,
-  DemoSection,
-  type DemoMeta,
+  Example,
+  Examples,
   defineTexts,
+  type DemoMeta,
   useTexts,
 } from "../src/demo";
-import "./preview-card.css";
 
 export const meta: DemoMeta = {
   title: { ja: "プレビューカード", zh: "预览卡片", en: "Preview card" },
@@ -30,10 +28,12 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
+    above: "上に開く",
+    beside: "横に開く",
     scene: "文中のリンク",
     sceneNote:
       "ポインターを重ねるかフォーカスすると、少し待って現れます。カードの上に移っても消えません。",
-    placing: "向きとそろえ方",
     person: "森田 遥",
     personLink: "森田さん",
     planningDept: "企画部",
@@ -56,7 +56,6 @@ const texts = defineTexts({
     meeting: "会議",
     weeklyDay: "毎週火曜",
     weeklyTime: "10:00〜10:45",
-    less: "内容が少ないとき、長いとき",
     lessNote:
       "欠けている部分は詰めて表示し、長いタイトルは2行までで省略します。",
     longTitle: "長いタイトル",
@@ -84,9 +83,11 @@ const texts = defineTexts({
     p4: "で決め、決定事項はその日のうちに関係者へ共有します。",
   },
   zh: {
+    basic: "基本用法",
+    above: "在上方打开",
+    beside: "在旁边打开",
     scene: "正文里的链接",
     sceneNote: "悬停或用键盘聚焦链接，稍等即出现；移到卡片上不会消失。",
-    placing: "方向与对齐",
     person: "林 晓雯",
     personLink: "林晓雯",
     planningDept: "策划部",
@@ -107,7 +108,6 @@ const texts = defineTexts({
     meeting: "会议",
     weeklyDay: "每周二",
     weeklyTime: "10:00–10:45",
-    less: "内容较少或较长时",
     lessNote: "缺少的部分不留空位，标题过长时最多显示两行。",
     longTitle: "标题很长",
     minutes: "会议纪要",
@@ -132,10 +132,12 @@ const texts = defineTexts({
     p4: "上决定，结果当天告知相关人员。",
   },
   en: {
+    basic: "Basic",
+    above: "Above the link",
+    beside: "Beside the link",
     scene: "Links in a text",
     sceneNote:
       "Hover or focus a link and it appears after a moment. It stays while you move onto it.",
-    placing: "Side and alignment",
     person: "Maya Reed",
     personLink: "Maya",
     planningDept: "Planning",
@@ -158,7 +160,6 @@ const texts = defineTexts({
     meeting: "Meeting",
     weeklyDay: "Tuesdays",
     weeklyTime: "10:00–10:45",
-    less: "Less to show, or more",
     lessNote:
       "What is missing leaves no gap, and a long title ends after two lines.",
     longTitle: "Long title",
@@ -187,133 +188,279 @@ const texts = defineTexts({
   },
 });
 
-interface Summary {
-  readonly title: string;
-  readonly mark?: ReactNode;
-  readonly detail?: readonly string[];
-  readonly text?: string;
-  readonly facts?: readonly (readonly [string, string])[];
-}
-
-interface LinkedProps extends Pick<PreviewCardContentProps, "side" | "align"> {
-  readonly to: Summary;
-  readonly children: ReactNode;
-}
-
-function Linked({ to, children, ...place }: LinkedProps) {
-  const { title, mark, detail, text, facts } = to;
+function Basic() {
+  const t = useTexts(texts);
   return (
     <PreviewCard>
-      <PreviewCardTrigger href="#preview-card">{children}</PreviewCardTrigger>
-      <PreviewCardContent {...place}>
-        <PreviewCardHead mark={mark}>
-          <PreviewCardTitle>{title}</PreviewCardTitle>
-          {detail && <PreviewCardDetail items={detail} />}
+      <PreviewCardTrigger href="#preview-card">
+        {t.personLink}
+      </PreviewCardTrigger>
+      <PreviewCardContent>
+        <PreviewCardHead mark={<Avatar name={t.person} />}>
+          <PreviewCardTitle>{t.person}</PreviewCardTitle>
+          <PreviewCardDetail items={[t.planningDept, t.manager]} />
         </PreviewCardHead>
-        {text && <PreviewCardText>{text}</PreviewCardText>}
-        {facts && <FactList items={facts} />}
+        <PreviewCardText>{t.personNote}</PreviewCardText>
+        <FactList
+          items={[
+            [t.latest, t.latestAt],
+            [t.tasks, t.threeTasks],
+          ]}
+        />
       </PreviewCardContent>
     </PreviewCard>
   );
 }
 
+interface LinkedProps {
+  readonly to: string;
+  readonly mark: ReactNode;
+  readonly title: string;
+  readonly detail: readonly string[];
+  readonly text: string;
+  readonly facts: readonly (readonly [string, string])[];
+}
+
+function Linked({ to, mark, title, detail, text, facts }: LinkedProps) {
+  return (
+    <PreviewCard>
+      <PreviewCardTrigger href="#preview-card">{to}</PreviewCardTrigger>
+      <PreviewCardContent>
+        <PreviewCardHead mark={mark}>
+          <PreviewCardTitle>{title}</PreviewCardTitle>
+          <PreviewCardDetail items={detail} />
+        </PreviewCardHead>
+        <PreviewCardText>{text}</PreviewCardText>
+        <FactList items={facts} />
+      </PreviewCardContent>
+    </PreviewCard>
+  );
+}
+
+function InAText() {
+  const t = useTexts(texts);
+  return (
+    <p style={{ maxWidth: 560, margin: 0, lineHeight: "26px" }}>
+      {t.p1}
+      <Linked
+        to={t.personLink}
+        mark={<Avatar name={t.person} />}
+        title={t.person}
+        detail={[t.planningDept, t.manager]}
+        text={t.personNote}
+        facts={[
+          [t.latest, t.latestAt],
+          [t.tasks, t.threeTasks],
+        ]}
+      />
+      {t.p2}
+      <Linked
+        to={t.memo}
+        mark={
+          <Avatar name={t.document}>
+            <Icon icon={FileText} size={20} />
+          </Avatar>
+        }
+        title={t.memo}
+        detail={[t.memoAt]}
+        text={t.memoNote}
+        facts={[
+          [t.author, t.person],
+          [t.comments, t.twoOpen],
+        ]}
+      />
+      {t.p3}
+      <Linked
+        to={t.weekly}
+        mark={
+          <Avatar name={t.meeting}>
+            <Icon icon={CalendarDays} size={20} />
+          </Avatar>
+        }
+        title={t.weekly}
+        detail={[t.weeklyDay, t.weeklyTime]}
+        text={t.weeklyNote}
+        facts={[
+          [t.guests, t.six],
+          [t.nextOne, t.nextAt],
+        ]}
+      />
+      {t.p4}
+    </p>
+  );
+}
+
+function Above() {
+  const t = useTexts(texts);
+  return (
+    <PreviewCard>
+      <PreviewCardTrigger href="#preview-card">{t.weekly}</PreviewCardTrigger>
+      <PreviewCardContent side="top" align="center">
+        <PreviewCardHead
+          mark={
+            <Avatar name={t.meeting}>
+              <Icon icon={CalendarDays} size={20} />
+            </Avatar>
+          }
+        >
+          <PreviewCardTitle>{t.weekly}</PreviewCardTitle>
+          <PreviewCardDetail items={[t.weeklyDay, t.weeklyTime]} />
+        </PreviewCardHead>
+        <PreviewCardText>{t.weeklyNote}</PreviewCardText>
+        <FactList
+          items={[
+            [t.guests, t.six],
+            [t.nextOne, t.nextAt],
+          ]}
+        />
+      </PreviewCardContent>
+    </PreviewCard>
+  );
+}
+
+function Beside() {
+  const t = useTexts(texts);
+  return (
+    <PreviewCard>
+      <PreviewCardTrigger href="#preview-card">
+        {t.personLink}
+      </PreviewCardTrigger>
+      <PreviewCardContent side="right">
+        <PreviewCardHead mark={<Avatar name={t.person} />}>
+          <PreviewCardTitle>{t.person}</PreviewCardTitle>
+          <PreviewCardDetail items={[t.planningDept, t.manager]} />
+        </PreviewCardHead>
+        <PreviewCardText>{t.personNote}</PreviewCardText>
+        <FactList
+          items={[
+            [t.latest, t.latestAt],
+            [t.tasks, t.threeTasks],
+          ]}
+        />
+      </PreviewCardContent>
+    </PreviewCard>
+  );
+}
+
+function LongTitle() {
+  const t = useTexts(texts);
+  return (
+    <PreviewCard>
+      <PreviewCardTrigger href="#preview-card">{t.minutes}</PreviewCardTrigger>
+      <PreviewCardContent>
+        <PreviewCardHead
+          mark={
+            <Avatar name={t.document}>
+              <Icon icon={FileText} size={20} />
+            </Avatar>
+          }
+        >
+          <PreviewCardTitle>{t.minutesTitle}</PreviewCardTitle>
+          <PreviewCardDetail items={[t.memoAt]} />
+        </PreviewCardHead>
+        <PreviewCardText>{t.memoNote}</PreviewCardText>
+        <FactList
+          items={[
+            [t.author, t.person],
+            [t.comments, t.twoOpen],
+          ]}
+        />
+      </PreviewCardContent>
+    </PreviewCard>
+  );
+}
+
+function WithoutText() {
+  const t = useTexts(texts);
+  return (
+    <PreviewCard>
+      <PreviewCardTrigger href="#preview-card">{t.memo}</PreviewCardTrigger>
+      <PreviewCardContent>
+        <PreviewCardHead
+          mark={
+            <Avatar name={t.document}>
+              <Icon icon={FileText} size={20} />
+            </Avatar>
+          }
+        >
+          <PreviewCardTitle>{t.memo}</PreviewCardTitle>
+          <PreviewCardDetail items={[t.memoAt]} />
+        </PreviewCardHead>
+        <FactList
+          items={[
+            [t.author, t.person],
+            [t.comments, t.twoOpen],
+          ]}
+        />
+      </PreviewCardContent>
+    </PreviewCard>
+  );
+}
+
+function NameOnly() {
+  const t = useTexts(texts);
+  return (
+    <PreviewCard>
+      <PreviewCardTrigger href="#preview-card">
+        {t.colleague}
+      </PreviewCardTrigger>
+      <PreviewCardContent>
+        <PreviewCardHead mark={<Avatar name={t.colleague} />}>
+          <PreviewCardTitle>{t.colleague}</PreviewCardTitle>
+          <PreviewCardDetail items={[t.support]} />
+        </PreviewCardHead>
+      </PreviewCardContent>
+    </PreviewCard>
+  );
+}
+
+function TitleOnly() {
+  const t = useTexts(texts);
+  return (
+    <PreviewCard>
+      <PreviewCardTrigger href="#preview-card">{t.memo}</PreviewCardTrigger>
+      <PreviewCardContent>
+        <PreviewCardHead
+          mark={
+            <Avatar name={t.document}>
+              <Icon icon={FileText} size={20} />
+            </Avatar>
+          }
+        >
+          <PreviewCardTitle>{t.memo}</PreviewCardTitle>
+        </PreviewCardHead>
+      </PreviewCardContent>
+    </PreviewCard>
+  );
+}
+
+function WithoutMark() {
+  const t = useTexts(texts);
+  return (
+    <PreviewCard>
+      <PreviewCardTrigger href="#preview-card">{t.term}</PreviewCardTrigger>
+      <PreviewCardContent>
+        <PreviewCardHead>
+          <PreviewCardTitle>{t.term}</PreviewCardTitle>
+        </PreviewCardHead>
+        <PreviewCardText>{t.termNote}</PreviewCardText>
+      </PreviewCardContent>
+    </PreviewCard>
+  );
+}
 export default function PreviewCardDemo() {
   const t = useTexts(texts);
-  const documentMark = (
-    <Avatar name={t.document}>
-      <Icon icon={FileText} size={20} />
-    </Avatar>
-  );
-  const person: Summary = {
-    mark: <Avatar name={t.person} />,
-    title: t.person,
-    detail: [t.planningDept, t.manager],
-    text: t.personNote,
-    facts: [
-      [t.latest, t.latestAt],
-      [t.tasks, t.threeTasks],
-    ],
-  };
-  const memo: Summary = {
-    mark: documentMark,
-    title: t.memo,
-    detail: [t.memoAt],
-    text: t.memoNote,
-    facts: [
-      [t.author, t.person],
-      [t.comments, t.twoOpen],
-    ],
-  };
-  const meeting: Summary = {
-    mark: (
-      <Avatar name={t.meeting}>
-        <Icon icon={CalendarDays} size={20} />
-      </Avatar>
-    ),
-    title: t.weekly,
-    detail: [t.weeklyDay, t.weeklyTime],
-    text: t.weeklyNote,
-    facts: [
-      [t.guests, t.six],
-      [t.nextOne, t.nextAt],
-    ],
-  };
-  const { text: _, ...memoWithoutText } = memo;
   return (
-    <>
-      <DemoSection title={t.scene} note={t.sceneNote}>
-        <p className="pv-preview-card-text">
-          {t.p1}
-          <Linked to={person}>{t.personLink}</Linked>
-          {t.p2}
-          <Linked to={memo}>{t.memo}</Linked>
-          {t.p3}
-          <Linked to={meeting}>{t.weekly}</Linked>
-          {t.p4}
-        </p>
-      </DemoSection>
-
-      <DemoSection title={t.placing} props={["side", "align"]}>
-        <DemoRow name={["bottom", "start"]}>
-          <Linked to={memo}>{t.memo}</Linked>
-        </DemoRow>
-        <DemoRow name={["top", "center"]}>
-          <Linked to={meeting} side="top" align="center">
-            {t.weekly}
-          </Linked>
-        </DemoRow>
-        <DemoRow name={["right", "start"]}>
-          <Linked to={person} side="right">
-            {t.personLink}
-          </Linked>
-        </DemoRow>
-      </DemoSection>
-
-      <DemoSection title={t.less} note={t.lessNote}>
-        <DemoRow label={t.longTitle}>
-          <Linked to={{ ...memo, title: t.minutesTitle }}>{t.minutes}</Linked>
-        </DemoRow>
-        <DemoRow label={t.noText}>
-          <Linked to={memoWithoutText}>{t.memo}</Linked>
-        </DemoRow>
-        <DemoRow label={t.noFacts}>
-          <Linked
-            to={{
-              mark: <Avatar name={t.colleague} />,
-              title: t.colleague,
-              detail: [t.support],
-            }}
-          >
-            {t.colleague}
-          </Linked>
-        </DemoRow>
-        <DemoRow label={t.titleOnly}>
-          <Linked to={{ mark: documentMark, title: t.memo }}>{t.memo}</Linked>
-        </DemoRow>
-        <DemoRow label={t.noMark}>
-          <Linked to={{ title: t.term, text: t.termNote }}>{t.term}</Linked>
-        </DemoRow>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.basic} note={t.sceneNote} of={Basic} />
+      <Example title={t.scene} of={InAText} />
+      <Example title={t.above} of={Above} />
+      <Example title={t.beside} of={Beside} />
+      <Example title={t.longTitle} note={t.lessNote} of={LongTitle} />
+      <Example title={t.noText} of={WithoutText} />
+      <Example title={t.noFacts} of={NameOnly} />
+      <Example title={t.titleOnly} of={TitleOnly} />
+      <Example title={t.noMark} of={WithoutMark} />
+    </Examples>
   );
 }

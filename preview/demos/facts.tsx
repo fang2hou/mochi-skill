@@ -5,16 +5,15 @@ import { List, ListItem, ListRow, ListText } from "../../registry/ui/list";
 import { Separator } from "../../registry/ui/separator";
 import { Surface } from "../../registry/ui/surface";
 import {
-  DemoCompare,
+  Advice,
   DemoDo,
   DemoDont,
-  DemoRow,
-  DemoSection,
+  Example,
+  Examples,
   defineTexts,
-  useTexts,
   type DemoMeta,
+  useTexts,
 } from "../src/demo";
-import "./facts.css";
 
 export const meta: DemoMeta = {
   title: { ja: "並ぶ情報", zh: "并列信息", en: "Facts" },
@@ -24,7 +23,10 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
-    kinds: "二つの並べ方",
+    basic: "基本",
+    even: "同じ太さ",
+    evenNote: "見出しの下の静かな一行では、どれも先に立てません。",
+    counts: "数を添える",
     kindsNote: "点や縦棒は使わず、間隔と文字の太さだけで分けます。",
     person: "佐藤 美咲",
     team: "企画部",
@@ -46,7 +48,10 @@ const texts = defineTexts({
     open: "未対応",
   },
   zh: {
-    kinds: "两种并列方式",
+    basic: "基本用法",
+    even: "同样字重",
+    evenNote: "标题下方那行次要信息，不突出任何一项。",
+    counts: "带数字",
     kindsNote: "不用圆点或竖线，只靠间距和字重区分。",
     person: "林晓雯",
     team: "策划部",
@@ -68,7 +73,10 @@ const texts = defineTexts({
     open: "待处理",
   },
   en: {
-    kinds: "Two kinds",
+    basic: "Basic",
+    even: "One weight",
+    evenNote: "In the quiet line below a title, none of them leads.",
+    counts: "With figures",
     kindsNote: "No dots and no bars: space and weight tell them apart.",
     person: "Maya Reed",
     team: "Planning",
@@ -91,65 +99,90 @@ const texts = defineTexts({
   },
 });
 
+function Basic() {
+  const t = useTexts(texts);
+  return <Facts items={[t.person, t.team, t.place]} />;
+}
+
+function Even() {
+  const t = useTexts(texts);
+  return <Facts even items={[t.person, t.team, t.place]} />;
+}
+
+function Counts() {
+  const t = useTexts(texts);
+  return (
+    <Tallies
+      items={[
+        [t.meetings, 24],
+        [t.hours, 18],
+        [t.tasks, 5],
+      ]}
+    />
+  );
+}
+
+function InAList() {
+  const t = useTexts(texts);
+  const documents = t.rows;
+  return (
+    <Surface style={{ width: 520, padding: "var(--space-4)" }}>
+      <List>
+        {documents.map(([title, ...facts]) => (
+          <ListItem key={title}>
+            <ListRow render={<div />}>
+              <Icon icon={FileText} size={20} />
+              <ListText title={title} description={<Facts items={facts} />} />
+            </ListRow>
+          </ListItem>
+        ))}
+      </List>
+      <Tallies
+        items={[
+          [t.documents, 3],
+          [t.comments, 14],
+          [t.open, 2],
+        ]}
+        style={{
+          display: "block",
+          padding: "var(--space-5) var(--space-6)",
+          color: "var(--color-text-2)",
+          fontSize: "var(--text-sm)",
+        }}
+      />
+    </Surface>
+  );
+}
+
 export default function FactsDemo() {
   const t = useTexts(texts);
   return (
-    <>
-      <DemoSection title={t.kinds} note={t.kindsNote}>
-        <DemoRow name="Facts">
+    <Examples>
+      <Example title={t.basic} note={t.kindsNote} of={Basic} />
+      <Example title={t.even} note={t.evenNote} of={Even} />
+      <Example title={t.counts} of={Counts} />
+      <Example title={t.scene} of={InAList} />
+      <Advice title={t.compare}>
+        <DemoDo note={t.spaced}>
           <Facts items={[t.person, t.team, t.place]} />
-        </DemoRow>
-        <DemoRow name="Tallies">
-          <Tallies
-            items={[
-              [t.meetings, 24],
-              [t.hours, 18],
-              [t.tasks, 5],
-            ]}
-          />
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.compare}>
-        <DemoCompare>
-          <DemoDo note={t.spaced}>
-            <Facts items={[t.person, t.team, t.place]} />
-          </DemoDo>
-          <DemoDont note={t.barred}>
-            <div className="pv-facts-barred">
-              {t.person}
-              <Separator orientation="vertical" />
-              {t.team}
-              <Separator orientation="vertical" />
-              {t.place}
-            </div>
-          </DemoDont>
-        </DemoCompare>
-      </DemoSection>
-      <DemoSection title={t.scene}>
-        <Surface className="pv-facts-panel">
-          <List>
-            {t.rows.map(([title, ...facts]) => (
-              <ListItem key={title}>
-                <ListRow render={<div />}>
-                  <Icon icon={FileText} size={20} />
-                  <ListText
-                    title={title}
-                    description={<Facts items={facts} />}
-                  />
-                </ListRow>
-              </ListItem>
-            ))}
-          </List>
-          <Tallies
-            className="pv-facts-foot"
-            items={[
-              [t.documents, 3],
-              [t.comments, 14],
-              [t.open, 2],
-            ]}
-          />
-        </Surface>
-      </DemoSection>
-    </>
+        </DemoDo>
+        <DemoDont note={t.barred}>
+          <div
+            style={{
+              display: "flex",
+              gap: "var(--space-4)",
+              height: 16,
+              lineHeight: "16px",
+            }}
+          >
+            {t.person}
+            <Separator orientation="vertical" />
+            {t.team}
+            <Separator orientation="vertical" />
+            {t.place}
+          </div>
+        </DemoDont>
+      </Advice>
+    </Examples>
   );
 }

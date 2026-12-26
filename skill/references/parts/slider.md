@@ -22,5 +22,5 @@ Files: `slider.tsx`, `slider.css`. Comes with: `part`. npm: `@base-ui/react@^1.1
 ```tsx
 import { Slider } from "./slider";
 
-<Slider aria-label="Volume" defaultValue={60} />;
+<Slider aria-label="Volume" defaultValue={60} style={{ width: 360 }} />;
 ```

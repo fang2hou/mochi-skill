@@ -1,14 +1,14 @@
 import { Check, Mic, TriangleAlert } from "lucide-react";
-import { Badge, type BadgeTone } from "../../registry/ui/badge";
+import { Badge } from "../../registry/ui/badge";
 import { Icon } from "../../registry/ui/icon";
 import {
-  type DemoMeta,
-  DemoRow,
-  DemoSection,
+  Example,
+  Examples,
+  Variants,
   defineTexts,
+  type DemoMeta,
   useTexts,
 } from "../src/demo";
-import "./badge.css";
 
 export const meta: DemoMeta = {
   title: { ja: "バッジ", zh: "徽标", en: "Badge" },
@@ -18,6 +18,8 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
+    sizes: "サイズ",
     tones: "色調",
     tonesNote: "状態を示すラベルです。押せないので、枠線のない塗りにします。",
     draft: "下書き",
@@ -41,6 +43,8 @@ const texts = defineTexts({
     overdue: "2日超過",
   },
   zh: {
+    basic: "基本用法",
+    sizes: "尺寸",
     tones: "色调",
     tonesNote: "表示状态的标签。不能点击，所以是没有描边的色块。",
     draft: "草稿",
@@ -63,6 +67,8 @@ const texts = defineTexts({
     overdue: "逾期 2 天",
   },
   en: {
+    basic: "Basic",
+    sizes: "Sizes",
     tones: "Tones",
     tonesNote:
       "A label for a state. It cannot be pressed, so it is filled and has no outline.",
@@ -88,74 +94,99 @@ const texts = defineTexts({
   },
 });
 
+function Basic() {
+  const t = useTexts(texts);
+  return <Badge tone="success">{t.done}</Badge>;
+}
+
+function Tones() {
+  const t = useTexts(texts);
+  return (
+    <Variants by="tone">
+      <Badge tone="neutral">{t.draft}</Badge>
+      <Badge tone="accent">{t.selected}</Badge>
+      <Badge tone="success">{t.done}</Badge>
+      <Badge tone="warning">{t.check}</Badge>
+      <Badge tone="danger">{t.expired}</Badge>
+      <Badge tone="danger-strong">{t.failed}</Badge>
+      <Badge tone="ai">{t.ai}</Badge>
+    </Variants>
+  );
+}
+
+function Sizes() {
+  const t = useTexts(texts);
+  return (
+    <Variants by="size">
+      <Badge size="regular">{t.draft}</Badge>
+      <Badge size="row">{t.draft}</Badge>
+    </Variants>
+  );
+}
+
+function WithIcon() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--group-gap)" }}>
+      <Badge
+        tone="success"
+        size="row"
+        leading={<Icon icon={Check} size={14} />}
+      >
+        {t.saved}
+      </Badge>
+      <Badge
+        tone="warning"
+        size="row"
+        leading={<Icon icon={TriangleAlert} size={14} />}
+      >
+        {t.left3}
+      </Badge>
+      <Badge tone="danger" size="row" leading={<Icon icon={Mic} size={14} />}>
+        {t.recording}
+      </Badge>
+    </div>
+  );
+}
+
+function InAList() {
+  const t = useTexts(texts);
+  const tasks = [
+    { title: t.task1, tone: "warning", state: t.check },
+    { title: t.task2, tone: "success", state: t.done },
+    { title: t.task3, tone: "danger", state: t.overdue },
+  ] as const;
+  return (
+    <ul style={{ width: 420, margin: 0, padding: 0, listStyle: "none" }}>
+      {tasks.map(({ title, tone, state }, index) => (
+        <li
+          key={title}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "var(--space-6)",
+            paddingBlock: "var(--space-5)",
+            borderTop: index > 0 ? "1px solid var(--color-border)" : undefined,
+          }}
+        >
+          <span>{title}</span>
+          <Badge tone={tone}>{state}</Badge>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function BadgeDemo() {
   const t = useTexts(texts);
-  const tones: readonly (readonly [BadgeTone, string])[] = [
-    ["neutral", t.draft],
-    ["accent", t.selected],
-    ["success", t.done],
-    ["warning", t.check],
-    ["danger", t.expired],
-    ["danger-strong", t.failed],
-    ["ai", t.ai],
-  ];
-  const tasks: readonly (readonly [string, BadgeTone, string])[] = [
-    [t.task1, "warning", t.check],
-    [t.task2, "success", t.done],
-    [t.task3, "danger", t.overdue],
-  ];
   return (
-    <>
-      <DemoSection title={t.tones} props={["tone", "size"]} note={t.tonesNote}>
-        {(["regular", "row"] as const).map((size) => (
-          <DemoRow
-            key={size}
-            name={size}
-            measure={size === "row" ? "24px" : "20px"}
-          >
-            {tones.map(([tone, label]) => (
-              <Badge key={tone} tone={tone} size={size}>
-                {label}
-              </Badge>
-            ))}
-          </DemoRow>
-        ))}
-      </DemoSection>
-      <DemoSection title={t.withIcon} note={t.withIconNote}>
-        <DemoRow>
-          <Badge
-            tone="success"
-            size="row"
-            leading={<Icon icon={Check} size={14} />}
-          >
-            {t.saved}
-          </Badge>
-          <Badge
-            tone="warning"
-            size="row"
-            leading={<Icon icon={TriangleAlert} size={14} />}
-          >
-            {t.left3}
-          </Badge>
-          <Badge
-            tone="danger"
-            size="row"
-            leading={<Icon icon={Mic} size={14} />}
-          >
-            {t.recording}
-          </Badge>
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.scene} note={t.sceneNote}>
-        <ul className="pv-badge-list">
-          {tasks.map(([title, tone, label]) => (
-            <li key={title}>
-              <span>{title}</span>
-              <Badge tone={tone}>{label}</Badge>
-            </li>
-          ))}
-        </ul>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.basic} of={Basic} />
+      <Example title={t.tones} note={t.tonesNote} of={Tones} />
+      <Example title={t.sizes} of={Sizes} />
+      <Example title={t.withIcon} note={t.withIconNote} of={WithIcon} />
+      <Example title={t.scene} note={t.sceneNote} of={InAList} />
+    </Examples>
   );
 }

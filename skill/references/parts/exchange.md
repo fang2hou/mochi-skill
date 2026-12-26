@@ -26,26 +26,6 @@ import { Exchange } from "./exchange";
 import { FactList } from "./facts";
 
 <Exchange value={plan}>
-  <FactList
-    items={
-      {
-        light: [
-          ["People", "1"],
-          ["History", "30 days"],
-        ],
-        team: [
-          ["People", "Up to 20"],
-          ["History", "1 year"],
-          ["Sharing", "Within the team"],
-          ["Support", "Mail"],
-        ],
-        company: [
-          ["People", "Any number"],
-          ["History", "Unlimited"],
-          ["Sharing", "Outside, too"],
-        ],
-      }[plan]
-    }
-  />
+  <FactList items={plans[plan].facts} />
 </Exchange>;
 ```

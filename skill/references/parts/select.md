@@ -44,16 +44,13 @@ import {
   SelectValue,
 } from "./select";
 
-<Select items={views} defaultValue="month">
-  <SelectTrigger size={size} aria-label="Period shown">
+<Select items={{ week: "Weekly", month: "Monthly" }} defaultValue="month">
+  <SelectTrigger aria-label="Period shown" style={{ width: 180 }}>
     <SelectValue />
   </SelectTrigger>
   <SelectContent>
-    {Object.entries(views).map(([value, label]) => (
-      <SelectItem key={value} value={value}>
-        {label}
-      </SelectItem>
-    ))}
+    <SelectItem value="week">Weekly</SelectItem>
+    <SelectItem value="month">Monthly</SelectItem>
   </SelectContent>
 </Select>;
 ```
