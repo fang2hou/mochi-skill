@@ -1,0 +1,76 @@
+/* A map, the classic part that is too heavy to come with the page: what is not here yet keeps its place as a shape. */
+.pv-map,
+.pv-map__plates {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pv-map {
+  background: var(--color-subtle);
+  fill: none;
+  stroke: light-dark(var(--color-surface), var(--color-border-strong));
+  stroke-width: 9px;
+}
+
+.pv-map__park {
+  fill: var(--color-success-fill);
+  stroke: none;
+}
+
+.pv-map__water {
+  fill: var(--color-ai-tint);
+  stroke: none;
+}
+
+.pv-map__way {
+  stroke: var(--color-accent-fill);
+  stroke-linecap: round;
+}
+
+.pv-map__pin {
+  fill: var(--color-accent);
+  stroke: none;
+}
+
+.pv-map__eye {
+  fill: var(--color-surface);
+  stroke: none;
+}
+
+.pv-map__plates {
+  display: grid;
+  grid-template: 1fr 1fr / 1fr 1fr 1fr;
+}
+
+.pv-map__plates > .ui-skeleton {
+  --skeleton-bar: 100% !important;
+  align-items: stretch;
+  width: auto !important;
+  height: auto !important;
+  border: 2px solid var(--color-surface);
+  border-radius: 0;
+  background: var(--color-surface);
+  transition: opacity 420ms var(--ease);
+}
+
+.pv-map__plates > .ui-skeleton::before {
+  border-radius: 10px;
+}
+
+.pv-map__plates > :is(:nth-child(1), :nth-child(2), :nth-child(4)) {
+  opacity: 0;
+}
+
+.pv-scene--lazy-code[data-beat="1"] .ui-skeleton {
+  opacity: 0;
+}
+
+.pv-scene--lazy-code[data-beat="1"] .ui-skeleton:nth-child(3) {
+  transition-delay: 260ms;
+}
+
+.pv-scene--lazy-code[data-beat="1"] .ui-skeleton:nth-child(6) {
+  transition-delay: 480ms;
+}

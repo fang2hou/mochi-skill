@@ -1,0 +1,104 @@
+/* The page behind it: a list, whose second row lies open in the drawer. */
+.pv-expenses {
+  position: absolute;
+  inset: 18px 20px;
+  display: grid;
+  gap: 8px;
+}
+
+.pv-expenses > i {
+  border-radius: calc(8px * var(--squircle-extent));
+  corner-shape: squircle;
+  background: var(--color-sunken);
+}
+
+.pv-expenses > :nth-child(2) {
+  background: var(--color-accent-fill);
+}
+
+.pv-scene--drawer .ui-drawer__backdrop {
+  --glass-blur: 4px;
+  border-radius: var(--surface-radius-section);
+  corner-shape: squircle;
+}
+
+.pv-scene--drawer .ui-drawer {
+  --ui-drawer-width: 288px;
+  --ui-drawer-away-x: calc(100% + 40px);
+  position: absolute;
+  inset-block: 14px;
+  inset-inline-end: -40px;
+  z-index: var(--layer-panel);
+  gap: 10px;
+  height: auto;
+  padding: 18px 64px 0 26px;
+  transition-duration: 480ms;
+}
+
+.pv-scene--drawer .ui-drawer__title {
+  white-space: nowrap;
+}
+
+.pv-scene--drawer dl {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.pv-scene--drawer dl > div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.pv-scene--drawer dl > :last-child {
+  margin-block-start: 4px;
+  padding-block-start: 7px;
+  border-block-start: 1px solid var(--color-border-strong);
+  color: var(--color-text-strong);
+  font-weight: 700;
+}
+
+.pv-scene--drawer dd {
+  margin: 0;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-expenses {
+    inset: 14px;
+  }
+
+  .pv-scene--drawer .ui-drawer {
+    --ui-drawer-width: 160px;
+    inset-block: 12px;
+    gap: 2px;
+    padding: 9px 54px 0 16px;
+    border-radius: calc(20px * var(--squircle-extent));
+  }
+
+  .pv-scene--drawer .ui-drawer__title {
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .pv-scene--drawer dl {
+    gap: 1px;
+    font-size: 13px;
+    line-height: 19px;
+  }
+
+  .pv-scene--drawer dl > div:not(:last-child) > dd {
+    display: none;
+  }
+
+  .pv-scene--drawer dl > :last-child {
+    margin-block-start: 0;
+    padding-block-start: 3px;
+  }
+
+  .pv-scene--drawer dl > :last-child > dt {
+    display: none;
+  }
+}

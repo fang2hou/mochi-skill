@@ -1,0 +1,60 @@
+.pv-greeting {
+  color: var(--color-text-strong);
+  font-size: 104px;
+  line-height: 128px;
+  white-space: nowrap;
+}
+
+.pv-greeting > span {
+  position: relative;
+}
+
+.pv-greeting__end {
+  position: absolute;
+  inset: 0;
+  transition: translate 260ms var(--ease-in-out);
+}
+
+.pv-scene--caret[data-beat="1"] .pv-greeting__end {
+  translate: calc(-100% - 10px);
+}
+
+.pv-greeting .ui-caret {
+  inset: 8% -10px 8% auto;
+  width: 6px;
+  border-radius: 3px;
+  animation: pv-caret-breath 1.5s var(--ease-in-out) infinite alternate;
+}
+
+/* On its way it is there, like any caret that moves. */
+.pv-scene--caret[data-beat="1"] .ui-caret {
+  animation: none;
+}
+
+@keyframes pv-caret-breath {
+  60% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.15;
+  }
+}
+
+@container pv-scene (width < 220px) {
+  .pv-greeting {
+    font-size: 60px;
+    line-height: 76px;
+  }
+
+  .pv-greeting .ui-caret {
+    right: -7px;
+    width: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-greeting .ui-caret {
+    animation: none;
+  }
+}

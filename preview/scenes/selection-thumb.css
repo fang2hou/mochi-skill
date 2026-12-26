@@ -1,0 +1,43 @@
+.pv-views {
+  --segment-radius: calc(20px * var(--squircle-extent));
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  border-radius: calc(var(--segment-radius) + 8px * var(--squircle-offset));
+  corner-shape: squircle;
+  background: var(--color-track);
+}
+
+.pv-views > :not(.ui-selection-thumb) {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 92px;
+  color: var(--ground-ink, var(--color-text-2));
+}
+
+.pv-views > .ui-selection-thumb {
+  box-shadow: var(--shadow-floating);
+}
+
+@container pv-scene (width < 220px) {
+  .pv-views {
+    --segment-radius: calc(14px * var(--squircle-extent));
+    gap: 6px;
+    padding: 6px;
+    border-radius: calc(var(--segment-radius) + 6px * var(--squircle-offset));
+  }
+
+  .pv-views > :not(.ui-selection-thumb) {
+    width: 60px;
+    height: 60px;
+  }
+
+  .pv-views svg {
+    width: 28px;
+    height: 28px;
+  }
+}

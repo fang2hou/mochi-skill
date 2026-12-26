@@ -1,0 +1,65 @@
+/* The same houses by day and by night: what both pictures share stands still while one fades into the other. */
+.pv-frame-on-wall {
+  position: relative;
+  width: 232px;
+  height: 140px;
+  border: 8px solid light-dark(var(--color-surface), var(--color-popover));
+  border-radius: calc(14px * var(--squircle-extent));
+  corner-shape: squircle;
+  background: light-dark(var(--color-surface), var(--color-popover));
+  box-shadow: var(--shadow-popover);
+  overflow: hidden;
+}
+
+.pv-town {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(7px * var(--squircle-extent));
+  corner-shape: squircle;
+}
+
+.pv-town--day {
+  background: var(--color-accent-tint);
+  fill: var(--color-accent-line);
+}
+
+.pv-town--day > circle {
+  fill: var(--color-accent-fill);
+}
+
+.pv-town--day > :last-child {
+  fill: var(--color-accent-tint);
+}
+
+.pv-town--night {
+  background: var(--color-ink);
+  fill: var(--color-on-hit);
+  mask: linear-gradient(90deg, transparent 38%, #000 62%) 50% 0 / 300% 100%;
+  transition: mask-position 820ms var(--ease-in-out);
+}
+
+.pv-town--night > circle {
+  fill: var(--color-on-ink);
+}
+
+.pv-town--night > :last-child {
+  fill: var(--color-accent-fill);
+}
+
+.pv-scene--exchange[data-beat="1"] .pv-town--night {
+  mask-position: 100% 0;
+}
+
+.pv-scene--exchange[data-beat="2"] .pv-town--night {
+  mask-position: 0 0;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-frame-on-wall {
+    width: 136px;
+    height: 100px;
+    border-width: 6px;
+  }
+}

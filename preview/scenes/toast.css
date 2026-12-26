@@ -33,12 +33,11 @@
   transition: stroke-dashoffset 0s var(--duration-screen);
 }
 
-/* There it runs out over the edge. */
 @container pv-scene (width < 220px) {
   .pv-scene--toast .ui-toast {
-    right: auto;
-    bottom: 16px;
-    left: 16px;
-    width: 240px;
+    right: 10px;
+    bottom: 14px;
+    width: calc(100% - 20px);
+    white-space: nowrap;
   }
 }
