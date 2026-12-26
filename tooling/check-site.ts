@@ -39,6 +39,7 @@ const routes = [
       ? [part, `${part}/props`]
       : [part],
   ),
+  "voice-face/proposals",
 ];
 
 const problems = new Set<string>();
@@ -73,7 +74,9 @@ function isThere(route: string): boolean {
     has(
       view === "props"
         ? ".pv-part, [data-broken]"
-        : ".pv-section, .pv-example, [data-broken]",
+        : view === "proposals"
+          ? ".pv-white-dough"
+          : ".pv-section, .pv-example, [data-broken]",
     )
   );
 }

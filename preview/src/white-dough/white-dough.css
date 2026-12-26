@@ -1,0 +1,118 @@
+/* 1 is what the part itself has. */
+.pv-white-dough__edge:not([data-state="speaking"]) {
+  --dough-shade: light-dark(
+    oklch(from var(--color-accent-fill) 0.892 0.034 calc(h - 5)),
+    oklch(from var(--color-accent-fill) 0.875 0.048 calc(h - 2))
+  );
+  --dough-shade-high: light-dark(
+    oklch(from var(--color-accent-fill) 0.925 0.026 calc(h - 4)),
+    oklch(from var(--color-accent-fill) 0.89 0.044 calc(h - 1))
+  );
+}
+
+.pv-white-dough__gloss .ui-voice-face__gold {
+  opacity: 1;
+}
+
+.pv-white-dough__gloss
+  :is(.ui-voice-face__gloss-dot, .ui-voice-face__reflection) {
+  transition: opacity var(--face-change);
+}
+
+.pv-white-dough__gloss:not([data-state="speaking"])
+  :is(.ui-voice-face__gloss-dot, .ui-voice-face__reflection) {
+  opacity: 0;
+}
+
+.pv-white-dough__gloss .ui-voice-face__gloss {
+  transition:
+    stroke var(--face-change),
+    stroke-width var(--face-change),
+    stroke-dasharray var(--face-change),
+    stroke-dashoffset var(--face-change);
+}
+
+/* On pure white a gloss can only be a little darker than the dough; on the dark side's cream it can shine. */
+.pv-white-dough__gloss:not([data-state="speaking"]) .ui-voice-face__gloss {
+  stroke: light-dark(
+    oklch(from var(--color-accent-fill) 0.966 0.014 h),
+    oklch(from var(--color-knob) 1 0 h)
+  );
+  stroke-width: 2.6;
+  stroke-dasharray: 4.6 95.4;
+  stroke-dashoffset: -87.2;
+}
+
+.pv-white-dough {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  container-type: inline-size;
+}
+
+.pv-white-dough__states {
+  display: flex;
+  justify-content: center;
+}
+
+.pv-white-dough__grounds {
+  display: grid;
+  gap: var(--space-10);
+}
+
+.pv-white-dough__ground {
+  --surface-color: var(--color-surface);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 72px 0;
+  padding: 40px 0 56px;
+  border-radius: var(--surface-radius-section);
+  corner-shape: squircle;
+  background: var(--surface-color);
+}
+
+.pv-white-dough__ground[data-ground="sunken"] {
+  --surface-color: var(--color-sunken);
+}
+
+.pv-white-dough__version {
+  display: grid;
+  justify-items: center;
+  gap: 68px;
+  min-width: 0;
+}
+
+.pv-white-dough__small {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 28px;
+}
+
+.pv-white-dough__name {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
+/* A halo needs more room than a quarter of the page has. */
+@container (width >= 980px) {
+  .pv-white-dough__grounds {
+    margin-inline: calc(var(--space-16) * -0.75);
+  }
+}
+
+@container (width < 980px) {
+  .pv-white-dough__ground {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (width < 500px) {
+  .pv-white-dough__ground {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
