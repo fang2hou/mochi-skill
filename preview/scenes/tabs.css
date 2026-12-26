@@ -1,0 +1,67 @@
+/* A sheet that goes on below the tile. */
+.pv-folder {
+  position: absolute;
+  inset: 20px 24px -40px;
+  padding: 14px;
+  border-radius: calc(
+    var(--radius-button-group) + 14px * var(--squircle-offset)
+  );
+  corner-shape: squircle;
+  background: light-dark(var(--color-surface), var(--color-popover));
+  box-shadow: var(--shadow-popover);
+}
+
+.pv-folder__plan {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding-inline: 6px;
+  color: var(--color-text-strong);
+  font-size: 16px;
+  line-height: 26px;
+  white-space: nowrap;
+}
+
+.pv-folder__plan > div {
+  display: flex;
+  gap: 14px;
+}
+
+.pv-folder__plan dt {
+  color: var(--color-text-3);
+}
+
+.pv-folder__plan dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.pv-folder__people {
+  display: flex;
+  gap: 6px;
+  padding: 8px 6px;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-folder {
+    inset: 12px 12px -40px;
+    padding: 8px;
+    border-radius: calc(
+      var(--radius-button-group) + 8px * var(--squircle-offset)
+    );
+  }
+
+  .pv-folder__plan {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .pv-folder__plan > div {
+    gap: 8px;
+  }
+
+  .pv-folder__people > :nth-child(n + 3) {
+    display: none;
+  }
+}

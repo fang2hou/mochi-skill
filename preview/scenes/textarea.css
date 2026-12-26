@@ -1,0 +1,29 @@
+.pv-scene--textarea .ui-textarea {
+  --surface-color: var(--color-field);
+  --line-color: var(--color-accent);
+  --line-width: 1.5px;
+  align-self: start;
+  width: 196px;
+  margin-block-start: 26px;
+  background: var(--surface-color);
+  zoom: 1.4;
+}
+
+/* The field gets its new line softly; the letters are written into it afterwards. */
+.pv-scene--textarea .ui-textarea__scroll {
+  height: 59px;
+  max-height: none;
+  transition: height 240ms var(--ease-out);
+}
+
+.pv-scene--textarea:not([data-beat="0"]) .ui-textarea__scroll {
+  height: 81px;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--textarea .ui-textarea {
+    width: calc(100% - 24px);
+    margin-block-start: 20px;
+    zoom: 1;
+  }
+}

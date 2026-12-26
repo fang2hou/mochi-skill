@@ -1,0 +1,73 @@
+.pv-heading {
+  position: absolute;
+  inset-block-start: 50px;
+  inset-inline-start: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--color-text-3);
+  font-size: 16px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.pv-heading > strong {
+  color: var(--color-text-strong);
+  font-size: 40px;
+  line-height: 52px;
+}
+
+.pv-heading__chosen {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  color: var(--color-on-selection);
+  transition: color 160ms var(--ease);
+}
+
+.pv-heading .ui-inline-field__selection {
+  z-index: -1;
+  inset: 0 -4px;
+  border-radius: calc(var(--radius-tag) * var(--squircle-extent));
+  corner-shape: squircle;
+  transition: opacity 160ms var(--ease);
+}
+
+.pv-scene--inline-field:is([data-beat="1"], [data-beat="2"])
+  .ui-inline-field__selection {
+  opacity: 0;
+}
+
+.pv-scene--inline-field:is([data-beat="1"], [data-beat="2"])
+  .pv-heading__chosen {
+  color: inherit;
+}
+
+.pv-scene--inline-field .pv-scene__pointer {
+  inset-block-start: 92px;
+  inset-inline-start: 106px;
+  transition: translate 420ms var(--ease-in-out);
+}
+
+.pv-scene--inline-field[data-beat="1"] .pv-scene__pointer {
+  translate: 90px 44px;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-heading {
+    inset-block-start: 32px;
+    inset-inline-start: 18px;
+    gap: 4px;
+    font-size: 13px;
+  }
+
+  .pv-heading > strong {
+    font-size: 26px;
+    line-height: 36px;
+  }
+
+  .pv-scene--inline-field .pv-scene__pointer {
+    inset-block-start: 58px;
+    inset-inline-start: 66px;
+  }
+}

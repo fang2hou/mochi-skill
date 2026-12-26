@@ -1,0 +1,51 @@
+/* The row of names goes on beyond the tile. */
+.pv-guests.ui-field-box {
+  justify-self: start;
+  gap: 0;
+  width: 320px;
+  margin-inline-start: 14px;
+  padding-inline: 8px;
+  zoom: 1.9;
+}
+
+.pv-guests__one {
+  display: grid;
+  grid-template-columns: 1fr;
+  transition:
+    grid-template-columns 320ms var(--ease-in-out),
+    opacity 240ms var(--ease);
+}
+
+.pv-guests__one > .ui-chip {
+  min-width: 0;
+  margin-inline-end: 6px;
+}
+
+.pv-guests__one:nth-child(2) > .ui-chip {
+  overflow: hidden;
+  transition:
+    scale 120ms var(--ease-out),
+    padding 320ms var(--ease-in-out),
+    margin 320ms var(--ease-in-out);
+}
+
+.pv-scene--chip[data-beat="1"] .pv-guests__one:nth-child(2) > .ui-chip {
+  scale: 0.92;
+}
+
+.pv-scene--chip[data-beat="2"] .pv-guests__one:nth-child(2) {
+  grid-template-columns: 0fr;
+  opacity: 0;
+}
+
+.pv-scene--chip[data-beat="2"] .pv-guests__one:nth-child(2) > .ui-chip {
+  margin: 0;
+  padding: 0;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-guests.ui-field-box {
+    margin-inline-start: 10px;
+    zoom: 1.4;
+  }
+}

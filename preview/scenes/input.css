@@ -1,0 +1,13 @@
+/* One line, longer than the tile. */
+.pv-scene--input .ui-field-box {
+  justify-self: start;
+  margin-inline-start: 12px;
+  zoom: 2.25;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--input .ui-field-box {
+    margin-inline-start: 9px;
+    zoom: 1.75;
+  }
+}

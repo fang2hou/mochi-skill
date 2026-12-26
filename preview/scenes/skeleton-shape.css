@@ -1,0 +1,32 @@
+/* The card stands on the lower edge, which cuts off its feet. */
+.pv-scene--skeleton-shape .ui-card {
+  --chart: 150px;
+  position: absolute;
+  inset-block-start: 22px;
+  inset-inline: 32px;
+}
+
+.pv-scene--skeleton-shape .ui-skeleton-shape--chart {
+  gap: 12px;
+}
+
+.pv-scene--skeleton-shape .ui-skeleton::before {
+  animation-duration: 3.2s;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--skeleton-shape .ui-card {
+    --chart: 90px;
+    inset-block-start: 14px;
+    inset-inline: 14px;
+    padding: 14px 18px;
+  }
+
+  .pv-scene--skeleton-shape .ui-skeleton-shape--chart {
+    gap: 8px;
+  }
+
+  .pv-scene--skeleton-shape .ui-skeleton-shape__column:nth-child(n + 6) {
+    display: none;
+  }
+}

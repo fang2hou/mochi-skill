@@ -1,0 +1,23 @@
+/* Two lines from edge to edge hold the width. */
+.pv-steady {
+  display: grid;
+  align-items: center;
+  height: 100%;
+  border-inline: 1px dashed var(--color-border-hover);
+}
+
+.pv-steady > .ui-button {
+  height: 68px;
+  padding: 0 28px;
+  border-radius: calc(19px * var(--squircle-extent));
+  font-size: 26px;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-steady > .ui-button {
+    height: 48px;
+    padding: 0 14px;
+    border-radius: calc(14px * var(--squircle-extent));
+    font-size: 15px;
+  }
+}

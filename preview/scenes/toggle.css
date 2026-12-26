@@ -1,0 +1,24 @@
+.pv-scene--toggle .ui-toggle {
+  --press-scale: 0.94;
+  zoom: 2.4;
+}
+
+.pv-scene--toggle:is([data-beat="1"], [data-beat="3"]) .ui-toggle {
+  scale: var(--press-scale);
+}
+
+/* The pin goes in at a slant and stands upright once it holds. */
+.pv-scene--toggle .ui-toggle > .ui-state-icon {
+  rotate: 0deg;
+  transition: rotate 420ms var(--spring-gentle);
+}
+
+.pv-scene--toggle .ui-toggle:not([data-pressed]) > .ui-state-icon {
+  rotate: 30deg;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--toggle .ui-toggle {
+    zoom: 1.15;
+  }
+}
