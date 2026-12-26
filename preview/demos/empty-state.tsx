@@ -3,9 +3,14 @@ import { Button } from "../../registry/ui/button";
 import { Card, CardHeader, CardTitle } from "../../registry/ui/card";
 import { EmptyState } from "../../registry/ui/empty-state";
 import { Icon } from "../../registry/ui/icon";
-import { type DemoMeta, DemoSection, defineTexts, useTexts } from "../src/demo";
-import "./desk.css";
-import "./empty-state.css";
+import { Spinner } from "../../registry/ui/spinner";
+import {
+  type DemoMeta,
+  defineTexts,
+  Example,
+  Examples,
+  useTexts,
+} from "../src/demo";
 
 export const meta: DemoMeta = {
   title: { ja: "空の状態", zh: "空状态", en: "Empty state" },
@@ -15,8 +20,11 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
-    forms: "必要なものだけを使う",
-    formsNote: "アイコン、見出し、説明、操作は、どれも省けます。",
+    basic: "基本",
+    forms: "アイコンと見出しだけ",
+    titleOnly: "見出しだけ",
+    loading: "検索中",
+    searching: "文書を検索しています",
     documents: "文書",
     none: "文書はまだありません",
     noneText:
@@ -28,8 +36,11 @@ const texts = defineTexts({
     nothing: "該当なし",
   },
   zh: {
-    forms: "按需要取用",
-    formsNote: "图标、标题、说明、操作都可以省略。",
+    basic: "基本用法",
+    forms: "只有图标和标题",
+    titleOnly: "只有标题",
+    loading: "搜索中",
+    searching: "正在搜索文档",
     documents: "文档",
     none: "还没有文档",
     noneText: "写好的文档会列在这里，也可以从文件导入。",
@@ -40,8 +51,11 @@ const texts = defineTexts({
     nothing: "没有结果",
   },
   en: {
-    forms: "Only what is needed",
-    formsNote: "Icon, title, description and actions can each be left out.",
+    basic: "Basic",
+    forms: "Icon and title",
+    titleOnly: "Title alone",
+    loading: "While it searches",
+    searching: "Searching the documents",
     documents: "Documents",
     none: "No documents yet",
     noneText: "What you write appears here. You can also import a file.",
@@ -53,46 +67,68 @@ const texts = defineTexts({
   },
 });
 
+function Basic() {
+  const t = useTexts(texts);
+  return (
+    <Card style={{ width: 420 }}>
+      <CardHeader>
+        <CardTitle>{t.documents}</CardTitle>
+      </CardHeader>
+      <EmptyState
+        icon={FileText}
+        title={t.none}
+        description={t.noneText}
+        actions={
+          <>
+            <Button tone="ghost">{t.importIt}</Button>
+            <Button tone="primary" leading={<Icon icon={Plus} />}>
+              {t.create}
+            </Button>
+          </>
+        }
+      />
+    </Card>
+  );
+}
+
+function IconAndTitle() {
+  const t = useTexts(texts);
+  return (
+    <Card style={{ width: 420 }}>
+      <CardHeader>
+        <CardTitle>{t.results}</CardTitle>
+      </CardHeader>
+      <EmptyState icon={SearchX} title={t.noMatch} />
+    </Card>
+  );
+}
+
+function TitleOnly() {
+  const t = useTexts(texts);
+  return (
+    <Card style={{ width: 420 }}>
+      <EmptyState title={t.nothing} />
+    </Card>
+  );
+}
+
+function Searching() {
+  const t = useTexts(texts);
+  return (
+    <Card style={{ width: 420 }}>
+      <EmptyState icon={<Spinner size={24} />} title={t.searching} />
+    </Card>
+  );
+}
+
 export default function EmptyStateDemo() {
   const t = useTexts(texts);
-
   return (
-    <DemoSection
-      title={t.forms}
-      props={["icon", "title", "description", "actions"]}
-      note={t.formsNote}
-    >
-      <div className="pv-desk">
-        <div className="pv-empty-state">
-          <Card>
-            <CardHeader>
-              <CardTitle>{t.documents}</CardTitle>
-            </CardHeader>
-            <EmptyState
-              icon={FileText}
-              title={t.none}
-              description={t.noneText}
-              actions={
-                <>
-                  <Button tone="ghost">{t.importIt}</Button>
-                  <Button tone="primary" leading={<Icon icon={Plus} />}>
-                    {t.create}
-                  </Button>
-                </>
-              }
-            />
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle>{t.results}</CardTitle>
-            </CardHeader>
-            <EmptyState icon={SearchX} title={t.noMatch} />
-          </Card>
-          <Card>
-            <EmptyState title={t.nothing} />
-          </Card>
-        </div>
-      </div>
-    </DemoSection>
+    <Examples>
+      <Example title={t.basic} ground="desk" of={Basic} />
+      <Example title={t.forms} ground="desk" of={IconAndTitle} />
+      <Example title={t.titleOnly} ground="desk" of={TitleOnly} />
+      <Example title={t.loading} ground="desk" of={Searching} />
+    </Examples>
   );
 }

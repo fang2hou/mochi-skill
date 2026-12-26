@@ -7,8 +7,13 @@ import {
   useLazyCode,
 } from "../../registry/ui/lazy-code";
 import { Skeleton } from "../../registry/ui/skeleton";
-import { type DemoMeta, DemoSection, defineTexts, useTexts } from "../src/demo";
-import "./desk.css";
+import {
+  type DemoMeta,
+  defineTexts,
+  Example,
+  Examples,
+  useTexts,
+} from "../src/demo";
 
 export const meta: DemoMeta = {
   title: { ja: "遅延読み込み", zh: "按需加载", en: "Lazy code" },
@@ -63,31 +68,41 @@ function LazyEditor({ code }: { readonly code: LazyCode<typeof Editor> }) {
   return Loaded === undefined ? <Skeleton width={180} line={22} /> : <Loaded />;
 }
 
-export default function LazyCodeDemo() {
+function WhenNeeded() {
   const t = useTexts(texts);
   const [code, setCode] = useState(slowEditor);
   const [open, setOpen] = useState(false);
   return (
-    <DemoSection
-      title={t.lazy}
-      props={["useLazyCode", "lazyCode"]}
-      note={t.lazyNote}
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "minmax(0, 1fr)",
+        justifyItems: "start",
+        gap: "var(--space-8)",
+      }}
     >
-      <div className="pv-desk">
-        <Card style={{ width: "min(100%, 420px)" }}>
-          {open ? <LazyEditor code={code} /> : t.closed}
-        </Card>
-        <Button
-          tone="ghost"
-          onPointerEnter={() => void code.preload()}
-          onClick={() => {
-            if (open) setCode(slowEditor);
-            setOpen(!open);
-          }}
-        >
-          {open ? t.close : t.edit}
-        </Button>
-      </div>
-    </DemoSection>
+      <Card style={{ width: 420, maxWidth: "100%" }}>
+        {open ? <LazyEditor code={code} /> : t.closed}
+      </Card>
+      <Button
+        tone="ghost"
+        onPointerEnter={() => void code.preload()}
+        onClick={() => {
+          if (open) setCode(slowEditor);
+          setOpen(!open);
+        }}
+      >
+        {open ? t.close : t.edit}
+      </Button>
+    </div>
+  );
+}
+
+export default function LazyCodeDemo() {
+  const t = useTexts(texts);
+  return (
+    <Examples>
+      <Example title={t.lazy} note={t.lazyNote} ground="desk" of={WhenNeeded} />
+    </Examples>
   );
 }

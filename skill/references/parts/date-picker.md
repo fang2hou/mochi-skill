@@ -23,5 +23,10 @@ Files: `date-picker.tsx`, `date-picker.css`. Comes with: `calendar`, `calendar-d
 ```tsx
 import { DatePicker } from "./date-picker";
 
-<DatePicker label={labels[language]} value={value} onChange={setValue} />;
+<DatePicker
+  label="Due date"
+  value={date}
+  onChange={setDate}
+  style={{ width: 200 }}
+/>;
 ```

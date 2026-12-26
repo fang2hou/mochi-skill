@@ -8,8 +8,13 @@ import {
 import { Badge } from "../../registry/ui/badge";
 import { Card, CardHeader, CardTitle } from "../../registry/ui/card";
 import { Icon } from "../../registry/ui/icon";
-import { type DemoMeta, DemoSection, defineTexts, useTexts } from "../src/demo";
-import "./desk.css";
+import {
+  type DemoMeta,
+  defineTexts,
+  Example,
+  Examples,
+  useTexts,
+} from "../src/demo";
 
 export const meta: DemoMeta = {
   title: { ja: "アコーディオン", zh: "手风琴", en: "Accordion" },
@@ -19,10 +24,13 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
-    surfaces: "面で区切る",
-    surfacesNote: "開いても角の形は変わりません。開くのは一度に一つだけです。",
+    surfaces: "基本",
+    disabled: "無効",
+    scene: "設定の一覧",
+    surfacesNote: "開くのは一度に一つで、開いても角の形は変わりません。",
+    linesNote:
+      "カードの中に置く形です。multiple を付けると、いくつでも同時に開けます。",
     lines: "線で区切る",
-    linesNote: "カードの中に置き、いくつでも同時に開けます。",
     q1: "招待したメンバーは何ができますか",
     a1: "共有された文書の閲覧とコメントができます。編集を許可するには、メンバーの一覧で権限を変更してください。",
     q2: "支払い方法を変更できますか",
@@ -42,10 +50,12 @@ const texts = defineTexts({
     securityText: "二段階認証を設定していないメンバーが3名います。",
   },
   zh: {
-    surfaces: "表面",
-    surfacesNote: "展开时圆角保持不变，一次只展开一项。",
+    surfaces: "基本用法",
+    disabled: "禁用",
+    scene: "设置列表",
+    surfacesNote: "一次只展开一项，展开时圆角保持不变。",
+    linesNote: "用于卡片内部。加上 multiple 就能同时展开多项。",
     lines: "分隔线",
-    linesNote: "放在卡片里，可以同时展开多项。",
     q1: "受邀成员可以做什么",
     a1: "可以查看共享文档并发表评论。如需允许编辑，请在成员列表中更改权限。",
     q2: "可以更改付款方式吗",
@@ -65,11 +75,14 @@ const texts = defineTexts({
     securityText: "有 3 名成员还没有设置两步验证。",
   },
   en: {
-    surfaces: "On surfaces",
+    surfaces: "Basic",
+    disabled: "Disabled",
+    scene: "A list of settings",
     surfacesNote:
-      "The corners hold as an item opens, and only one is open at a time.",
+      "Only one is open at a time, and the corners hold as it opens.",
+    linesNote:
+      "For the inside of a card. With multiple, any number can be open.",
     lines: "With lines",
-    linesNote: "For the inside of a card, with as many open as you like.",
     q1: "What can invited members do",
     a1: "They can read shared documents and comment on them. To let them edit, change their role in the list of members.",
     q2: "Can I change how I pay",
@@ -91,71 +104,105 @@ const texts = defineTexts({
   },
 });
 
+function Basic() {
+  const t = useTexts(texts);
+  return (
+    <Accordion defaultValue={["invite"]} style={{ width: 560 }}>
+      <AccordionItem value="invite">
+        <AccordionTrigger>{t.q1}</AccordionTrigger>
+        <AccordionPanel>{t.a1}</AccordionPanel>
+      </AccordionItem>
+      <AccordionItem value="payment">
+        <AccordionTrigger>{t.q2}</AccordionTrigger>
+        <AccordionPanel>{t.a2}</AccordionPanel>
+      </AccordionItem>
+      <AccordionItem value="leave">
+        <AccordionTrigger>{t.q3}</AccordionTrigger>
+        <AccordionPanel>{t.a3}</AccordionPanel>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+
+function Lines() {
+  const t = useTexts(texts);
+  return (
+    <Card style={{ width: 560 }}>
+      <Accordion variant="lines" multiple>
+        <AccordionItem value="invite">
+          <AccordionTrigger>{t.q1}</AccordionTrigger>
+          <AccordionPanel>{t.a1}</AccordionPanel>
+        </AccordionItem>
+        <AccordionItem value="payment">
+          <AccordionTrigger>{t.q2}</AccordionTrigger>
+          <AccordionPanel>{t.a2}</AccordionPanel>
+        </AccordionItem>
+        <AccordionItem value="leave">
+          <AccordionTrigger>{t.q3}</AccordionTrigger>
+          <AccordionPanel>{t.a3}</AccordionPanel>
+        </AccordionItem>
+      </Accordion>
+    </Card>
+  );
+}
+
+function Disabled() {
+  const t = useTexts(texts);
+  return (
+    <Accordion style={{ width: 560 }}>
+      <AccordionItem value="invoice" disabled>
+        <AccordionTrigger>{t.reissue}</AccordionTrigger>
+        <AccordionPanel>{t.soon}</AccordionPanel>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+
+function Settings() {
+  const t = useTexts(texts);
+  return (
+    <Card style={{ width: 560 }}>
+      <CardHeader>
+        <CardTitle>{t.workspace}</CardTitle>
+      </CardHeader>
+      <Accordion variant="lines" multiple>
+        <AccordionItem value="members">
+          <AccordionTrigger
+            leading={<Icon icon={Users} />}
+            trailing={<Badge>{t.twelve}</Badge>}
+          >
+            {t.members}
+          </AccordionTrigger>
+          <AccordionPanel>{t.membersText}</AccordionPanel>
+        </AccordionItem>
+        <AccordionItem value="payment">
+          <AccordionTrigger leading={<Icon icon={CreditCard} />}>
+            {t.payment}
+          </AccordionTrigger>
+          <AccordionPanel>{t.paymentText}</AccordionPanel>
+        </AccordionItem>
+        <AccordionItem value="security">
+          <AccordionTrigger
+            leading={<Icon icon={Shield} />}
+            trailing={<Badge tone="warning">{t.check}</Badge>}
+          >
+            {t.security}
+          </AccordionTrigger>
+          <AccordionPanel>{t.securityText}</AccordionPanel>
+        </AccordionItem>
+      </Accordion>
+    </Card>
+  );
+}
+
 export default function AccordionDemo() {
   const t = useTexts(texts);
-  const questions = [
-    [t.q1, t.a1],
-    [t.q2, t.a2],
-    [t.q3, t.a3],
-  ] as const;
   return (
-    <>
-      <DemoSection title={t.surfaces} note={t.surfacesNote}>
-        <Accordion
-          defaultValue={[questions[0][0]]}
-          style={{ width: "min(100%, 560px)" }}
-        >
-          {questions.map(([question, answer]) => (
-            <AccordionItem key={question} value={question}>
-              <AccordionTrigger>{question}</AccordionTrigger>
-              <AccordionPanel>{answer}</AccordionPanel>
-            </AccordionItem>
-          ))}
-          <AccordionItem value="closed" disabled>
-            <AccordionTrigger>{t.reissue}</AccordionTrigger>
-            <AccordionPanel>{t.soon}</AccordionPanel>
-          </AccordionItem>
-        </Accordion>
-      </DemoSection>
-      <DemoSection
-        title={t.lines}
-        props={["variant", "multiple"]}
-        note={t.linesNote}
-      >
-        <div className="pv-desk">
-          <Card style={{ width: "min(100%, 560px)" }}>
-            <CardHeader>
-              <CardTitle>{t.workspace}</CardTitle>
-            </CardHeader>
-            <Accordion variant="lines" multiple>
-              <AccordionItem value="members">
-                <AccordionTrigger
-                  leading={<Icon icon={Users} />}
-                  trailing={<Badge>{t.twelve}</Badge>}
-                >
-                  {t.members}
-                </AccordionTrigger>
-                <AccordionPanel>{t.membersText}</AccordionPanel>
-              </AccordionItem>
-              <AccordionItem value="payment">
-                <AccordionTrigger leading={<Icon icon={CreditCard} />}>
-                  {t.payment}
-                </AccordionTrigger>
-                <AccordionPanel>{t.paymentText}</AccordionPanel>
-              </AccordionItem>
-              <AccordionItem value="security">
-                <AccordionTrigger
-                  leading={<Icon icon={Shield} />}
-                  trailing={<Badge tone="warning">{t.check}</Badge>}
-                >
-                  {t.security}
-                </AccordionTrigger>
-                <AccordionPanel>{t.securityText}</AccordionPanel>
-              </AccordionItem>
-            </Accordion>
-          </Card>
-        </div>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.surfaces} note={t.surfacesNote} of={Basic} />
+      <Example title={t.lines} note={t.linesNote} ground="desk" of={Lines} />
+      <Example title={t.disabled} of={Disabled} />
+      <Example title={t.scene} ground="desk" of={Settings} />
+    </Examples>
   );
 }

@@ -1,17 +1,14 @@
 import { Bell, Bold, Eye, Pin, Star } from "lucide-react";
 import { useState } from "react";
 import { Icon } from "../../registry/ui/icon";
+import { Toggle } from "../../registry/ui/toggle";
 import {
-  Toggle,
-  type ToggleSize,
-  type ToggleTone,
-} from "../../registry/ui/toggle";
-import {
-  DemoRow,
-  DemoSection,
   type DemoMeta,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
+  Variants,
 } from "../src/demo";
 
 export const meta: DemoMeta = {
@@ -22,6 +19,14 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
+    pressed: "オンの状態",
+    pressedTones: "オンの色調",
+    iconOnly: "アイコンだけ",
+    pressedIcons: "オンのアイコン",
+    counted: "件数付き",
+    iconSizes: "アイコンのサイズ",
+    iconNote: "名前は label に書きます。",
     tones: "色調",
     tonesNote: "オンにすると文字は太くなりますが、幅は変わりません。",
     unread: "未読のみ",
@@ -35,6 +40,14 @@ const texts = defineTexts({
     follow: "更新を受け取る",
   },
   zh: {
+    basic: "基本用法",
+    pressed: "按下状态",
+    pressedTones: "按下时的色调",
+    iconOnly: "只有图标",
+    pressedIcons: "按下的图标",
+    counted: "带数量",
+    iconSizes: "图标按钮尺寸",
+    iconNote: "名称写在 label 里。",
     tones: "色调",
     tonesNote: "按下后文字变粗，宽度不变。",
     unread: "仅看未读",
@@ -48,6 +61,14 @@ const texts = defineTexts({
     follow: "关注更新",
   },
   en: {
+    basic: "Basic",
+    pressed: "Pressed",
+    pressedTones: "Tones, pressed",
+    iconOnly: "Icon alone",
+    pressedIcons: "Icons, pressed",
+    counted: "With a count",
+    iconSizes: "Icon sizes",
+    iconNote: "The name goes into label.",
     tones: "Tones",
     tonesNote: "Pressed, the label turns bold and the width stays.",
     unread: "Unread only",
@@ -62,65 +83,179 @@ const texts = defineTexts({
   },
 });
 
-const tones: readonly ToggleTone[] = ["outline", "quiet", "plain"];
-const sizes: readonly ToggleSize[] = ["regular", "small", "compact", "tiny"];
+function Basic() {
+  const t = useTexts(texts);
+  return <Toggle>{t.unread}</Toggle>;
+}
 
-export default function ToggleDemo() {
+function Pressed() {
+  const t = useTexts(texts);
+  return <Toggle defaultPressed>{t.unread}</Toggle>;
+}
+
+function Tones() {
+  const t = useTexts(texts);
+  return (
+    <Variants by="tone">
+      <Toggle tone="outline">{t.unread}</Toggle>
+      <Toggle tone="quiet">{t.unread}</Toggle>
+      <Toggle tone="plain">{t.unread}</Toggle>
+    </Variants>
+  );
+}
+
+function PressedTones() {
+  const t = useTexts(texts);
+  return (
+    <Variants by="tone">
+      <Toggle tone="outline" defaultPressed>
+        {t.unread}
+      </Toggle>
+      <Toggle tone="quiet" defaultPressed>
+        {t.unread}
+      </Toggle>
+      <Toggle tone="plain" defaultPressed>
+        {t.unread}
+      </Toggle>
+    </Variants>
+  );
+}
+
+function IconOnly() {
+  const t = useTexts(texts);
+  return (
+    <Variants by="tone">
+      <Toggle tone="outline" label={t.pin}>
+        <Icon icon={Pin} />
+      </Toggle>
+      <Toggle tone="quiet" label={t.pin}>
+        <Icon icon={Pin} />
+      </Toggle>
+      <Toggle tone="plain" label={t.pin}>
+        <Icon icon={Pin} />
+      </Toggle>
+    </Variants>
+  );
+}
+
+function PressedIcons() {
+  const t = useTexts(texts);
+  return (
+    <Variants by="tone">
+      <Toggle tone="outline" label={t.pin} defaultPressed>
+        <Icon icon={Pin} />
+      </Toggle>
+      <Toggle tone="quiet" label={t.pin} defaultPressed>
+        <Icon icon={Pin} />
+      </Toggle>
+      <Toggle tone="plain" label={t.pin} defaultPressed>
+        <Icon icon={Pin} />
+      </Toggle>
+    </Variants>
+  );
+}
+
+function Disabled() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--group-gap)" }}>
+      <Toggle disabled>{t.unread}</Toggle>
+      <Toggle disabled defaultPressed>
+        {t.unread}
+      </Toggle>
+    </div>
+  );
+}
+
+function Sizes() {
+  const t = useTexts(texts);
+  return (
+    <Variants by="size">
+      <Toggle size="regular" leading={<Icon icon={Star} />}>
+        {t.star}
+      </Toggle>
+      <Toggle size="small" leading={<Icon icon={Star} />}>
+        {t.star}
+      </Toggle>
+      <Toggle size="compact" leading={<Icon icon={Star} />}>
+        {t.star}
+      </Toggle>
+      <Toggle size="tiny" leading={<Icon icon={Star} size={14} />}>
+        {t.star}
+      </Toggle>
+    </Variants>
+  );
+}
+
+function WithCount() {
+  const t = useTexts(texts);
+  return (
+    <Variants by="size">
+      <Toggle size="regular" count={12} defaultPressed>
+        {t.mine}
+      </Toggle>
+      <Toggle size="small" count={12} defaultPressed>
+        {t.mine}
+      </Toggle>
+      <Toggle size="compact" count={12} defaultPressed>
+        {t.mine}
+      </Toggle>
+      <Toggle size="tiny" count={12} defaultPressed>
+        {t.mine}
+      </Toggle>
+    </Variants>
+  );
+}
+
+function IconSizes() {
+  const t = useTexts(texts);
+  return (
+    <Variants by="size">
+      <Toggle size="regular" label={t.bold} tone="plain">
+        <Icon icon={Bold} />
+      </Toggle>
+      <Toggle size="small" label={t.bold} tone="plain">
+        <Icon icon={Bold} />
+      </Toggle>
+      <Toggle size="compact" label={t.bold} tone="plain">
+        <Icon icon={Bold} />
+      </Toggle>
+      <Toggle size="tiny" label={t.bold} tone="plain">
+        <Icon icon={Bold} size={14} />
+      </Toggle>
+    </Variants>
+  );
+}
+
+function Following() {
   const t = useTexts(texts);
   const [followed, setFollowed] = useState(false);
   return (
-    <>
-      <DemoSection title={t.tones} note={t.tonesNote}>
-        {tones.map((tone) => (
-          <DemoRow key={tone} name={tone}>
-            <Toggle tone={tone}>{t.unread}</Toggle>
-            <Toggle tone={tone} defaultPressed>
-              {t.unread}
-            </Toggle>
-            <Toggle tone={tone} label={t.pin}>
-              <Icon icon={Pin} />
-            </Toggle>
-            <Toggle tone={tone} label={t.pin} defaultPressed>
-              <Icon icon={Pin} />
-            </Toggle>
-          </DemoRow>
-        ))}
-        <DemoRow label={t.disabled}>
-          <Toggle disabled>{t.unread}</Toggle>
-          <Toggle disabled defaultPressed>
-            {t.unread}
-          </Toggle>
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.sizes}>
-        {sizes.map((size) => (
-          <DemoRow key={size} name={size}>
-            <Toggle
-              size={size}
-              leading={<Icon icon={Star} size={size === "tiny" ? 14 : 16} />}
-            >
-              {t.star}
-            </Toggle>
-            <Toggle size={size} count={12} defaultPressed>
-              {t.mine}
-            </Toggle>
-            <Toggle size={size} label={t.bold} tone="plain">
-              <Icon icon={Bold} size={size === "tiny" ? 14 : 16} />
-            </Toggle>
-          </DemoRow>
-        ))}
-      </DemoSection>
-      <DemoSection title={t.scene}>
-        <DemoRow>
-          <Toggle
-            pressed={followed}
-            onPressedChange={setFollowed}
-            leading={<Icon icon={followed ? Bell : Eye} />}
-          >
-            {t.follow}
-          </Toggle>
-        </DemoRow>
-      </DemoSection>
-    </>
+    <Toggle
+      pressed={followed}
+      onPressedChange={setFollowed}
+      leading={<Icon icon={followed ? Bell : Eye} />}
+    >
+      {t.follow}
+    </Toggle>
+  );
+}
+
+export default function ToggleDemo() {
+  const t = useTexts(texts);
+  return (
+    <Examples>
+      <Example title={t.basic} note={t.tonesNote} of={Basic} />
+      <Example title={t.pressed} of={Pressed} />
+      <Example title={t.tones} of={Tones} />
+      <Example title={t.pressedTones} of={PressedTones} />
+      <Example title={t.iconOnly} note={t.iconNote} of={IconOnly} />
+      <Example title={t.pressedIcons} of={PressedIcons} />
+      <Example title={t.disabled} of={Disabled} />
+      <Example title={t.sizes} of={Sizes} />
+      <Example title={t.counted} of={WithCount} />
+      <Example title={t.iconSizes} of={IconSizes} />
+      <Example title={t.scene} of={Following} />
+    </Examples>
   );
 }

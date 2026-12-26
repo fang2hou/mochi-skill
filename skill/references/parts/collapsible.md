@@ -27,8 +27,11 @@ import {
   CollapsibleTrigger,
 } from "./collapsible";
 
-<Collapsible disabled>
-  <CollapsibleTrigger trailing="0">Other</CollapsibleTrigger>
-  <CollapsiblePanel>Nothing here</CollapsiblePanel>
+<Collapsible style={{ width: 420 }}>
+  <CollapsibleTrigger>History</CollapsibleTrigger>
+  <CollapsiblePanel>
+    Maya changed the start date on 17 December. Owen added the terms of payment
+    on 15 December.
+  </CollapsiblePanel>
 </Collapsible>;
 ```

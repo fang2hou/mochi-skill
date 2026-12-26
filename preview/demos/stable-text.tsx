@@ -5,10 +5,11 @@ import { Icon, PauseGlyph } from "../../registry/ui/icon";
 import { StableText } from "../../registry/ui/stable-text";
 import {
   type DemoMeta,
-  DemoRow,
-  DemoSection,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
+  Variants,
 } from "../src/demo";
 
 export const meta: DemoMeta = {
@@ -19,6 +20,8 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
+    change: "切り替える",
     align: "そろえ方",
     alignNote:
       "幅はいつもいちばん長い文字に合わせてあります。押すと切り替わります。",
@@ -33,6 +36,8 @@ const texts = defineTexts({
     end: "会議を終了",
   },
   zh: {
+    basic: "基本用法",
+    change: "切换",
     align: "对齐",
     alignNote: "宽度始终等于最长的那一项。点击切换。",
     body: "正文",
@@ -46,6 +51,8 @@ const texts = defineTexts({
     end: "结束会议",
   },
   en: {
+    basic: "Basic",
+    change: "Change",
     align: "Alignment",
     alignNote:
       "The width is always that of the longest text. Press to change it.",
@@ -61,39 +68,79 @@ const texts = defineTexts({
   },
 });
 
+function Basic() {
+  const t = useTexts(texts);
+  const views = [t.body, t.heading, t.numbered, t.quote];
+  const [view, setView] = useState(0);
+  return (
+    <Button tone="ghost" onClick={() => setView((view + 1) % views.length)}>
+      <StableText current={views[view] ?? ""} variants={views} />
+    </Button>
+  );
+}
+
+function Alignment() {
+  const t = useTexts(texts);
+  const views = [t.body, t.heading, t.numbered, t.quote];
+  const [view, setView] = useState(0);
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "minmax(0, 1fr)",
+        justifyItems: "center",
+        gap: "var(--space-8)",
+        width: "100%",
+      }}
+    >
+      <Variants by="align">
+        <StableText
+          current={views[view] ?? ""}
+          variants={views}
+          align="start"
+        />
+        <StableText
+          current={views[view] ?? ""}
+          variants={views}
+          align="center"
+        />
+        <StableText current={views[view] ?? ""} variants={views} align="end" />
+      </Variants>
+      <Button tone="ghost" onClick={() => setView((view + 1) % views.length)}>
+        {t.change}
+      </Button>
+    </div>
+  );
+}
+
+function Recording() {
+  const t = useTexts(texts);
+  const [running, setRunning] = useState(false);
+  return (
+    <div style={{ display: "flex", gap: "var(--group-gap)" }}>
+      <Button
+        tone="primary"
+        leading={running ? <PauseGlyph size={16} /> : <Icon icon={Play} />}
+        onClick={() => setRunning(!running)}
+      >
+        <StableText
+          current={running ? t.pause : t.resume}
+          variants={[t.pause, t.resume]}
+          align="center"
+        />
+      </Button>
+      <Button tone="ghost">{t.end}</Button>
+    </div>
+  );
+}
+
 export default function StableTextDemo() {
   const t = useTexts(texts);
-  const views = [t.body, t.heading, t.numbered, t.quote] as const;
-  const [view, setView] = useState(0);
-  const [running, setRunning] = useState(false);
-  const current = views[view % views.length] ?? views[0];
   return (
-    <>
-      <DemoSection title={t.align} props={["align"]} note={t.alignNote}>
-        {(["start", "center", "end"] as const).map((align) => (
-          <DemoRow key={align} name={align}>
-            <Button tone="ghost" onClick={() => setView(view + 1)}>
-              <StableText current={current} variants={views} align={align} />
-            </Button>
-          </DemoRow>
-        ))}
-      </DemoSection>
-      <DemoSection title={t.scene} note={t.sceneNote}>
-        <DemoRow>
-          <Button
-            tone="primary"
-            leading={running ? <PauseGlyph size={16} /> : <Icon icon={Play} />}
-            onClick={() => setRunning(!running)}
-          >
-            <StableText
-              current={running ? t.pause : t.resume}
-              variants={[t.pause, t.resume]}
-              align="center"
-            />
-          </Button>
-          <Button tone="ghost">{t.end}</Button>
-        </DemoRow>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.basic} note={t.alignNote} of={Basic} />
+      <Example title={t.align} of={Alignment} />
+      <Example title={t.scene} note={t.sceneNote} of={Recording} />
+    </Examples>
   );
 }

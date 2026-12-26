@@ -23,26 +23,7 @@ Files: `notice.tsx`, `notice.css`. Comes with: `icon`, `part`, `surface`. npm: `
 ## Sample
 
 ```tsx
-import { WifiOff } from "lucide-react";
-import { Button } from "./button";
 import { Notice } from "./notice";
 
-<Notice
-  tone="warning"
-  title="You are offline"
-  icon={WifiOff}
-  style={{ width }}
-  actions={
-    <>
-      <Button tone="ghost" size="compact">
-        Close
-      </Button>
-      <Button tone="ghost" size="compact">
-        Reconnect
-      </Button>
-    </>
-  }
->
-  Your changes are saved as soon as you are back.
-</Notice>;
+<Notice style={{ width: 640 }}>You can only read this document</Notice>;
 ```

@@ -32,7 +32,7 @@ import { SelectMenu } from "./select-menu";
 <SelectMenu
   label="Place"
   value={room}
-  options={rooms}
   onValueChange={setRoom}
+  options={rooms}
 />;
 ```

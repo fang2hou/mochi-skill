@@ -3,14 +3,14 @@ import { useState } from "react";
 import { Button } from "../../registry/ui/button";
 import { leading, trailing } from "../../registry/ui/glide";
 import { useSteadyCorners } from "../../registry/ui/steady-corners";
+import { Surface } from "../../registry/ui/surface";
 import {
-  DemoRow,
-  DemoSection,
   type DemoMeta,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
 } from "../src/demo";
-import "./steady-corners.css";
 
 export const meta: DemoMeta = {
   title: { ja: "変わらない角丸", zh: "稳定的圆角", en: "Steady corners" },
@@ -20,6 +20,7 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    compared: "使わない場合と比べる",
     corners: "伸び縮みしても変わらない角",
     cornersNote:
       "Motion の layout アニメーションは箱を引き伸ばしますが、角の形は最後まで変わりません。",
@@ -34,6 +35,7 @@ const texts = defineTexts({
       "見積もりの有効期限が、先方の回答と食い違っています。送付する前に、担当者へ確認してください。",
   },
   zh: {
+    compared: "与不使用时对比",
     corners: "伸缩时圆角不变",
     cornersNote: "Motion 的 layout 动画会拉伸盒子，圆角在整个过程中保持原样。",
     with: "有",
@@ -47,6 +49,7 @@ const texts = defineTexts({
       "报价的有效期与对方的答复不一致。发送之前，请先与负责人确认。",
   },
   en: {
+    compared: "With and without",
     corners: "Corners that hold while the box stretches",
     cornersNote:
       "A layout animation of Motion stretches the box; the corners keep their shape all the way.",
@@ -63,71 +66,13 @@ const texts = defineTexts({
   },
 });
 
-export default function SteadyCornersDemo() {
-  const t = useTexts(texts);
-  const [open, setOpen] = useState(false);
-  const [far, setFar] = useState(false);
-  const corners = useSteadyCorners<HTMLElement>();
-  return (
-    <>
-      <DemoSection
-        title={t.corners}
-        props={["useSteadyCorners"]}
-        note={t.cornersNote}
-      >
-        <DemoRow label={t.with}>
-          <motion.section
-            layout
-            {...corners}
-            className="pv-steady-card"
-            transition={leading}
-          >
-            <Content open={open} />
-          </motion.section>
-        </DemoRow>
-        <DemoRow label={t.without}>
-          <motion.section
-            layout
-            className="pv-steady-card"
-            transition={leading}
-          >
-            <Content open={open} />
-          </motion.section>
-        </DemoRow>
-        <DemoRow>
-          <Button tone="ghost" onClick={() => setOpen((now) => !now)}>
-            {t.toggle}
-          </Button>
-        </DemoRow>
-      </DemoSection>
-      <DemoSection
-        title={t.glide}
-        props={["leading", "trailing"]}
-        note={t.glideNote}
-      >
-        <div className="pv-steady-track">
-          <motion.span
-            className="pv-steady-dot"
-            initial={false}
-            animate={{ x: far ? 280 : 0 }}
-            transition={leading}
-          />
-          <motion.span
-            className="pv-steady-dot"
-            initial={false}
-            animate={{ x: far ? 280 : 0 }}
-            transition={trailing}
-          />
-        </div>
-        <DemoRow>
-          <Button tone="ghost" onClick={() => setFar((now) => !now)}>
-            {t.move}
-          </Button>
-        </DemoRow>
-      </DemoSection>
-    </>
-  );
-}
+const box = {
+  width: 360,
+  maxWidth: "100%",
+  minHeight: 72,
+  padding: "var(--space-8) var(--space-10)",
+  overflow: "hidden",
+} as const;
 
 function Content({ open }: { readonly open: boolean }) {
   const t = useTexts(texts);
@@ -141,11 +86,129 @@ function Content({ open }: { readonly open: boolean }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            style={{ margin: "var(--space-4) 0 0" }}
           >
             {t.candidateText}
           </motion.p>
         )}
       </AnimatePresence>
     </>
+  );
+}
+
+function Basic() {
+  const t = useTexts(texts);
+  const [open, setOpen] = useState(false);
+  const corners = useSteadyCorners<HTMLElement>();
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "minmax(0, 1fr)",
+        justifyItems: "center",
+        gap: "var(--space-8)",
+      }}
+    >
+      <Surface
+        tone="accent"
+        radius="control"
+        style={box}
+        render={<motion.section layout transition={leading} {...corners} />}
+      >
+        <Content open={open} />
+      </Surface>
+      <Button tone="ghost" onClick={() => setOpen(!open)}>
+        {t.toggle}
+      </Button>
+    </div>
+  );
+}
+
+function Compared() {
+  const t = useTexts(texts);
+  const [open, setOpen] = useState(false);
+  const corners = useSteadyCorners<HTMLElement>();
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "minmax(0, 1fr)",
+        justifyItems: "center",
+        gap: "var(--space-8)",
+      }}
+    >
+      <span>{t.with}</span>
+      <Surface
+        tone="accent"
+        radius="control"
+        style={box}
+        render={<motion.section layout transition={leading} {...corners} />}
+      >
+        <Content open={open} />
+      </Surface>
+      <span>{t.without}</span>
+      <Surface
+        tone="accent"
+        radius="control"
+        style={box}
+        render={<motion.section layout transition={leading} />}
+      >
+        <Content open={open} />
+      </Surface>
+      <Button tone="ghost" onClick={() => setOpen(!open)}>
+        {t.toggle}
+      </Button>
+    </div>
+  );
+}
+
+const dot = {
+  width: 48,
+  height: 28,
+  borderRadius: "var(--radius-button-compact)",
+  cornerShape: "squircle",
+  background: "var(--color-accent)",
+} as const;
+
+function LeadAndTrail() {
+  const t = useTexts(texts);
+  const [far, setFar] = useState(false);
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "minmax(0, 1fr)",
+        justifyItems: "start",
+        gap: "var(--space-4)",
+        width: 328,
+      }}
+    >
+      <motion.span
+        style={dot}
+        initial={false}
+        animate={{ x: far ? 280 : 0 }}
+        transition={leading}
+      />
+      <motion.span
+        style={dot}
+        initial={false}
+        animate={{ x: far ? 280 : 0 }}
+        transition={trailing}
+      />
+      <Button tone="ghost" onClick={() => setFar(!far)}>
+        {t.move}
+      </Button>
+    </div>
+  );
+}
+
+export default function SteadyCornersDemo() {
+  const t = useTexts(texts);
+  return (
+    <Examples>
+      <Example title={t.corners} note={t.cornersNote} of={Basic} />
+      <Example title={t.compared} of={Compared} />
+      <Example title={t.glide} note={t.glideNote} of={LeadAndTrail} />
+    </Examples>
   );
 }

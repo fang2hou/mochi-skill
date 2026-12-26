@@ -35,32 +35,22 @@ Also exports: `listLeaveMs`.
 ## Sample
 
 ```tsx
-import { Button } from "./button";
 import { List, ListItem, ListRow, ListText } from "./list";
 
-<List divided>
+<List style={{ width: 320 }}>
   <ListItem>
-    <ListRow render={<div />}>
-      <ListText
-        title="Weekly report"
-        description="Arrives every Monday morning"
-      />
-      <Button tone="ghost" size="small">
-        Change
-      </Button>
+    <ListRow>
+      <ListText title="Maya Reed" description="Planning" />
     </ListRow>
   </ListItem>
   <ListItem>
-    <ListRow render={<div />}>
-      <ListText title="Language" description="English" />
-      <Button tone="ghost" size="small">
-        Change
-      </Button>
+    <ListRow>
+      <ListText title="Owen Clarke" description="Engineering" />
     </ListRow>
   </ListItem>
   <ListItem>
-    <ListRow render={<a href="#list" />}>
-      <ListText title="Terms of use" description="The whole row is a link" />
+    <ListRow>
+      <ListText title="Ines Duarte" description="Communications" />
     </ListRow>
   </ListItem>
 </List>;

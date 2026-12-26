@@ -6,12 +6,11 @@ import { Icon } from "../../registry/ui/icon";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
 import {
   type DemoMeta,
-  DemoRow,
-  DemoSection,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
 } from "../src/demo";
-import "./changing-text.css";
 
 export const meta: DemoMeta = {
   title: { ja: "変わる文字", zh: "变化的文字", en: "Changing text" },
@@ -106,77 +105,100 @@ const texts = defineTexts<ChangingTexts>({
   },
 });
 
-const commands = {
-  bun: "bun add --dev typescript",
-  pnpm: "pnpm add --save-dev typescript",
-  npm: "npm install --save-dev typescript",
+const figure = {
+  color: "var(--color-text-strong)",
+  fontSize: "var(--text-xl)",
+  fontWeight: 700,
 } as const;
 
-type Tool = keyof typeof commands;
+const row = { display: "flex", alignItems: "center", gap: "var(--space-6)" };
 
-const tools = [
-  { value: "bun", label: "Bun" },
-  { value: "pnpm", label: "pnpm" },
-  { value: "npm", label: "npm" },
-] as const;
+function Figures() {
+  const t = useTexts(texts);
+  const [count, setCount] = useState(12);
+  return (
+    <div
+      style={{ display: "grid", justifyItems: "center", gap: "var(--space-8)" }}
+    >
+      <div style={row}>
+        <IconButton
+          label={t.less}
+          tone="secondary"
+          disabled={count === 0}
+          onClick={() => setCount(count - 1)}
+        >
+          <Icon icon={Minus} />
+        </IconButton>
+        <IconButton
+          label={t.more}
+          tone="secondary"
+          onClick={() => setCount(count + 1)}
+        >
+          <Icon icon={Plus} />
+        </IconButton>
+        <ChangingText style={figure} text={t.going(count)} />
+      </div>
+      <div style={row}>
+        <span>{t.price}</span>
+        <ChangingText style={figure} text={t.priceOf(count)} />
+      </div>
+    </div>
+  );
+}
+
+function Words() {
+  const t = useTexts(texts);
+  const replies = t.states;
+  const [reply, setReply] = useState(0);
+  return (
+    <div style={row}>
+      <ChangingText text={replies[reply % replies.length] ?? ""} />
+      <Button tone="secondary" onClick={() => setReply(reply + 1)}>
+        {t.next}
+      </Button>
+    </div>
+  );
+}
+
+function Command() {
+  const t = useTexts(texts);
+  const commands = {
+    bun: "bun add --dev typescript",
+    pnpm: "pnpm add --save-dev typescript",
+    npm: "npm install --save-dev typescript",
+  };
+  const [tool, setTool] = useState<keyof typeof commands>("bun");
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "minmax(0, 1fr)",
+        justifyItems: "center",
+        gap: "var(--space-8)",
+      }}
+    >
+      <SegmentedControl
+        label={t.tool}
+        options={[
+          { value: "bun", label: "Bun" },
+          { value: "pnpm", label: "pnpm" },
+          { value: "npm", label: "npm" },
+        ]}
+        value={tool}
+        onValueChange={setTool}
+      />
+      <ChangingText render={<code />} text={commands[tool]} />
+    </div>
+  );
+}
 
 export default function ChangingTextDemo() {
   const t = useTexts(texts);
-  const [count, setCount] = useState(12);
-  const [state, setState] = useState(0);
-  const [tool, setTool] = useState<Tool>("bun");
   return (
-    <>
-      <DemoSection title={t.figures} props={["text"]} note={t.figuresNote}>
-        <DemoRow>
-          <IconButton
-            label={t.less}
-            tone="secondary"
-            disabled={count === 0}
-            onClick={() => setCount(count - 1)}
-          >
-            <Icon icon={Minus} />
-          </IconButton>
-          <IconButton
-            label={t.more}
-            tone="secondary"
-            onClick={() => setCount(count + 1)}
-          >
-            <Icon icon={Plus} />
-          </IconButton>
-          <ChangingText
-            className="pv-changing-text-figure"
-            text={t.going(count)}
-          />
-        </DemoRow>
-        <DemoRow label={t.price}>
-          <ChangingText
-            className="pv-changing-text-figure"
-            text={t.priceOf(count)}
-          />
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.words} note={t.wordsNote}>
-        <DemoRow>
-          <ChangingText text={t.states[state % t.states.length] ?? ""} />
-          <Button tone="secondary" onClick={() => setState(state + 1)}>
-            {t.next}
-          </Button>
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.line} note={t.lineNote}>
-        <DemoRow>
-          <SegmentedControl
-            label={t.tool}
-            options={tools}
-            value={tool}
-            onValueChange={setTool}
-          />
-        </DemoRow>
-        <DemoRow>
-          <ChangingText render={<code />} text={commands[tool]} />
-        </DemoRow>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.figures} note={t.figuresNote} of={Figures} />
+      <Example title={t.words} note={t.wordsNote} of={Words} />
+      <Example title={t.line} note={t.lineNote} of={Command} />
+    </Examples>
   );
 }

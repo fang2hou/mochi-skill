@@ -8,8 +8,13 @@ import {
 } from "../../registry/ui/collapsible";
 import { Icon } from "../../registry/ui/icon";
 import { List, ListItem, ListRow, ListText } from "../../registry/ui/list";
-import { type DemoMeta, DemoSection, defineTexts, useTexts } from "../src/demo";
-import "./desk.css";
+import {
+  type DemoMeta,
+  defineTexts,
+  Example,
+  Examples,
+  useTexts,
+} from "../src/demo";
 
 export const meta: DemoMeta = {
   title: { ja: "折りたたみ", zh: "折叠", en: "Collapsible" },
@@ -19,7 +24,10 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
-    groups: "見出しで開く",
+    groups: "基本",
+    counted: "件数を添える",
+    disabled: "無効",
+    scene: "確認リスト",
     groupsNote: "矢印が回り、中身が広がりながら現れます。",
     own: "自分のボタンで開く",
     ownNote:
@@ -40,7 +48,10 @@ const texts = defineTexts({
       "12月17日に佐藤さんが開始日を変更しました。12月15日に鈴木さんが支払い条件を追加しました。",
   },
   zh: {
-    groups: "分组标题",
+    groups: "基本用法",
+    counted: "附带数量",
+    disabled: "禁用",
+    scene: "确认清单",
     groupsNote: "箭头转动，内容展开并淡入。",
     own: "自己的按钮",
     ownNote: "可以换成任意按钮。加上 framed 的方框在展开和收起时圆角始终不变。",
@@ -60,7 +71,10 @@ const texts = defineTexts({
       "12 月 17 日，林晓雯更改了开始日期。12 月 15 日，陈宇添加了付款条件。",
   },
   en: {
-    groups: "Opened by a heading",
+    groups: "Basic",
+    counted: "With a count",
+    disabled: "Disabled",
+    scene: "A checklist",
     groupsNote: "The arrow turns, and the content opens and fades in.",
     own: "Opened by your own button",
     ownNote:
@@ -82,63 +96,132 @@ const texts = defineTexts({
   },
 });
 
+function Basic() {
+  const t = useTexts(texts);
+  return (
+    <Collapsible style={{ width: 420 }}>
+      <CollapsibleTrigger>{t.history}</CollapsibleTrigger>
+      <CollapsiblePanel>{t.historyText}</CollapsiblePanel>
+    </Collapsible>
+  );
+}
+
+function WithCount() {
+  const t = useTexts(texts);
+  return (
+    <Collapsible defaultOpen style={{ width: 420 }}>
+      <CollapsibleTrigger trailing={t.count(2)}>{t.running}</CollapsibleTrigger>
+      <CollapsiblePanel>
+        <List size="compact">
+          <ListItem>
+            <ListRow>
+              <ListText title={t.r1} />
+            </ListRow>
+          </ListItem>
+          <ListItem>
+            <ListRow>
+              <ListText title={t.r2} />
+            </ListRow>
+          </ListItem>
+        </List>
+      </CollapsiblePanel>
+    </Collapsible>
+  );
+}
+
+function OwnButton() {
+  const t = useTexts(texts);
+  return (
+    <Collapsible style={{ width: 420 }}>
+      <CollapsibleTrigger
+        render={
+          <Button
+            tone="ghost"
+            size="small"
+            trailing={<Icon icon={ChevronsUpDown} />}
+          />
+        }
+      >
+        {t.history}
+      </CollapsibleTrigger>
+      <CollapsiblePanel framed>{t.historyText}</CollapsiblePanel>
+    </Collapsible>
+  );
+}
+
+function Disabled() {
+  const t = useTexts(texts);
+  return (
+    <Collapsible disabled style={{ width: 420 }}>
+      <CollapsibleTrigger trailing={t.count(0)}>{t.other}</CollapsibleTrigger>
+      <CollapsiblePanel>{t.nothing}</CollapsiblePanel>
+    </Collapsible>
+  );
+}
+
+function Checklist() {
+  const t = useTexts(texts);
+  return (
+    <Card style={{ width: 420 }}>
+      <CardHeader>
+        <CardTitle>{t.list}</CardTitle>
+      </CardHeader>
+      <Collapsible defaultOpen>
+        <CollapsibleTrigger trailing={t.count(3)}>
+          {t.contract}
+        </CollapsibleTrigger>
+        <CollapsiblePanel>
+          <List size="compact">
+            <ListItem>
+              <ListRow>
+                <ListText title={t.c1} />
+              </ListRow>
+            </ListItem>
+            <ListItem>
+              <ListRow>
+                <ListText title={t.c2} />
+              </ListRow>
+            </ListItem>
+            <ListItem>
+              <ListRow>
+                <ListText title={t.c3} />
+              </ListRow>
+            </ListItem>
+          </List>
+        </CollapsiblePanel>
+      </Collapsible>
+      <Collapsible>
+        <CollapsibleTrigger trailing={t.count(2)}>
+          {t.running}
+        </CollapsibleTrigger>
+        <CollapsiblePanel>
+          <List size="compact">
+            <ListItem>
+              <ListRow>
+                <ListText title={t.r1} />
+              </ListRow>
+            </ListItem>
+            <ListItem>
+              <ListRow>
+                <ListText title={t.r2} />
+              </ListRow>
+            </ListItem>
+          </List>
+        </CollapsiblePanel>
+      </Collapsible>
+    </Card>
+  );
+}
+
 export default function CollapsibleDemo() {
   const t = useTexts(texts);
-  const groups = [
-    [t.contract, [t.c1, t.c2, t.c3]],
-    [t.running, [t.r1, t.r2]],
-  ] as const;
   return (
-    <>
-      <DemoSection title={t.groups} note={t.groupsNote}>
-        <div className="pv-desk">
-          <Card style={{ width: "min(100%, 420px)" }}>
-            <CardHeader>
-              <CardTitle>{t.list}</CardTitle>
-            </CardHeader>
-            {groups.map(([group, items], index) => (
-              <Collapsible key={group} defaultOpen={index === 0}>
-                <CollapsibleTrigger trailing={t.count(items.length)}>
-                  {group}
-                </CollapsibleTrigger>
-                <CollapsiblePanel>
-                  <List size="compact">
-                    {items.map((item) => (
-                      <ListItem key={item}>
-                        <ListRow>
-                          <ListText title={item} />
-                        </ListRow>
-                      </ListItem>
-                    ))}
-                  </List>
-                </CollapsiblePanel>
-              </Collapsible>
-            ))}
-            <Collapsible disabled>
-              <CollapsibleTrigger trailing={t.count(0)}>
-                {t.other}
-              </CollapsibleTrigger>
-              <CollapsiblePanel>{t.nothing}</CollapsiblePanel>
-            </Collapsible>
-          </Card>
-        </div>
-      </DemoSection>
-      <DemoSection title={t.own} props={["render", "framed"]} note={t.ownNote}>
-        <Collapsible style={{ width: "min(100%, 420px)" }}>
-          <CollapsibleTrigger
-            render={
-              <Button
-                tone="ghost"
-                size="small"
-                trailing={<Icon icon={ChevronsUpDown} />}
-              />
-            }
-          >
-            {t.history}
-          </CollapsibleTrigger>
-          <CollapsiblePanel framed>{t.historyText}</CollapsiblePanel>
-        </Collapsible>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.groups} note={t.groupsNote} of={Basic} />
+      <Example title={t.counted} of={WithCount} />
+      <Example title={t.own} note={t.ownNote} of={OwnButton} />
+      <Example title={t.disabled} of={Disabled} />
+      <Example title={t.scene} ground="desk" of={Checklist} />
+    </Examples>
   );
 }

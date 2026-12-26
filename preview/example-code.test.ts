@@ -74,3 +74,27 @@ test("an example that needs the preview is refused", async () => {
 }`);
   await expect(failure).rejects.toThrow("the example WithCount uses `pv-wide`");
 });
+
+test("a name with a single capital word is split before the next one", async () => {
+  const [example] = await examplesOf(
+    "demo.tsx",
+    demo(`function InAList() {
+  return <Button />;
+}`).replace("of={WithCount}", "of={InAList}"),
+  );
+  expect(example?.id).toBe("in-a-list");
+});
+
+test("a text that takes a value not yet known keeps its letters", async () => {
+  const [example] = await examplesOf(
+    "demo.tsx",
+    demo(`function WithCount() {
+  const t = useTexts(texts);
+  const [count] = useState(3);
+  const say = t.left;
+  return <Button>{say(count)}</Button>;
+}`),
+  );
+  expect(example?.code.ja).toContain("残り");
+  expect(example?.code.zh).toContain("还剩");
+});

@@ -18,11 +18,25 @@ Files: `scroll-area.tsx`, `scroll-area.css`. Comes with: `part`.
 ## Sample
 
 ```tsx
+import { Badge } from "./badge";
 import { ScrollArea } from "./scroll-area";
 
-<ScrollArea>
-  {paragraphs.slice(0, count).map((text) => (
-    <p key={text}>{text}</p>
-  ))}
+<ScrollArea horizontal>
+  <div
+    style={{
+      display: "flex",
+      gap: "var(--group-gap)",
+      width: "max-content",
+    }}
+  >
+    <Badge>New ordering system</Badge>
+    <Badge>Rework of the store app</Badge>
+    <Badge>Moving the intranet</Badge>
+    <Badge>Building an analytics base</Badge>
+    <Badge>Booking site in more languages</Badge>
+    <Badge>Review of time tracking</Badge>
+    <Badge>Paperless invoices</Badge>
+    <Badge>Automatic stock updates</Badge>
+  </div>
 </ScrollArea>;
 ```

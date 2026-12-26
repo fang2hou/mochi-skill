@@ -15,10 +15,10 @@ import {
 import { Button } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
 import {
-  DemoRow,
-  DemoSection,
   type DemoMeta,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
 } from "../src/demo";
 
@@ -30,6 +30,10 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    danger: "取り返しのつかない操作",
+    warning: "注意が必要な操作",
+    locked: "処理中は閉じない",
+    lockedNote: "処理が終わるまで、ダイアログは閉じず、ボタンも押せません。",
     confirm: "確認を一行で",
     confirmNote:
       "フォーカスは初めにキャンセルに置かれ、背景をクリックしても閉じません。",
@@ -54,6 +58,10 @@ const texts = defineTexts({
     discardIt: "破棄する",
   },
   zh: {
+    danger: "无法撤销的操作",
+    warning: "需要留意的操作",
+    locked: "处理中不能关闭",
+    lockedNote: "处理完成之前，对话框不会关闭，按钮也按不了。",
     confirm: "一行即可的确认",
     confirmNote: "焦点先落在取消上，点击背景不会关闭。",
     end: "结束会议",
@@ -77,6 +85,11 @@ const texts = defineTexts({
     discardIt: "放弃",
   },
   en: {
+    danger: "What cannot be undone",
+    warning: "What needs care",
+    locked: "Locked while it works",
+    lockedNote:
+      "Until the work is done, the dialog stays and its buttons rest.",
     confirm: "A confirmation in one line",
     confirmNote:
       "The focus starts on Cancel, and a click on the backdrop does not close it.",
@@ -103,15 +116,72 @@ const texts = defineTexts({
   },
 });
 
-function Confirm({
-  tone,
-  locks = false,
-}: {
-  readonly tone: "primary" | "danger" | "warning";
-  readonly locks?: boolean;
-}) {
+function Basic() {
   const t = useTexts(texts);
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button tone="secondary" onClick={() => setOpen(true)}>
+        {t.end}
+      </Button>
+      <ConfirmDialog
+        open={open}
+        icon={LogOut}
+        title={t.endTitle}
+        body={t.endText}
+        confirmLabel={t.endIt}
+        onCancel={() => setOpen(false)}
+        onConfirm={() => setOpen(false)}
+      />
+    </>
+  );
+}
 
+function Danger() {
+  const t = useTexts(texts);
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button tone="danger-soft" onClick={() => setOpen(true)}>
+        {t.remove}
+      </Button>
+      <ConfirmDialog
+        open={open}
+        tone="danger"
+        icon={Trash2}
+        title={t.removeTitle}
+        body={t.removeText}
+        confirmLabel={t.removeIt}
+        onCancel={() => setOpen(false)}
+        onConfirm={() => setOpen(false)}
+      />
+    </>
+  );
+}
+
+function Warning() {
+  const t = useTexts(texts);
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button tone="warning-soft" onClick={() => setOpen(true)}>
+        {t.overwrite}
+      </Button>
+      <ConfirmDialog
+        open={open}
+        tone="warning"
+        title={t.overwriteTitle}
+        body={t.overwriteText}
+        confirmLabel={t.overwriteIt}
+        onCancel={() => setOpen(false)}
+        onConfirm={() => setOpen(false)}
+      />
+    </>
+  );
+}
+
+function Locked() {
+  const t = useTexts(texts);
   const [open, setOpen] = useState(false);
   const [running, setRunning] = useState(false);
   useEffect(() => {
@@ -122,97 +192,63 @@ function Confirm({
     }, 2000);
     return () => window.clearTimeout(timer);
   }, [running]);
-  const copy = {
-    primary: {
-      trigger: t.end,
-      title: t.endTitle,
-      body: t.endText,
-      confirm: t.endIt,
-      icon: LogOut,
-    },
-    danger: {
-      trigger: t.remove,
-      title: t.removeTitle,
-      body: t.removeText,
-      confirm: t.removeIt,
-      icon: Trash2,
-    },
-    warning: {
-      trigger: t.overwrite,
-      title: t.overwriteTitle,
-      body: t.overwriteText,
-      confirm: t.overwriteIt,
-      icon: undefined,
-    },
-  }[tone];
   return (
     <>
-      <Button
-        tone={tone === "primary" ? "secondary" : `${tone}-soft`}
-        onClick={() => setOpen(true)}
-      >
-        {copy.trigger}
+      <Button tone="danger-soft" onClick={() => setOpen(true)}>
+        {t.remove}
       </Button>
       <ConfirmDialog
         open={open}
-        tone={tone}
-        icon={copy.icon}
-        title={copy.title}
-        body={copy.body}
-        confirmLabel={copy.confirm}
+        tone="danger"
+        icon={Trash2}
+        title={t.removeTitle}
+        body={t.removeText}
+        confirmLabel={t.removeIt}
         locked={running}
         onCancel={() => setOpen(false)}
-        onConfirm={() => (locks ? setRunning(true) : setOpen(false))}
+        onConfirm={() => setRunning(true)}
       />
     </>
   );
 }
 
+function FromParts() {
+  const t = useTexts(texts);
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger render={<Button tone="secondary" />}>
+        {t.discard}
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogIcon tone="danger">
+            <Icon icon={Trash2} size={20} />
+          </AlertDialogIcon>
+          <AlertDialogTitle>{t.discardTitle}</AlertDialogTitle>
+          <AlertDialogDescription>{t.discardText}</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogClose render={<Button tone="ghost" />}>
+            {t.backToEdit}
+          </AlertDialogClose>
+          <AlertDialogClose render={<Button tone="danger" />}>
+            {t.discardIt}
+          </AlertDialogClose>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}
+
 export default function AlertDialogDemo() {
   const t = useTexts(texts);
-
   return (
-    <>
-      <DemoSection
-        title={t.confirm}
-        props={["ConfirmDialog"]}
-        note={t.confirmNote}
-      >
-        <DemoRow name="tone">
-          <Confirm tone="primary" />
-          <Confirm tone="danger" />
-          <Confirm tone="warning" />
-        </DemoRow>
-        <DemoRow name="locked">
-          <Confirm tone="danger" locks />
-        </DemoRow>
-      </DemoSection>
-      <DemoSection title={t.parts} note={t.partsNote}>
-        <DemoRow>
-          <AlertDialog>
-            <AlertDialogTrigger render={<Button tone="secondary" />}>
-              {t.discard}
-            </AlertDialogTrigger>
-            <AlertDialogContent>
-              <AlertDialogHeader>
-                <AlertDialogIcon tone="danger">
-                  <Icon icon={Trash2} size={20} />
-                </AlertDialogIcon>
-                <AlertDialogTitle>{t.discardTitle}</AlertDialogTitle>
-                <AlertDialogDescription>{t.discardText}</AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogClose render={<Button tone="ghost" />}>
-                  {t.backToEdit}
-                </AlertDialogClose>
-                <AlertDialogClose render={<Button tone="danger" />}>
-                  {t.discardIt}
-                </AlertDialogClose>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
-        </DemoRow>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.confirm} note={t.confirmNote} of={Basic} />
+      <Example title={t.danger} of={Danger} />
+      <Example title={t.warning} of={Warning} />
+      <Example title={t.locked} note={t.lockedNote} of={Locked} />
+      <Example title={t.parts} note={t.partsNote} of={FromParts} />
+    </Examples>
   );
 }
