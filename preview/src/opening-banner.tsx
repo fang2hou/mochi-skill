@@ -1,5 +1,11 @@
 import { useLayoutEffect, useRef } from "react";
 import { installCommand } from "../../tooling/brand";
+import {
+  mochi as mochiCurve,
+  mochiHeight,
+  mochiWidth,
+  pathOf,
+} from "../../registry/ui/soft-shape";
 import { CopyCommand } from "./copy-command";
 import { useTexts } from "./language";
 import { Wordmark } from "./mark";
@@ -7,6 +13,8 @@ import { paintMochi, type Painting } from "./mochi-painter";
 import { useIsDark } from "./side";
 import { openingTexts } from "./texts";
 import "./opening-banner.css";
+
+const outline = pathOf(mochiCurve(), 40);
 
 export function OpeningBanner() {
   const t = useTexts(openingTexts);
@@ -35,7 +43,19 @@ export function OpeningBanner() {
           </h1>
           <p>{t.line}</p>
         </div>
-        <div ref={mochi} className="pv-banner__mochi" aria-hidden />
+        <div ref={mochi} className="pv-banner__mochi" aria-hidden>
+          <svg
+            viewBox={`0 0 ${mochiWidth} ${mochiHeight}`}
+            preserveAspectRatio="none"
+          >
+            <linearGradient id="banner-dough" x2="0" y2="1">
+              <stop offset="0.4" />
+              <stop offset="0.78" />
+              <stop offset="1" />
+            </linearGradient>
+            <path d={outline} fill="url(#banner-dough)" />
+          </svg>
+        </div>
         <div className="pv-banner__start">
           <p>{t.ground}</p>
           <CopyCommand command={installCommand("all")} />

@@ -109,6 +109,7 @@ The registry check enforces the ones it can; the others hold all the same.
 - A box in the page hands a finished scroll on to the page at both ends and may keep only the sideways one; only a layer that covers the page (dialog, drawer, popover, menu, option list, preview card) has `overscroll-behavior: contain`. The registry check reads it.
 - Never the browser scrollbar (`ScrollArea`); its fades exist from the first frame. Dialog backdrops are frosted page colour.
 - Every clickable thing looks like a button. Status labels are filled badges.
+- A drawn body has no corner: its outline is one curve of `soft-shape`, whose curvature goes on all around, and never a `border-radius` of different ellipses. What follows the body, light, shade and halo, is made from the same curve; it changes its colour in place, not under a second body.
 - A voice moves only what stands for it, by transforms, and nothing renders for it: a part takes its `level` as a function that is asked once per frame (`voice-motion`). While nobody speaks there is a quiet breath at most. No part asks for a microphone, records or plays.
 - Emphasis is ink, not hue; gold is a light ground only. The light over words at work (`ShimmerText`) is white: dark letters brighten, light ones rest dimmer and reach white.
 

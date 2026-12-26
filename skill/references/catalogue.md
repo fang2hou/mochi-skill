@@ -157,6 +157,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `run-state`: Whether a run of steps goes on, is done or has failed.
 - `segment-room`: Finds the places of the names in a row of `tabs` or a `segmented-control` that has little room, and keeps the chosen one in view.
 - `sliding-ground`: One element that slides to a place of any length by its transform, keeps its corners, and goes on from its place and at its speed when it is sent elsewhere.
+- `soft-shape`: Closed curves without a corner, as the `d` of a path: the outline of the mochi and what lies at one distance around it, and ovals whose halves move on their own.
 - `spoken-text`: Text that comes with a voice: settled words in full ink, uncertain ones or those still to be said quieter.
 - `text-change`: Which letters two texts share, and the way of each letter from the one to the other, from any moment of an earlier change.
 - `time-format`: Clock times, durations and dates in any locale.
@@ -165,4 +166,5 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `use-now`: The current time, for everything that counts.
 - `use-stream-level`: How loud a `MediaStream` is, as the `level` of `dictation`, `voice-level` and `voice-conversation`. It asks for no microphone; the app passes the stream.
 - `use-takeover`: For a mode that takes the place of what one was doing: it has the focus, Escape leaves it, and the focus goes back.
+- `voice-look`: The eyes and the mouth of a `voice-face`: how they look in each state, when they blink and when they smile.
 - `voice-motion`: How a voice moves things: the level as a number or a function asked once per frame, its rise and fall, and the spring of the dough.
