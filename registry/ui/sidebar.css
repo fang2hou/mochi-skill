@@ -146,6 +146,11 @@
     text-align: end;
   }
 
+  /* A badge is never cut: here the label gives way. */
+  .ui-sidebar__trailing:has(.ui-badge) {
+    flex: 1 0 auto;
+  }
+
   .ui-sidebar__none {
     margin: 0;
     padding: var(--space-3) var(--space-5);

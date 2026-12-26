@@ -47,7 +47,7 @@ function Start() {
           <h3>{t.add}</h3>
           <p>{t.addNote}</p>
         </div>
-        <CopyCommandWithChoice command={commands} />
+        <CopyCommandWithChoice command={commands} block />
       </li>
       <li>
         <div>

@@ -65,13 +65,29 @@ export function CopyCommand({ command }: CopyCommandProps) {
   );
 }
 
+interface CopyCommandWithChoiceProps extends CopyCommandProps {
+  // It stands among blocks of code and has their copy button.
+  readonly block?: boolean;
+}
+
 // With the package manager to choose above the command. The choice holds for the whole site.
-export function CopyCommandWithChoice({ command }: CopyCommandProps) {
+export function CopyCommandWithChoice({
+  command,
+  block = false,
+}: CopyCommandWithChoiceProps) {
   return (
-    <div className="pv-command pv-command--choice">
+    <div
+      className={`pv-command pv-command--choice${block ? " pv-command--block" : ""}`}
+    >
       <div className="pv-command__head">
         <PackageManagerControl size="compact" />
-        <CopyButton text={command} iconOnly />
+        {block ? (
+          <div className="pv-codeblock__copy">
+            <CopyButton text={command} />
+          </div>
+        ) : (
+          <CopyButton text={command} iconOnly />
+        )}
       </div>
       <CommandText command={command} />
     </div>
