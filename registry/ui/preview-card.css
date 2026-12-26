@@ -40,10 +40,13 @@
   }
 
   .ui-preview-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
     width: max-content;
     max-width: min(320px, var(--available-width));
     max-height: var(--available-height);
-    padding: var(--space-6);
+    padding: var(--space-8);
     overflow-y: auto;
     overscroll-behavior: contain;
     border: 1px solid var(--color-border);
@@ -53,6 +56,59 @@
     background: var(--surface-color);
     box-shadow: var(--shadow-popover);
     color: var(--color-text);
+    font-size: var(--text-sm);
+    line-height: 20px;
+    white-space: normal;
     outline: none;
+  }
+
+  .ui-preview-card > * {
+    flex-shrink: 0;
+  }
+
+  .ui-preview-card__head {
+    display: flex;
+    gap: var(--space-6);
+    min-width: 0;
+  }
+
+  /* As high as the mark at least, so a title alone stands at its middle and a long one starts at its top. */
+  .ui-preview-card__lines {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  .ui-preview-card__title {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    color: var(--color-text-strong);
+    font-size: var(--text-lg);
+    line-height: 22px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .ui-preview-card__detail {
+    display: block;
+    color: var(--color-text-3);
+    font-size: var(--text-xs);
+    line-height: 18px;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-preview-card__text {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    color: var(--color-text-2);
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
   }
 }

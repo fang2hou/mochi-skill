@@ -10,6 +10,16 @@
     font-weight: 500;
   }
 
+  .ui-facts--even > .ui-fact {
+    display: inline-block;
+    max-width: 100%;
+    font-weight: inherit;
+  }
+
+  .ui-facts--even > .ui-fact:not(:last-child) {
+    margin-inline-end: var(--space-4);
+  }
+
   .ui-tally {
     font-weight: 500;
     white-space: nowrap;

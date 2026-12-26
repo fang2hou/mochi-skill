@@ -5,7 +5,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 ## Basics
 
 - `button`: Anything a press sets off; `IconButton` where the icon alone is understood, with its name as `label`. Not for: work the user waits for (`feedback`), an on and off state (`toggle`).
-- `icon`: Every Lucide icon, at one of five sizes with a stroke that fits. Not for: an icon on a tinted tile; there is none in this design.
+- `icon`: Every Lucide icon, at one of five sizes with a stroke that fits. Not for: an icon on a tinted tile; the one exception is the mark of a `preview-card`.
 - `ui-text`: The language of the texts the parts bring (Japanese, Chinese, Korean, English; any other reads English) and the locale of the dates: `UiTextProvider`, or `<html lang>` alone. Not for: the texts of the app itself.
 
 ## Inputs
@@ -38,7 +38,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `menu`: Commands on one thing, behind a button. Not for: a value in a form (`select`), one or two commands there is room for (`button`).
 - `popover`: A small panel at its trigger: filters, details, two or three fields. Not for: a list of commands (`menu`), a hint (`tooltip`).
 - `portal-host`: Overlays in another window or frame, such as Picture-in-Picture. Not for: an ordinary page; nothing is needed there.
-- `preview-card`: A look at what lies behind a link, on hover. Not for: anything one has to press or cannot find elsewhere (`popover`).
+- `preview-card`: A look at what lies behind a link, on hover: a mark that tells the kind, the title with one quiet line, a short text, then facts (`FactList`). Each is optional, and the card keeps the distances. Not for: anything one has to press or cannot find elsewhere (`popover`); a `badge` for the kind, which the mark tells.
 - `toast`: News of something that happened elsewhere or can be undone. Not for: the success of the button just pressed (`feedback`), an error in a form (`field`), a lasting state (`notice`).
 - `tooltip`: The name or the shortcut of a control, on hover and focus. Not for: anything the user must read, a link or a button (`popover`); `IconButton` has its tooltip already.
 

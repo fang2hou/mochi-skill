@@ -2102,10 +2102,11 @@
       "name": "preview-card",
       "type": "registry:ui",
       "title": "Preview card",
-      "description": "A look at what lies behind a link, on hover.",
+      "description": "A look at what lies behind a link, on hover: a mark that tells the kind, the title with one quiet line, a short text, then facts (FactList). Each is optional, and the card keeps the distances.",
       "categories": ["overlays"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
+        "fang2hou/mochi/facts",
         "fang2hou/mochi/floating-placement",
         "fang2hou/mochi/part",
         "fang2hou/mochi/portal-host",

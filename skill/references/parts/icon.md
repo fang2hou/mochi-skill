@@ -2,7 +2,7 @@
 
 Every Lucide icon, at one of five sizes with a stroke that fits.
 
-Not for: an icon on a tinted tile; there is none in this design.
+Not for: an icon on a tinted tile; the one exception is the mark of a `preview-card`.
 
 ```sh
 bunx shadcn@latest add fang2hou/mochi/icon

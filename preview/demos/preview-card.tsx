@@ -1,9 +1,16 @@
+import { CalendarDays, FileText } from "lucide-react";
 import type { ReactNode } from "react";
-import { Badge } from "../../registry/ui/badge";
+import { Avatar } from "../../registry/ui/avatar";
+import { FactList } from "../../registry/ui/facts";
+import { Icon } from "../../registry/ui/icon";
 import {
   PreviewCard,
   PreviewCardContent,
   type PreviewCardContentProps,
+  PreviewCardDetail,
+  PreviewCardHead,
+  PreviewCardText,
+  PreviewCardTitle,
   PreviewCardTrigger,
 } from "../../registry/ui/preview-card";
 import {
@@ -47,7 +54,24 @@ const texts = defineTexts({
     twoOpen: "未解決 2件",
     weekly: "週次定例",
     meeting: "会議",
-    weeklyAt: "毎週火曜 10:00〜10:45",
+    weeklyDay: "毎週火曜",
+    weeklyTime: "10:00〜10:45",
+    less: "内容が少ないとき、長いとき",
+    lessNote:
+      "欠けている部分は詰めて表示し、長いタイトルは2行までで省略します。",
+    longTitle: "長いタイトル",
+    minutes: "議事録",
+    minutesTitle:
+      "2026年度下期の料金改定に伴う既存契約の移行手順と、お客様へのご案内時期に関する議事録",
+    noText: "本文なし",
+    noFacts: "名前と所属だけ",
+    colleague: "小川 拓海",
+    support: "サポート窓口",
+    titleOnly: "タイトルだけ",
+    noMark: "マークなし",
+    term: "据え置き期間",
+    termNote:
+      "料金を改定したあとも、契約中のお客様に以前の価格を適用する期間のことです。",
     weeklyNote:
       "前回は移行手順の確認まで。サポート窓口の体制は持ち越しになりました。",
     guests: "参加者",
@@ -81,7 +105,22 @@ const texts = defineTexts({
     twoOpen: "2 条未解决",
     weekly: "每周例会",
     meeting: "会议",
-    weeklyAt: "每周二 10:00–10:45",
+    weeklyDay: "每周二",
+    weeklyTime: "10:00–10:45",
+    less: "内容较少或较长时",
+    lessNote: "缺少的部分不留空位，标题过长时最多显示两行。",
+    longTitle: "标题很长",
+    minutes: "会议纪要",
+    minutesTitle:
+      "2026 年下半年价格调整后现有合同的迁移步骤及客户通知时间安排会议纪要",
+    noText: "没有正文",
+    noFacts: "只有姓名和部门",
+    colleague: "周 子涵",
+    support: "客户支持",
+    titleOnly: "只有标题",
+    noMark: "没有图标",
+    term: "价格保留期",
+    termNote: "价格调整后，现有客户仍按原价续费的一段时间。",
     weeklyNote: "上次确认到迁移步骤，支持窗口的人员安排留待下次。",
     guests: "参会人",
     six: "6 人",
@@ -117,7 +156,24 @@ const texts = defineTexts({
     twoOpen: "2 open",
     weekly: "Weekly meeting",
     meeting: "Meeting",
-    weeklyAt: "Tuesdays 10:00–10:45",
+    weeklyDay: "Tuesdays",
+    weeklyTime: "10:00–10:45",
+    less: "Less to show, or more",
+    lessNote:
+      "What is missing leaves no gap, and a long title ends after two lines.",
+    longTitle: "Long title",
+    minutes: "the minutes",
+    minutesTitle:
+      "Minutes on moving existing contracts to the new prices and on when customers hear about it, second half of 2026",
+    noText: "No text",
+    noFacts: "Name and team alone",
+    colleague: "Owen Clarke",
+    support: "Customer support",
+    titleOnly: "Title alone",
+    noMark: "No mark",
+    term: "Price hold",
+    termNote:
+      "The time for which existing customers keep the old price after a change.",
     weeklyNote:
       "Last time we got as far as the steps of the move. Who runs support is still open.",
     guests: "Guests",
@@ -133,49 +189,29 @@ const texts = defineTexts({
 
 interface Summary {
   readonly title: string;
-  readonly kind: string;
-  readonly detail: string;
-  readonly note: string;
-  readonly facts: readonly (readonly [string, string])[];
+  readonly mark?: ReactNode;
+  readonly detail?: readonly string[];
+  readonly text?: string;
+  readonly facts?: readonly (readonly [string, string])[];
 }
 
-function SummaryCard({ summary }: { readonly summary: Summary }) {
-  return (
-    <div className="pv-preview-card-person">
-      <div>
-        <p className="pv-preview-card-person__name">{summary.title}</p>
-        <p className="pv-preview-card-person__role">
-          <Badge>{summary.kind}</Badge>
-          {summary.detail}
-        </p>
-      </div>
-      <p className="pv-preview-card-person__note">{summary.note}</p>
-      <dl className="pv-preview-card-facts">
-        {summary.facts.map(([term, value]) => (
-          <div key={term} style={{ display: "contents" }}>
-            <dt>{term}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  );
-}
-
-interface LinkedProps {
-  readonly summary: Summary;
+interface LinkedProps extends Pick<PreviewCardContentProps, "side" | "align"> {
+  readonly to: Summary;
   readonly children: ReactNode;
-  readonly side?: PreviewCardContentProps["side"];
-  readonly align?: PreviewCardContentProps["align"];
-  readonly open?: boolean;
 }
 
-function Linked({ summary, children, side, align, open }: LinkedProps) {
+function Linked({ to, children, ...place }: LinkedProps) {
+  const { title, mark, detail, text, facts } = to;
   return (
-    <PreviewCard open={open}>
+    <PreviewCard>
       <PreviewCardTrigger href="#preview-card">{children}</PreviewCardTrigger>
-      <PreviewCardContent side={side} align={align}>
-        <SummaryCard summary={summary} />
+      <PreviewCardContent {...place}>
+        <PreviewCardHead mark={mark}>
+          <PreviewCardTitle>{title}</PreviewCardTitle>
+          {detail && <PreviewCardDetail items={detail} />}
+        </PreviewCardHead>
+        {text && <PreviewCardText>{text}</PreviewCardText>}
+        {facts && <FactList items={facts} />}
       </PreviewCardContent>
     </PreviewCard>
   );
@@ -183,63 +219,99 @@ function Linked({ summary, children, side, align, open }: LinkedProps) {
 
 export default function PreviewCardDemo() {
   const t = useTexts(texts);
+  const documentMark = (
+    <Avatar name={t.document}>
+      <Icon icon={FileText} size={20} />
+    </Avatar>
+  );
   const person: Summary = {
+    mark: <Avatar name={t.person} />,
     title: t.person,
-    kind: t.planningDept,
-    detail: t.manager,
-    note: t.personNote,
+    detail: [t.planningDept, t.manager],
+    text: t.personNote,
     facts: [
       [t.latest, t.latestAt],
       [t.tasks, t.threeTasks],
     ],
   };
   const memo: Summary = {
+    mark: documentMark,
     title: t.memo,
-    kind: t.document,
-    detail: t.memoAt,
-    note: t.memoNote,
+    detail: [t.memoAt],
+    text: t.memoNote,
     facts: [
       [t.author, t.person],
       [t.comments, t.twoOpen],
     ],
   };
   const meeting: Summary = {
+    mark: (
+      <Avatar name={t.meeting}>
+        <Icon icon={CalendarDays} size={20} />
+      </Avatar>
+    ),
     title: t.weekly,
-    kind: t.meeting,
-    detail: t.weeklyAt,
-    note: t.weeklyNote,
+    detail: [t.weeklyDay, t.weeklyTime],
+    text: t.weeklyNote,
     facts: [
       [t.guests, t.six],
       [t.nextOne, t.nextAt],
     ],
   };
+  const { text: _, ...memoWithoutText } = memo;
   return (
     <>
       <DemoSection title={t.scene} note={t.sceneNote}>
         <p className="pv-preview-card-text">
           {t.p1}
-          <Linked summary={person}>{t.personLink}</Linked>
+          <Linked to={person}>{t.personLink}</Linked>
           {t.p2}
-          <Linked summary={memo}>{t.memo}</Linked>
+          <Linked to={memo}>{t.memo}</Linked>
           {t.p3}
-          <Linked summary={meeting}>{t.weekly}</Linked>
+          <Linked to={meeting}>{t.weekly}</Linked>
           {t.p4}
         </p>
       </DemoSection>
 
       <DemoSection title={t.placing} props={["side", "align"]}>
         <DemoRow name={["bottom", "start"]}>
-          <Linked summary={memo}>{t.memo}</Linked>
+          <Linked to={memo}>{t.memo}</Linked>
         </DemoRow>
         <DemoRow name={["top", "center"]}>
-          <Linked summary={meeting} side="top" align="center">
+          <Linked to={meeting} side="top" align="center">
             {t.weekly}
           </Linked>
         </DemoRow>
         <DemoRow name={["right", "start"]}>
-          <Linked summary={person} side="right">
+          <Linked to={person} side="right">
             {t.personLink}
           </Linked>
+        </DemoRow>
+      </DemoSection>
+
+      <DemoSection title={t.less} note={t.lessNote}>
+        <DemoRow label={t.longTitle}>
+          <Linked to={{ ...memo, title: t.minutesTitle }}>{t.minutes}</Linked>
+        </DemoRow>
+        <DemoRow label={t.noText}>
+          <Linked to={memoWithoutText}>{t.memo}</Linked>
+        </DemoRow>
+        <DemoRow label={t.noFacts}>
+          <Linked
+            to={{
+              mark: <Avatar name={t.colleague} />,
+              title: t.colleague,
+              detail: [t.support],
+            }}
+          >
+            {t.colleague}
+          </Linked>
+        </DemoRow>
+        <DemoRow label={t.titleOnly}>
+          <Linked to={{ mark: documentMark, title: t.memo }}>{t.memo}</Linked>
+        </DemoRow>
+        <DemoRow label={t.noMark}>
+          <Linked to={{ title: t.term, text: t.termNote }}>{t.term}</Linked>
         </DemoRow>
       </DemoSection>
     </>
