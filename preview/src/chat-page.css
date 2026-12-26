@@ -89,7 +89,7 @@
     font-size: var(--text-xs);
     line-height: 18px;
     text-align: center;
-    text-wrap: balance;
+    text-wrap-style: var(--title-wrap);
   }
 
   .ui-menu.pv-talk-questions {
@@ -125,7 +125,6 @@
   .pv-talk-start__greeting,
   .pv-talk-start__note {
     margin: 0;
-    text-wrap: pretty;
   }
 
   .pv-talk-start__greeting {

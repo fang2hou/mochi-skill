@@ -19,10 +19,22 @@ const measure = `(async () => {
     ])];
 })()`;
 
-// Safari on a phone zooms the page in for a field with smaller letters. It needs a browser, so it rests without one.
-test.skipIf(!existsSync(chrome))(
-  "every field has letters of 16 px or more under a finger, and as large as what is read",
-  async () => {
+const heights = `["long-placeholder", "long-text"].map((name) => {
+  const field = document.querySelector("." + name + " textarea");
+  return { shown: field.clientHeight, needed: field.scrollHeight };
+})`;
+
+// It needs a browser, so it rests without one.
+test.skipIf(!existsSync(chrome)).each([
+  ["with field-sizing", (sheet: string) => sheet],
+  [
+    "without field-sizing",
+    (sheet: string) => sheet.replaceAll("field-sizing", "field-sizing-unknown"),
+  ],
+])(
+  // Safari on a phone zooms the page in for a field with smaller letters.
+  "every field has letters of 16 px or more under a finger, as large as what is read, and is as high as its words, %s",
+  async (_, changed) => {
     const { outputs } = await Bun.build({
       entrypoints: [join(import.meta.dir, "touch-fields.tsx")],
       define: { "process.env.NODE_ENV": '"production"' },
@@ -40,7 +52,7 @@ test.skipIf(!existsSync(chrome))(
         "/page.js": new Response(script, {
           headers: { "content-type": "text/javascript" },
         }),
-        "/page.css": new Response(sheet, {
+        "/page.css": new Response(changed(sheet), {
           headers: { "content-type": "text/css" },
         }),
       },
@@ -61,6 +73,12 @@ test.skipIf(!existsSync(chrome))(
     const fields = await view.evaluate<[string, number][]>(measure);
     expect(fields.length).toBeGreaterThan(14);
     expect(fields.filter(([, size]) => size !== 16)).toEqual([]);
+    for (const { shown, needed } of await view.evaluate<
+      { shown: number; needed: number }[]
+    >(heights)) {
+      expect(shown).toBeGreaterThan(80);
+      expect(shown).toBeGreaterThanOrEqual(needed);
+    }
   },
   30_000,
 );

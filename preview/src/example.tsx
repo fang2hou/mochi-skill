@@ -17,6 +17,7 @@ import {
 import { Button } from "../../registry/ui/button";
 import { CopyButton } from "../../registry/ui/copy-button";
 import { Icon } from "../../registry/ui/icon";
+import { NothingOpens } from "../../registry/ui/portal-host";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { StableText } from "../../registry/ui/stable-text";
 import { installCommand } from "../../tooling/brand";
@@ -31,8 +32,17 @@ import { useRoute } from "./route";
 import { frameTexts } from "./texts";
 import "./example.css";
 
-// Where a page is only a small picture of itself, its examples stand there without frame, name or code.
-export const ExamplesAlone = createContext(false);
+const Alone = createContext(false);
+
+// Where a page is only a small picture of itself, its examples stand there without frame, name or code, and nothing
+// they open leaves the picture.
+export function ExamplesAlone({ children }: { readonly children: ReactNode }) {
+  return (
+    <Alone value>
+      <NothingOpens>{children}</NothingOpens>
+    </Alone>
+  );
+}
 
 // Rows without the imports. What folds hides six rows at the least, or the press would not be worth it.
 const wholeUpTo = 16;
@@ -236,7 +246,7 @@ export function Example({
       <Shown />
     </div>
   );
-  if (use(ExamplesAlone)) return stage;
+  if (use(Alone)) return stage;
   return (
     <Section id={id} title={title} note={note}>
       <div className="pv-example__frame ui-lined">
@@ -264,7 +274,7 @@ const adviceId = "advice";
 
 // What to do and what not to do, at the end of a page.
 export function Advice({ title, note, id = adviceId, children }: AdviceProps) {
-  if (use(ExamplesAlone)) return null;
+  if (use(Alone)) return null;
   return (
     <Section id={id} title={title} note={note}>
       <DemoCompare>{children}</DemoCompare>
@@ -411,7 +421,7 @@ interface PlacesProps {
 
 // The page of a part: its examples one under the other, and their names to jump to.
 export function Examples({ children }: { readonly children: ReactNode }) {
-  const alone = use(ExamplesAlone);
+  const alone = use(Alone);
   return alone ? children : <ExamplesPage>{children}</ExamplesPage>;
 }
 

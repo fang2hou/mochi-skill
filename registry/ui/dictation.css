@@ -42,7 +42,7 @@
     font-size: var(--text-sm);
     /* Two lines are as high as the buttons, so the row does not grow with them. */
     line-height: 16px;
-    text-wrap: balance;
+    text-wrap-style: var(--title-wrap);
   }
 
   .ui-dictation__end {

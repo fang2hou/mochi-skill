@@ -109,7 +109,7 @@ function Tile({ demo, style }: TileProps) {
             {Samples ? (
               <div className="pv-tile__samples">
                 <DemoBoundary name={demo.name}>
-                  <ExamplesAlone value>
+                  <ExamplesAlone>
                     <Samples key={language} />
                   </ExamplesAlone>
                 </DemoBoundary>

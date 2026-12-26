@@ -31,6 +31,7 @@
     font-size: var(--text-lg);
     line-height: 24px;
     font-weight: 700;
+    text-wrap-style: var(--title-wrap);
   }
 
   .ui-approval__facts {
@@ -76,11 +77,6 @@
     line-height: 22px;
     overflow-wrap: anywhere;
     white-space: pre-line;
-  }
-
-  /* The hint stays in one line on a phone; only the letters of the field itself decide about the zoom. */
-  .ui-approval .ui-textarea__input::placeholder {
-    font-size: var(--text-md);
   }
 
   /* The answer takes the place of the buttons, so nothing below moves. */

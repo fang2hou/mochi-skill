@@ -75,6 +75,7 @@ const mirroredProperties = [
   "line-break",
   "text-autospace",
   "overflow-wrap",
+  "text-wrap-style",
 ] as const;
 
 export function attachTextareaCaret(field: HTMLTextAreaElement): () => void {

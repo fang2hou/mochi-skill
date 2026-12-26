@@ -37,7 +37,6 @@
     font-size: var(--text-md);
     line-height: 22px;
     overflow-wrap: break-word;
-    text-wrap: pretty;
     -webkit-font-smoothing: antialiased;
     font-feature-settings: "palt" 0;
   }
@@ -49,9 +48,25 @@
     line-break: strict;
     word-break: auto-phrase;
     text-autospace: no-autospace;
+    /* Short titles share out their lines, running text fills them. No `pretty`: Safari shortens every line for it. */
+    --title-wrap: balance;
     /* How far its letters go over the capitals and under the baseline, in em; see `ui-ink-box`. */
     --ink-over: 0;
     --ink-under: 0;
+  }
+
+  /* Between any two letters a line may break, so a balanced title breaks early and in the middle of a word, unless
+     the browser knows the phrases. */
+  body:is(:lang(ja), :lang(zh)),
+  [lang]:is(:lang(ja), :lang(zh)) {
+    --title-wrap: auto;
+  }
+
+  @supports (word-break: auto-phrase) {
+    body:lang(ja),
+    [lang]:lang(ja) {
+      --title-wrap: balance;
+    }
   }
 
   body:lang(ja),
@@ -90,7 +105,24 @@
   h1,
   h2,
   h3 {
-    text-wrap: balance;
+    text-wrap-style: var(--title-wrap);
+  }
+
+  /* What is written fills the line up to its end, and no line changes behind the caret, whatever stands around it. */
+  input,
+  textarea,
+  [contenteditable]:not([contenteditable="false"]),
+  .ui-typed {
+    text-wrap-style: auto;
+  }
+
+  :is(
+    input,
+    textarea,
+    [contenteditable]:not([contenteditable="false"]),
+    .ui-typed
+  ):not(:lang(ko)) {
+    word-break: normal;
   }
 
   @media (prefers-reduced-motion: reduce) {

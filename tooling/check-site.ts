@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { chromium, type Page, webkit } from "playwright-core";
 import { serveSite } from "./built-site";
 import { offCentre } from "./ink-centre";
+import { leaksOfTiles } from "./leaks";
 import { markedNames } from "./marked-names";
 import { unparallelCorners } from "./parallel-corners";
 
@@ -74,6 +75,29 @@ function isThere(route: string): boolean {
   );
 }
 
+// So high a window that every tile is near enough to load.
+const wholePage = { width: 1280, height: 20_000 };
+
+const areTilesThere = () => {
+  const tiles = [...document.querySelectorAll(".pv-tile")];
+  return (
+    tiles.length > 0 &&
+    tiles.every(
+      (tile) =>
+        tile.querySelector(".pv-tile__samples") !== null &&
+        tile.querySelector("[data-exchanging]") === null,
+    )
+  );
+};
+
+async function lookForLeaks(page: Page, report: (problem: string) => void) {
+  const size = page.viewportSize();
+  await page.setViewportSize(wholePage);
+  await page.waitForFunction(areTilesThere, undefined, { timeout: patienceMs });
+  for (const leak of await page.evaluate(leaksOfTiles)) report(leak);
+  if (size !== null) await page.setViewportSize(size);
+}
+
 const start = performance.now();
 // Where each tab stands, until it is through.
 const standing = new Map<string, string>();
@@ -122,6 +146,7 @@ async function visit(language: (typeof languages)[number], tab: number) {
         report(lines);
       for (const name of await page.evaluate(markedNames)) report(name);
       for (const pair of await page.evaluate(unparallelCorners)) report(pair);
+      if (route === "") await lookForLeaks(page, report);
     } catch {
       report("The page does not appear");
     }
