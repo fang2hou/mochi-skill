@@ -1,6 +1,6 @@
 # model-picker
 
-Which model answers and how long it thinks, two menus in one control for the row of a `composer`.
+Which model answers and how long it thinks, two quiet menus side by side for the row of a `composer`.
 
 Not for: a choice in a form (`select-menu`).
 

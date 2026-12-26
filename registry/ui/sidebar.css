@@ -6,7 +6,6 @@
     --sidebar-end: var(--space-8);
     --sidebar-row: 32px;
     --sidebar-radius: var(--radius-button);
-    --sidebar-text: var(--text-sm);
 
     display: flex;
     flex-direction: column;
@@ -74,7 +73,7 @@
     background: none;
     color: var(--color-text);
     font: inherit;
-    font-size: var(--sidebar-text);
+    font-size: var(--text-md);
     line-height: var(--sidebar-row);
     text-align: start;
     text-decoration: none;
@@ -141,15 +140,14 @@
     margin: 0;
     padding: var(--space-3) var(--space-5);
     color: var(--color-text-3);
-    font-size: var(--text-sm);
-    line-height: 20px;
+    font-size: var(--text-md);
+    line-height: 22px;
   }
 
   @media (pointer: coarse) {
     .ui-sidebar {
       --sidebar-row: 44px;
       --sidebar-radius: var(--surface-radius-control);
-      --sidebar-text: var(--text-lg);
     }
   }
 
@@ -183,7 +181,6 @@
     --sidebar-start: var(--space-8);
     --sidebar-row: 44px;
     --sidebar-radius: var(--surface-radius-control);
-    --sidebar-text: var(--text-lg);
     --plate-hover: var(--color-row-hover);
     flex: 1;
     width: auto;

@@ -5,7 +5,11 @@
     width: 100%;
     max-width: 560px;
     padding: var(--space-4);
-    border-radius: var(--surface-radius-section);
+    /* Parallel to its head, a row 36 px high, whose corners are never rounder than 18 px. */
+    border-radius: calc(
+      min(18px * var(--squircle-extent), 18px) + var(--space-4) *
+        var(--squircle-offset)
+    );
     corner-shape: squircle;
     --surface-color: var(--color-surface);
     background: var(--surface-color);

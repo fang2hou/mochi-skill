@@ -11,6 +11,7 @@ import {
 import { FactList } from "./facts";
 import { Meter, type MeterTone } from "./meter";
 import { classes } from "./part";
+import { pressClass } from "./press";
 import {
   PreviewCard,
   PreviewCardContent,
@@ -71,7 +72,11 @@ export function ContextMeter({
         delay={200}
         render={<button type="button" onClick={() => setOpen(true)} />}
         aria-label={`${text.label} ${percent}`}
-        className={classes("ui-context-meter ui-tabular ui-touch", className)}
+        className={classes(
+          "ui-context-meter ui-tabular",
+          pressClass,
+          className,
+        )}
         data-level={level}
       >
         <svg

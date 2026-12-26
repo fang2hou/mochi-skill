@@ -1,22 +1,22 @@
 @layer theme, base, components, utilities;
 
 @layer components {
+  /* The box is as far from the button in its corner on the diagonal as along the sides. The button is 32 px high, so
+     its own corner is never rounder than 16 px. */
   .ui-composer {
+    --composer-inset: 8px;
+    --composer-radius: calc(
+      min(var(--radius-button), 16px) + var(--composer-inset) *
+        var(--squircle-offset)
+    );
+
     position: relative;
     width: 100%;
     min-width: 0;
   }
 
   .ui-composer__box.ui-textarea {
-    --composer-inset: 8px;
-    --holder-radius: calc(
-      (var(--radius-tool) + var(--composer-inset)) * var(--squircle-extent)
-    );
-  }
-
-  .ui-composer__box.ui-textarea,
-  .ui-composer__box > .ui-textarea__scroll {
-    border-radius: var(--holder-radius);
+    --holder-radius: var(--composer-radius);
   }
 
   .ui-composer__box > .ui-textarea__scroll {
@@ -49,6 +49,10 @@
     padding: var(--composer-inset) var(--composer-inset) 0;
   }
 
+  .ui-composer__attachments .ui-attachment {
+    --holder-radius: min(var(--radius-button), 16px);
+  }
+
   .ui-composer__attachments
     > .ui-attachment-list:is(:empty, :has(> li:only-child > [data-leaving])) {
     padding-block: 0;
@@ -79,7 +83,7 @@
     display: grid;
     place-items: center;
     border: 1.5px solid var(--color-accent);
-    border-radius: calc((var(--radius-tool) + 8px) * var(--squircle-extent));
+    border-radius: var(--composer-radius);
     corner-shape: squircle;
     background: var(--color-accent-tint);
     color: var(--color-on-accent-tint);

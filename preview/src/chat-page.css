@@ -18,7 +18,8 @@
     align-items: center;
     gap: var(--group-gap);
     height: 56px;
-    padding-inline: var(--space-10) var(--space-5);
+    /* In line with the words of the thread and with the bubbles at its end: the buttons keep 8 px around their icons. */
+    padding-inline: var(--space-8) var(--space-4);
   }
 
   .pv-talk__title {

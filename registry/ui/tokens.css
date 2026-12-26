@@ -125,6 +125,8 @@
     --radius-full: 9999px;
 
     --squircle-extent: 1.85;
+    /* How much a radius grows with each pixel of distance, so that two corners, one inside the other, stay parallel. */
+    --squircle-offset: 1.75;
     --radius-button: calc(var(--radius-tool) * var(--squircle-extent));
     --radius-button-compact: calc(8px * var(--squircle-extent));
     --radius-button-tiny: calc(var(--radius-tag) * var(--squircle-extent));
@@ -236,6 +238,22 @@
   @supports not (corner-shape: squircle) {
     :root {
       --squircle-extent: 1.05;
+      --squircle-offset: 1;
+    }
+  }
+
+  /* Under a finger a field has letters of 16 px, or Safari on a phone zooms the page. What is read beside it is as
+     large, and the sizes around it go along. */
+  @media (pointer: coarse) {
+    :root {
+      --text-2xs: 12px;
+      --text-xs: 13px;
+      --text-sm: 14px;
+      --text-md: 16px;
+      --text-lg: 17px;
+      --text-xl: 18px;
+      --text-2xl: 20px;
+      --text-3xl: 22px;
     }
   }
 

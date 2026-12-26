@@ -3,7 +3,10 @@
 @layer components {
   .ui-segmented {
     --segment-track: 36px;
-    --segment-radius: var(--radius-button);
+    --segment-radius: var(--inner-radius);
+    --holder-height: var(--segment-track);
+    --holder-radius: var(--radius-button-group);
+    --holder-inset: var(--control-inset);
 
     position: relative;
     isolation: isolate;
@@ -16,7 +19,7 @@
     max-width: 100%;
     height: var(--segment-track);
     border: var(--control-inset) solid transparent;
-    border-radius: var(--radius-button-group);
+    border-radius: var(--holder-corner);
     corner-shape: squircle;
     background: var(--color-track);
     font-size: var(--text-md);
@@ -34,8 +37,7 @@
 
   .ui-segmented--compact {
     --segment-track: 32px;
-    --segment-radius: var(--radius-button-tiny);
-    border-radius: var(--radius-button);
+    --holder-radius: var(--radius-button);
     font-size: var(--text-xs);
     line-height: 18px;
   }

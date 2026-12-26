@@ -12,7 +12,7 @@
     gap: 0;
     height: auto;
     padding: 0;
-    border-radius: var(--surface-radius-control);
+    --holder-radius: var(--surface-radius-control);
   }
 
   .ui-textarea:has(
@@ -37,7 +37,7 @@
   .ui-textarea__scroll {
     margin: 1.5px;
     max-height: calc(var(--textarea-max-rows) * var(--textarea-line) + 15px);
-    border-radius: calc(12.5px * var(--squircle-extent));
+    border-radius: calc(var(--holder-radius) - 1.5px * var(--squircle-offset));
     corner-shape: squircle;
     overflow: hidden;
   }

@@ -8,7 +8,7 @@ Not for: any other share of a limit (`meter`).
 bunx shadcn@latest add fang2hou/mochi/context-meter
 ```
 
-Files: `context-meter.tsx`, `context-meter.css`. Comes with: `context-use`, `facts`, `meter`, `part`, `preview-card`, `ui-text`.
+Files: `context-meter.tsx`, `context-meter.css`. Comes with: `context-use`, `facts`, `meter`, `part`, `press`, `preview-card`, `ui-text`.
 
 ## Components
 

@@ -95,6 +95,9 @@
      fingers zoom as ever. `ui-typed` is for text that stands in the place of a field or measures it. */
   html {
     touch-action: manipulation;
+    /* Safari on a phone in landscape would enlarge wide blocks of text and leave the narrow ones as they are. */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   @media (pointer: coarse) {
@@ -103,7 +106,7 @@
     select,
     [contenteditable]:not([contenteditable="false"]),
     .ui-typed {
-      font-size: max(var(--text-xl), 1em) !important;
+      font-size: max(16px, 1em) !important;
     }
   }
 
@@ -176,13 +179,14 @@
   }
 
   /* What holds a control inside itself. It says its height, its radius and its inset; the control in it takes
-     `--inner-radius`, which keeps the two curves parallel also where the height cuts the outer one short. The inset
-     itself is a transparent border: borders fall on whole device pixels, so the room is the same on every side at
-     every scale. */
+     `--inner-radius`, which keeps the two curves parallel. No corner is rounder than half the height, whatever radius
+     it was given, so the outer one is counted as it is drawn. The inset itself is a transparent border: borders fall
+     on whole device pixels, so the room is the same on every side at every scale. */
   .ui-holder {
+    --holder-corner: min(var(--holder-radius), var(--holder-height) / 2);
     --inner-radius: calc(
-      min(var(--holder-radius), var(--holder-height) / 2) -
-        var(--holder-inset, var(--control-inset)) * var(--squircle-extent)
+      var(--holder-corner) - var(--holder-inset, var(--control-inset)) *
+        var(--squircle-offset)
     );
   }
 

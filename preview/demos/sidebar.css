@@ -42,7 +42,7 @@
   margin: var(--space-4) var(--space-4) var(--space-4) 0;
   padding: var(--space-10) var(--space-12);
   border-radius: calc(
-    var(--surface-radius-section) - var(--space-4) * var(--squircle-extent)
+    var(--surface-radius-section) - var(--space-4) * var(--squircle-offset)
   );
   corner-shape: squircle;
   background: var(--color-surface);

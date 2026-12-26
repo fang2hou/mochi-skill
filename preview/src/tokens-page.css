@@ -172,19 +172,22 @@
 
 .pv-parallel {
   --pv-scale: 4;
-  --pv-inner: calc(var(--radius-tool) * var(--pv-scale));
-  --pv-outer: calc(var(--radius-control) * var(--pv-scale));
+  --pv-inset: calc(var(--control-inset) * var(--pv-scale));
+  --pv-inner: calc(
+    var(--radius-tool) * var(--pv-scale) * var(--squircle-extent)
+  );
+  --pv-outer: calc(var(--pv-inner) + var(--pv-inset) * var(--squircle-offset));
   width: min(100%, 320px);
   height: 224px;
-  padding: calc(var(--control-inset) * var(--pv-scale));
-  border-radius: calc(var(--pv-outer) * var(--squircle-extent));
+  padding: var(--pv-inset);
+  border-radius: var(--pv-outer);
   corner-shape: squircle;
   background: var(--color-accent-fill);
 }
 
 .pv-parallel__inner {
   height: 100%;
-  border-radius: calc(var(--pv-inner) * var(--squircle-extent));
+  border-radius: var(--pv-inner);
   corner-shape: squircle;
   background: var(--color-surface);
 }
@@ -245,7 +248,7 @@
   width: 28px;
   height: 28px;
   border-radius: calc(
-    var(--radius-button-group) - 4px * var(--squircle-extent)
+    min(var(--radius-button-group), 18px) - 4px * var(--squircle-offset)
   );
   corner-shape: squircle;
   background: var(--color-accent);

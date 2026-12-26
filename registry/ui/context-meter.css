@@ -14,24 +14,26 @@
     background: none;
     color: var(--color-text-2);
     font: inherit;
-    font-size: var(--text-xs);
-    line-height: 18px;
+    font-size: var(--text-sm);
+    line-height: 20px;
     font-weight: 700;
     text-decoration: none;
     cursor: pointer;
-    transition: background-color var(--fade-out);
+    user-select: none;
   }
 
   .ui-context-meter[data-popup-open] {
-    background: var(--color-fill-quiet);
-    transition-duration: var(--duration-fade-in);
+    --press-shade: 6%;
   }
 
   @media (hover: hover) {
     .ui-context-meter:hover {
-      background: var(--color-fill-quiet);
-      transition-duration: var(--duration-fade-in);
+      --press-shade: 6%;
     }
+  }
+
+  .ui-context-meter:active {
+    --press-shade: 14%;
   }
 
   .ui-preview-card__trigger.ui-context-meter[data-level="low"] {
@@ -40,10 +42,6 @@
 
   .ui-preview-card__trigger.ui-context-meter[data-level="full"] {
     color: var(--color-danger);
-  }
-
-  .ui-preview-card__trigger.ui-context-meter:not(.ui-press)::before {
-    content: "";
   }
 
   .ui-context-meter__ring {

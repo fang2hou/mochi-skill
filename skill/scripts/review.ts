@@ -182,7 +182,7 @@ function reviewCss(css: string, report: Report): void {
             "a radius by height: 32 to 36 px var(--radius-button), 28 var(--radius-button-compact), smaller var(--radius-button-tiny)",
           );
         else if (
-          !value.includes("--squircle-extent") &&
+          !/--squircle-(?:extent|offset)/.test(value) &&
           /(?:^|\s)(?:[2-9]|\d{2,}|\d*\.\d+)(?:px|r?em)\b/.test(value)
         )
           report(
