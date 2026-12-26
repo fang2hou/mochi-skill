@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import {
+  foldedIn,
   give,
   limitsBetween,
   type PanelWish,
@@ -14,6 +15,7 @@ const wish = (own: Partial<PanelWish>): PanelWish => ({
   min: 0,
   max: undefined,
   folded: false,
+  foldsTo: 0,
   ...own,
 });
 
@@ -91,8 +93,8 @@ test("a line changes the two panels beside it alone", () => {
 test("a line stops at the limits of both panels", () => {
   const limits = limitsBetween(
     1000,
-    { least: 200, most: 420, folds: false },
-    { least: 700, most: Number.POSITIVE_INFINITY, folds: false },
+    { least: 200, most: 420 },
+    { least: 700, most: Number.POSITIVE_INFINITY },
   );
   expect(limits).toMatchObject({ least: 200, most: 300 });
   expect(placeOf(900, limits, undefined)).toEqual({
@@ -113,8 +115,8 @@ test("past a limit the line gives a few pixels, less and less", () => {
 test("drawn well below its least size a panel goes, and comes back in the same hold", () => {
   const limits = limitsBetween(
     1000,
-    { least: 200, most: 420, folds: true },
-    { least: 300, most: Number.POSITIVE_INFINITY, folds: true },
+    { least: 200, most: 420, foldsTo: 0 },
+    { least: 300, most: Number.POSITIVE_INFINITY, foldsTo: 0 },
   );
   expect(placeOf(150, limits, undefined).size).toBe(200);
   const gone = placeOf(90, limits, undefined);
@@ -127,5 +129,63 @@ test("drawn well below its least size a panel goes, and comes back in the same h
   expect(placeOf(880, limits, undefined)).toEqual({
     size: 1000,
     folded: "after",
+  });
+});
+
+test("a folded panel keeps the size it folds to, and its own for later", () => {
+  const rail = { ...list, foldsTo: 56, folded: true };
+  expect(sizesIn(1000, [rail, letter])).toEqual([56, 944]);
+  expect(sizesIn(1000, [{ ...rail, folded: false }, letter])).toEqual([
+    280, 720,
+  ]);
+  expect(sizesIn(300, [rail, letter])).toEqual([
+    (56 * 300) / 376,
+    (320 * 300) / 376,
+  ]);
+});
+
+test("a line folds halfway to the folded size and opens again in the same hold", () => {
+  const limits = limitsBetween(
+    1000,
+    { least: 176, most: 320, foldsTo: 56 },
+    { least: 300, most: Number.POSITIVE_INFINITY },
+  );
+  expect(placeOf(120, limits, undefined).size).toBe(176);
+  const rail = placeOf(110, limits, undefined);
+  expect(rail).toEqual({ size: 56, folded: "before" });
+  expect(placeOf(0, limits, rail.folded)).toEqual(rail);
+  expect(placeOf(130, limits, rail.folded)).toEqual(rail);
+  expect(placeOf(140, limits, rail.folded)).toEqual({
+    size: 176,
+    folded: undefined,
+  });
+  const mirrored = limitsBetween(
+    1000,
+    { least: 300, most: Number.POSITIVE_INFINITY },
+    { least: 176, most: 320, foldsTo: 56 },
+  );
+  expect(placeOf(900, mirrored, undefined)).toEqual({
+    size: 944,
+    folded: "after",
+  });
+});
+
+test("where the least sizes have no room, a panel with a folded size folds by itself", () => {
+  const rail = { ...list, foldsTo: 56 };
+  const isFolded = (room: number, wishes: readonly PanelWish[]) =>
+    foldedIn(room, wishes).map(({ folded }) => folded);
+  expect(isFolded(520, [rail, letter])).toEqual([false, false]);
+  expect(isFolded(519, [rail, letter])).toEqual([true, false]);
+  expect(isFolded(519, [list, letter])).toEqual([false, false]);
+  expect(isFolded(660, [rail, letter, rail])).toEqual([true, false, false]);
+  expect(sizesIn(400, [rail, letter])).toEqual([56, 344]);
+  const limits = limitsBetween(
+    400,
+    { least: 200, most: 420, foldsTo: 56 },
+    { least: 320, most: Number.POSITIVE_INFINITY },
+  );
+  expect(placeOf(300, limits, undefined)).toEqual({
+    size: 56,
+    folded: "before",
   });
 });

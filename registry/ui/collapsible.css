@@ -83,7 +83,7 @@
 
   /* The box itself is what grows, never lower than its two corners, so they are the same in every frame. What it is
      higher than the room it has, a negative margin takes back; it is not yet seen, or no longer, while it lies over
-     what follows. */
+     what follows. Its upper edge and its text stand where they will be from the first frame on. */
   .ui-collapsible__panel[data-framed] {
     --panel-least: round(up, var(--surface-radius-control) * 2, 1px);
     --panel-gap: var(--space-4);
@@ -96,7 +96,7 @@
     background: var(--color-fill-quiet);
     transition:
       height var(--duration-screen) var(--ease-in-out),
-      margin-block var(--panel-half) var(--ease),
+      margin-block-end var(--panel-half) var(--ease),
       opacity calc(var(--panel-half) * 1.5) var(--ease)
         calc(var(--panel-half) / 2);
   }
@@ -106,13 +106,13 @@
       [data-ending-style]
     ) {
     height: var(--panel-least);
-    margin-block: 0 calc(var(--panel-least) * -1);
+    margin-block-end: calc((var(--panel-least) + var(--panel-gap)) * -1);
   }
 
   .ui-collapsible__panel[data-framed][data-ending-style] {
     transition:
       height var(--duration-screen) var(--ease-in-out),
-      margin-block var(--panel-half) var(--ease-in) var(--panel-half),
+      margin-block-end var(--panel-half) var(--ease-in) var(--panel-half),
       opacity calc(var(--panel-half) * 1.4) var(--ease);
   }
 

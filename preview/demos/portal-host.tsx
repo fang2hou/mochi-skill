@@ -33,6 +33,8 @@ import {
   PopoverTrigger,
 } from "../../registry/ui/popover";
 import { PortalHost } from "../../registry/ui/portal-host";
+import { StableText } from "../../registry/ui/stable-text";
+import { Surface } from "../../registry/ui/surface";
 import { Tooltip } from "../../registry/ui/tooltip";
 import {
   Example,
@@ -50,11 +52,12 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
-    pip: "小窓に開く",
+    pip: "いつも手前に出る小窓",
     follows: "ボタンのある文書に開く",
     followsNote:
       "下は iframe です。中の重なる部品はすべて、設定なしでその文書の中に描かれます。",
-    pipNote: "ボタンを持たない部品も、小窓の中に開きます。",
+    pipNote:
+      "ページの一部を、ほかのウィンドウより手前に残る小窓へ移します。メニューもヒントもダイアログも、後ろのページではなく小窓の中に開きます。",
     elapsed: "経過時間",
     elapsedText: "開始から24分が過ぎました。",
     end: "会議を終了",
@@ -69,13 +72,17 @@ const texts = defineTexts({
     hint: "ヒント",
     other: "別のドキュメント",
     openPip: "小窓で開く",
+    closePip: "ページに戻す",
+    away: "小窓に出ています",
+    missing: "このブラウザーは小窓に対応していません。",
   },
   zh: {
-    pip: "在小窗中",
+    pip: "始终在最前的小窗",
     follows: "跟随触发器所在的文档",
     followsNote:
       "下面是一个 iframe，里面的浮层都渲染在它自己的文档里，无需任何设置。",
-    pipNote: "没有触发器的浮层也会出现在小窗里。",
+    pipNote:
+      "把页面的一部分移到始终在最前的小窗里。菜单、提示和对话框都在小窗里打开，而不是在后面的页面里。",
     elapsed: "已用时间",
     elapsedText: "开始至今 24 分钟。",
     end: "结束会议",
@@ -90,14 +97,17 @@ const texts = defineTexts({
     hint: "提示",
     other: "另一个文档",
     openPip: "在小窗中打开",
+    closePip: "放回页面",
+    away: "正在小窗中显示",
+    missing: "这个浏览器不支持小窗。",
   },
   en: {
-    pip: "In a small window",
+    pip: "A small window that stays in front",
     follows: "In the document of its button",
     followsNote:
       "Below is an iframe. Everything that opens in it is drawn in its own document, with nothing to set up.",
     pipNote:
-      "Parts without a button of their own open in the small window too.",
+      "A part of the page moves into a small window in front of all others. Its menus, tips and dialogs open there, not in the page behind.",
     elapsed: "Time elapsed",
     elapsedText: "24 minutes since the start.",
     end: "End meeting",
@@ -112,6 +122,9 @@ const texts = defineTexts({
     hint: "Hint",
     other: "Another document",
     openPip: "Open in a small window",
+    closePip: "Bring back to the page",
+    away: "Shown in the small window",
+    missing: "This browser has no such windows.",
   },
 });
 
@@ -218,36 +231,62 @@ function InAFrame() {
 
 function PictureInPictureWindow() {
   const t = useTexts(texts);
-  const [body, setBody] = useState<HTMLElement>();
+  const [small, setSmall] = useState<Window>();
   const api =
     "documentPictureInPicture" in window
       ? window.documentPictureInPicture
       : undefined;
   const open = async () => {
     if (api === undefined) return;
-    const pip = await api.requestWindow({ width: 420, height: 320 });
-    dress(pip.document);
-    pip.addEventListener("pagehide", () => setBody(undefined));
-    setBody(pip.document.body);
+    const opened = await api.requestWindow({ width: 420, height: 320 });
+    dress(opened.document);
+    opened.addEventListener("pagehide", () => setSmall(undefined));
+    setSmall(opened);
   };
   return (
-    <>
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "minmax(0, 1fr)",
+        justifyItems: "center",
+        gap: "var(--space-8)",
+        width: 460,
+      }}
+    >
       <Button
-        tone="secondary"
+        tone="primary"
         leading={<Icon icon={PictureInPicture2} />}
-        disabled={api === undefined || body !== undefined}
-        onClick={() => void open()}
+        disabled={api === undefined}
+        onClick={() => (small ? small.close() : void open())}
       >
-        {t.openPip}
+        <StableText
+          current={small ? t.closePip : t.openPip}
+          variants={[t.openPip, t.closePip]}
+          align="center"
+        />
       </Button>
-      {body &&
+      <Surface
+        tone="subtle"
+        radius="control"
+        style={{
+          display: "grid",
+          placeItems: "center",
+          width: "100%",
+          minHeight: 144,
+          color: "var(--color-text-2)",
+        }}
+      >
+        {small ? t.away : <Overlays />}
+      </Surface>
+      {api === undefined && <span>{t.missing}</span>}
+      {small &&
         createPortal(
-          <PortalHost container={body}>
+          <PortalHost container={small.document.body}>
             <Overlays />
           </PortalHost>,
-          body,
+          small.document.body,
         )}
-    </>
+    </div>
   );
 }
 
@@ -255,8 +294,8 @@ export default function PortalHostDemo() {
   const t = useTexts(texts);
   return (
     <Examples>
-      <Example title={t.follows} note={t.followsNote} of={InAFrame} />
       <Example title={t.pip} note={t.pipNote} of={PictureInPictureWindow} />
+      <Example title={t.follows} note={t.followsNote} of={InAFrame} />
     </Examples>
   );
 }

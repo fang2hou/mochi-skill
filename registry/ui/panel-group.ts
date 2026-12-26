@@ -3,6 +3,7 @@ import { type PanelsOrientation, sayPlace } from "./panel-line";
 import {
   boundsOf,
   type Folded,
+  foldedIn,
   limitsBetween,
   type LineLimits,
   type LinePlace,
@@ -19,11 +20,18 @@ export interface PanelOptions {
   readonly defaultSize?: PanelSize;
   readonly minSize?: PanelSize;
   readonly maxSize?: PanelSize;
-  // Drawn well below its least size it goes to nothing.
+  // Drawn well below its least size it folds: to nothing, or to its `collapsedSize`.
   readonly collapsible?: boolean;
-  // The size from outside; 0 is a panel that has gone.
+  // In pixels, what is left of it once folded, such as a rail of icons. A `List` in it takes that form by itself; for
+  // your own CSS the box says `data-collapsed`, and `--panel-short` is how much less there is seen than laid out.
+  readonly collapsedSize?: number;
+  // Folded or not, from outside. Opened again it has the size it had.
+  readonly collapsed?: boolean;
+  // Once when it folds and once when it opens, also while the line is still held.
+  readonly onCollapsedChange?: (collapsed: boolean) => void;
+  // The size from outside; one that is not above `collapsedSize` is a folded panel.
   readonly size?: PanelSize;
-  // In pixels, with every step while the line is drawn; 0 when the panel has gone.
+  // In pixels, with every step while the line is drawn; `collapsedSize` when the panel is folded.
   readonly onSizeChange?: (size: number) => void;
   // The same once, when the hand has let go or a key was pressed.
   readonly onSizeCommitted?: (size: number) => void;
@@ -34,6 +42,7 @@ interface Panel {
   readonly options: () => PanelOptions;
   wish: PanelWish;
   told: number;
+  toldFolded: boolean;
   // How large the content stays while the panel is smaller.
   held: number;
   opening: boolean;
@@ -49,19 +58,33 @@ type Pair = readonly [before: Panel, after: Panel];
 const inOrder = (a: Node, b: Node) =>
   a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
 
-const isGone = (size: PanelSize | undefined) =>
-  size !== undefined && Number.parseFloat(String(size)) === 0;
+const foldsToOf = ({ collapsible, collapsedSize = 0 }: PanelOptions) =>
+  collapsible === true ? collapsedSize : 0;
 
-function wishOf(options: PanelOptions, before?: PanelWish): PanelWish {
-  const { defaultSize, minSize = 0, maxSize, collapsible, size } = options;
-  const folded = size === undefined ? (before?.folded ?? false) : isGone(size);
-  const wanted = size === undefined || folded ? before?.size : size;
+const isFoldedSize = (size: PanelSize | undefined, foldsTo: number) =>
+  size !== undefined &&
+  (typeof size === "number" ? size <= foldsTo : Number.parseFloat(size) === 0);
+
+function firstWish(options: PanelOptions): PanelWish {
+  const {
+    defaultSize,
+    minSize = 0,
+    maxSize,
+    collapsible = false,
+    collapsed,
+    size,
+  } = options;
+  const foldsTo = foldsToOf(options);
+  const folded =
+    collapsed ??
+    isFoldedSize(size ?? (foldsTo > 0 ? defaultSize : undefined), foldsTo);
   return {
-    size: before === undefined && wanted === undefined ? defaultSize : wanted,
-    weight: before?.weight ?? 1,
+    size: size === undefined || folded ? defaultSize : size,
+    weight: 1,
     min: minSize,
     max: maxSize,
-    folded: folded && (collapsible === true || size !== undefined),
+    folded: folded && (collapsible || size !== undefined),
+    foldsTo,
   };
 }
 
@@ -115,7 +138,8 @@ export class PanelGroup {
     if (!held)
       window.setTimeout(() => {
         for (const { box, options } of this.#pairAt(line) ?? [])
-          if (options().size !== undefined) this.changePanel(box);
+          if ((options().size ?? options().collapsed) !== undefined)
+            this.changePanel(box);
       });
   }
 
@@ -141,12 +165,12 @@ export class PanelGroup {
   }
 
   addPanel(box: HTMLElement, options: () => PanelOptions): () => void {
-    const wish = wishOf(options());
     this.#panels.set(box, {
       box,
       options,
-      wish,
+      wish: firstWish(options()),
       told: Number.NaN,
+      toldFolded: options().collapsed ?? false,
       held: 0,
       opening: false,
     });
@@ -178,42 +202,57 @@ export class PanelGroup {
   changePanel(box: HTMLElement) {
     const panel = this.#panels.get(box);
     if (panel === undefined || this.#held) return;
-    const options = panel.options();
-    const next = wishOf(options, panel.wish);
-    const { size } = options;
-    const isNews =
+    const { wish } = panel;
+    const { size, collapsed, collapsible = false } = panel.options();
+    const said = firstWish(panel.options());
+    const isResized =
       size !== undefined &&
       !(typeof size === "number" && Math.abs(size - panel.told) < 1);
-    const line = isNews ? this.#lineBeside(panel) : undefined;
-    if (this.#root === undefined || line === undefined) {
-      const { wish } = panel;
+    const isTurned = collapsed !== undefined && collapsed !== panel.toldFolded;
+    const folded =
+      collapsed === undefined
+        ? isResized
+          ? said.folded
+          : wish.folded && (collapsible || size !== undefined)
+        : isTurned
+          ? said.folded
+          : wish.folded && collapsible;
+    const next = {
+      ...said,
+      weight: wish.weight,
+      size: isResized && !said.folded ? size : wish.size,
+      folded,
+    };
+    const line = isResized || isTurned ? this.#lineBeside(panel) : undefined;
+    const pair = line && this.#pairAt(line.element);
+    if (this.#root === undefined || line === undefined || pair === undefined) {
       const isSame =
+        !isResized &&
         wish.min === next.min &&
         wish.max === next.max &&
-        wish.folded === next.folded &&
-        !isNews;
+        wish.foldsTo === next.foldsTo &&
+        wish.folded === next.folded;
       // What is on its way goes on.
       if (isSame) return;
-      panel.wish = isNews ? next : { ...next, size: wish.size };
+      panel.wish = next;
       this.#layOutSoon();
       return;
     }
-    const pair = this.#pairAt(line.element);
-    if (pair === undefined) return;
     const isBefore = pair[0] === panel;
+    const side = isBefore ? "before" : "after";
     const whole = this.#sizeOf(pair[0]) + this.#sizeOf(pair[1]);
-    panel.wish = { ...next, folded: panel.wish.folded };
-    if (next.folded) {
-      line.hand.go({
-        size: isBefore ? 0 : whole,
-        folded: isBefore ? "before" : "after",
-      });
+    panel.wish = { ...next, folded: wish.folded };
+    if (!folded && this.#limitsOf(pair).stays === side) {
+      panel.wish = next;
+      // The page hears again that it is folded.
+      panel.toldFolded = false;
+      this.#layOutSoon();
       return;
     }
-    const wished = this.#sizeWithin(panel, next);
+    const wished = folded ? next.foldsTo : this.#sizeWithin(panel, next);
     line.hand.go({
       size: isBefore ? wished : whole - wished,
-      folded: undefined,
+      folded: folded ? side : undefined,
     });
   }
 
@@ -249,6 +288,16 @@ export class PanelGroup {
     return new Map(
       panels.map((panel, index) => [panel, sizes[index] ?? 0] as const),
     );
+  }
+
+  // Folded by the hand or by the page, or because the room is too small for it.
+  #isFolded(panel: Panel, room = this.#room()): boolean {
+    const panels = this.#ordered();
+    const wishes = foldedIn(
+      room,
+      panels.map(({ wish }) => wish),
+    );
+    return wishes[panels.indexOf(panel)]?.folded ?? false;
   }
 
   #sizeOf(panel: Panel): number {
@@ -290,11 +339,13 @@ export class PanelGroup {
       const sizes = this.#sizes(room);
       for (const [panel, size] of sizes) {
         const { least } = boundsOf(panel.wish, room);
-        panel.opening = panel.wish.folded;
-        if (panel.wish.folded) panel.held = Math.max(panel.held, least);
+        const folded = this.#isFolded(panel, room);
+        panel.opening = folded;
+        if (folded) panel.held = Math.max(panel.held, least);
         else panel.held = Math.min(least, size);
         this.#lay(panel, size);
-        this.#mark(panel);
+        this.#sayFolded(panel, folded);
+        this.#close(panel, folded);
         panel.told = Math.round(size);
       }
       this.#say(room, sizes);
@@ -302,17 +353,26 @@ export class PanelGroup {
     };
   };
 
-  #lay({ box, held }: Panel, size: number) {
+  #lay({ box, held, wish }: Panel, size: number) {
     box.style.flex = `0 0 ${size}px`;
+    if (wish.foldsTo > 0)
+      box.style.setProperty("--panel-short", `${Math.max(held - size, 0)}px`);
     const { firstElementChild: content } = box;
     if (content instanceof HTMLElement)
       content.style[this.#across ? "minWidth" : "minHeight"] = `${held}px`;
   }
 
   // Nobody gets into a panel that has gone.
-  #mark({ box, wish }: Panel) {
-    box.inert = wish.folded;
-    box.toggleAttribute("data-collapsed", wish.folded);
+  #close({ box, wish }: Panel, folded: boolean) {
+    box.inert = folded && wish.foldsTo === 0;
+  }
+
+  #sayFolded(panel: Panel, folded: boolean) {
+    panel.box.toggleAttribute("data-collapsed", folded);
+    if (panel.toldFolded === folded) return;
+    panel.toldFolded = folded;
+    const { collapsed, onCollapsedChange } = panel.options();
+    if (collapsed !== folded) onCollapsedChange?.(folded);
   }
 
   #say(room = this.#room(), sizes = this.#sizes(room)) {
@@ -335,7 +395,8 @@ export class PanelGroup {
   ): LineLimits {
     const [before, after] = pair.map((panel) => ({
       ...boundsOf(panel.wish, room),
-      folds: panel.options().collapsible === true,
+      foldsTo:
+        panel.options().collapsible === true ? panel.wish.foldsTo : undefined,
     }));
     const whole = (sizes.get(pair[0]) ?? 0) + (sizes.get(pair[1]) ?? 0);
     return before && after
@@ -344,9 +405,9 @@ export class PanelGroup {
   }
 
   #placeOf([before, after]: Pair, sizes = this.#sizes()): LinePlace {
-    const folded: Folded = before.wish.folded
+    const folded: Folded = this.#isFolded(before)
       ? "before"
-      : after.wish.folded
+      : this.#isFolded(after)
         ? "after"
         : undefined;
     return { size: sizes.get(before) ?? 0, folded };
@@ -359,17 +420,29 @@ export class PanelGroup {
     panel.options()[call]?.(told);
   }
 
-  // What the content keeps while its panel goes to nothing or comes from there.
-  #hold(panel: Panel, shown: number, goal: number, room: number) {
+  // What the content keeps while its panel folds or opens again. It hangs on the line and goes with it to nothing; where
+  // something of it stays, it stands still and the edge covers it.
+  #show(
+    panel: Panel,
+    shown: number,
+    { size, folded }: LinePlace,
+    room: number,
+    side: "before" | "after",
+  ) {
     const { least } = boundsOf(panel.wish, room);
-    if (goal === 0) {
+    if (folded === side) {
       if (panel.held <= least || panel.opening)
         panel.held = Math.max(panel.held, shown, least);
       panel.opening = true;
-      return;
+    } else {
+      panel.opening &&= shown < size - 0.5;
+      panel.held = panel.opening ? size : Math.min(least, size);
     }
-    panel.opening &&= shown < goal - 0.5;
-    panel.held = panel.opening ? goal : Math.min(least, goal);
+    panel.box.style.justifyContent =
+      side === "before" && panel.wish.foldsTo === 0 ? "flex-end" : "flex-start";
+    this.#lay(panel, shown);
+    this.#sayFolded(panel, folded === side);
+    this.#tell(panel, size, "onSizeChange");
   }
 
   #ownerOf(line: HTMLElement): LineOwner {
@@ -410,21 +483,21 @@ export class PanelGroup {
       },
       opened: () => {
         const [before, after] = measure();
-        return before.wish.folded
+        return this.#isFolded(before)
           ? this.#sizeWithin(before, before.wish)
           : whole - this.#sizeWithin(after, after.wish);
       },
       show: (size, place) => {
         const [before, after] = pairOf();
         const shown = Math.min(Math.max(size, 0), whole);
-        before.box.style.justifyContent = "flex-end";
-        after.box.style.justifyContent = "flex-start";
-        this.#hold(before, shown, place.size, room);
-        this.#hold(after, whole - shown, whole - place.size, room);
-        this.#lay(before, shown);
-        this.#lay(after, whole - shown);
-        this.#tell(before, place.size, "onSizeChange");
-        this.#tell(after, whole - place.size, "onSizeChange");
+        this.#show(before, shown, place, room, "before");
+        this.#show(
+          after,
+          whole - shown,
+          { ...place, size: whole - place.size },
+          room,
+          "after",
+        );
       },
       settle: ({ size, folded }) => {
         const pair = pairOf();
@@ -441,9 +514,12 @@ export class PanelGroup {
           panels.map(({ wish }) => wish),
           drawn,
         );
-        for (const [index, panel] of panels.entries())
-          panel.wish = wishes[index] ?? panel.wish;
-        for (const panel of pair) this.#mark(panel);
+        // One that is folded for want of room opens by itself in a wider window.
+        if (this.#limitsOf(pair).stays === undefined)
+          for (const [index, panel] of panels.entries())
+            panel.wish = wishes[index] ?? panel.wish;
+        this.#close(pair[0], folded === "before");
+        this.#close(pair[1], folded === "after");
         this.#say();
         if (this.#key !== undefined)
           remember(

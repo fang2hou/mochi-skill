@@ -1,5 +1,11 @@
-import { animate, type AnimationPlaybackControls } from "motion/react";
+import {
+  animate,
+  type AnimationPlaybackControls,
+  motionValue,
+  type ValueAnimationTransition,
+} from "motion/react";
 import { still } from "../../registry/ui/glide";
+import { pageMoves, type PageMoves } from "../../registry/ui/sidebar-page";
 import { watchSize } from "../../registry/ui/together";
 import { colourOf } from "./colour";
 import { fragmentShader, vertexShader } from "./mochi-shader";
@@ -12,10 +18,26 @@ const highestRatio = 2;
 const mostPixels = 2_200_000;
 // How far around the body its shadow moves with it, at the designed width.
 const shadowReach = 64;
+// Nobody sees the grain of what grows and goes for a quarter of a second, and Safari has to keep up with it.
+const growingShare = 0.5;
 const settleMs = 140;
 
 const giving = { type: "spring", duration: 0.25, bounce: 0 } as const;
 const springingBack = { type: "spring", stiffness: 260, damping: 9 } as const;
+
+// By itself it bounces twice, once in the life of the page: a small one and a smaller one.
+const breathMs = 400;
+const calmFrameMs = 34;
+const calmFrames = 6;
+const hello = {
+  amounts: [0, 0.62, -0.2, 0.3, -0.09, 0],
+  how: {
+    duration: 1.25,
+    times: [0, 0.18, 0.4, 0.6, 0.8, 1],
+    ease: "easeInOut",
+  } satisfies ValueAnimationTransition<number>,
+};
+let greeted = false;
 
 function programOf(gl: WebGL2RenderingContext): WebGLProgram | undefined {
   const program = gl.createProgram();
@@ -44,16 +66,44 @@ interface Press {
   amount: number;
 }
 
-interface Boxes {
-  readonly frame: DOMRect;
-  readonly box: DOMRect;
+// Where the mochi stands in the painting.
+interface Place {
+  readonly left: number;
+  readonly bottom: number;
+  readonly width: number;
+  readonly height: number;
 }
+
+interface Boxes {
+  readonly frame: { readonly width: number; readonly height: number };
+  readonly place: Place;
+}
+
+interface Glide {
+  readonly from: Place;
+  readonly to: Place;
+  readonly move: Animation;
+  // The painting itself goes along where the mochi keeps its size. Where it does not, it is painted anew in each frame.
+  readonly aside: Animation | undefined;
+}
+
+const between = (from: number, to: number, share: number) =>
+  from + (to - from) * share;
+
+const placeBetween = (from: Place, to: Place, share: number): Place => ({
+  left: between(from.left, to.left, share),
+  bottom: between(from.bottom, to.bottom, share),
+  width: between(from.width, to.width, share),
+  height: between(from.height, to.height, share),
+});
 
 interface DrawOptions {
   readonly boxes: Boxes;
   readonly press: Press;
   // While it moves, only the body and its shadow are drawn, without smoothed edges.
   readonly moving: boolean;
+  // How much of the pixels it gets, along each side.
+  readonly share: number;
 }
 
 function painterOf(canvas: HTMLCanvasElement): Painter | undefined {
@@ -75,6 +125,7 @@ function painterOf(canvas: HTMLCanvasElement): Painter | undefined {
   gl.enableVertexAttribArray(corner);
   gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
 
+  let drawn: Place | undefined;
   const uniform = (name: string) => gl.getUniformLocation(program, name);
   const at = {
     size: uniform("size"),
@@ -99,13 +150,15 @@ function painterOf(canvas: HTMLCanvasElement): Painter | undefined {
       }
       gl.uniform1i(uniform("atNight"), atNight ? 1 : 0);
     },
-    draw({ boxes: { frame, box }, press, moving }) {
+    draw({ boxes: { frame, place }, press, moving, share }) {
       if (frame.width === 0 || frame.height === 0) return;
-      const ratio = Math.min(
-        devicePixelRatio,
-        highestRatio,
-        Math.sqrt(mostPixels / (frame.width * frame.height)),
-      );
+      const ratio =
+        share *
+        Math.min(
+          devicePixelRatio,
+          highestRatio,
+          Math.sqrt(mostPixels / (frame.width * frame.height)),
+        );
       const width = Math.round(frame.width * ratio);
       const height = Math.round(frame.height * ratio);
       const resized = canvas.width !== width || canvas.height !== height;
@@ -114,29 +167,37 @@ function painterOf(canvas: HTMLCanvasElement): Painter | undefined {
         canvas.height = height;
         gl.viewport(0, 0, width, height);
       }
-      const scale = box.width / designWidth;
-      const left = box.left - frame.left;
-      const bottom = box.bottom - frame.top;
+      const { left, bottom } = place;
+      const scale = place.width / designWidth;
       gl.uniform2f(at.size, width / ratio, height / ratio);
       gl.uniform1f(at.ratio, ratio);
       gl.uniform2f(
         at.origin,
-        left + box.width / 2,
+        left + place.width / 2,
         bottom - footHeight * scale,
       );
       gl.uniform1f(at.scale, scale);
       gl.uniform3f(at.press, press.x, press.z, press.amount);
       gl.uniform1i(at.smoothEdges, moving ? 0 : 1);
       if (moving && !resized) {
+        // Where it stood before is painted over as well.
+        const both = [place, drawn ?? place];
         const reach = shadowReach * scale;
+        const start = Math.min(...both.map((each) => each.left)) - reach;
+        const end =
+          Math.max(...both.map((each) => each.left + each.width)) + reach;
+        const top =
+          Math.min(...both.map((each) => each.bottom - each.height)) - reach;
+        const foot = Math.max(...both.map((each) => each.bottom)) + reach;
         gl.enable(gl.SCISSOR_TEST);
         gl.scissor(
-          Math.floor((left - reach) * ratio),
-          Math.floor(height - (bottom + reach) * ratio),
-          Math.ceil((box.width + reach * 2) * ratio),
-          Math.ceil((box.height + reach * 2) * ratio),
+          Math.floor(start * ratio),
+          Math.floor(height - foot * ratio),
+          Math.ceil((end - start) * ratio),
+          Math.ceil((foot - top) * ratio),
         );
       }
+      drawn = place;
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.disable(gl.SCISSOR_TEST);
     },
@@ -160,56 +221,182 @@ export function paintMochi(host: HTMLElement, body: HTMLElement): Painting {
   const press: Press = { x: 0, z: 0, amount: 0 };
   let painter = painterOf(canvas);
   let night: boolean | undefined;
+  const amount = motionValue(0);
+  let held = false;
+  let place: Place | undefined;
+  let glide: Glide | undefined;
   let motion: AnimationPlaybackControls | undefined;
   let settling = 0;
+  let greeting = 0;
   let onScreen = false;
   let outdated = true;
 
-  const measure = (): Boxes => ({
-    frame: canvas.getBoundingClientRect(),
-    box: body.getBoundingClientRect(),
-  });
+  const measure = (): Boxes => {
+    const frame = host.getBoundingClientRect();
+    const box = body.getBoundingClientRect();
+    return {
+      frame: { width: frame.width, height: frame.height },
+      place: {
+        left: box.left - frame.left,
+        bottom: box.bottom - frame.top,
+        width: box.width,
+        height: box.height,
+      },
+    };
+  };
+  // Where it is on its way.
+  const underWay = ({ from, to, move }: Glide) =>
+    placeBetween(from, to, move.effect?.getComputedTiming().progress ?? 1);
   const draw = (moving: boolean, boxes = measure()) => {
     if (painter === undefined || night === undefined) return;
     outdated = !onScreen || document.hidden;
+    const growing = glide?.aside === undefined ? glide : undefined;
+    const now = growing === undefined ? boxes.place : underWay(growing);
+    if (glide === undefined) place = now;
     if (outdated) return;
-    painter.draw({ boxes, press, moving });
+    painter.draw({
+      boxes: { ...boxes, place: now },
+      press,
+      moving,
+      share: growing ? growingShare : 1,
+    });
     host.dataset["drawn"] = "";
   };
   const catchUp = () => {
     if (outdated) draw(false);
   };
+  const settle = () => {
+    clearTimeout(settling);
+    settling = window.setTimeout(() => draw(glide !== undefined), settleMs);
+  };
 
-  const springTo = (amount: number, spring: object) => {
+  // The page is laid out for its new width at the start of a move or at its end, and the mochi would leap there. It is
+  // painted on its way instead, in the time of the page itself.
+  const page = host.closest<HTMLElement>(".ui-sidebar-page");
+  const follow = (now: Glide) => {
+    if (glide !== now) return;
+    if (now.move.playState === "running" || now.move.playState === "paused") {
+      if (now.aside === undefined) draw(true);
+      requestAnimationFrame(() => follow(now));
+      return;
+    }
+    glide = undefined;
+    now.aside?.cancel();
+    draw(true);
+    settle();
+  };
+  const goAlong = ({ laid, to: room, shift, move }: PageMoves) => {
+    const banner = host.parentElement;
+    if (place === undefined || banner === null || !onScreen) return;
+    const isWidening = room > laid - 1;
+    const now = measure();
+    // Laid out anew just now, the page stands aside by as much, so that it seems to be where it was.
+    const from =
+      glide === undefined
+        ? { ...place, left: place.left - (isWidening ? shift.from : 0) }
+        : underWay(glide);
+    let to = now.place;
+    if (!isWidening) {
+      banner.style.width = `${now.frame.width - (laid - room)}px`;
+      to = measure().place;
+      banner.style.width = "";
+      to = { ...to, left: to.left - shift.to };
+    }
+    const keepsSize = [from, to].every(
+      ({ width }) => Math.abs(width - now.place.width) < 1,
+    );
+    glide?.aside?.cancel();
+    const timing = move.effect?.getTiming();
+    const next: Glide = {
+      from,
+      to,
+      move,
+      aside: keepsSize
+        ? canvas.animate(
+            [from, to].map(({ left }) => ({
+              "--painting-aside": `${left - now.place.left}px`,
+            })),
+            {
+              duration: Number(timing?.duration),
+              easing: timing?.easing ?? "linear",
+              fill: "both",
+            },
+          )
+        : undefined,
+    };
+    glide = next;
+    requestAnimationFrame(() => follow(next));
+  };
+  page?.addEventListener(
+    pageMoves,
+    (event) => {
+      if (event instanceof CustomEvent) goAlong(event.detail as PageMoves);
+    },
+    { signal },
+  );
+
+  const goTo = (
+    to: number | number[],
+    how: ValueAnimationTransition<number>,
+    onUpdate?: (value: number) => void,
+  ) => {
     motion?.stop();
-    motion = animate(press.amount, amount, {
-      ...spring,
+    motion = animate(amount, to, {
+      ...how,
       onUpdate: (value) => {
         press.amount = value;
+        onUpdate?.(value);
         draw(true);
       },
       onComplete: () => draw(false),
     });
   };
   const letGo = () => {
-    if (motion !== undefined) springTo(0, springingBack);
+    if (!held) return;
+    held = false;
+    goTo(0, springingBack);
+  };
+
+  // Only when nothing keeps the page busy any more, so it costs no frame of the loading.
+  const greet = () => {
+    let calm = 0;
+    let before = performance.now();
+    const wait = (now: number) => {
+      if (signal.aborted || greeted || held) return;
+      calm = now - before < calmFrameMs ? calm + 1 : 0;
+      before = now;
+      if (calm < calmFrames) {
+        requestAnimationFrame(wait);
+        return;
+      }
+      if (!onScreen || painter === undefined || glide !== undefined) return;
+      greeted = true;
+      goTo(hello.amounts, hello.how);
+    };
+    requestAnimationFrame(wait);
+  };
+  const greetSoon = () => {
+    if (greeted || still() || document.readyState !== "complete") return;
+    clearTimeout(greeting);
+    greeting = window.setTimeout(greet, breathMs);
   };
 
   const seen = new IntersectionObserver((entries) => {
     onScreen = entries.at(-1)?.isIntersecting ?? false;
     catchUp();
+    if (onScreen) greetSoon();
   });
   const resized = watchSize(() => {
     const boxes = measure();
     return () => {
       draw(true, boxes);
-      clearTimeout(settling);
-      settling = window.setTimeout(() => draw(false), settleMs);
+      settle();
       return undefined;
     };
   });
 
   document.addEventListener("visibilitychange", catchUp, { signal });
+  addEventListener("load", greetSoon, { signal });
   canvas.addEventListener(
     "webglcontextlost",
     (event) => {
@@ -225,6 +412,7 @@ export function paintMochi(host: HTMLElement, body: HTMLElement): Painting {
     () => {
       painter = painterOf(canvas);
       if (night !== undefined) painter?.dye(night);
+      amount.jump(0);
       press.amount = 0;
       draw(false);
     },
@@ -235,9 +423,20 @@ export function paintMochi(host: HTMLElement, body: HTMLElement): Painting {
     (event) => {
       if (painter === undefined || event.button !== 0 || still()) return;
       const box = body.getBoundingClientRect();
-      press.x = ((event.clientX - box.left) / box.width - 0.5) * 5.9;
-      press.z = ((event.clientY - box.top) / box.height - 0.4) * 3;
-      springTo(1, giving);
+      const x = ((event.clientX - box.left) / box.width - 0.5) * 5.9;
+      const z = ((event.clientY - box.top) / box.height - 0.4) * 3;
+      // Pressed on its way, it gives way from where it is, and the dent goes over to the finger.
+      const from = { ...press };
+      held = true;
+      greeted = true;
+      goTo(1, giving, (value) => {
+        const share = Math.min(
+          Math.max((value - from.amount) / (1 - from.amount || 1), 0),
+          1,
+        );
+        press.x = from.amount === 0 ? x : between(from.x, x, share);
+        press.z = from.amount === 0 ? z : between(from.z, z, share);
+      });
     },
     { signal },
   );
@@ -255,8 +454,10 @@ export function paintMochi(host: HTMLElement, body: HTMLElement): Painting {
     },
     end() {
       ending.abort();
+      glide = undefined;
       motion?.stop();
       clearTimeout(settling);
+      clearTimeout(greeting);
       seen.disconnect();
       resized.disconnect();
       canvas

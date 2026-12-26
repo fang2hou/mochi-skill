@@ -3,7 +3,7 @@ import { Scene, useBeats } from "../src/scene";
 import "./lazy-code.css";
 
 export default function LazyCodeScene() {
-  const beat = useBeats(1500);
+  const beat = useBeats(1080, 1000);
   return (
     <Scene name="lazy-code" beat={beat}>
       <svg
@@ -29,7 +29,9 @@ export default function LazyCodeScene() {
       </svg>
       <div className="pv-map__plates">
         {Array.from({ length: 6 }, (_, index) => (
-          <Skeleton key={index} />
+          <div key={index}>
+            <Skeleton />
+          </div>
         ))}
       </div>
     </Scene>

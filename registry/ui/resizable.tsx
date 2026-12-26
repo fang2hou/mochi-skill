@@ -4,12 +4,14 @@ import {
   type ComponentProps,
   createContext,
   type CSSProperties,
+  type ReactNode,
   type Ref,
   use,
   useId,
   useLayoutEffect,
   useMemo,
   useRef,
+  useState,
 } from "react";
 import {
   PanelLine,
@@ -17,7 +19,6 @@ import {
   type PanelsOrientation,
 } from "./panel-line";
 import { type PanelOptions, PanelGroup } from "./panel-group";
-import type { PanelSize } from "./panel-sizes";
 import { classes } from "./part";
 import { type UiTexts, useUiText } from "./ui-text";
 import "./resizable.css";
@@ -93,7 +94,14 @@ export function ResizablePanelGroup({
 }
 
 // Close to what the script works out, for the page before it has run.
-function firstFlex(size: PanelSize | undefined): CSSProperties {
+function firstFlex({
+  collapsible,
+  collapsed,
+  collapsedSize = 0,
+  size: said,
+  defaultSize,
+}: PanelOptions): CSSProperties {
+  const size = collapsible && collapsed ? collapsedSize : (said ?? defaultSize);
   if (size === undefined) return { flex: "1 1 0" };
   return { flex: `0 1 ${typeof size === "number" ? `${size}px` : size}` };
 }
@@ -107,13 +115,16 @@ export function ResizablePanel({
   minSize = 0,
   maxSize,
   collapsible = false,
+  collapsedSize = 0,
+  collapsed,
+  onCollapsedChange,
   size,
   onSizeChange,
   onSizeCommitted,
   className,
   ...rest
 }: ResizablePanelProps) {
-  const { group } = useGroup();
+  const { group, orientation } = useGroup();
   const box = useRef<HTMLDivElement>(null);
   const id = useId();
   const options = {
@@ -121,6 +132,9 @@ export function ResizablePanel({
     minSize,
     maxSize,
     collapsible,
+    collapsedSize,
+    collapsed,
+    onCollapsedChange,
     size,
     onSizeChange,
     onSizeCommitted,
@@ -138,15 +152,49 @@ export function ResizablePanel({
   );
   useLayoutEffect(() => {
     if (box.current !== null) group.changePanel(box.current);
-  }, [group, size, minSize, maxSize, collapsible]);
+  }, [group, size, minSize, maxSize, collapsible, collapsedSize, collapsed]);
+  // The group writes the size from then on, so the page never says it again.
+  const [flex] = useState(() => firstFlex(options));
+  const isRail =
+    collapsible && collapsedSize > 0 && orientation === "horizontal";
   return (
     <div
       ref={box}
       id={id}
       className="ui-resizable__panel"
-      style={firstFlex(size ?? defaultSize)}
+      data-rail={isRail || undefined}
+      style={
+        isRail
+          ? ({ ...flex, "--panel-rail": `${collapsedSize}px` } as CSSProperties)
+          : flex
+      }
     >
       <div className={classes("ui-resizable__content", className)} {...rest} />
+    </div>
+  );
+}
+
+export interface ResizablePanelHeadProps extends ComponentProps<"div"> {
+  // What stands at the end, such as the button that folds the panel.
+  readonly action?: ReactNode;
+}
+
+// A name and a button at the top of a panel. Where the panel becomes a rail the name fades and the button, which keeps
+// its distance to the line, comes to stand in the middle.
+export function ResizablePanelHead({
+  action,
+  className,
+  children,
+  ...rest
+}: ResizablePanelHeadProps) {
+  return (
+    <div className={classes("ui-resizable__head", className)} {...rest}>
+      <div className="ui-resizable__name">
+        <span className="ui-resizable__title">{children}</span>
+      </div>
+      {action !== undefined && (
+        <div className="ui-resizable__action">{action}</div>
+      )}
     </div>
   );
 }

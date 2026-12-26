@@ -165,7 +165,7 @@ const id = toast.add({
     not: "a question (`alert-dialog`), a short task (`dialog`).",
   },
   "portal-host": {
-    use: "Overlays in another window or frame, such as Picture-in-Picture.",
+    use: "A part of the page in a small window that stays in front (Picture-in-Picture): its menus, tips and dialogs open there and not in the page behind.",
     not: "an ordinary page; nothing is needed there.",
   },
   badge: {
@@ -292,7 +292,7 @@ const id = toast.add({
     not: "figures to compare (`table`).",
   },
   resizable: {
-    use: "Panels side by side or above each other whose line is drawn by hand and by key, such as a list and its letter: `ResizablePanelGroup`, `ResizablePanel` with its sizes in pixels or as a share, `ResizableHandle` between them. `collapsible` lets a panel go to nothing, `storageKey` remembers the sizes.",
+    use: "Panels side by side or above each other whose line is drawn by hand and by key, such as a list and its letter: `ResizablePanelGroup`, `ResizablePanel` with its sizes in pixels or as a share, `ResizableHandle` between them. `collapsible` lets a panel go to nothing, and with `collapsedSize` it becomes a rail instead: a `List` in it shows only its marks, a `count` as a dot, a `ListLabel` as a line. The rail is as wide as the mark with its room on both sides (56 for icons of 16 px in rows with 8 px beside them), and each row takes a `Tooltip` with its name while `onCollapsedChange` says so. A rail is right for a few places people know well, each with a clear icon of its own; a list whose rows look alike without their names, such as letters or files, goes to nothing. `ResizablePanelHead` holds the name of the panel and the button that folds it, `storageKey` remembers the sizes.",
     not: "the pages of an app beside the content (`sidebar`, which has it); columns that fit the window by themselves (`page`).",
     sample: `<ResizablePanelGroup storageKey="letters" style={{ height: 440 }}>
   <ResizablePanel defaultSize={280} minSize={200} maxSize={420} collapsible>
@@ -302,7 +302,29 @@ const id = toast.add({
   <ResizablePanel minSize={320}>
     <Letter />
   </ResizablePanel>
-</ResizablePanelGroup>`,
+</ResizablePanelGroup>
+
+// A rail of icons. The padding stands around the list, never as a margin on it.
+<ResizablePanel
+  collapsible
+  collapsedSize={56}
+  minSize={176}
+  collapsed={folded}
+  onCollapsedChange={setFolded}
+>
+  <nav style={{ padding: "var(--space-4)" }}>
+    <List size="compact" following>
+      <ListItem>
+        <Tooltip label="受信箱" side="inline-end" disabled={!folded}>
+          <ListRow selected>
+            <Icon icon={Inbox} />
+            <ListText title="受信箱" count={12} />
+          </ListRow>
+        </Tooltip>
+      </ListItem>
+    </List>
+  </nav>
+</ResizablePanel>`,
   },
   sidebar: {
     use: "The pages of an app or a site beside the content, in groups, with search; `SidebarProvider` around the page, `SidebarTrigger` in its header. With `collapsible` the button and Cmd or Ctrl with B hide it, and while it is hidden it comes in over the page when the pointer goes to its edge. With `resizable` its width is drawn at the edge. `storageKey` remembers both, and in a narrow window it is a drawer by itself. `SidebarPage` is the page beside it: a long one is laid out once while the sidebar goes or comes, and not in every frame.",
@@ -380,7 +402,7 @@ const id = toast.add({
     use: "How far the light of `confirm-glow` may shine on each side of a control.",
   },
   "steady-corners": {
-    use: "Corners that keep their radius while a box is animated by Motion. The box is never lower than twice its radius.",
+    use: "Corners that keep their radius while Motion stretches a box. Give it to a ground without text and lay the text over it, or the letters are stretched too. The box is never lower than twice its radius.",
   },
   "selection-thumb": {
     use: "The ground that slides to the selected item in a control of your own. Put it first in the track. Give the items `color: var(--ground-ink, var(--color-text-2))` and a radius, say another ink of theirs, such as that of a hover, in `--track-ink`, give the track `isolation: isolate`, and write the bold look for `[data-selected]`: the part holds it back until the ground is there.",

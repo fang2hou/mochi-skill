@@ -197,6 +197,8 @@ float driftOver(vec2 at) {
 vec3 look(vec2 pixel) {
   vec2 at = vec2(pixel.x, size.y * ratio - pixel.y) / ratio;
   vec2 s = (at - origin) / (100.0 * scale) * vec2(1.0, -1.0);
+  // The grains lie around the mochi and not from the edge of the painting, so they are the same at every width.
+  at.x += 1200.0 - origin.x;
   vec3 up = vec3(0.0, cos(tilt), -sin(tilt));
   vec3 view = vec3(0.0, sin(tilt), cos(tilt));
   vec3 eye = vec3(s.x, 0.0, 0.0) + up * s.y + view * 16.0;

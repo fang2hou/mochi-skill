@@ -121,7 +121,10 @@ A ground that goes from one item to another changes nothing in the letters it pa
 
 **15. Corners keep their radius while a box grows**, and `prefers-reduced-motion` is respected. `base.css` does the second for CSS; motion in script has to ask.
 
-- Right: `useSteadyCorners` on a box that Motion lays out; a box that grows by `height`.
+A box that opens grows downwards from an upper edge that stands still. Its heading does not move, and what is added stands where it will be from the first frame and is uncovered by the growing edge. So Motion's `layout` never stands on a box with text in it: it scales the letters with the box.
+
+- Right: `useSteadyCorners` and `layout` on an empty ground, with the text over it in a box that is not animated; a box that grows by `height`.
+- Wrong: `<motion.section layout>` around a heading, or `layout="position"` on the heading to mend it.
 - Wrong: `transform: scale()` on a box to make it larger, which stretches its corners; a box lower than twice its radius, which flattens them; a rounded box inside a plain panel that opens, which cuts them off square (`CollapsiblePanel framed` is a box that grows itself).
 
 **16. Nothing around a change moves.** A label that changes keeps the width of its longest form (`StableText`), figures that count have `ui-tabular`, work and success show inside the button (`FeedbackButton`), and content on its way has a `Skeleton` of its final size. What is pressed keeps its place and its size whatever the press shows: tabs, a collapsible and an accordion never take their width from what they open, so in a parent that shrinks to its content they get a `width`, and a button stands above what it changes, not below.
