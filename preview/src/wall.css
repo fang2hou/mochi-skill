@@ -183,6 +183,12 @@
   flex: 1;
 }
 
+/* The commands of an answer stand a little out of its line. */
+.pv-chat__turns > .ui-scroll-area__viewport {
+  margin-inline-start: -6px;
+  padding-inline-start: 6px;
+}
+
 .pv-chat .ui-composer {
   flex: none;
 }
