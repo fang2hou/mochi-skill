@@ -32,6 +32,9 @@ export interface ChatThreadActions {
   readonly toEnd: () => void;
   // Brings a message to the top and marks it for a moment. False when it is not in the thread.
   readonly toMessage: (id: string) => boolean;
+  // Said before a change the reader has asked for in the middle of the text, such as another version of a message:
+  // what they are looking at keeps its place, also at the end.
+  readonly stay: () => void;
 }
 
 export interface ChatThreadProps extends Omit<
@@ -130,6 +133,7 @@ export function ChatThread({
     () => ({
       toEnd: () => scroll.current?.toEnd(),
       toMessage: (id) => scroll.current?.toMessage(id) ?? false,
+      stay: () => scroll.current?.stay(),
     }),
     [],
   );

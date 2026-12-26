@@ -99,7 +99,7 @@ export function ContextMeter({
             style={{ strokeDashoffset: 1 - share }}
           />
         </svg>
-        {percent}
+        <span className="ui-context-meter__share">{percent}</span>
       </PreviewCardTrigger>
       <PreviewCardContent
         side={side}

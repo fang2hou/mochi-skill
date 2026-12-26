@@ -384,8 +384,36 @@ const id = toast.add({
     not: "a chat between people with many names (`list`), a Markdown renderer or a client for a model; pass what yours makes as children.",
   },
   composer: {
-    use: "The box in which one writes to an agent: grows, takes tools and files, also pasted or dropped, sends with Enter, and its send button becomes stop while the agent works.",
+    use: "The box in which one writes to an agent: grows, takes tools and files, also pasted or dropped, sends with Enter, and its send button becomes stop while the agent works. With `onQueue` one writes on meanwhile (`message-queue`), `voice` and `row` take `dictation`, and `onTalk` starts a `voice-conversation` from the empty box.",
     not: "a comment or a field in a form (`textarea`).",
+  },
+  dictation: {
+    use: "Speaking instead of typing: a microphone beside send (`DictationButton`, for `voice` of a `composer`), and the row that takes the place of the tools while it listens (`Dictation`, for `row`), with the voice, the time, cancel and accept, and what is wrong when nothing comes. Words that are not certain yet go into `uncertain`.",
+    not: "talking with the agent (`voice-conversation`), recording sound; it asks for no microphone and recognises nothing.",
+  },
+  "voice-conversation": {
+    use: "Talking with an agent instead of writing, in the place of the thread: a mochi that listens, thinks and speaks, subtitles, mute, interrupt and end. What was said belongs in the thread as ordinary messages.",
+    not: "one message by voice (`dictation`), a call between people.",
+  },
+  "voice-face": {
+    use: "The mochi of a `voice-conversation` alone, at any size: its look says whether the agent listens, thinks or speaks.",
+    not: "an avatar in a list (`avatar`), a sign of work in a line (`spinner`).",
+  },
+  "voice-level": {
+    use: "A voice as a row of lines, still while nobody speaks; a plain bar under reduced motion.",
+    not: "a share of something (`meter`), the picture of a recording.",
+  },
+  "read-aloud": {
+    use: "The last of the `MessageActions`: read an answer aloud, pause, go on and stop. The voice belongs to the app.",
+    not: "talking with the agent (`voice-conversation`), a player for sound.",
+  },
+  "message-queue": {
+    use: "What was written while the agent still answers, above the `composer` with `onQueue`: edit, remove, or send at once.",
+    not: "the steps of a task (`plan`).",
+  },
+  "message-editor": {
+    use: "Changing a message of one's own where it stands (`EditableContent` in the place of `MessageContent`), and the way back to what it was before (`MessageVersions`). `MessageEditor` is the field alone.",
+    not: "a title or a name (`inline-field`).",
   },
   attachment: {
     use: "A file that goes with a message: its name, size, upload and failure, with a small picture where there is one; several in an `AttachmentList`.",
@@ -467,6 +495,20 @@ const id = toast.add({
   },
   "copy-button": {
     use: "A button that puts a text into the clipboard and draws a check, as an icon or with its word.",
+  },
+  "spoken-text": {
+    use: "Text that comes with a voice: settled words in full ink, uncertain ones or those still to be said quieter.",
+  },
+  "voice-motion": {
+    use: "How a voice moves things: the level as a number or a function asked once per frame, its rise and fall, and the spring of the dough.",
+  },
+  "use-stream-level": {
+    use: "How loud a `MediaStream` is, as the `level` of `dictation`, `voice-level` and `voice-conversation`. It asks for no microphone; the app passes the stream.",
+    sample:
+      "const level = useStreamLevel(stream);\n\n<VoiceLevel level={level} />;",
+  },
+  "use-takeover": {
+    use: "For a mode that takes the place of what one was doing: it has the focus, Escape leaves it, and the focus goes back.",
   },
   announcement: {
     use: "One sentence said politely by a screen reader when something changes that has no text of its own on the page.",

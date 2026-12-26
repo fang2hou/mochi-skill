@@ -1,0 +1,13 @@
+.pv-voice-face {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  align-items: center;
+  width: 100%;
+  max-width: 420px;
+  padding-block-start: 40px;
+}
+
+.pv-voice-face-room {
+  padding: 20px 28px;
+}

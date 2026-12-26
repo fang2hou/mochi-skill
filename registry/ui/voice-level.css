@@ -1,0 +1,60 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-voice-level {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: 24px;
+    overflow: hidden;
+    color: var(--color-accent);
+  }
+
+  .ui-voice-level__lines {
+    flex: none;
+    overflow: visible;
+  }
+
+  /* The ends stay round while the line grows: its width is not scaled with it. */
+  .ui-voice-level__lines > line {
+    stroke: currentColor;
+    stroke-width: 2.5px;
+    stroke-linecap: round;
+    transform-origin: 0 50%;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .ui-voice-level__bar {
+    display: none;
+    width: 100%;
+    max-width: 160px;
+    height: 6px;
+    overflow: hidden;
+    border-radius: var(--radius-bar);
+    background: var(--color-track);
+  }
+
+  .ui-voice-level__fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: currentColor;
+    translate: -100% 0;
+  }
+
+  .ui-voice-level__bar:dir(rtl) {
+    scale: -1 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-voice-level__lines {
+      display: none;
+    }
+
+    .ui-voice-level__bar {
+      display: block;
+    }
+  }
+}

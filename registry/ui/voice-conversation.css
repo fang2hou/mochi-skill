@@ -1,0 +1,91 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-voice-conversation {
+    container-type: size;
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 320px;
+    outline: none;
+  }
+
+  .ui-voice-conversation__stage {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 0;
+  }
+
+  .ui-voice-conversation__face {
+    --face-size: clamp(120px, min(46cqw, 38cqh), 236px);
+  }
+
+  .ui-voice-conversation__level {
+    display: none;
+  }
+
+  /* Room for four lines from the first word on, so nothing moves while they come. */
+  .ui-voice-conversation__caption {
+    flex: none;
+    width: 100%;
+    max-width: 480px;
+    height: calc(4 * 28px);
+    margin-block-start: clamp(28px, 9cqh, 64px);
+    padding-inline: 24px;
+  }
+
+  .ui-voice-conversation__words {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    color: var(--color-text-strong);
+    font-size: var(--text-2xl);
+    line-height: 28px;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .ui-voice-conversation__words[data-from="user"] {
+    color: var(--color-text-2);
+    text-align: start;
+    text-wrap: wrap;
+  }
+
+  .ui-voice-conversation__controls {
+    display: grid;
+    flex: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: var(--group-gap);
+    width: min(100% - 32px, 400px);
+    padding-block: var(--space-6) 16px;
+  }
+
+  .ui-voice-conversation__controls > * {
+    width: 100%;
+    padding-inline: var(--space-4);
+  }
+
+  @container (max-width: 375px) {
+    .ui-voice-conversation__controls .ui-icon {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-voice-conversation__level {
+      display: flex;
+      flex: none;
+      width: 160px;
+      margin-block: 44px -28px;
+    }
+  }
+}

@@ -1,0 +1,63 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-message-editor .ui-textarea__input {
+    padding: 8.5px 12.5px 4.5px;
+  }
+
+  .ui-message-editor > .ui-textarea__scroll {
+    margin-block-end: 0;
+  }
+
+  .ui-message-editor > .ui-textarea__foot {
+    --holder-inset: 6px;
+    --group-gap: var(--holder-inset);
+
+    gap: var(--group-gap);
+    border: var(--holder-inset) solid transparent;
+    border-block-start-width: 2px;
+    padding: 0;
+  }
+
+  .ui-editable-content {
+    width: 100%;
+  }
+
+  .ui-editable-content__row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--group-gap);
+  }
+
+  .ui-icon-button.ui-editable-content__edit {
+    color: var(--color-text-3);
+  }
+
+  /* With a pointer it comes with the pointer; a finger has nothing to bring it up with. */
+  @media (hover: hover) {
+    .ui-message:not(:hover) .ui-editable-content__edit:not(:focus-visible) {
+      opacity: 0;
+    }
+  }
+
+  .ui-message-versions {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 28px;
+    margin-inline-end: -6px;
+    color: var(--color-text-2);
+    font-size: var(--text-xs);
+    line-height: 18px;
+  }
+
+  .ui-message-versions__count {
+    min-width: 3ch;
+    text-align: center;
+  }
+
+  .ui-message-versions .ui-icon:dir(rtl) {
+    scale: -1 1;
+  }
+}

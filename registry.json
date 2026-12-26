@@ -46,6 +46,7 @@
         "fang2hou/mochi/date-picker",
         "fang2hou/mochi/day-label",
         "fang2hou/mochi/dialog",
+        "fang2hou/mochi/dictation",
         "fang2hou/mochi/drawer",
         "fang2hou/mochi/elapsed-time",
         "fang2hou/mochi/empty-state",
@@ -79,6 +80,8 @@
         "fang2hou/mochi/marker",
         "fang2hou/mochi/menu",
         "fang2hou/mochi/message",
+        "fang2hou/mochi/message-editor",
+        "fang2hou/mochi/message-queue",
         "fang2hou/mochi/meter",
         "fang2hou/mochi/minutes-since",
         "fang2hou/mochi/model-picker",
@@ -100,6 +103,7 @@
         "fang2hou/mochi/questionnaire",
         "fang2hou/mochi/questionnaire-state",
         "fang2hou/mochi/radio-group",
+        "fang2hou/mochi/read-aloud",
         "fang2hou/mochi/reasoning",
         "fang2hou/mochi/run-in-background",
         "fang2hou/mochi/run-line",
@@ -121,6 +125,7 @@
         "fang2hou/mochi/sliding-ground",
         "fang2hou/mochi/source",
         "fang2hou/mochi/spinner",
+        "fang2hou/mochi/spoken-text",
         "fang2hou/mochi/stable-text",
         "fang2hou/mochi/stat-tile",
         "fang2hou/mochi/steady-corners",
@@ -146,7 +151,13 @@
         "fang2hou/mochi/ui-text",
         "fang2hou/mochi/use-auto-height",
         "fang2hou/mochi/use-follow-end",
-        "fang2hou/mochi/use-now"
+        "fang2hou/mochi/use-now",
+        "fang2hou/mochi/use-stream-level",
+        "fang2hou/mochi/use-takeover",
+        "fang2hou/mochi/voice-conversation",
+        "fang2hou/mochi/voice-face",
+        "fang2hou/mochi/voice-level",
+        "fang2hou/mochi/voice-motion"
       ]
     },
     {
@@ -768,7 +779,7 @@
       "name": "composer",
       "type": "registry:ui",
       "title": "Composer",
-      "description": "The box in which one writes to an agent: grows, takes tools and files, also pasted or dropped, sends with Enter, and its send button becomes stop while the agent works.",
+      "description": "The box in which one writes to an agent: grows, takes tools and files, also pasted or dropped, sends with Enter, and its send button becomes stop while the agent works. With onQueue one writes on meanwhile (message-queue), voice and row take dictation, and onTalk starts a voice-conversation from the empty box.",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -776,6 +787,8 @@
         "fang2hou/mochi/composer-keys",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/presence",
+        "fang2hou/mochi/spoken-text",
         "fang2hou/mochi/textarea",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text"
@@ -1027,6 +1040,40 @@
           "path": "registry/ui/dialog.css",
           "type": "registry:ui",
           "target": "@ui/dialog.css"
+        }
+      ]
+    },
+    {
+      "name": "dictation",
+      "type": "registry:ui",
+      "title": "Dictation",
+      "description": "Speaking instead of typing: a microphone beside send (DictationButton, for voice of a composer), and the row that takes the place of the tools while it listens (Dictation, for row), with the voice, the time, cancel and accept, and what is wrong when nothing comes. Words that are not certain yet go into uncertain.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/announcement",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/changing-text",
+        "fang2hou/mochi/elapsed-time",
+        "fang2hou/mochi/exchange",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-takeover",
+        "fang2hou/mochi/voice-level",
+        "fang2hou/mochi/voice-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/dictation.tsx",
+          "type": "registry:ui",
+          "target": "@ui/dictation.tsx"
+        },
+        {
+          "path": "registry/ui/dictation.css",
+          "type": "registry:ui",
+          "target": "@ui/dictation.css"
         }
       ]
     },
@@ -1797,6 +1844,69 @@
       ]
     },
     {
+      "name": "message-editor",
+      "type": "registry:ui",
+      "title": "Message editor",
+      "description": "Changing a message of one's own where it stands (EditableContent in the place of MessageContent), and the way back to what it was before (MessageVersions). MessageEditor is the field alone.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/announcement",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/composer-keys",
+        "fang2hou/mochi/exchange",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/is-composing",
+        "fang2hou/mochi/message",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/textarea",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/message-editor.tsx",
+          "type": "registry:ui",
+          "target": "@ui/message-editor.tsx"
+        },
+        {
+          "path": "registry/ui/message-editor.css",
+          "type": "registry:ui",
+          "target": "@ui/message-editor.css"
+        }
+      ]
+    },
+    {
+      "name": "message-queue",
+      "type": "registry:ui",
+      "title": "Message queue",
+      "description": "What was written while the agent still answers, above the composer with onQueue: edit, remove, or send at once.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/announcement",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/exchange",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/message-editor",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/message-queue.tsx",
+          "type": "registry:ui",
+          "target": "@ui/message-queue.tsx"
+        },
+        {
+          "path": "registry/ui/message-queue.css",
+          "type": "registry:ui",
+          "target": "@ui/message-queue.css"
+        }
+      ]
+    },
+    {
       "name": "meter",
       "type": "registry:ui",
       "title": "Meter",
@@ -2287,6 +2397,35 @@
           "path": "registry/ui/radio-group.css",
           "type": "registry:ui",
           "target": "@ui/radio-group.css"
+        }
+      ]
+    },
+    {
+      "name": "read-aloud",
+      "type": "registry:ui",
+      "title": "Read aloud",
+      "description": "The last of the MessageActions: read an answer aloud, pause, go on and stop. The voice belongs to the app.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/announcement",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/presence",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/read-aloud.tsx",
+          "type": "registry:ui",
+          "target": "@ui/read-aloud.tsx"
+        },
+        {
+          "path": "registry/ui/read-aloud.css",
+          "type": "registry:ui",
+          "target": "@ui/read-aloud.css"
         }
       ]
     },
@@ -2811,6 +2950,26 @@
           "path": "registry/ui/spinner.css",
           "type": "registry:ui",
           "target": "@ui/spinner.css"
+        }
+      ]
+    },
+    {
+      "name": "spoken-text",
+      "type": "registry:ui",
+      "title": "spoken-text",
+      "description": "Text that comes with a voice: settled words in full ink, uncertain ones or those still to be said quieter.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/spoken-text.tsx",
+          "type": "registry:ui",
+          "target": "@ui/spoken-text.tsx"
+        },
+        {
+          "path": "registry/ui/spoken-text.css",
+          "type": "registry:ui",
+          "target": "@ui/spoken-text.css"
         }
       ]
     },
@@ -3398,6 +3557,143 @@
           "path": "registry/ui/use-now.ts",
           "type": "registry:ui",
           "target": "@ui/use-now.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-stream-level",
+      "type": "registry:ui",
+      "title": "use-stream-level",
+      "description": "How loud a MediaStream is, as the level of dictation, voice-level and voice-conversation. It asks for no microphone; the app passes the stream.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/voice-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/use-stream-level.ts",
+          "type": "registry:ui",
+          "target": "@ui/use-stream-level.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-takeover",
+      "type": "registry:ui",
+      "title": "use-takeover",
+      "description": "For a mode that takes the place of what one was doing: it has the focus, Escape leaves it, and the focus goes back.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/use-takeover.ts",
+          "type": "registry:ui",
+          "target": "@ui/use-takeover.ts"
+        }
+      ]
+    },
+    {
+      "name": "voice-conversation",
+      "type": "registry:ui",
+      "title": "Voice conversation",
+      "description": "Talking with an agent instead of writing, in the place of the thread: a mochi that listens, thinks and speaks, subtitles, mute, interrupt and end. What was said belongs in the thread as ordinary messages.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/announcement",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/exchange",
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/presence",
+        "fang2hou/mochi/spoken-text",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/toggle",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-takeover",
+        "fang2hou/mochi/voice-face",
+        "fang2hou/mochi/voice-level",
+        "fang2hou/mochi/voice-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/voice-conversation.tsx",
+          "type": "registry:ui",
+          "target": "@ui/voice-conversation.tsx"
+        },
+        {
+          "path": "registry/ui/voice-conversation.css",
+          "type": "registry:ui",
+          "target": "@ui/voice-conversation.css"
+        }
+      ]
+    },
+    {
+      "name": "voice-face",
+      "type": "registry:ui",
+      "title": "Voice face",
+      "description": "The mochi of a voice-conversation alone, at any size: its look says whether the agent listens, thinks or speaks.",
+      "categories": ["agents"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/voice-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/voice-face.tsx",
+          "type": "registry:ui",
+          "target": "@ui/voice-face.tsx"
+        },
+        {
+          "path": "registry/ui/voice-face.css",
+          "type": "registry:ui",
+          "target": "@ui/voice-face.css"
+        }
+      ]
+    },
+    {
+      "name": "voice-level",
+      "type": "registry:ui",
+      "title": "Voice level",
+      "description": "A voice as a row of lines, still while nobody speaks; a plain bar under reduced motion.",
+      "categories": ["agents"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/voice-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/voice-level.tsx",
+          "type": "registry:ui",
+          "target": "@ui/voice-level.tsx"
+        },
+        {
+          "path": "registry/ui/voice-level.css",
+          "type": "registry:ui",
+          "target": "@ui/voice-level.css"
+        }
+      ]
+    },
+    {
+      "name": "voice-motion",
+      "type": "registry:ui",
+      "title": "voice-motion",
+      "description": "How a voice moves things: the level as a number or a function asked once per frame, its rise and fall, and the spring of the dough.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/voice-motion.ts",
+          "type": "registry:ui",
+          "target": "@ui/voice-motion.ts"
         }
       ]
     }

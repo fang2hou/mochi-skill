@@ -36,7 +36,7 @@
     min-width: 0;
   }
 
-  .ui-message[data-from="user"] > .ui-message__content {
+  .ui-message[data-from="user"] .ui-message__content {
     width: fit-content;
     max-width: min(84%, 560px);
     padding: var(--space-4) var(--space-7);

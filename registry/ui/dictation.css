@@ -1,0 +1,74 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-dictation {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--group-gap);
+    min-width: 0;
+    height: 32px;
+    outline: none;
+  }
+
+  .ui-dictation__middle {
+    flex: 1;
+  }
+
+  .ui-dictation__run {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    height: 32px;
+  }
+
+  .ui-dictation__voice {
+    display: grid;
+    flex: 1;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .ui-dictation__voice > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+    transition: opacity var(--duration-screen) var(--ease-in-out);
+  }
+
+  .ui-dictation__asking,
+  .ui-dictation__end {
+    overflow: hidden;
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-dictation__end {
+    margin-inline-end: auto;
+  }
+
+  .ui-dictation[data-phase="asking"] .ui-voice-level,
+  .ui-dictation:not([data-phase="asking"]) .ui-dictation__asking {
+    opacity: 0;
+  }
+
+  .ui-dictation:not([data-phase="asking"]) .ui-dictation__asking {
+    visibility: hidden;
+    transition:
+      opacity var(--duration-screen) var(--ease-in-out),
+      visibility 0s var(--duration-screen);
+  }
+
+  /* Its room is there before the clock begins, and does not follow the figures. */
+  .ui-dictation__time {
+    flex: none;
+    min-width: 5ch;
+    color: var(--color-text-2);
+    font-size: var(--text-sm);
+    line-height: 20px;
+    text-align: end;
+  }
+}

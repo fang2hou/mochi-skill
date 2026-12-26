@@ -17,6 +17,7 @@ export interface ChatScroll {
   readonly toEnd: () => void;
   // False when there is no such message in the thread.
   readonly toMessage: (id: string) => boolean;
+  readonly stay: () => void;
   readonly stop: () => void;
 }
 
@@ -465,6 +466,13 @@ export function followChat({
         glide(() => Math.min(topOf(item), endOf(sizes())), showFound);
       });
       return true;
+    },
+    stay: () => {
+      following = false;
+      halt();
+      at = place();
+      holdPlace();
+      report();
     },
     stop: () => {
       cancelAnimationFrame(frame);

@@ -26,7 +26,7 @@ Files: `chat-thread.tsx`, `chat-thread.css`. Comes with: `button`, `chat-scroll`
 ## Types
 
 - `ChatThreadStart`: `"last-turn" | "end" | "start"`
-- `ChatThreadActions`: `{ toEnd: () => void; toMessage: (id: string) => boolean }`
+- `ChatThreadActions`: `{ toEnd: () => void; toMessage: (id: string) => boolean; stay: () => void }`
 
 ## Sample
 

@@ -1,0 +1,38 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-read-aloud {
+    position: relative;
+    display: inline-flex;
+    gap: var(--group-gap);
+  }
+
+  .ui-icon-button.ui-read-aloud__main {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .ui-read-aloud__main > .ui-icon {
+    grid-area: 1 / 1;
+    transition:
+      opacity var(--fade-in),
+      scale var(--fade-in);
+  }
+
+  .ui-read-aloud__main:not([data-reading="stopped"]) > .ui-icon:nth-of-type(1),
+  .ui-read-aloud__main:not([data-reading="playing"]) > .ui-icon:nth-of-type(2),
+  .ui-read-aloud__main:not([data-reading="paused"]) > .ui-icon:nth-of-type(3) {
+    opacity: 0;
+    scale: 0.7;
+  }
+
+  .ui-icon-button.ui-read-aloud__stop[data-closing] {
+    opacity: 0;
+  }
+
+  @starting-style {
+    .ui-icon-button.ui-read-aloud__stop {
+      opacity: 0;
+    }
+  }
+}

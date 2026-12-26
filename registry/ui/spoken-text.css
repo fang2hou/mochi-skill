@@ -1,0 +1,21 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-spoken-text {
+    white-space: pre-wrap;
+  }
+
+  .ui-spoken-text__rest {
+    color: var(--color-text-3);
+  }
+
+  .ui-spoken-text__settled[data-new] {
+    animation: ui-spoken-text-settle var(--duration-screen) var(--ease);
+  }
+
+  @keyframes ui-spoken-text-settle {
+    from {
+      color: var(--color-text-3);
+    }
+  }
+}

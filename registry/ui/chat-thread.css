@@ -86,7 +86,7 @@
     content: none;
   }
 
-  .ui-chat-thread__item > .ui-message[data-from="user"] > .ui-message__content {
+  .ui-chat-thread__item > .ui-message[data-from="user"] .ui-message__content {
     transition:
       background-color 700ms var(--ease),
       color 700ms var(--ease);
@@ -94,7 +94,7 @@
 
   .ui-chat-thread__item[data-found]
     > .ui-message[data-from="user"]
-    > .ui-message__content {
+    .ui-message__content {
     background: var(--color-accent-fill);
     color: var(--color-on-accent-fill);
     transition:

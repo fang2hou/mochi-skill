@@ -1,0 +1,91 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-message-queue {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The gap goes with its row, so an empty list takes no room at all. */
+  .ui-message-queue__item {
+    flex: none;
+    min-width: 0;
+    padding-block-end: var(--group-gap);
+    interpolate-size: allow-keywords;
+    transition:
+      height var(--duration-screen) var(--ease-in-out),
+      padding-block var(--duration-screen) var(--ease-in-out),
+      opacity var(--duration-screen) var(--ease);
+  }
+
+  @starting-style {
+    .ui-message-queue__item {
+      height: 0;
+      padding-block-end: 0;
+      opacity: 0;
+    }
+  }
+
+  /* Faded first, closed after: a row still seen would lose its corners. */
+  .ui-message-queue__item[data-leaving] {
+    height: 0;
+    padding-block-end: 0;
+    overflow: clip;
+    opacity: 0;
+    transition-duration:
+      var(--duration-screen), var(--duration-screen), var(--duration-pop-out);
+  }
+
+  .ui-message-queue__row {
+    --holder-height: 40px;
+    --holder-radius: var(--surface-radius-control);
+    --holder-inset: 6px;
+
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    height: 40px;
+    padding-inline: 12px 6px;
+    border-radius: var(--holder-radius);
+    corner-shape: squircle;
+    background: var(--color-control);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  .ui-message-queue__icon {
+    color: var(--color-text-3);
+  }
+
+  .ui-message-queue__icon:dir(rtl) {
+    scale: -1 1;
+  }
+
+  .ui-message-queue__text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ui-message-queue__line {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-message-queue__actions {
+    --group-gap: var(--holder-inset);
+
+    display: flex;
+    flex: none;
+    gap: var(--group-gap);
+  }
+
+  .ui-message-queue__actions > .ui-icon-button {
+    border-radius: var(--inner-radius);
+  }
+}

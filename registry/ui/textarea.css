@@ -68,6 +68,25 @@
     outline: none;
   }
 
+  .ui-textarea__input:has(+ .ui-textarea__cover) {
+    visibility: hidden;
+  }
+
+  .ui-textarea__scroll:has(.ui-textarea__cover) > .ui-scroll-area__viewport {
+    position: relative;
+  }
+
+  .ui-textarea__cover {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    padding: 7.5px 10.5px;
+    color: var(--color-text);
+    line-height: var(--textarea-line);
+    text-wrap: wrap;
+    white-space: pre-wrap;
+  }
+
   .ui-textarea__input::placeholder {
     color: var(--color-text-3);
     opacity: 1;

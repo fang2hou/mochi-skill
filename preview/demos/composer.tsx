@@ -4,6 +4,7 @@ import { Attachment, AttachmentList } from "../../registry/ui/attachment";
 import { IconButton } from "../../registry/ui/button";
 import { Composer } from "../../registry/ui/composer";
 import { ContextMeter } from "../../registry/ui/context-meter";
+import { DictationButton } from "../../registry/ui/dictation";
 import { Icon } from "../../registry/ui/icon";
 import {
   Menu,
@@ -48,6 +49,10 @@ const texts = defineTexts({
     working: "作業中",
     workingNote:
       "送信ボタンが停止ボタンに変わります。次の依頼は書きためておけます。",
+    voice: "声で話す",
+    voiceNote:
+      "マイクは送信ボタンの隣に置きます。何も書いていない間は、送信ボタンの場所から音声での会話を始められます。",
+    talks: "ここで音声での会話に切り替わります。",
     grows: "長い文章",
     growsNote: "決めた行数まで伸び、そこから先は中でスクロールします。",
     disabled: "無効",
@@ -86,6 +91,10 @@ const texts = defineTexts({
     documents: "附件",
     working: "执行中",
     workingNote: "发送按钮变成停止按钮，下一条要求可以先写好。",
+    voice: "用语音",
+    voiceNote:
+      "麦克风放在发送按钮旁边。还没有输入内容时，发送按钮的位置可以直接开始语音对话。",
+    talks: "这时会切换到语音对话。",
     grows: "较长的内容",
     growsNote: "先长到设定的行数，再在里面滚动。",
     disabled: "禁用",
@@ -126,6 +135,10 @@ const texts = defineTexts({
     working: "While it works",
     workingNote:
       "The send button becomes a stop button, and you can already write what comes next.",
+    voice: "With a voice",
+    voiceNote:
+      "The microphone stands beside send. While nothing is written, a conversation by voice starts from the place of send.",
+    talks: "The conversation by voice would start now.",
     grows: "A long text",
     growsNote: "It grows to the last row allowed, then scrolls inside.",
     disabled: "Disabled",
@@ -310,6 +323,25 @@ function Working() {
   );
 }
 
+function WithVoice() {
+  const t = useTexts(texts);
+  const [talks, setTalks] = useState(false);
+  return (
+    <>
+      <Composer
+        className="pv-composer"
+        onSend={() => setTalks(false)}
+        onTalk={() => setTalks(true)}
+        voice={<DictationButton />}
+        tools={<Tools />}
+      />
+      <p className="pv-composer-sent" aria-live="polite">
+        {talks && t.talks}
+      </p>
+    </>
+  );
+}
+
 export default function ComposerDemo() {
   const t = useTexts(texts);
   const [sent, setSent] = useState<string>();
@@ -337,6 +369,13 @@ export default function ComposerDemo() {
         note={t.workingNote}
       >
         <Working />
+      </DemoSection>
+      <DemoSection
+        title={t.voice}
+        props={["voice", "onTalk"]}
+        note={t.voiceNote}
+      >
+        <WithVoice />
       </DemoSection>
       <DemoSection title={t.grows} props={["maxRows"]} note={t.growsNote}>
         <Composer
