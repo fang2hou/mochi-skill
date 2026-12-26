@@ -11,20 +11,14 @@ import {
   X,
 } from "lucide-react";
 import { Button, IconButton } from "../../registry/ui/button";
+import { Icon, PauseGlyph, StopGlyph } from "../../registry/ui/icon";
 import {
-  Icon,
-  PauseGlyph,
-  StopGlyph,
-  type IconSize,
-} from "../../registry/ui/icon";
-import {
-  DemoRow,
-  DemoSection,
   type DemoMeta,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
 } from "../src/demo";
-import "./icon.css";
 
 export const meta: DemoMeta = {
   title: { ja: "アイコン", zh: "图标", en: "Icon" },
@@ -34,6 +28,7 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
     sizes: "サイズ",
     sizesNote:
       "線の太さは大きさに合わせて変わり、どの大きさでも同じ濃さに見えます。",
@@ -51,6 +46,7 @@ const texts = defineTexts({
     search: "検索",
   },
   zh: {
+    basic: "基本用法",
     sizes: "尺寸",
     sizesNote: "线宽随尺寸变化，各种尺寸看起来一样浓。",
     optical: "视觉大小",
@@ -67,6 +63,7 @@ const texts = defineTexts({
     search: "搜索",
   },
   en: {
+    basic: "Basic",
     sizes: "Sizes",
     sizesNote:
       "The stroke changes with the size, so every size looks equally dark.",
@@ -86,69 +83,136 @@ const texts = defineTexts({
   },
 });
 
-const sizes: readonly IconSize[] = [14, 16, 20, 24];
-const glyphs = [Search, Calendar, Settings, Pencil, Trash2, Sparkles, Check, X];
+function Basic() {
+  return <Icon icon={Search} />;
+}
+
+function Sizes() {
+  return (
+    <div style={{ display: "grid", gap: "var(--space-6)" }}>
+      <div style={{ display: "flex", gap: "var(--space-6)" }}>
+        <Icon icon={Search} size={14} />
+        <Icon icon={Calendar} size={14} />
+        <Icon icon={Settings} size={14} />
+        <Icon icon={Pencil} size={14} />
+        <Icon icon={Trash2} size={14} />
+        <Icon icon={Sparkles} size={14} />
+        <Icon icon={Check} size={14} />
+        <Icon icon={X} size={14} />
+      </div>
+      <div style={{ display: "flex", gap: "var(--space-6)" }}>
+        <Icon icon={Search} size={16} />
+        <Icon icon={Calendar} size={16} />
+        <Icon icon={Settings} size={16} />
+        <Icon icon={Pencil} size={16} />
+        <Icon icon={Trash2} size={16} />
+        <Icon icon={Sparkles} size={16} />
+        <Icon icon={Check} size={16} />
+        <Icon icon={X} size={16} />
+      </div>
+      <div style={{ display: "flex", gap: "var(--space-6)" }}>
+        <Icon icon={Search} size={20} />
+        <Icon icon={Calendar} size={20} />
+        <Icon icon={Settings} size={20} />
+        <Icon icon={Pencil} size={20} />
+        <Icon icon={Trash2} size={20} />
+        <Icon icon={Sparkles} size={20} />
+        <Icon icon={Check} size={20} />
+        <Icon icon={X} size={20} />
+      </div>
+      <div style={{ display: "flex", gap: "var(--space-6)" }}>
+        <Icon icon={Search} size={24} />
+        <Icon icon={Calendar} size={24} />
+        <Icon icon={Settings} size={24} />
+        <Icon icon={Pencil} size={24} />
+        <Icon icon={Trash2} size={24} />
+        <Icon icon={Sparkles} size={24} />
+        <Icon icon={Check} size={24} />
+        <Icon icon={X} size={24} />
+      </div>
+    </div>
+  );
+}
+
+function OpticalSize() {
+  const t = useTexts(texts);
+  const row = {
+    display: "flex",
+    alignItems: "center",
+    gap: "var(--space-6)",
+  } as const;
+  return (
+    <div style={{ display: "grid", gap: "var(--space-6)" }}>
+      <div style={row}>
+        <span>{t.before}</span>
+        <Icon icon={Settings} size={20} />
+        <Icon icon={X} size={20} />
+        <Icon icon={ChevronDown} size={20} />
+      </div>
+      <div style={row}>
+        <span>{t.after}</span>
+        <Icon icon={Settings} size={20} />
+        <Icon icon={X} size={20} opticalScale={1.15} />
+        <Icon icon={ChevronDown} size={20} opticalScale={1.1} />
+      </div>
+    </div>
+  );
+}
+
+function OwnShapes() {
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: "var(--space-6)",
+      }}
+    >
+      <PauseGlyph size={16} />
+      <PauseGlyph size={20} />
+      <PauseGlyph size={24} />
+      <StopGlyph />
+    </div>
+  );
+}
+
+function RecordingControls() {
+  const t = useTexts(texts);
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "var(--space-5)",
+      }}
+    >
+      <Button tone="danger" leading={<StopGlyph />}>
+        {t.stop}
+      </Button>
+      <Button tone="ghost" leading={<PauseGlyph />}>
+        {t.pause}
+      </Button>
+      <Button tone="secondary" leading={<Icon icon={Mic} />}>
+        {t.mic}
+      </Button>
+      <IconButton label={t.search}>
+        <Icon icon={Search} size={20} />
+      </IconButton>
+    </div>
+  );
+}
 
 export default function IconDemo() {
   const t = useTexts(texts);
   return (
-    <>
-      <DemoSection title={t.sizes} note={t.sizesNote}>
-        {sizes.map((size) => (
-          <DemoRow key={size} name={String(size)}>
-            {glyphs.map((glyph) => (
-              <Icon key={glyph.displayName} icon={glyph} size={size} />
-            ))}
-          </DemoRow>
-        ))}
-      </DemoSection>
-
-      <DemoSection
-        title={t.optical}
-        props={["opticalScale"]}
-        note={t.opticalNote}
-      >
-        <DemoRow label={t.before}>
-          <span className="pv-icon-pair">
-            <Icon icon={Settings} size={20} />
-            <Icon icon={X} size={20} />
-            <Icon icon={ChevronDown} size={20} />
-          </span>
-        </DemoRow>
-        <DemoRow label={t.after}>
-          <span className="pv-icon-pair">
-            <Icon icon={Settings} size={20} />
-            <Icon icon={X} size={20} opticalScale={1.15} />
-            <Icon icon={ChevronDown} size={20} opticalScale={1.1} />
-          </span>
-        </DemoRow>
-      </DemoSection>
-
-      <DemoSection title={t.own} note={t.ownNote}>
-        <DemoRow>
-          <PauseGlyph size={16} />
-          <PauseGlyph size={20} />
-          <PauseGlyph size={24} />
-          <StopGlyph />
-        </DemoRow>
-      </DemoSection>
-
-      <DemoSection title={t.scene} note={t.sceneNote}>
-        <DemoRow>
-          <Button tone="danger" leading={<StopGlyph />}>
-            {t.stop}
-          </Button>
-          <Button tone="ghost" leading={<PauseGlyph />}>
-            {t.pause}
-          </Button>
-          <Button tone="secondary" leading={<Icon icon={Mic} />}>
-            {t.mic}
-          </Button>
-          <IconButton label={t.search}>
-            <Icon icon={Search} size={20} />
-          </IconButton>
-        </DemoRow>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.basic} of={Basic} />
+      <Example title={t.sizes} note={t.sizesNote} of={Sizes} />
+      <Example title={t.optical} note={t.opticalNote} of={OpticalSize} />
+      <Example title={t.own} note={t.ownNote} of={OwnShapes} />
+      <Example title={t.scene} note={t.sceneNote} of={RecordingControls} />
+    </Examples>
   );
 }

@@ -3,7 +3,6 @@ import { useState } from "react";
 import { Button } from "../../registry/ui/button";
 import {
   DrawnCheck,
-  type Feedback,
   FeedbackButton,
   Thinking,
   useFeedback,
@@ -11,12 +10,11 @@ import {
 import { Icon } from "../../registry/ui/icon";
 import {
   type DemoMeta,
-  DemoRow,
-  DemoSection,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
 } from "../src/demo";
-import "./feedback.css";
 
 export const meta: DemoMeta = {
   title: { ja: "操作の応答", zh: "操作反馈", en: "Feedback" },
@@ -26,6 +24,12 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
+    atRest: "待機中",
+    workingTitle: "処理中",
+    doneTitle: "完了",
+    thinking: "考え中の点",
+    check: "描かれるチェック",
     states: "状態",
     statesNote: "幅は最初から最後まで変わりません。",
     saveChanges: "変更を保存",
@@ -48,6 +52,12 @@ const texts = defineTexts({
     written: "作成しました",
   },
   zh: {
+    basic: "基本用法",
+    atRest: "静止",
+    workingTitle: "处理中",
+    doneTitle: "完成",
+    thinking: "思考中的圆点",
+    check: "画出的对勾",
     states: "状态",
     statesNote: "宽度从头到尾不变。",
     saveChanges: "保存更改",
@@ -70,6 +80,12 @@ const texts = defineTexts({
     written: "已生成",
   },
   en: {
+    basic: "Basic",
+    atRest: "At rest",
+    workingTitle: "Working",
+    doneTitle: "Done",
+    thinking: "Thinking dots",
+    check: "Drawn check",
     states: "States",
     statesNote: "The width stays the same from start to finish.",
     saveChanges: "Save changes",
@@ -93,107 +109,244 @@ const texts = defineTexts({
   },
 });
 
-const states: readonly Feedback[] = ["idle", "working", "done"];
-const wait = (ms: number) =>
-  new Promise<void>((resolve) => {
-    window.setTimeout(resolve, ms);
-  });
+function Basic() {
+  const t = useTexts(texts);
+  const { state, run } = useFeedback();
+  const save = () => new Promise<void>((done) => setTimeout(done, 1400));
+  return (
+    <FeedbackButton
+      tone="primary"
+      feedback={state}
+      leading={<Icon icon={Save} />}
+      onClick={() => void run(save)}
+    >
+      {t.saveChanges}
+    </FeedbackButton>
+  );
+}
+
+function AtRest() {
+  const t = useTexts(texts);
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "var(--space-5)",
+      }}
+    >
+      <FeedbackButton
+        tone="primary"
+        feedback="idle"
+        leading={<Icon icon={Save} />}
+      >
+        {t.saveChanges}
+      </FeedbackButton>
+      <FeedbackButton
+        tone="ghost"
+        size="small"
+        feedback="idle"
+        leading={<Icon icon={Copy} />}
+      >
+        {t.copy}
+      </FeedbackButton>
+      <FeedbackButton
+        tone="ai"
+        size="compact"
+        feedback="idle"
+        trailing={<Icon icon={ArrowRight} />}
+      >
+        {t.rewrite}
+      </FeedbackButton>
+    </div>
+  );
+}
+
+function Working() {
+  const t = useTexts(texts);
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "var(--space-5)",
+      }}
+    >
+      <FeedbackButton
+        tone="primary"
+        feedback="working"
+        leading={<Icon icon={Save} />}
+      >
+        {t.saveChanges}
+      </FeedbackButton>
+      <FeedbackButton
+        tone="ghost"
+        size="small"
+        feedback="working"
+        leading={<Icon icon={Copy} />}
+      >
+        {t.copy}
+      </FeedbackButton>
+      <FeedbackButton
+        tone="ai"
+        size="compact"
+        feedback="working"
+        trailing={<Icon icon={ArrowRight} />}
+      >
+        {t.rewrite}
+      </FeedbackButton>
+    </div>
+  );
+}
+
+function Done() {
+  const t = useTexts(texts);
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "var(--space-5)",
+      }}
+    >
+      <FeedbackButton
+        tone="primary"
+        feedback="done"
+        leading={<Icon icon={Save} />}
+      >
+        {t.saveChanges}
+      </FeedbackButton>
+      <FeedbackButton
+        tone="ghost"
+        size="small"
+        feedback="done"
+        leading={<Icon icon={Copy} />}
+      >
+        {t.copy}
+      </FeedbackButton>
+      <FeedbackButton
+        tone="ai"
+        size="compact"
+        feedback="done"
+        trailing={<Icon icon={ArrowRight} />}
+      >
+        {t.rewrite}
+      </FeedbackButton>
+    </div>
+  );
+}
+
+function ThinkingDots() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "flex", gap: "var(--space-8)" }}>
+      <Thinking label={t.drafting} />
+      <Thinking aria-label={t.working} />
+    </div>
+  );
+}
+
+function Check() {
+  const t = useTexts(texts);
+  const [round, setRound] = useState(0);
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: "var(--space-6)",
+      }}
+    >
+      <span
+        key={round}
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: "var(--space-5)",
+          color: "var(--color-success)",
+        }}
+      >
+        <DrawnCheck size={16} />
+        <DrawnCheck />
+      </span>
+      <Button
+        tone="quiet"
+        size="compact"
+        leading={<Icon icon={RefreshCw} />}
+        onClick={() => setRound(round + 1)}
+      >
+        {t.again}
+      </Button>
+    </div>
+  );
+}
+
+function ToTheEnd() {
+  const t = useTexts(texts);
+  const saving = useFeedback();
+  const copying = useFeedback();
+  const writing = useFeedback();
+  const wait = (ms: number) =>
+    new Promise<void>((done) => setTimeout(done, ms));
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        justifyContent: "center",
+        gap: "var(--space-5)",
+      }}
+    >
+      <FeedbackButton
+        tone="primary"
+        feedback={saving.state}
+        workingLabel={t.saving}
+        doneLabel={t.saved}
+        leading={<Icon icon={Save} />}
+        onClick={() => void saving.run(() => wait(1400))}
+      >
+        {t.saveChanges}
+      </FeedbackButton>
+      <FeedbackButton
+        tone="ghost"
+        feedback={copying.state}
+        workingLabel={t.copying}
+        doneLabel={t.copied}
+        leading={<Icon icon={Copy} />}
+        onClick={() => void copying.run(() => wait(200))}
+      >
+        {t.copyMinutes}
+      </FeedbackButton>
+      <FeedbackButton
+        tone="ai"
+        feedback={writing.state}
+        workingLabel={t.writing}
+        doneLabel={t.written}
+        onClick={() => void writing.run(() => wait(2400))}
+      >
+        {t.summarise}
+      </FeedbackButton>
+    </div>
+  );
+}
 
 export default function FeedbackDemo() {
   const t = useTexts(texts);
-
-  const [round, setRound] = useState(0);
-  const saving = useFeedback();
-  const copying = useFeedback();
-  const sending = useFeedback();
   return (
-    <>
-      <DemoSection title={t.states} props={["feedback"]} note={t.statesNote}>
-        {states.map((state) => (
-          <DemoRow key={state} name={state}>
-            <FeedbackButton
-              tone="primary"
-              feedback={state}
-              leading={<Icon icon={Save} />}
-            >
-              {t.saveChanges}
-            </FeedbackButton>
-            <FeedbackButton
-              tone="ghost"
-              size="small"
-              feedback={state}
-              leading={<Icon icon={Copy} />}
-            >
-              {t.copy}
-            </FeedbackButton>
-            <FeedbackButton
-              tone="ai"
-              size="compact"
-              feedback={state}
-              trailing={<Icon icon={ArrowRight} />}
-            >
-              {t.rewrite}
-            </FeedbackButton>
-          </DemoRow>
-        ))}
-      </DemoSection>
-      <DemoSection title={t.alone} props={["Thinking", "DrawnCheck"]}>
-        <DemoRow name="Thinking">
-          <Thinking label={t.drafting} />
-          <Thinking aria-label={t.working} />
-        </DemoRow>
-        <DemoRow name="DrawnCheck">
-          <span key={round} className="pv-feedback-checks">
-            <DrawnCheck size={16} />
-            <DrawnCheck />
-          </span>
-          <Button
-            tone="quiet"
-            size="compact"
-            leading={<Icon icon={RefreshCw} />}
-            onClick={() => setRound(round + 1)}
-          >
-            {t.again}
-          </Button>
-        </DemoRow>
-      </DemoSection>
-      <DemoSection
-        title={t.scene}
-        props={["FeedbackButton", "useFeedback"]}
-        note={t.sceneNote}
-      >
-        <DemoRow>
-          <FeedbackButton
-            tone="primary"
-            feedback={saving.state}
-            workingLabel={t.saving}
-            doneLabel={t.saved}
-            leading={<Icon icon={Save} />}
-            onClick={() => void saving.run(() => wait(1400))}
-          >
-            {t.saveChanges}
-          </FeedbackButton>
-          <FeedbackButton
-            tone="ghost"
-            feedback={copying.state}
-            workingLabel={t.copying}
-            doneLabel={t.copied}
-            leading={<Icon icon={Copy} />}
-            onClick={() => void copying.run(() => wait(200))}
-          >
-            {t.copyMinutes}
-          </FeedbackButton>
-          <FeedbackButton
-            tone="ai"
-            feedback={sending.state}
-            workingLabel={t.writing}
-            doneLabel={t.written}
-            onClick={() => void sending.run(() => wait(2400))}
-          >
-            {t.summarise}
-          </FeedbackButton>
-        </DemoRow>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.basic} of={Basic} />
+      <Example title={t.atRest} of={AtRest} />
+      <Example title={t.workingTitle} note={t.statesNote} of={Working} />
+      <Example title={t.doneTitle} of={Done} />
+      <Example title={t.thinking} of={ThinkingDots} />
+      <Example title={t.check} of={Check} />
+      <Example title={t.scene} note={t.sceneNote} of={ToTheEnd} />
+    </Examples>
   );
 }

@@ -31,18 +31,12 @@ Files: `voice-conversation.tsx`, `voice-conversation.css`. Comes with: `announce
 import { VoiceConversation } from "./voice-conversation";
 
 <VoiceConversation
-  state={state}
-  level={() => (isHeard ? murmur(performance.now()) : 0)}
-  caption={caption}
+  state="listening"
+  level={0.5}
   muted={muted}
   onMutedChange={setMuted}
-  onInterrupt={() => {
-    setState("listening");
-    setStep(0);
-  }}
-  onEnd={() => {
-    setState("connecting");
-    setStep(0);
-  }}
+  onInterrupt={() => console.log("interrupt")}
+  onEnd={() => console.log("end")}
+  style={{ flex: "none", width: "100%", maxWidth: 640, height: 460 }}
 />;
 ```

@@ -21,5 +21,5 @@ Files: `day-label.tsx`, `day-label.css`. Comes with: `calendar-days`, `part`, `t
 ```tsx
 import { DayLabel } from "./day-label";
 
-<DayLabel at={at(11, 7, 10)} />;
+<DayLabel at={at} />;
 ```

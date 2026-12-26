@@ -32,7 +32,6 @@ Files: `drawer.tsx`, `drawer.css`. Comes with: `button`, `icon`, `part`, `portal
 ## Sample
 
 ```tsx
-import { Link, Share2 } from "lucide-react";
 import { Button } from "./button";
 import {
   Drawer,
@@ -44,27 +43,22 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "./drawer";
-import { Icon } from "./icon";
 
-<Drawer side="bottom">
-  <DrawerTrigger
-    render={<Button tone="ghost" leading={<Icon icon={Share2} />} />}
-  >
-    Share
+<Drawer>
+  <DrawerTrigger render={<Button tone="secondary" />}>
+    Notifications
   </DrawerTrigger>
   <DrawerContent>
     <DrawerHeader>
-      <DrawerTitle>Share the minutes</DrawerTitle>
+      <DrawerTitle>Notifications</DrawerTitle>
       <DrawerDescription>
-        Only guests with the link can read them.
+        Nothing new. Notifications will show up here.
       </DrawerDescription>
       <DrawerClose />
     </DrawerHeader>
     <DrawerFooter>
-      <DrawerClose render={<Button tone="ghost" />}>Cancel</DrawerClose>
-      <Button tone="primary" leading={<Icon icon={Link} />}>
-        Copy link
-      </Button>
+      <DrawerClose render={<Button tone="ghost" />}>Close</DrawerClose>
+      <Button tone="primary">Open settings</Button>
     </DrawerFooter>
   </DrawerContent>
 </Drawer>;

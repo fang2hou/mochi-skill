@@ -20,5 +20,5 @@ Files: `selection-thumb.tsx`, `selection-thumb.css`. Comes with: `ground-arrival
 ```tsx
 import { SelectionThumb } from "./selection-thumb";
 
-<SelectionThumb group={group} />;
+<SelectionThumb />;
 ```

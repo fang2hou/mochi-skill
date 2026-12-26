@@ -9,8 +9,13 @@ import {
   PageHeaderNav,
   PageTitle,
 } from "../../registry/ui/page-header";
-import { type DemoMeta, DemoSection, defineTexts, useTexts } from "../src/demo";
-import "./page-header.css";
+import {
+  type DemoMeta,
+  defineTexts,
+  Example,
+  Examples,
+  useTexts,
+} from "../src/demo";
 
 export const meta: DemoMeta = {
   title: { ja: "ページヘッダー", zh: "页面标题栏", en: "Page header" },
@@ -20,6 +25,10 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
+    emptyTitle: "題名がないとき",
+    loadingTitle: "読み込み中",
+    narrowTitle: "狭い画面",
     places: "決まった位置",
     placesNote: "左に題名、中央に行き先、右にいつものボタンを置きます。",
     rename: "その場で改名",
@@ -39,6 +48,10 @@ const texts = defineTexts({
     check: "要確認",
   },
   zh: {
+    basic: "基本用法",
+    emptyTitle: "没有标题时",
+    loadingTitle: "加载中",
+    narrowTitle: "窄屏",
     places: "位置",
     placesNote: "左边是标题，中间是导航，右边是固定按钮。",
     rename: "就地改名",
@@ -57,6 +70,10 @@ const texts = defineTexts({
     check: "待确认",
   },
   en: {
+    basic: "Basic",
+    emptyTitle: "Without a title",
+    loadingTitle: "Loading",
+    narrowTitle: "Narrow",
     places: "Fixed places",
     placesNote:
       "The title on the left, where to go in the middle, the usual buttons on the right.",
@@ -78,82 +95,119 @@ const texts = defineTexts({
   },
 });
 
-function Actions() {
+function Basic() {
   const t = useTexts(texts);
-
   return (
-    <PageHeaderActions>
-      <IconButton label={t.help} tone="ghost">
-        <Icon icon={CircleQuestionMark} size={20} />
-      </IconButton>
-      <IconButton label={t.settings} tone="ghost" tooltipAlign="end">
-        <Icon icon={Settings} size={20} />
-      </IconButton>
-    </PageHeaderActions>
+    <div style={{ width: "100%" }}>
+      <PageHeader>
+        <PageTitle icon={BookOpen} title={t.knowledge} />
+      </PageHeader>
+    </div>
+  );
+}
+
+function FixedPlaces() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ width: "100%" }}>
+      <PageHeader>
+        <PageTitle icon={BookOpen} title={t.knowledge} />
+        <PageHeaderNav aria-label={t.switch}>
+          <Button tone="quiet" size="small">
+            {t.all}
+          </Button>
+        </PageHeaderNav>
+        <PageHeaderActions>
+          <IconButton label={t.help} tone="ghost">
+            <Icon icon={CircleQuestionMark} size={20} />
+          </IconButton>
+          <IconButton label={t.settings} tone="ghost" tooltipAlign="end">
+            <Icon icon={Settings} size={20} />
+          </IconButton>
+        </PageHeaderActions>
+      </PageHeader>
+    </div>
+  );
+}
+
+function Renaming() {
+  const t = useTexts(texts);
+  const [title, setTitle] = useState(t.title);
+  return (
+    <div style={{ width: "100%" }}>
+      <PageHeader>
+        <PageTitle
+          icon={FileText}
+          title={title}
+          status={<Badge tone="accent">{t.preparing}</Badge>}
+          maxLength={100}
+          onRename={setTitle}
+        />
+      </PageHeader>
+    </div>
+  );
+}
+
+function Untitled() {
+  const t = useTexts(texts);
+  const [title, setTitle] = useState("");
+  return (
+    <div style={{ width: "100%" }}>
+      <PageHeader>
+        <PageTitle
+          icon={FileText}
+          title={title}
+          placeholder={t.untitled}
+          onRename={setTitle}
+        />
+      </PageHeader>
+    </div>
+  );
+}
+
+function Loading() {
+  return (
+    <div style={{ width: "100%" }}>
+      <PageHeader>
+        <PageTitle icon={FileText} title={undefined} />
+      </PageHeader>
+    </div>
+  );
+}
+
+function Narrow() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ width: 520 }}>
+      <PageHeader>
+        <PageTitle
+          icon={FileText}
+          title={t.long}
+          status={<Badge tone="warning">{t.check}</Badge>}
+        />
+        <PageHeaderActions>
+          <IconButton label={t.help} tone="ghost">
+            <Icon icon={CircleQuestionMark} size={20} />
+          </IconButton>
+          <IconButton label={t.settings} tone="ghost" tooltipAlign="end">
+            <Icon icon={Settings} size={20} />
+          </IconButton>
+        </PageHeaderActions>
+      </PageHeader>
+    </div>
   );
 }
 
 export default function PageHeaderDemo() {
   const t = useTexts(texts);
-
-  const [title, setTitle] = useState(t.title);
-  const [empty, setEmpty] = useState("");
   return (
-    <>
-      <DemoSection title={t.places} note={t.placesNote}>
-        <div className="pv-header-frame">
-          <PageHeader>
-            <PageTitle icon={BookOpen} title={t.knowledge} />
-            <PageHeaderNav aria-label={t.switch}>
-              <Button tone="quiet" size="small">
-                {t.all}
-              </Button>
-            </PageHeaderNav>
-            <Actions />
-          </PageHeader>
-        </div>
-      </DemoSection>
-      <DemoSection title={t.rename} props={["onRename"]} note={t.renameNote}>
-        <div className="pv-header-frame">
-          <PageHeader>
-            <PageTitle
-              icon={FileText}
-              title={title}
-              status={<Badge tone="accent">{t.preparing}</Badge>}
-              maxLength={100}
-              onRename={setTitle}
-            />
-            <Actions />
-          </PageHeader>
-          <PageHeader>
-            <PageTitle
-              icon={FileText}
-              title={empty}
-              placeholder={t.untitled}
-              onRename={setEmpty}
-            />
-            <Actions />
-          </PageHeader>
-        </div>
-      </DemoSection>
-      <DemoSection title={t.narrow} note={t.narrowNote}>
-        <div className="pv-header-frame">
-          <PageHeader>
-            <PageTitle icon={FileText} title={undefined} />
-            <Actions />
-          </PageHeader>
-        </div>
-        <div className="pv-header-frame pv-header-frame--narrow">
-          <PageHeader>
-            <PageTitle
-              icon={FileText}
-              title={t.long}
-              status={<Badge tone="warning">{t.check}</Badge>}
-            />
-            <Actions />
-          </PageHeader>
-        </div>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.basic} flush of={Basic} />
+      <Example title={t.places} note={t.placesNote} flush of={FixedPlaces} />
+      <Example title={t.rename} note={t.renameNote} flush of={Renaming} />
+      <Example title={t.emptyTitle} flush of={Untitled} />
+      <Example title={t.loadingTitle} flush of={Loading} />
+      <Example title={t.narrowTitle} note={t.narrowNote} flush of={Narrow} />
+    </Examples>
   );
 }

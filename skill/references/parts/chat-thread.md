@@ -31,15 +31,25 @@ Files: `chat-thread.tsx`, `chat-thread.css`. Comes with: `button`, `chat-scroll`
 ## Sample
 
 ```tsx
-import { ChatThread } from "./chat-thread";
+import { ChatThread, ChatThreadItem } from "./chat-thread";
+import { Message, MessageContent } from "./message";
 
-<ChatThread
-  actionsRef={thread}
-  loadingEarlier={loading}
-  onLoadEarlier={days < allDays ? load : undefined}
->
-  {Array.from({ length: days }, (_, index) => days - 1 - index).map((day) => (
-    <Day key={day} day={day} />
-  ))}
+<ChatThread>
+  <ChatThreadItem message="question" startsTurn>
+    <Message from="user">
+      <MessageContent>
+        What do I need to register a new supplier?
+      </MessageContent>
+    </Message>
+  </ChatThreadItem>
+  <ChatThreadItem message="answer">
+    <Message from="agent">
+      <MessageContent>
+        You need the supplier’s registered name, address, bank details and a
+        contact person. Please check the bank details against a statement or an
+        invoice.
+      </MessageContent>
+    </Message>
+  </ChatThreadItem>
 </ChatThread>;
 ```

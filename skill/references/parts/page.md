@@ -19,25 +19,22 @@ Files: `page.tsx`, `page.css`. Comes with: `part`.
 ## Sample
 
 ```tsx
+import { FolderOpen } from "lucide-react";
 import { Card, CardHeader, CardTitle } from "./card";
-import { PageColumn } from "./page";
-import { StatGroup, StatTile } from "./stat-tile";
+import { Page, PageBody } from "./page";
+import { PageHeader, PageTitle } from "./page-header";
 
-<PageColumn>
-  <Card>
-    <CardHeader>
-      <CardTitle>Progress</CardTitle>
-    </CardHeader>
-    <StatGroup>
-      <StatTile label="Done" value="12" unit="tasks" main />
-      <StatTile label="Left" value="8" unit="tasks" />
-    </StatGroup>
-  </Card>
-  <Card data-fill="">
-    <CardHeader>
-      <CardTitle>Notes</CardTitle>
-    </CardHeader>
-    The launch is planned for 10 March.
-  </Card>
-</PageColumn>;
+<Page>
+  <PageHeader>
+    <PageTitle icon={FolderOpen} title="Spring launch" />
+  </PageHeader>
+  <PageBody>
+    <Card>
+      <CardHeader>
+        <CardTitle>Notes</CardTitle>
+      </CardHeader>
+      The launch is planned for 10 March.
+    </Card>
+  </PageBody>
+</Page>;
 ```

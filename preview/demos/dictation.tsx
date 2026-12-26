@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Composer } from "../../registry/ui/composer";
 import {
   Dictation,
@@ -7,13 +7,11 @@ import {
 } from "../../registry/ui/dictation";
 import {
   type DemoMeta,
-  DemoRow,
-  DemoSection,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
 } from "../src/demo";
-import { heardAfter, type HeardPiece, murmur } from "../src/voice-script";
-import "./dictation.css";
 
 export const meta: DemoMeta = {
   title: { ja: "音声入力", zh: "语音输入", en: "Dictation" },
@@ -21,17 +19,15 @@ export const meta: DemoMeta = {
   order: 20,
 };
 
-interface DictationTexts {
-  readonly scene: string;
-  readonly sceneNote: string;
-  readonly pieces: readonly HeardPiece[];
-  readonly states: string;
-  readonly statesNote: string;
-  readonly heard: string;
-}
-
-const texts = defineTexts<DictationTexts>({
+const texts = defineTexts({
   ja: {
+    basic: "基本",
+    asking: "マイクの許可を待つ",
+    listening: "聞き取り中",
+    refused: "許可されなかった",
+    silent: "何も聞こえない",
+    broken: "途中で切れた",
+    sample: "会議室を予約してください。",
     scene: "話して書く",
     sceneNote:
       "まだ確定していない言葉は薄く表示します。確定した文章は、送る前に直せます。録音はしていません。",
@@ -48,6 +44,13 @@ const texts = defineTexts<DictationTexts>({
     heard: "言葉が届いている",
   },
   zh: {
+    basic: "基本用法",
+    asking: "等待麦克风许可",
+    listening: "正在聆听",
+    refused: "没有获得许可",
+    silent: "什么都没听到",
+    broken: "中途断开",
+    sample: "请帮我预订会议室。",
     scene: "用说话代替打字",
     sceneNote:
       "还没有确定的字词颜色较浅，确定后的文字可以先修改再发送。这里不会录音。",
@@ -63,6 +66,13 @@ const texts = defineTexts<DictationTexts>({
     heard: "已有文字",
   },
   en: {
+    basic: "Basic",
+    asking: "Asking for the microphone",
+    listening: "Listening",
+    refused: "Refused",
+    silent: "Nothing heard",
+    broken: "Broken off",
+    sample: "Please book a meeting room.",
     scene: "Speak instead of typing",
     sceneNote:
       "Words that may still change are quieter. What has settled can be edited before you send it. Nothing is recorded here.",
@@ -79,12 +89,145 @@ const texts = defineTexts<DictationTexts>({
   },
 });
 
-const askingMs = 900;
-const wordMs = 520;
+const room = { display: "flex", width: "100%", maxWidth: 420 } as const;
+
+function Basic() {
+  const t = useTexts(texts);
+  const [text, setText] = useState("");
+  const [open, setOpen] = useState(false);
+  return (
+    <Composer
+      value={text}
+      onValueChange={setText}
+      onSend={() => setText("")}
+      voice={<DictationButton onClick={() => setOpen(true)} />}
+      row={
+        open && (
+          <Dictation
+            phase="listening"
+            level={0.5}
+            onCancel={() => setOpen(false)}
+            onRetry={() => setOpen(true)}
+            onAccept={() => {
+              setText(text + t.sample);
+              setOpen(false);
+            }}
+          />
+        )
+      }
+      style={{ width: 640 }}
+    />
+  );
+}
+
+function Asking() {
+  return (
+    <div style={room}>
+      <Dictation
+        phase="asking"
+        onAccept={() => console.log("accept")}
+        onCancel={() => console.log("cancel")}
+        onRetry={() => console.log("retry")}
+      />
+    </div>
+  );
+}
+
+function Listening() {
+  const [since] = useState(() => Date.now() - 7000);
+  return (
+    <div style={room}>
+      <Dictation
+        phase="listening"
+        since={since}
+        level={0.5}
+        onAccept={() => console.log("accept")}
+        onCancel={() => console.log("cancel")}
+        onRetry={() => console.log("retry")}
+      />
+    </div>
+  );
+}
+
+function Refused() {
+  const [phase, setPhase] = useState<DictationPhase>("refused");
+  return (
+    <div style={room}>
+      <Dictation
+        phase={phase}
+        onAccept={() => console.log("accept")}
+        onCancel={() => setPhase("refused")}
+        onRetry={() => setPhase("asking")}
+      />
+    </div>
+  );
+}
+
+function Silent() {
+  const [phase, setPhase] = useState<DictationPhase>("silent");
+  return (
+    <div style={room}>
+      <Dictation
+        phase={phase}
+        onAccept={() => console.log("accept")}
+        onCancel={() => setPhase("silent")}
+        onRetry={() => setPhase("asking")}
+      />
+    </div>
+  );
+}
+
+function Broken() {
+  const [phase, setPhase] = useState<DictationPhase>("broken");
+  return (
+    <div style={room}>
+      <Dictation
+        phase={phase}
+        onAccept={() => console.log("accept")}
+        onCancel={() => setPhase("broken")}
+        onRetry={() => setPhase("asking")}
+      />
+    </div>
+  );
+}
+
+function BrokenWithWords() {
+  const [phase, setPhase] = useState<DictationPhase>("broken");
+  return (
+    <div style={room}>
+      <Dictation
+        phase={phase}
+        heard
+        onAccept={() => console.log("accept")}
+        onCancel={() => setPhase("broken")}
+        onRetry={() => setPhase("asking")}
+      />
+    </div>
+  );
+}
+
+// Words as a service recognises them: the last two may still turn out otherwise.
+function heardAfter(
+  pieces: readonly (readonly string[])[],
+  count: number,
+): { readonly text: string; readonly rest: string } {
+  const words = pieces.map(([word = ""]) => word);
+  if (count > pieces.length) return { text: words.join(""), rest: "" };
+  const settled = Math.max(0, count - 2);
+  const [word = "", guess = word] = pieces[count - 1] ?? [];
+  return {
+    text: words.slice(0, settled).join(""),
+    rest: words.slice(settled, Math.max(0, count - 1)).join("") + guess,
+  };
+}
+
+// Stands in for the level of a real voice.
+function murmur() {
+  return 0.2 + 0.7 * Math.abs(Math.sin(performance.now() / 90));
+}
 
 function Speaking() {
-  const { pieces } = useTexts(texts);
-  const field = useRef<HTMLTextAreaElement>(null);
+  const t = useTexts(texts);
   const [text, setText] = useState("");
   const [phase, setPhase] = useState<DictationPhase>();
   const [count, setCount] = useState(0);
@@ -94,7 +237,7 @@ function Speaking() {
     setCount(0);
     setSince(undefined);
   };
-  const speaks = phase === "listening" && count <= pieces.length;
+  const speaks = phase === "listening" && count <= t.pieces.length;
   useEffect(() => {
     if (phase !== "asking" && !speaks) return undefined;
     const timer = window.setTimeout(
@@ -104,15 +247,13 @@ function Speaking() {
           setSince(Date.now());
         } else setCount(count + 1);
       },
-      phase === "asking" ? askingMs : wordMs,
+      phase === "asking" ? 900 : 520,
     );
     return () => window.clearTimeout(timer);
   }, [phase, speaks, count]);
-  const heard = heardAfter(pieces, count);
+  const heard = heardAfter(t.pieces, count);
   return (
     <Composer
-      ref={field}
-      className="pv-dictation"
       value={phase === undefined ? text : text + heard.text}
       onValueChange={setText}
       onSend={() => setText("")}
@@ -123,7 +264,7 @@ function Speaking() {
           <Dictation
             phase={phase}
             since={since}
-            level={() => (speaks && count > 0 ? murmur(performance.now()) : 0)}
+            level={() => (speaks && count > 0 ? murmur() : 0)}
             onCancel={() => setPhase(undefined)}
             onRetry={start}
             onAccept={() => {
@@ -133,61 +274,23 @@ function Speaking() {
           />
         )
       }
+      style={{ width: 640 }}
     />
-  );
-}
-
-const phases = ["asking", "listening", "refused", "silent", "broken"] as const;
-
-function State({
-  phase,
-  heard = false,
-}: {
-  readonly phase: DictationPhase;
-  readonly heard?: boolean;
-}) {
-  const [now, setNow] = useState(phase);
-  const [since] = useState(() => Date.now() - 7000);
-  return (
-    <div className="pv-dictation-row">
-      <Dictation
-        phase={now}
-        since={now === "listening" ? since : undefined}
-        level={0.5}
-        heard={heard}
-        onAccept={() => undefined}
-        onCancel={() => setNow(phase)}
-        onRetry={() => setNow("asking")}
-      />
-    </div>
   );
 }
 
 export default function DictationDemo() {
   const t = useTexts(texts);
   return (
-    <>
-      <DemoSection
-        title={t.scene}
-        props={["voice", "row", "uncertain"]}
-        note={t.sceneNote}
-      >
-        <Speaking />
-      </DemoSection>
-      <DemoSection
-        title={t.states}
-        props={["phase", "heard"]}
-        note={t.statesNote}
-      >
-        {phases.map((phase) => (
-          <DemoRow key={phase} name={phase}>
-            <State phase={phase} />
-          </DemoRow>
-        ))}
-        <DemoRow name={["broken", "heard"]} label={t.heard}>
-          <State phase="broken" heard />
-        </DemoRow>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.basic} of={Basic} />
+      <Example title={t.asking} of={Asking} />
+      <Example title={t.listening} of={Listening} />
+      <Example title={t.refused} of={Refused} />
+      <Example title={t.silent} of={Silent} />
+      <Example title={t.broken} of={Broken} />
+      <Example title={t.heard} note={t.statesNote} of={BrokenWithWords} />
+      <Example title={t.scene} note={t.sceneNote} of={Speaking} />
+    </Examples>
   );
 }

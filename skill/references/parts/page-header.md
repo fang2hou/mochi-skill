@@ -23,16 +23,9 @@ Files: `page-header.tsx`, `page-header.css`. Comes with: `button`, `icon`, `inli
 
 ```tsx
 import { BookOpen } from "lucide-react";
-import { Button } from "./button";
-import { PageHeader, PageHeaderNav, PageTitle } from "./page-header";
+import { PageHeader, PageTitle } from "./page-header";
 
 <PageHeader>
   <PageTitle icon={BookOpen} title="Knowledge" />
-  <PageHeaderNav aria-label="Switch the page">
-    <Button tone="quiet" size="small">
-      All
-    </Button>
-  </PageHeaderNav>
-  <Actions />
 </PageHeader>;
 ```

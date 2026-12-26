@@ -4,6 +4,7 @@ import {
   Link,
   List,
   ListOrdered,
+  type LucideIcon,
   MoreHorizontal,
   Redo2,
   Share2,
@@ -14,21 +15,19 @@ import { Button, IconButton } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
 import {
   Tooltip,
-  type TooltipAlign,
   TooltipContent,
   TooltipProvider,
   TooltipRoot,
-  type TooltipSide,
   TooltipTrigger,
 } from "../../registry/ui/tooltip";
 import {
-  DemoRow,
-  DemoSection,
   type DemoMeta,
   defineTexts,
+  Example,
+  Examples,
   useTexts,
+  Variants,
 } from "../src/demo";
-import "./tooltip.css";
 
 export const meta: DemoMeta = {
   title: { ja: "ツールチップ", zh: "文字提示", en: "Tooltip" },
@@ -38,6 +37,11 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
+    basic: "基本",
+    sideTitle: "向き",
+    alignTitle: "そろえ方",
+    alwaysOpen: "開いたまま",
+    edgeTitle: "画面の端",
     placing: "向きとそろえ方",
     top: "上に表示",
     right: "右に表示",
@@ -82,6 +86,11 @@ const texts = defineTexts({
     savedAgo: "3分前に自動保存しました",
   },
   zh: {
+    basic: "基本用法",
+    sideTitle: "方向",
+    alignTitle: "对齐",
+    alwaysOpen: "保持打开",
+    edgeTitle: "视口边缘",
     placing: "方向与对齐",
     top: "显示在上方",
     right: "显示在右侧",
@@ -125,6 +134,11 @@ const texts = defineTexts({
     savedAgo: "3 分钟前已自动保存",
   },
   en: {
+    basic: "Basic",
+    sideTitle: "Side",
+    alignTitle: "Alignment",
+    alwaysOpen: "Held open",
+    edgeTitle: "At the edge",
     placing: "Side and alignment",
     top: "Shown above",
     right: "Shown on the right",
@@ -171,149 +185,233 @@ const texts = defineTexts({
   },
 });
 
+function Basic() {
+  const t = useTexts(texts);
+  return (
+    <Tooltip label={t.copyShared}>
+      <Button tone="secondary">{t.share}</Button>
+    </Tooltip>
+  );
+}
+
+function Sides() {
+  const t = useTexts(texts);
+  return (
+    <Variants by="side">
+      <Tooltip label={t.top} side="top">
+        <Button tone="secondary">top</Button>
+      </Tooltip>
+      <Tooltip label={t.right} side="right">
+        <Button tone="secondary">right</Button>
+      </Tooltip>
+      <Tooltip label={t.bottom} side="bottom">
+        <Button tone="secondary">bottom</Button>
+      </Tooltip>
+      <Tooltip label={t.left} side="left">
+        <Button tone="secondary">left</Button>
+      </Tooltip>
+    </Variants>
+  );
+}
+
+function Alignment() {
+  const t = useTexts(texts);
+  return (
+    <Variants by="align">
+      <Tooltip label={t.start} align="start">
+        <Button tone="secondary">start</Button>
+      </Tooltip>
+      <Tooltip label={t.center} align="center">
+        <Button tone="secondary">center</Button>
+      </Tooltip>
+      <Tooltip label={t.end} align="end">
+        <Button tone="secondary">end</Button>
+      </Tooltip>
+    </Variants>
+  );
+}
+
+function HeldOpen() {
+  const t = useTexts(texts);
+  return (
+    <Tooltip label={t.copyShared} open side="right">
+      <IconButton label={t.share} tooltip={false} tone="secondary">
+        <Icon icon={Share2} size={20} />
+      </IconButton>
+    </Tooltip>
+  );
+}
+
+function WithShortcut() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "flex", gap: "var(--space-4)" }}>
+      <Tooltip label={t.undo} shortcut="⌘Z">
+        <IconButton label={t.undo} tooltip={false} tone="secondary">
+          <Icon icon={Undo2} size={20} />
+        </IconButton>
+      </Tooltip>
+      <Tooltip label={t.redo} shortcut="⌘⇧Z">
+        <IconButton label={t.redo} tooltip={false} tone="secondary">
+          <Icon icon={Redo2} size={20} />
+        </IconButton>
+      </Tooltip>
+    </div>
+  );
+}
+
+function LongText() {
+  const t = useTexts(texts);
+  return (
+    <Tooltip label={t.longText}>
+      <Button tone="secondary" leading={<Icon icon={Share2} />}>
+        {t.shareIt}
+      </Button>
+    </Tooltip>
+  );
+}
+
+function Disabled() {
+  const t = useTexts(texts);
+  return (
+    <Tooltip label={t.never} disabled>
+      <Button tone="ghost">{t.noHint}</Button>
+    </Tooltip>
+  );
+}
+
+const box = {
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: "var(--space-8)",
+  width: 320,
+  height: 52,
+  padding: "0 var(--space-4) 0 var(--space-7)",
+  overflow: "hidden",
+  border: "1px solid var(--color-border)",
+  borderRadius: "var(--surface-radius-control)",
+  cornerShape: "squircle",
+  background: "var(--color-subtle)",
+} as const;
+
+function NeverCutOff() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "grid", gap: "var(--space-6)" }}>
+      <div style={box}>
+        <strong>{t.weekly}</strong>
+        <IconButton label={t.moreActions}>
+          <Icon icon={MoreHorizontal} size={20} />
+        </IconButton>
+      </div>
+      <div style={box}>
+        <strong>{t.weekly}</strong>
+        <Tooltip label={t.moreActions}>
+          <IconButton label={t.moreActions} tooltip={false}>
+            <Icon icon={MoreHorizontal} size={20} />
+          </IconButton>
+        </Tooltip>
+      </div>
+    </div>
+  );
+}
+
+function AtTheEdge() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "flex", justifyContent: "flex-end", width: "100%" }}>
+      <Tooltip label={t.notifyAll} side="right">
+        <Button tone="secondary">{t.edgeButton}</Button>
+      </Tooltip>
+    </div>
+  );
+}
+
+function Tool({
+  icon,
+  label,
+  shortcut,
+}: {
+  readonly icon: LucideIcon;
+  readonly label: string;
+  readonly shortcut: string;
+}) {
+  return (
+    <Tooltip label={label} shortcut={shortcut}>
+      <IconButton label={label} tooltip={false} size="small">
+        <Icon icon={icon} />
+      </IconButton>
+    </Tooltip>
+  );
+}
+
+function EditorToolbar() {
+  const t = useTexts(texts);
+  return (
+    <TooltipProvider>
+      <div
+        role="toolbar"
+        aria-label={t.format}
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: "var(--control-gap)",
+          padding: "var(--space-2)",
+          border: "1px solid var(--color-border)",
+          borderRadius: "var(--radius-button-group)",
+          cornerShape: "squircle",
+          background: "var(--color-surface)",
+          boxShadow: "var(--shadow-raised)",
+        }}
+      >
+        <Tool icon={Bold} label={t.bold} shortcut="⌘B" />
+        <Tool icon={Italic} label={t.italic} shortcut="⌘I" />
+        <Tool icon={Strikethrough} label={t.strike} shortcut="⌘⇧X" />
+        <Tool icon={Link} label={t.link} shortcut="⌘K" />
+        <span
+          style={{
+            height: 20,
+            margin: "0 var(--space-2)",
+            borderInlineStart: "1px solid var(--color-border)",
+          }}
+        />
+        <Tool icon={List} label={t.bullets} shortcut="⌘⇧8" />
+        <Tool icon={ListOrdered} label={t.numbers} shortcut="⌘⇧7" />
+      </div>
+    </TooltipProvider>
+  );
+}
+
+function FromParts() {
+  const t = useTexts(texts);
+  return (
+    <TooltipRoot>
+      <TooltipTrigger render={<Button tone="ghost" />}>
+        {t.saving}
+      </TooltipTrigger>
+      <TooltipContent side="top" align="start">
+        {t.savedAgo}
+      </TooltipContent>
+    </TooltipRoot>
+  );
+}
+
 export default function TooltipDemo() {
   const t = useTexts(texts);
-  const sides: readonly (readonly [TooltipSide, string])[] = [
-    ["top", t.top],
-    ["right", t.right],
-    ["bottom", t.bottom],
-    ["left", t.left],
-  ];
-  const aligns: readonly (readonly [TooltipAlign, string])[] = [
-    ["start", t.start],
-    ["center", t.center],
-    ["end", t.end],
-  ];
-  const formats = [
-    [Bold, t.bold, "⌘B"],
-    [Italic, t.italic, "⌘I"],
-    [Strikethrough, t.strike, "⌘⇧X"],
-    [Link, t.link, "⌘K"],
-  ] as const;
-  const lists = [
-    [List, t.bullets, "⌘⇧8"],
-    [ListOrdered, t.numbers, "⌘⇧7"],
-  ] as const;
   return (
-    <>
-      <DemoSection title={t.placing} props={["side", "align"]}>
-        <DemoRow name="side">
-          {sides.map(([side, label]) => (
-            <Tooltip key={side} label={label} side={side}>
-              <Button tone="secondary">{side}</Button>
-            </Tooltip>
-          ))}
-        </DemoRow>
-        <DemoRow name="align">
-          {aligns.map(([align, label]) => (
-            <Tooltip key={align} label={label} align={align}>
-              <Button tone="secondary">{align}</Button>
-            </Tooltip>
-          ))}
-        </DemoRow>
-        <DemoRow name="open">
-          <Tooltip label={t.copyShared} open side="right">
-            <IconButton label={t.share} tooltip={false} tone="secondary">
-              <Icon icon={Share2} size={20} />
-            </IconButton>
-          </Tooltip>
-        </DemoRow>
-      </DemoSection>
-
-      <DemoSection title={t.content}>
-        <DemoRow label={t.shortcut}>
-          <Tooltip label={t.undo} shortcut="⌘Z">
-            <IconButton label={t.undo} tooltip={false} tone="secondary">
-              <Icon icon={Undo2} size={20} />
-            </IconButton>
-          </Tooltip>
-          <Tooltip label={t.redo} shortcut="⌘⇧Z">
-            <IconButton label={t.redo} tooltip={false} tone="secondary">
-              <Icon icon={Redo2} size={20} />
-            </IconButton>
-          </Tooltip>
-        </DemoRow>
-        <DemoRow label={t.long}>
-          <Tooltip label={t.longText}>
-            <Button tone="secondary" leading={<Icon icon={Share2} />}>
-              {t.shareIt}
-            </Button>
-          </Tooltip>
-        </DemoRow>
-        <DemoRow label={t.disabled}>
-          <Tooltip label={t.never} disabled>
-            <Button tone="ghost">{t.noHint}</Button>
-          </Tooltip>
-        </DemoRow>
-      </DemoSection>
-
-      <DemoSection title={t.clipped} note={t.clippedNote}>
-        <DemoRow label={t.inScroll}>
-          <div className="pv-tooltip-clip">
-            <span className="pv-tooltip-clip__name">{t.weekly}</span>
-            <IconButton label={t.moreActions}>
-              <Icon icon={MoreHorizontal} size={20} />
-            </IconButton>
-          </div>
-          <div className="pv-tooltip-clip">
-            <span className="pv-tooltip-clip__name">{t.weekly}</span>
-            <Tooltip label={t.moreActions}>
-              <IconButton label={t.moreActions} tooltip={false}>
-                <Icon icon={MoreHorizontal} size={20} />
-              </IconButton>
-            </Tooltip>
-          </div>
-        </DemoRow>
-        <DemoRow label={t.atEdge}>
-          <div className="pv-tooltip-edge">
-            <Tooltip label={t.notifyAll} side="right">
-              <Button tone="secondary">{t.edgeButton}</Button>
-            </Tooltip>
-          </div>
-        </DemoRow>
-      </DemoSection>
-
-      <DemoSection
-        title={t.scene}
-        props={["TooltipProvider"]}
-        note={t.sceneNote}
-      >
-        <DemoRow>
-          <TooltipProvider>
-            <div
-              className="pv-tooltip-bar"
-              role="toolbar"
-              aria-label={t.format}
-            >
-              {formats.map(([icon, label, shortcut]) => (
-                <Tooltip key={label} label={label} shortcut={shortcut}>
-                  <IconButton label={label} tooltip={false} size="small">
-                    <Icon icon={icon} />
-                  </IconButton>
-                </Tooltip>
-              ))}
-              <span className="pv-tooltip-bar__rule" />
-              {lists.map(([icon, label, shortcut]) => (
-                <Tooltip key={label} label={label} shortcut={shortcut}>
-                  <IconButton label={label} tooltip={false} size="small">
-                    <Icon icon={icon} />
-                  </IconButton>
-                </Tooltip>
-              ))}
-            </div>
-          </TooltipProvider>
-        </DemoRow>
-        <DemoRow label={t.parts}>
-          <TooltipRoot>
-            <TooltipTrigger render={<Button tone="ghost" />}>
-              {t.saving}
-            </TooltipTrigger>
-            <TooltipContent side="top" align="start">
-              {t.savedAgo}
-            </TooltipContent>
-          </TooltipRoot>
-        </DemoRow>
-      </DemoSection>
-    </>
+    <Examples>
+      <Example title={t.basic} of={Basic} />
+      <Example title={t.sideTitle} of={Sides} />
+      <Example title={t.alignTitle} of={Alignment} />
+      <Example title={t.alwaysOpen} of={HeldOpen} />
+      <Example title={t.shortcut} of={WithShortcut} />
+      <Example title={t.long} of={LongText} />
+      <Example title={t.disabled} of={Disabled} />
+      <Example title={t.parts} of={FromParts} />
+      <Example title={t.clipped} note={t.clippedNote} of={NeverCutOff} />
+      <Example title={t.edgeTitle} of={AtTheEdge} />
+      <Example title={t.scene} note={t.sceneNote} of={EditorToolbar} />
+    </Examples>
   );
 }

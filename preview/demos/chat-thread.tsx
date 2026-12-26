@@ -17,8 +17,13 @@ import {
   MessageCopy,
 } from "../../registry/ui/message";
 import { ShimmerText } from "../../registry/ui/shimmer-text";
-import { type DemoMeta, DemoSection, defineTexts, useTexts } from "../src/demo";
-import "./chat-thread.css";
+import {
+  type DemoMeta,
+  defineTexts,
+  Example,
+  Examples,
+  useTexts,
+} from "../src/demo";
 
 export const meta: DemoMeta = {
   title: { ja: "会話のスレッド", zh: "对话流", en: "Chat thread" },
@@ -26,25 +31,9 @@ export const meta: DemoMeta = {
   order: 0,
 };
 
-interface ChatThreadTexts {
-  readonly live: string;
-  readonly liveNote: string;
-  readonly thinking: string;
-  readonly question: string;
-  readonly answer: string;
-  readonly draft: string;
-  readonly reply: readonly string[];
-  readonly long: string;
-  readonly longNote: string;
-  readonly first: string;
-  readonly lastWeek: string;
-  readonly ask: string;
-  readonly report: (orders: number, more: number) => string;
-  readonly remarks: readonly string[];
-}
-
-const texts = defineTexts<ChatThreadTexts>({
+const texts = defineTexts({
   ja: {
+    basic: "基本",
     live: "質問から回答まで",
     liveNote:
       "送った質問は上へ移り、回答はその下に伸びます。最後まで見ている間は文章を追い、少しでも上へ戻すと、その場にとどまります。",
@@ -66,7 +55,7 @@ const texts = defineTexts<ChatThreadTexts>({
     first: "読み込んだ最初の質問へ",
     lastWeek: "先週の木曜日へ",
     ask: "昨日の受注は何件でしたか？",
-    report: (orders, more) =>
+    report: (orders: number, more: number) =>
       more >= 0
         ? `昨日の受注は${orders}件で、前の営業日より${more}件増えました。`
         : `昨日の受注は${orders}件で、前の営業日より${-more}件減りました。`,
@@ -78,6 +67,7 @@ const texts = defineTexts<ChatThreadTexts>({
     ],
   },
   zh: {
+    basic: "基本用法",
     live: "从提问到回答",
     liveNote:
       "发出的问题会移到上方，回答在它下面展开。停在末尾时，画面跟着文字走；只要往上翻一点，画面就停在原处。",
@@ -98,7 +88,7 @@ const texts = defineTexts<ChatThreadTexts>({
     first: "跳到已载入的第一个问题",
     lastWeek: "跳到上周四",
     ask: "昨天有多少订单？",
-    report: (orders, more) =>
+    report: (orders: number, more: number) =>
       more >= 0
         ? `昨天共有 ${orders} 笔订单，比前一个工作日多 ${more} 笔。`
         : `昨天共有 ${orders} 笔订单，比前一个工作日少 ${-more} 笔。`,
@@ -110,6 +100,7 @@ const texts = defineTexts<ChatThreadTexts>({
     ],
   },
   en: {
+    basic: "Basic",
     live: "From question to answer",
     liveNote:
       "The question you send moves to the top and the answer grows below it. The view follows while you are at the end, and stays where it is as soon as you scroll up.",
@@ -131,7 +122,7 @@ const texts = defineTexts<ChatThreadTexts>({
     first: "To the first question loaded",
     lastWeek: "To last Thursday",
     ask: "How many orders came in yesterday?",
-    report: (orders, more) =>
+    report: (orders: number, more: number) =>
       more >= 0
         ? `There were ${orders} orders yesterday, ${more} more than on the working day before.`
         : `There were ${orders} orders yesterday, ${-more} fewer than on the working day before.`,
@@ -144,25 +135,50 @@ const texts = defineTexts<ChatThreadTexts>({
   },
 });
 
-const lettersMs = 40;
-const thinksMs = 1200;
+const frame = {
+  display: "flex",
+  flexDirection: "column",
+  width: "100%",
+  height: 520,
+} as const;
 
-function Live() {
+function Basic() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ ...frame, height: 280 }}>
+      <ChatThread>
+        <ChatThreadItem message="question" startsTurn>
+          <Message from="user">
+            <MessageContent>{t.question}</MessageContent>
+          </Message>
+        </ChatThreadItem>
+        <ChatThreadItem message="answer">
+          <Message from="agent">
+            <MessageContent>{t.answer}</MessageContent>
+          </Message>
+        </ChatThreadItem>
+      </ChatThread>
+    </div>
+  );
+}
+
+function FromQuestionToAnswer() {
   const t = useTexts(texts);
   const [draft, setDraft] = useState(t.draft);
   const [turns, setTurns] = useState<readonly string[]>([]);
   const [shown, setShown] = useState(0);
   const [writing, setWriting] = useState(false);
-  const paragraphs = t.reply;
-  const whole = paragraphs.join("\n");
+  const reply = t.reply;
+  const whole = reply.join("\n");
   useEffect(() => {
     if (!writing) return undefined;
+    // It thinks for a while before the first letters.
     const timer = window.setTimeout(
       () => {
         setShown(shown + 3);
         if (shown + 3 >= whole.length) setWriting(false);
       },
-      shown === 0 ? thinksMs : lettersMs,
+      shown === 0 ? 1200 : 40,
     );
     return () => window.clearTimeout(timer);
   }, [writing, shown, whole]);
@@ -173,74 +189,71 @@ function Live() {
     setWriting(true);
   };
   return (
-    <ChatThread
-      writing={writing}
-      foot={
-        <Composer
-          value={draft}
-          onValueChange={setDraft}
-          onSend={send}
-          working={writing}
-          onStop={() => setWriting(false)}
-          maxRows={3}
-        />
-      }
-    >
-      <ChatThreadItem message="question" startsTurn>
-        <Message from="user">
-          <MessageContent>{t.question}</MessageContent>
-        </Message>
-      </ChatThreadItem>
-      <ChatThreadItem message="answer">
-        <Message from="agent">
-          <MessageContent>{t.answer}</MessageContent>
-        </Message>
-      </ChatThreadItem>
-      {turns.flatMap((question, index) => {
-        const isLast = index === turns.length - 1;
-        const text = isLast ? whole.slice(0, shown) : whole;
-        return [
-          <ChatThreadItem key={`q${index}`} message={`q${index}`} startsTurn>
-            <Message from="user">
-              <MessageContent>{question}</MessageContent>
-            </Message>
-          </ChatThreadItem>,
-          <ChatThreadItem key={`a${index}`} message={`a${index}`}>
-            <Message from="agent" writing={isLast && writing}>
-              <MessageContent>
-                {text === "" ? (
-                  <ShimmerText active={isLast && writing}>
-                    {t.thinking}
-                  </ShimmerText>
-                ) : (
-                  text
-                    .split("\n")
-                    .map((paragraph, at) => <p key={at}>{paragraph}</p>)
-                )}
-              </MessageContent>
-              <MessageActions>
-                <MessageCopy />
-              </MessageActions>
-            </Message>
-          </ChatThreadItem>,
-        ];
-      })}
-    </ChatThread>
+    <div style={frame}>
+      <ChatThread
+        writing={writing}
+        foot={
+          <Composer
+            value={draft}
+            onValueChange={setDraft}
+            onSend={send}
+            working={writing}
+            onStop={() => setWriting(false)}
+            maxRows={3}
+          />
+        }
+      >
+        <ChatThreadItem message="question" startsTurn>
+          <Message from="user">
+            <MessageContent>{t.question}</MessageContent>
+          </Message>
+        </ChatThreadItem>
+        <ChatThreadItem message="answer">
+          <Message from="agent">
+            <MessageContent>{t.answer}</MessageContent>
+          </Message>
+        </ChatThreadItem>
+        {turns.flatMap((question, index) => {
+          const isLast = index === turns.length - 1;
+          const text = isLast ? whole.slice(0, shown) : whole;
+          return [
+            <ChatThreadItem key={`q${index}`} message={`q${index}`} startsTurn>
+              <Message from="user">
+                <MessageContent>{question}</MessageContent>
+              </Message>
+            </ChatThreadItem>,
+            <ChatThreadItem key={`a${index}`} message={`a${index}`}>
+              <Message from="agent" writing={isLast && writing}>
+                <MessageContent>
+                  {text === "" ? (
+                    <ShimmerText active={isLast && writing}>
+                      {t.thinking}
+                    </ShimmerText>
+                  ) : (
+                    text
+                      .split("\n")
+                      .map((paragraph, at) => <p key={at}>{paragraph}</p>)
+                  )}
+                </MessageContent>
+                <MessageActions>
+                  <MessageCopy />
+                </MessageActions>
+              </Message>
+            </ChatThreadItem>,
+          ];
+        })}
+      </ChatThread>
+    </div>
   );
 }
 
-const dayMs = 86_400_000;
-const today = new Date(2026, 11, 24).getTime();
-const allDays = 200;
-const daysAtOnce = 14;
-const loadsMs = 700;
-
-const workdays = (() => {
-  const days: number[] = [];
-  for (let at = today; days.length < allDays; at -= dayMs)
-    if (![0, 6].includes(new Date(at).getDay())) days.push(at);
-  return days;
-})();
+// The working days before 24 December 2026, newest first.
+const workdays = Array.from(
+  { length: 280 },
+  (_, back) => new Date(2026, 11, 24 - back),
+)
+  .filter((day) => day.getDay() % 6 !== 0)
+  .map((day) => day.getTime());
 
 const ordersOf = (day: number) => 18 + ((day * 37) % 23);
 
@@ -251,7 +264,7 @@ const Day = memo(function Day({ day }: { readonly day: number }) {
     <>
       <ChatThreadItem message={`date-${day}`}>
         <Marker line>
-          <DayLabel at={workdays[day] ?? today} size="small" />
+          <DayLabel at={workdays[day] ?? 0} size="small" />
         </Marker>
       </ChatThreadItem>
       <ChatThreadItem message={`ask-${day}`} startsTurn>
@@ -271,9 +284,9 @@ const Day = memo(function Day({ day }: { readonly day: number }) {
   );
 });
 
-function Long() {
+function LongConversation() {
   const t = useTexts(texts);
-  const [days, setDays] = useState(daysAtOnce);
+  const [days, setDays] = useState(14);
   const [loading, setLoading] = useState(false);
   const timer = useRef<number>(undefined);
   const thread = useRef<ChatThreadActions>(null);
@@ -281,13 +294,20 @@ function Long() {
   const load = () => {
     setLoading(true);
     timer.current = window.setTimeout(() => {
-      setDays((now) => Math.min(allDays, now + daysAtOnce));
+      setDays((now) => Math.min(workdays.length, now + 14));
       setLoading(false);
-    }, loadsMs);
+    }, 700);
   };
   return (
-    <>
-      <div className="pv-chat-thread-tools">
+    <div style={{ ...frame, height: 560 }}>
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "var(--group-gap)",
+          padding: "var(--space-4)",
+        }}
+      >
         <Button
           tone="quiet"
           size="small"
@@ -305,43 +325,33 @@ function Long() {
           {t.first}
         </Button>
       </div>
-      <div className="pv-chat-thread-frame">
-        <ChatThread
-          actionsRef={thread}
-          loadingEarlier={loading}
-          onLoadEarlier={days < allDays ? load : undefined}
-        >
-          {Array.from({ length: days }, (_, index) => days - 1 - index).map(
-            (day) => (
-              <Day key={day} day={day} />
-            ),
-          )}
-        </ChatThread>
-      </div>
-    </>
+      <ChatThread
+        actionsRef={thread}
+        loadingEarlier={loading}
+        onLoadEarlier={days < workdays.length ? load : undefined}
+      >
+        {Array.from({ length: days }, (_, index) => days - 1 - index).map(
+          (day) => (
+            <Day key={day} day={day} />
+          ),
+        )}
+      </ChatThread>
+    </div>
   );
 }
 
 export default function ChatThreadDemo() {
   const t = useTexts(texts);
   return (
-    <>
-      <DemoSection
+    <Examples>
+      <Example title={t.basic} flush of={Basic} />
+      <Example
         title={t.live}
-        props={["startsTurn", "writing", "foot"]}
         note={t.liveNote}
-      >
-        <div className="pv-chat-thread-frame">
-          <Live />
-        </div>
-      </DemoSection>
-      <DemoSection
-        title={t.long}
-        props={["onLoadEarlier", "actionsRef"]}
-        note={t.longNote}
-      >
-        <Long />
-      </DemoSection>
-    </>
+        flush
+        of={FromQuestionToAnswer}
+      />
+      <Example title={t.long} note={t.longNote} flush of={LongConversation} />
+    </Examples>
   );
 }

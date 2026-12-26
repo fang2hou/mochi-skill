@@ -23,8 +23,8 @@ Files: `icon.tsx`, `icon.css`. npm: `lucide-react@^1.91.0`.
 ## Sample
 
 ```tsx
-import { Settings } from "lucide-react";
+import { Search } from "lucide-react";
 import { Icon } from "./icon";
 
-<Icon icon={Settings} size={20} />;
+<Icon icon={Search} />;
 ```
