@@ -1,0 +1,59 @@
+.pv-notes {
+  --scroll-track-inset: 8px;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.pv-notes > p {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 0 40px 0 28px;
+  color: var(--color-text);
+  font-size: 17px;
+  line-height: 30px;
+  translate: 0 -36px;
+  transition: translate 900ms var(--ease-in-out);
+}
+
+.pv-notes > .ui-scroll-area__fade {
+  opacity: 1;
+}
+
+/* Clear of the round corners of the tile. */
+.pv-notes > .ui-scroll-area__track {
+  inset-block: 28px;
+}
+
+.pv-notes .ui-scroll-area__thumb {
+  height: 56px;
+  translate: 0 16px;
+  transition: translate 900ms var(--ease-in-out);
+}
+
+.pv-scene--scroll-area[data-beat="1"] {
+  .pv-notes > p {
+    translate: 0 -96px;
+  }
+
+  .ui-scroll-area__thumb {
+    translate: 0 44px;
+  }
+}
+
+@container pv-scene (width < 220px) {
+  .pv-notes > p {
+    padding: 0 26px 0 18px;
+    font-size: 14px;
+    line-height: 24px;
+  }
+
+  .pv-notes .ui-scroll-area__thumb {
+    height: 36px;
+    translate: 0 8px;
+  }
+
+  .pv-scene--scroll-area[data-beat="1"] .ui-scroll-area__thumb {
+    translate: 0 28px;
+  }
+}

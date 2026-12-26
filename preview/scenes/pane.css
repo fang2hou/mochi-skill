@@ -1,0 +1,101 @@
+/* One pane has failed and says so in its own frame; the one beside it does not notice. */
+.pv-panes {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 10px;
+  width: calc(100% - 36px);
+  max-width: 340px;
+  height: 140px;
+}
+
+.pv-panes > .ui-card {
+  gap: 0;
+  min-height: 0;
+  padding: 16px;
+  border-radius: calc(20px * var(--squircle-extent));
+  color: var(--color-text-2);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.pv-panes strong {
+  margin-block: auto 0;
+  color: var(--color-text-strong);
+  font-size: 28px;
+  line-height: 36px;
+}
+
+.pv-panes .ui-error-bar {
+  position: absolute;
+  inset: 8px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  border-radius: calc(
+    20px * var(--squircle-extent) - 8px * var(--squircle-offset)
+  );
+  transition: opacity 320ms var(--ease);
+}
+
+.pv-panes .ui-error-bar__text {
+  display: none;
+}
+
+.pv-panes .ui-button[data-held] {
+  --press-shade: var(--button-pressed);
+}
+
+.pv-panes__chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 100%;
+}
+
+.pv-panes__chart > i {
+  flex: 1;
+  height: 40%;
+  border-radius: 6px;
+  background: var(--color-sunken);
+  transform-origin: bottom;
+  scale: 1 0;
+  transition: scale 420ms var(--ease-out);
+}
+
+.pv-panes__chart > :nth-child(2) {
+  height: 62%;
+}
+
+.pv-panes__chart > :nth-child(3) {
+  height: 54%;
+}
+
+.pv-panes__chart > :nth-child(4) {
+  height: 92%;
+  background: var(--color-accent-fill);
+}
+
+.pv-scene--pane[data-beat="2"] {
+  .ui-error-bar {
+    opacity: 0;
+  }
+
+  .pv-panes__chart > i {
+    scale: 1;
+    transition-duration: 620ms;
+  }
+}
+
+@container pv-scene (height < 160px) {
+  .pv-panes {
+    height: 104px;
+  }
+
+  .pv-panes > .ui-card {
+    padding: 12px 16px;
+  }
+
+  .pv-panes .ui-error-bar {
+    gap: 8px;
+  }
+}

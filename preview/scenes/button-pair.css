@@ -1,0 +1,39 @@
+.pv-invite {
+  display: grid;
+  gap: 18px;
+  width: calc(100% - 40px);
+  max-width: 380px;
+  color: var(--color-text-strong);
+  font-size: 18px;
+  line-height: 26px;
+  text-align: center;
+}
+
+.pv-invite .ui-button {
+  --press-scale: 0.96;
+  height: 64px;
+  border-radius: calc(18px * var(--squircle-extent));
+  font-size: 18px;
+}
+
+.pv-scene--button-pair[data-beat="1"] .ui-button--primary {
+  --press-shade: var(--button-pressed);
+  scale: var(--press-scale);
+}
+
+@container pv-scene (width < 220px) {
+  .pv-invite {
+    width: calc(100% - 24px);
+  }
+
+  .pv-invite > strong {
+    display: none;
+  }
+
+  .pv-invite .ui-button {
+    height: 48px;
+    padding: 0 8px;
+    border-radius: calc(14px * var(--squircle-extent));
+    font-size: 15px;
+  }
+}

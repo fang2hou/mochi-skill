@@ -1,0 +1,58 @@
+/* It has room for all of its rows below the edge, so nothing in it scrolls. */
+.pv-aside.ui-sidebar {
+  --sidebar-width: 188px;
+  --sidebar-row: 36px;
+  --sidebar-start: 12px;
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline-start: 0;
+  height: 240px;
+}
+
+.pv-aside .ui-sidebar__item {
+  font-size: 16px;
+}
+
+.pv-aside__page {
+  position: absolute;
+  inset: 18px -40px -40px 192px;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 24px;
+  border-radius: calc(20px * var(--squircle-extent));
+  corner-shape: squircle;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
+}
+
+.pv-aside__page > i {
+  height: 10px;
+  border-radius: var(--radius-bar);
+  background: var(--color-sunken);
+}
+
+.pv-aside__page > :first-child {
+  width: 48px;
+  height: 16px;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-aside.ui-sidebar {
+    --sidebar-width: 152px;
+    --sidebar-start: 8px;
+    inset-block-start: 8px;
+  }
+
+  .pv-aside .ui-sidebar__item {
+    font-size: 14px;
+  }
+
+  .pv-aside__page {
+    inset: 12px -80px -40px 146px;
+  }
+
+  .pv-aside__page > i {
+    display: none;
+  }
+}

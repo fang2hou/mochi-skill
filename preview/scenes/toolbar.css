@@ -1,0 +1,23 @@
+/* Longer than the tile where the tile is short. */
+.pv-format.ui-toolbar {
+  flex-wrap: nowrap;
+  width: max-content;
+  max-width: none;
+  background: light-dark(var(--color-surface), var(--color-subtle));
+  box-shadow: var(--shadow-floating);
+  zoom: 1.1;
+}
+
+@container pv-scene (width >= 400px) {
+  .pv-format.ui-toolbar {
+    zoom: 1.5;
+  }
+}
+
+@container pv-scene (width < 220px) {
+  .pv-format.ui-toolbar {
+    justify-self: start;
+    zoom: 1.25;
+    margin-inline-start: 12px;
+  }
+}

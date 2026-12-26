@@ -1,0 +1,40 @@
+/* Each lies as far from the edge of the one below as its corner is less round, so the four edges are parallel, and all of
+   them run out of the tile together. */
+.pv-plane.ui-surface-area {
+  --step: 22px;
+  position: absolute;
+  inset: var(--step) -60px -60px var(--step);
+  border-radius: calc(
+    var(--radius-control) * var(--squircle-extent) + var(--around) *
+      var(--step) * var(--squircle-offset)
+  );
+  box-shadow: var(--shadow-raised);
+  transition: translate 620ms var(--spring-gentle);
+}
+
+.pv-plane {
+  --around: 3;
+}
+
+.pv-plane > .pv-plane {
+  --around: 2;
+}
+
+.pv-plane > .pv-plane > .pv-plane {
+  --around: 1;
+}
+
+.pv-plane > .pv-plane > .pv-plane--gold {
+  --around: 0;
+  background: var(--color-accent-fill);
+}
+
+.pv-scene--surface[data-beat="1"] .pv-plane > .pv-plane {
+  translate: 8px 8px;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-plane.ui-surface-area {
+    --step: 17px;
+  }
+}

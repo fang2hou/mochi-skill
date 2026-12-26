@@ -1,0 +1,59 @@
+.pv-requests {
+  position: absolute;
+  inset-block-start: 22px;
+  display: grid;
+  gap: 18px;
+  width: calc(100% - 56px);
+  max-width: 360px;
+}
+
+.pv-requests > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pv-requests > div > span {
+  color: var(--color-text-3);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.pv-requests .ui-choice__label {
+  font-size: 16px;
+}
+
+.pv-scene--floating-bar .ui-floating-bar {
+  position: absolute;
+  bottom: 22px;
+  inset-inline: 0;
+  max-width: none;
+  transition-duration: 420ms;
+  zoom: 1.25;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-requests {
+    inset-block-start: 14px;
+    gap: 14px;
+    width: calc(100% - 32px);
+  }
+
+  .pv-requests > div:last-child,
+  .pv-requests > div > span {
+    display: none;
+  }
+
+  .pv-requests .ui-choice__label {
+    font-size: 14px;
+  }
+
+  .pv-scene--floating-bar .ui-floating-bar {
+    bottom: 12px;
+    zoom: 1;
+  }
+
+  .pv-scene--floating-bar .ui-floating-bar > :last-child {
+    display: none;
+  }
+}
