@@ -146,7 +146,10 @@ function Layer({
     // Sent back and away again it fades anew, so its end is asked for until nothing runs.
     const wait = async () => {
       for (;;) {
-        const running = element.getAnimations();
+        // Out of sight, below `content-visibility`, an animation that has ended stays in the list.
+        const running = element
+          .getAnimations()
+          .filter(({ playState }) => playState !== "finished");
         if (!current || running.length === 0) break;
         await Promise.allSettled(running.map(({ finished }) => finished));
       }

@@ -81,13 +81,24 @@ export function Tile({ demo, style }: TileProps): ReactNode {
   useEffect(() => {
     const element = stage.current;
     if (element === null) return undefined;
+    const root = element.closest(".ui-scroll-area__viewport");
+    // Its height is known without what is in it, which far away is left out of the page.
+    const far = new IntersectionObserver(
+      (entries) => {
+        const isNear = entries.at(-1)?.isIntersecting ?? false;
+        element.toggleAttribute("data-far", !isNear);
+        if (isNear) element.toggleAttribute("data-met", true);
+      },
+      { root, rootMargin: "400px" },
+    );
+    far.observe(element);
     const coming = new IntersectionObserver(
       (entries) => {
         if (!entries.some((each) => each.isIntersecting)) return;
         setNear(true);
         coming.disconnect();
       },
-      { rootMargin: "300px" },
+      { root, rootMargin: "300px" },
     );
     let played = false;
     const seen = new IntersectionObserver(
@@ -104,6 +115,7 @@ export function Tile({ demo, style }: TileProps): ReactNode {
     coming.observe(element);
     seen.observe(element);
     return () => {
+      far.disconnect();
       coming.disconnect();
       seen.disconnect();
     };

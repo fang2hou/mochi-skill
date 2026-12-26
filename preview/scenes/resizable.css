@@ -1,0 +1,82 @@
+/* The line is drawn just as far as the first name needs to be read in full. */
+.pv-split {
+  --pv-names: 112px;
+  position: absolute;
+  inset: 0;
+  color: var(--color-text-2);
+}
+
+.pv-split__notes {
+  display: grid;
+  flex: none;
+  align-content: center;
+  gap: 12px;
+  width: var(--pv-names);
+  padding: 0 16px 0 20px;
+  font-size: 15px;
+  line-height: 26px;
+  transition: width 900ms var(--ease-in-out);
+}
+
+.pv-split__notes > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pv-split__notes > :first-child {
+  color: var(--color-text-strong);
+  font-weight: 700;
+}
+
+.pv-split .ui-panel-line__grip {
+  opacity: 1;
+}
+
+.pv-split__note {
+  flex: 1;
+  align-content: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0 18px 0 20px;
+  background: var(--color-desk);
+  font-size: 15px;
+  line-height: 26px;
+}
+
+.pv-scene--resizable[data-beat="2"],
+.pv-scene--resizable[data-beat="3"] {
+  .pv-split {
+    --pv-names: 164px;
+  }
+
+  .pv-split__notes {
+    transition: width 900ms var(--spring-release);
+  }
+}
+
+/* The note no longer breaks its lines anew: the line pushes it out over the edge. */
+@container pv-scene (width < 220px) {
+  .pv-split {
+    --pv-names: 76px;
+  }
+
+  .pv-split__notes {
+    gap: 8px;
+    padding: 0 8px 0 14px;
+    font-size: 14px;
+    line-height: 24px;
+  }
+
+  .pv-split__note {
+    min-width: 100px;
+    padding: 0 8px 0 14px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .pv-scene--resizable[data-beat="2"] .pv-split,
+  .pv-scene--resizable[data-beat="3"] .pv-split {
+    --pv-names: 140px;
+  }
+}

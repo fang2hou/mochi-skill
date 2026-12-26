@@ -6,6 +6,6 @@ Finds the places of the names in a row of `tabs` or a `segmented-control` that h
 npx shadcn@latest add fang2hou/mochi/segment-room
 ```
 
-Files: `segment-room.ts`. Comes with: `glide`.
+Files: `segment-room.ts`. Comes with: `glide`, `together`.
 
-Also exports: `segmentRowClass`, `fitNames( names: readonly SegmentName[], gap: number, room: number, ): SegmentFit`, `fitSegments( row: HTMLElement, items: readonly HTMLElement[], ): void`, `scrollToSegment( { start, end }: { readonly start: number; readonly end: number }, at: number, room: number, hidden: number, ): number`, `showSegment( track: HTMLElement, place: { readonly start: number; readonly end: number }, glides: boolean, ): void`.
+Also exports: `segmentRowClass`, `fitNames( names: readonly SegmentName[], gap: number, room: number, ): SegmentFit`, `segmentRow(row: HTMLElement): SegmentRow`, `scrollToSegment( { start, end }: { readonly start: number; readonly end: number }, at: number, room: number, hidden: number, ): number`, `showSegment( track: HTMLElement, place: { readonly start: number; readonly end: number }, glides: boolean, ): void`.

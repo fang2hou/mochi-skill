@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { Card } from "../../registry/ui/card";
+import { type Step, together, watchSize } from "../../registry/ui/together";
 import { evenOut } from "./row-sums";
 import "./wall.css";
 
@@ -12,11 +13,16 @@ export const wait = (ms: number) =>
 
 const pixels = (value: string) => Number.parseFloat(value) || 0;
 
-// A grid of rows one pixel high: each piece spans as many as it is tall, in the column that is chosen for it, so the
-// pieces can stand in the document in the order in which they are read.
-function arrange(wall: HTMLElement, added: Map<Element, number>, all: boolean) {
+// Each piece stands below the one before it in the column that the sheet chooses for it, so the pieces can stand in the
+// document in the order in which they are read.
+function arrange(
+  wall: HTMLElement,
+  added: Map<Element, number>,
+  count: number,
+  all: boolean,
+  then: Step,
+): Step {
   const style = getComputedStyle(wall);
-  const count = style.gridTemplateColumns.split(" ").length;
   const gap = pixels(style.columnGap);
   const pieces = [...wall.children].filter(
     (piece): piece is HTMLElement =>
@@ -30,7 +36,7 @@ function arrange(wall: HTMLElement, added: Map<Element, number>, all: boolean) {
     const { paddingTop, paddingBottom, minHeight } = getComputedStyle(card);
     return {
       piece,
-      column: Number(getComputedStyle(piece).gridColumnStart) - 1,
+      column: Number(getComputedStyle(piece).getPropertyValue("--column")) - 1,
       height: Math.ceil(
         Math.max(
           content.getBoundingClientRect().height +
@@ -54,39 +60,87 @@ function arrange(wall: HTMLElement, added: Map<Element, number>, all: boolean) {
       for (const [index, { piece }] of cards.entries())
         added.set(piece, shares[column]?.[index] ?? 0);
   }
-  for (const { piece, height } of measured)
-    piece.style.setProperty(
-      "--rows",
-      String(height + (added.get(piece) ?? 0) + gap),
-    );
+  return () => {
+    const ends = Array.from({ length: count }, () => 0);
+    for (const { piece, column, height } of measured) {
+      const top = ends[column] ?? 0;
+      const whole = height + (added.get(piece) ?? 0);
+      piece.style.top = `${top}px`;
+      piece.style.height = `${whole}px`;
+      ends[column] = top + whole + gap;
+    }
+    const height = `${Math.max(...ends) - gap}px`;
+    if (wall.style.height === height) return undefined;
+    wall.style.height = height;
+    return then;
+  };
 }
 
-export function Wall({ children }: { readonly children: ReactNode }) {
+interface WallProps {
+  // Asked once the pieces stand, in the same frame.
+  readonly onArranged: Step;
+  readonly children: ReactNode;
+}
+
+export function Wall({ onArranged, children }: WallProps) {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const wall = ref.current;
     if (wall === null) return;
     const added = new Map<Element, number>();
-    let width = wall.offsetWidth;
-    arrange(wall, added, true);
+    let width = 0;
+    let count = 0;
     // A card that grows or shrinks by itself moves only what stands below it.
-    const observer = new ResizeObserver(() => {
-      const wider = wall.offsetWidth !== width;
+    const answer: Step = () => {
+      // Out of view it waits until the sidebar has come to rest; its cards call then.
+      if (
+        wall.firstElementChild?.firstElementChild?.checkVisibility() === false
+      )
+        return undefined;
+      const before = { width, count };
       width = wall.offsetWidth;
-      arrange(wall, added, wider);
+      count = Number(getComputedStyle(wall).getPropertyValue("--columns"));
+      const isOther = width !== before.width || count !== before.count;
+      return arrange(wall, added, count, isOther, onArranged);
+    };
+    together([answer]);
+    // The page says how much room there is, which decides on the columns, in the same step in which the pieces are
+    // placed. Where it says something else than before, they are placed once more right after it.
+    const page = wall.closest<HTMLElement>(".pv-opening");
+    const observer = watchSize(() => {
+      const room = page?.dataset["below"];
+      const placed = answer();
+      return () => {
+        const then = placed?.();
+        return () => (page?.dataset["below"] === room ? then?.() : answer());
+      };
     });
     observer.observe(wall);
     for (const content of wall.querySelectorAll(".pv-piece__content"))
       observer.observe(content);
+    const seen = new IntersectionObserver(
+      (entries) =>
+        wall.toggleAttribute("data-far", !entries.at(-1)?.isIntersecting),
+      { root: wall.closest(".ui-scroll-area__viewport"), rootMargin: "100px" },
+    );
+    seen.observe(wall);
     let gone = false;
-    void document.fonts.ready.then(() => {
-      if (!gone) arrange(wall, added, true);
-    });
+    const evenOutWithFonts = async () => {
+      // Fonts that the first of them brings along are asked for only in the next frame.
+      do {
+        await document.fonts.ready;
+        await new Promise(requestAnimationFrame);
+      } while (document.fonts.status === "loading");
+      width = 0;
+      if (!gone) together([answer]);
+    };
+    void evenOutWithFonts();
     return () => {
       gone = true;
+      seen.disconnect();
       observer.disconnect();
     };
-  }, []);
+  }, [onArranged]);
   return (
     <div ref={ref} className="pv-wall">
       {children}

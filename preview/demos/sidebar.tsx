@@ -19,6 +19,7 @@ import {
   SidebarHeader,
   SidebarItem,
   SidebarNone,
+  SidebarPage,
   SidebarProvider,
   SidebarSearch,
   SidebarTrigger,
@@ -411,9 +412,9 @@ function AppWindow() {
               </SidebarGroup>
             </SidebarContent>
           </Sidebar>
-          <main style={{ flex: 1, padding: "0 var(--space-10)" }}>
+          <SidebarPage style={{ padding: "0 var(--space-10)" }}>
             {t.page}
-          </main>
+          </SidebarPage>
         </div>
       </div>
     </SidebarProvider>

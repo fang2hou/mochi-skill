@@ -28,6 +28,21 @@
   initial-value: 0;
 }
 
+/* How wide it is where its width is drawn or remembered. All its rows would be styled anew in each frame of the line if
+   they inherited it. */
+@property --sidebar-size {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 272px;
+}
+
+/* How far the page stands from the edge of its box while the box moves. */
+@property --page-shift {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 @layer components {
   /* The room beside the page. The sheet hangs on its inner edge, so both go as one. */
   .ui-sidebar-place {
@@ -38,7 +53,7 @@
     display: flex;
     flex: none;
     justify-content: flex-end;
-    width: calc(var(--sidebar-room) * var(--sidebar-width, 272px));
+    width: calc(var(--sidebar-room) * var(--sidebar-size));
     min-width: 0;
     min-height: 0;
     transition: --sidebar-room var(--duration-screen) var(--ease-in-out);
@@ -51,7 +66,7 @@
   .ui-sidebar-sheet {
     --sidebar-gap: var(--space-4);
     --sidebar-way: calc(
-      var(--sidebar-in) * (var(--sidebar-width, 272px) + var(--sidebar-gap))
+      var(--sidebar-in) * (var(--sidebar-size) + var(--sidebar-gap))
     );
     --surface-color: color-mix(
       in srgb,
@@ -68,7 +83,7 @@
     display: flex;
     flex: none;
     flex-direction: column;
-    width: var(--sidebar-width, 272px);
+    width: var(--sidebar-size);
     min-height: 0;
     margin-block: calc(
         var(--sidebar-lift) * var(--sidebar-gap-above, var(--sidebar-gap))
@@ -152,6 +167,26 @@
     to {
       overflow: clip;
     }
+  }
+
+  /* Beside the sidebar in a row. */
+  .ui-sidebar-page {
+    flex: 1;
+    min-width: 0;
+    overflow: clip;
+  }
+
+  .ui-sidebar-page__content {
+    height: 100%;
+  }
+
+  .ui-sidebar-page[data-moving] > .ui-sidebar-page__content {
+    transform: translateX(var(--page-shift));
+    will-change: transform;
+  }
+
+  .ui-sidebar-page[data-moving] > .ui-sidebar-page__content:dir(rtl) {
+    transform: translateX(calc(var(--page-shift) * -1));
   }
 
   .ui-sidebar-sheet > .ui-panel-line {

@@ -1,5 +1,6 @@
 import { animate, type AnimationPlaybackControls } from "motion/react";
 import { still } from "../../registry/ui/glide";
+import { watchSize } from "../../registry/ui/together";
 import { colourOf } from "./colour";
 import { fragmentShader, vertexShader } from "./mochi-shader";
 
@@ -43,16 +44,19 @@ interface Press {
   amount: number;
 }
 
+interface Boxes {
+  readonly frame: DOMRect;
+  readonly box: DOMRect;
+}
+
 interface DrawOptions {
+  readonly boxes: Boxes;
   readonly press: Press;
   // While it moves, only the body and its shadow are drawn, without smoothed edges.
   readonly moving: boolean;
 }
 
-function painterOf(
-  canvas: HTMLCanvasElement,
-  body: HTMLElement,
-): Painter | undefined {
+function painterOf(canvas: HTMLCanvasElement): Painter | undefined {
   const gl = canvas.getContext("webgl2", {
     alpha: false,
     antialias: false,
@@ -94,10 +98,8 @@ function painterOf(
       }
       gl.uniform1i(uniform("atNight"), atNight ? 1 : 0);
     },
-    draw({ press, moving }) {
-      const frame = canvas.getBoundingClientRect();
+    draw({ boxes: { frame, box }, press, moving }) {
       if (frame.width === 0 || frame.height === 0) return;
-      const box = body.getBoundingClientRect();
       const ratio = Math.min(
         devicePixelRatio,
         highestRatio,
@@ -155,18 +157,22 @@ export function paintMochi(host: HTMLElement, body: HTMLElement): Painting {
   const ending = new AbortController();
   const { signal } = ending;
   const press: Press = { x: 0, z: 0, amount: 0 };
-  let painter = painterOf(canvas, body);
+  let painter = painterOf(canvas);
   let night: boolean | undefined;
   let motion: AnimationPlaybackControls | undefined;
   let settling = 0;
   let onScreen = false;
   let outdated = true;
 
-  const draw = (moving: boolean) => {
+  const measure = (): Boxes => ({
+    frame: canvas.getBoundingClientRect(),
+    box: body.getBoundingClientRect(),
+  });
+  const draw = (moving: boolean, boxes = measure()) => {
     if (painter === undefined || night === undefined) return;
     outdated = !onScreen || document.hidden;
     if (outdated) return;
-    painter.draw({ press, moving });
+    painter.draw({ boxes, press, moving });
     host.dataset["drawn"] = "";
   };
   const catchUp = () => {
@@ -192,10 +198,14 @@ export function paintMochi(host: HTMLElement, body: HTMLElement): Painting {
     onScreen = entries.at(-1)?.isIntersecting ?? false;
     catchUp();
   });
-  const resized = new ResizeObserver(() => {
-    draw(true);
-    clearTimeout(settling);
-    settling = window.setTimeout(() => draw(false), settleMs);
+  const resized = watchSize(() => {
+    const boxes = measure();
+    return () => {
+      draw(true, boxes);
+      clearTimeout(settling);
+      settling = window.setTimeout(() => draw(false), settleMs);
+      return undefined;
+    };
   });
 
   document.addEventListener("visibilitychange", catchUp, { signal });
@@ -212,7 +222,7 @@ export function paintMochi(host: HTMLElement, body: HTMLElement): Painting {
   canvas.addEventListener(
     "webglcontextrestored",
     () => {
-      painter = painterOf(canvas, body);
+      painter = painterOf(canvas);
       if (night !== undefined) painter?.dye(night);
       press.amount = 0;
       draw(false);

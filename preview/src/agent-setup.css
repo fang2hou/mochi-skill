@@ -133,43 +133,39 @@
   overflow-wrap: anywhere;
 }
 
-@container (width < 760px) {
-  .pv-agents__ways {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-  }
-
-  .pv-way {
-    grid-template-rows: none;
-  }
+:where(.pv-opening[data-below~="760"]) .pv-agents__ways {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none;
 }
 
-@container (width < 640px) {
-  .pv-agents__controls {
-    flex: 1 0 100%;
-    flex-direction: column;
-  }
-
-  .pv-agents__controls > * {
-    width: 100%;
-  }
+:where(.pv-opening[data-below~="760"]) .pv-way {
+  grid-template-rows: none;
 }
 
-@container (width < 480px) {
-  .pv-agents__actions > .ui-button {
-    flex: 1 1 auto;
-    max-width: 100%;
-    height: auto;
-    min-height: 36px;
-    padding-block: var(--space-3);
-    line-height: 22px;
-    white-space: normal;
-  }
+:where(.pv-opening[data-below~="640"]) .pv-agents__controls {
+  flex: 1 0 100%;
+  flex-direction: column;
+}
+
+:where(.pv-opening[data-below~="640"]) .pv-agents__controls > * {
+  width: 100%;
+}
+
+:where(.pv-opening[data-below~="480"]) .pv-agents__actions > .ui-button {
+  flex: 1 1 auto;
+  max-width: 100%;
+  height: auto;
+  min-height: 36px;
+  padding-block: var(--space-3);
+  line-height: 22px;
+  white-space: normal;
 }
 
 /* With their marks the three names need 320 px, and names are what one chooses by. */
-@container (width < 320px) {
-  .pv-agents__controls > :first-child .ui-segmented__item > svg {
-    display: none;
-  }
+:where(.pv-opening[data-below~="320"])
+  .pv-agents__controls
+  > :first-child
+  .ui-segmented__item
+  > svg {
+  display: none;
 }

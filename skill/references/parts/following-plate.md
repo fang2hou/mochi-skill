@@ -8,7 +8,7 @@ Not for: `sidebar`; it has it. A row of segments or tabs (`selection-thumb`).
 npx shadcn@latest add fang2hou/mochi/following-plate
 ```
 
-Files: `following-plate.tsx`, `following-plate.css`. Comes with: `soft-ground`, `soft-plates`. npm: `motion@^14.14.0`.
+Files: `following-plate.tsx`, `following-plate.css`. Comes with: `soft-ground`, `soft-plates`, `together`. npm: `motion@^14.14.0`.
 
 ## Components
 

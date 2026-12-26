@@ -11,6 +11,7 @@ import {
 } from "react";
 import { classes } from "./part";
 import { fadeShown, hiddenEnds } from "./scroll-fade";
+import { type Step, together, watchSize } from "./together";
 import "./scroll-area.css";
 
 const minThumb = 32;
@@ -119,8 +120,7 @@ export function ScrollArea({
     };
 
     // Everything is read before anything is written, so scrolling never has the page laid out twice in a frame.
-    const measure = () => {
-      frame = 0;
+    const read: Step = () => {
       const { scrollTop, scrollHeight, clientHeight } = view;
       const [above, below] = hiddenEnds(scrollTop, scrollHeight - clientHeight);
       const topSize = fadeTop.current?.offsetHeight ?? 0;
@@ -138,28 +138,44 @@ export function ScrollArea({
       const rightSize = fadeRight.current?.offsetWidth ?? 0;
       const scrollable = above + below > 1;
       const scrollableX = left + right > 1;
+      const tracks = () => ({
+        y: bar.parentElement?.clientHeight ?? clientHeight - trackInset * 2,
+        x: barX?.parentElement?.clientWidth ?? clientWidth - trackInset * 2,
+      });
+      const known = tracks();
+      const wasSaid =
+        area.hasAttribute("data-scrollable") === scrollable &&
+        area.hasAttribute("data-scrollable-x") === scrollableX;
 
-      appear(clientHeight > 0);
-      area.toggleAttribute("data-scrollable", scrollable);
-      area.toggleAttribute("data-scrollable-x", scrollableX);
-      // A track has a length only once the area is said to scroll, which seldom changes.
-      const track =
-        bar.parentElement?.clientHeight ?? clientHeight - trackInset * 2;
-      const trackX =
-        barX?.parentElement?.clientWidth ?? clientWidth - trackInset * 2;
-
-      area.toggleAttribute("data-more-above", scrollable && above > 1);
-      area.toggleAttribute("data-more-below", scrollable && below > 1);
-      area.toggleAttribute("data-more-left", scrollableX && left > 1);
-      area.toggleAttribute("data-more-right", scrollableX && right > 1);
-      showFade(fadeTop.current, above, topSize);
-      showFade(fadeBottom.current, below, bottomSize);
-      showFade(fadeLeft.current, left, leftSize);
-      showFade(fadeRight.current, right, rightSize);
-      if (scrollable)
-        placeThumb(bar, "y", track, clientHeight, scrollHeight, above);
-      if (scrollableX && barX !== null)
-        placeThumb(barX, "x", trackX, clientWidth, scrollWidth, left);
+      const show = (track: typeof known): undefined => {
+        area.toggleAttribute("data-more-above", scrollable && above > 1);
+        area.toggleAttribute("data-more-below", scrollable && below > 1);
+        area.toggleAttribute("data-more-left", scrollableX && left > 1);
+        area.toggleAttribute("data-more-right", scrollableX && right > 1);
+        showFade(fadeTop.current, above, topSize);
+        showFade(fadeBottom.current, below, bottomSize);
+        showFade(fadeLeft.current, left, leftSize);
+        showFade(fadeRight.current, right, rightSize);
+        if (scrollable)
+          placeThumb(bar, "y", track.y, clientHeight, scrollHeight, above);
+        if (scrollableX && barX !== null)
+          placeThumb(barX, "x", track.x, clientWidth, scrollWidth, left);
+      };
+      return () => {
+        appear(clientHeight > 0);
+        if (wasSaid) return show(known);
+        area.toggleAttribute("data-scrollable", scrollable);
+        area.toggleAttribute("data-scrollable-x", scrollableX);
+        // A track has a length only once the area is said to scroll, which seldom changes.
+        return () => {
+          const track = tracks();
+          return () => show(track);
+        };
+      };
+    };
+    const measure = () => {
+      frame = 0;
+      together([read]);
     };
     const schedule = () => {
       if (frame === 0) frame = requestAnimationFrame(measure);
@@ -175,7 +191,7 @@ export function ScrollArea({
       );
     };
 
-    const resize = new ResizeObserver(measure);
+    const resize = watchSize(read);
     const across = lane.current;
     resize.observe(view);
     if (across !== null) resize.observe(across);
