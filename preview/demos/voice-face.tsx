@@ -21,7 +21,7 @@ const texts = defineTexts({
     basic: "基本",
     scene: "聞く、考える、話す",
     sceneNote:
-      "白く背を伸ばしているときは聞き、上を見ているときは考え、きなこ色で口があるときは話しています。",
+      "白く背を伸ばしているときは聞き、上を見ているときは考え、はちみつ色で口があるときは話しています。",
     connecting: "接続中",
     listening: "聞く",
     thinking: "考える",
@@ -33,7 +33,7 @@ const texts = defineTexts({
   zh: {
     basic: "基本用法",
     scene: "听、想、说",
-    sceneNote: "洁白挺立时在听，抬眼向上时在想，裹上豆粉、露出嘴巴时在说。",
+    sceneNote: "洁白挺立时在听，抬眼向上时在想，染上蜜色、露出嘴巴时在说。",
     connecting: "连接",
     listening: "听",
     thinking: "想",

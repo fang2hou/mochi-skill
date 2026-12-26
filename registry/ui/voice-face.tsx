@@ -47,6 +47,10 @@ const haloFadesMs = 400;
 const box = `0 0 ${mochiWidth} ${mochiHeight}`;
 const bodyPieces = 40;
 const bodyPath = pathOf(mochi(), bodyPieces);
+const pathInside = (distance: number) =>
+  pathOf(mochi({ wide: 1, tall: 1, out: -distance }), bodyPieces);
+const glossPath = pathInside(5.8);
+const reflectionPath = pathInside(2.9);
 
 const standsNow = (state: VoiceState, deaf: boolean) =>
   deaf ? mutedStands : stands[state];
@@ -226,6 +230,22 @@ export function VoiceFace({
             ry="5.8"
             fill={`url(#${id}shadow)`}
           />
+          <g className="ui-voice-face__gold">
+            <ellipse
+              className="ui-voice-face__gold-shadow"
+              cx="52"
+              cy="66"
+              rx="43"
+              ry="4.8"
+            />
+            <ellipse
+              className="ui-voice-face__gold-patch"
+              cx="56"
+              cy="67.2"
+              rx="25"
+              ry="2.7"
+            />
+          </g>
         </svg>
         <span
           ref={body}
@@ -246,6 +266,19 @@ export function VoiceFace({
             >
               <stop offset="0.12" />
               <stop offset="0.62" />
+              <stop offset="1" />
+            </radialGradient>
+            <radialGradient
+              id={`${id}honey`}
+              className="ui-voice-face__honey"
+              gradientUnits="userSpaceOnUse"
+              gradientTransform="translate(53 76) scale(1 0.9)"
+              cx="0"
+              cy="0"
+              r="84"
+            >
+              <stop offset="0.1" />
+              <stop offset="0.52" />
               <stop offset="1" />
             </radialGradient>
             <filter
@@ -271,6 +304,28 @@ export function VoiceFace({
                 transform="translate(0 -3.2)"
                 filter={`url(#${id}soft)`}
               />
+              <g className="ui-voice-face__gold">
+                <rect
+                  width={mochiWidth}
+                  height={mochiHeight}
+                  fill={`url(#${id}honey)`}
+                />
+                <path
+                  className="ui-voice-face__reflection"
+                  d={reflectionPath}
+                  pathLength={100}
+                />
+                <path
+                  className="ui-voice-face__gloss"
+                  d={glossPath}
+                  pathLength={100}
+                />
+                <path
+                  className="ui-voice-face__gloss-dot"
+                  d={glossPath}
+                  pathLength={100}
+                />
+              </g>
             </g>
           </svg>
           <svg
