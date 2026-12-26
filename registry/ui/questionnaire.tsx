@@ -14,6 +14,7 @@ import {
   useState,
 } from "react";
 import { Button } from "./button";
+import { ChangingText } from "./changing-text";
 import { CheckBox, CheckBoxGroup } from "./check-box";
 import { Choice } from "./choice";
 import { sendsMessage } from "./composer-keys";
@@ -377,8 +378,7 @@ export function Questionnaire({
   const moved = useRef(false);
   const content = useGrowing();
   const { at } = place;
-  // The page that goes is still there for a moment, so each has a title of its own.
-  const titleId = `${id}-${at}`;
+  const titleId = `${id}-title`;
   const alone = questions.length === 1;
   const answeredElsewhere = closed && !sent;
   const question = questions[at];
@@ -394,7 +394,7 @@ export function Questionnaire({
     if (!moved.current) return;
     moved.current = false;
     (sent ? result.current : document.getElementById(titleId))?.focus();
-  }, [titleId, sent]);
+  }, [titleId, at, sent]);
 
   const go = (next: Place, ahead: boolean) => {
     moved.current = true;
@@ -449,11 +449,7 @@ export function Questionnaire({
     >
       <div className="ui-questionnaire__stage">
         <div ref={content} className="ui-questionnaire__content">
-          <Exchange
-            value={answeredElsewhere ? "closed" : at}
-            inTurn
-            glides={false}
-          >
+          <Exchange value={answeredElsewhere} glides={false}>
             {answeredElsewhere ? (
               <ul className="ui-questionnaire__closed">
                 {questions.map((each) => (
@@ -461,86 +457,97 @@ export function Questionnaire({
                 ))}
               </ul>
             ) : (
-              <div
-                className="ui-questionnaire__page"
-                data-forward={forward || undefined}
-                onKeyDown={nextOnEnter}
-              >
+              <>
                 <div className="ui-questionnaire__head">
-                  <p
+                  <ChangingText
+                    render={<p />}
                     id={titleId}
                     tabIndex={-1}
                     className="ui-questionnaire__title"
-                  >
-                    {question?.question ?? (sent ? text.answers : text.summary)}
-                  </p>
-                  {question !== undefined && !alone && (
-                    <span className="ui-questionnaire__count ui-tabular">
-                      {placeText(at + 1, questions.length, locale)}
-                    </span>
-                  )}
+                    text={
+                      question?.question ?? (sent ? text.answers : text.summary)
+                    }
+                  />
+                  <ChangingText
+                    className="ui-questionnaire__count"
+                    text={
+                      question === undefined || alone
+                        ? ""
+                        : placeText(at + 1, questions.length, locale)
+                    }
+                  />
                 </div>
-                {question === undefined ? (
-                  <ul className="ui-questionnaire__summary">
-                    {questions.map((each, index) => {
-                      const given = answers[each.id];
-                      return (
-                        <li key={each.id}>
-                          <span className="ui-questionnaire__asked">
-                            {each.question}
-                          </span>
-                          <span
-                            className="ui-questionnaire__given"
-                            data-skipped={given === undefined || undefined}
-                          >
-                            {given === undefined
-                              ? text.skipped
-                              : answerWords(each, given).map((words, line) => (
-                                  <span key={line}>{words}</span>
-                                ))}
-                          </span>
-                          <Button
-                            tone="quiet"
-                            size="compact"
-                            aria-label={`${text.edit} ${each.question}`}
-                            className="ui-questionnaire__edit"
-                            inert={sent}
-                            onClick={() =>
-                              go({ at: index, fromSummary: true }, false)
-                            }
-                          >
-                            {text.edit}
-                          </Button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                ) : (
-                  <>
-                    {(question.note !== undefined ||
-                      question.kind === "multiple") && (
-                      <p className="ui-questionnaire__note">
-                        {question.note ?? text.several}
-                      </p>
+                <Exchange value={at} glides={false}>
+                  <div
+                    className="ui-questionnaire__page"
+                    data-forward={forward || undefined}
+                    onKeyDown={nextOnEnter}
+                  >
+                    {question === undefined ? (
+                      <ul className="ui-questionnaire__summary">
+                        {questions.map((each, index) => {
+                          const given = answers[each.id];
+                          return (
+                            <li key={each.id}>
+                              <span className="ui-questionnaire__asked">
+                                {each.question}
+                              </span>
+                              <span
+                                className="ui-questionnaire__given"
+                                data-skipped={given === undefined || undefined}
+                              >
+                                {given === undefined
+                                  ? text.skipped
+                                  : answerWords(each, given).map(
+                                      (words, line) => (
+                                        <span key={line}>{words}</span>
+                                      ),
+                                    )}
+                              </span>
+                              <Button
+                                tone="quiet"
+                                size="compact"
+                                aria-label={`${text.edit} ${each.question}`}
+                                className="ui-questionnaire__edit"
+                                inert={sent}
+                                onClick={() =>
+                                  go({ at: index, fromSummary: true }, false)
+                                }
+                              >
+                                {text.edit}
+                              </Button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    ) : (
+                      <>
+                        {(question.note !== undefined ||
+                          question.kind === "multiple") && (
+                          <p className="ui-questionnaire__note">
+                            {question.note ?? text.several}
+                          </p>
+                        )}
+                        <Ask
+                          question={question}
+                          draft={drafts[question.id] ?? draftOf(question)}
+                          labelledBy={titleId}
+                          ownLabel={text.own}
+                          onDraft={(next) =>
+                            setDrafts({ ...drafts, [question.id]: next })
+                          }
+                          onNext={next}
+                        />
+                      </>
                     )}
-                    <Ask
-                      question={question}
-                      draft={drafts[question.id] ?? draftOf(question)}
-                      labelledBy={titleId}
-                      ownLabel={text.own}
-                      onDraft={(next) =>
-                        setDrafts({ ...drafts, [question.id]: next })
-                      }
-                      onNext={next}
-                    />
-                  </>
-                )}
-              </div>
+                  </div>
+                </Exchange>
+              </>
             )}
           </Exchange>
         </div>
       </div>
-      <Exchange value={sent || closed} inTurn className="ui-questionnaire__end">
+      <Exchange value={sent || closed} className="ui-questionnaire__end">
         {sent || closed ? (
           <p ref={result} tabIndex={-1} className="ui-questionnaire__sent">
             <DrawnCheck size={16} />

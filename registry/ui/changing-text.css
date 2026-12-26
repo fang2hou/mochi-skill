@@ -1,0 +1,28 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-changing-text {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-changing-text__passage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .ui-changing-text__passage > span {
+    position: absolute;
+    white-space: pre;
+  }
+
+  /* The text itself never leaves the page. While its letters are on their way, those that pass stand in for them. */
+  ::highlight(ui-changing-text) {
+    color: transparent;
+  }
+}

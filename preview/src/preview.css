@@ -206,6 +206,21 @@
   gap: var(--space-4);
 }
 
+.pv-fades {
+  display: flex;
+  transition: opacity var(--duration-screen) var(--ease-in-out);
+}
+
+.pv-fades[data-closing] {
+  opacity: 0;
+}
+
+@starting-style {
+  .pv-fades {
+    opacity: 0;
+  }
+}
+
 .pv-command {
   --ground: var(--color-subtle);
   display: flex;
@@ -235,6 +250,7 @@
 .pv-command__text {
   display: block;
   width: max-content;
+  max-width: none;
   color: var(--color-text);
   font-size: var(--text-xs);
   line-height: 20px;
@@ -665,7 +681,7 @@
     flex: 1;
   }
 
-  .pv-top__tools .ui-segmented {
+  .pv-top__tools :is(.pv-fades, .ui-segmented) {
     flex: 1;
   }
 

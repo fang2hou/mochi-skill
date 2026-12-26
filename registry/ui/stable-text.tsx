@@ -1,4 +1,5 @@
 import type { ComponentProps } from "react";
+import { ChangingText } from "./changing-text";
 import { classes } from "./part";
 import "./stable-text.css";
 
@@ -18,20 +19,15 @@ export function StableText({
   className,
   ...rest
 }: StableTextProps) {
-  const all = [...new Set([...variants, current])];
   return (
     <span
       {...rest}
       className={classes("ui-stable-text", className)}
       data-align={align}
     >
-      {all.map((text) => (
-        <span
-          key={text}
-          className="ui-stable-text__item"
-          data-current={text === current || undefined}
-          aria-hidden={text === current ? undefined : true}
-        >
+      <ChangingText text={current} />
+      {[...new Set(variants)].map((text) => (
+        <span key={text} className="ui-stable-text__room" aria-hidden>
           {text}
         </span>
       ))}

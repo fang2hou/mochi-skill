@@ -1,4 +1,5 @@
 import { Copy } from "lucide-react";
+import { ChangingText } from "../../registry/ui/changing-text";
 import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import { Icon } from "../../registry/ui/icon";
 import { ScrollArea } from "../../registry/ui/scroll-area";
@@ -40,7 +41,11 @@ export function CopyCommand({ command }: CopyCommandProps) {
   return (
     <div className="pv-command">
       <ScrollArea horizontal className="pv-command__scroll">
-        <code className="pv-command__text">{command}</code>
+        <ChangingText
+          render={<code />}
+          className="pv-command__text"
+          text={command}
+        />
       </ScrollArea>
       <CopyButton text={command} iconOnly />
     </div>

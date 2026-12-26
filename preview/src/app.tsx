@@ -46,7 +46,7 @@ import { Mark, Wordmark } from "./mark";
 import { OpeningPage } from "./opening-page";
 import { pageCode } from "./page-code";
 import { ChatSkeleton } from "./page-skeletons";
-import { PartPage, PartSkeleton, propsCode, viewOf } from "./part-page";
+import { PartPage, propsCode, viewOf } from "./part-page";
 import { useRoute, useShownRoute } from "./route";
 import { setSide, sides, useSide } from "./side";
 import { setSpeed, useSpeed } from "./speed";
@@ -328,17 +328,15 @@ export function App() {
                 <Navigation />
                 <main className="pv-sheet">
                   <Exchange
-                    value={current?.name ?? (name === "tokens" ? name : "")}
-                    loading={Samples === undefined}
-                    skeleton={
-                      current && <PartSkeleton demo={current} view={partView} />
+                    value={
+                      current ? "part" : name === "tokens" ? name : "opening"
                     }
                     className="pv-fill"
                   >
-                    {current && Samples ? (
+                    {current ? (
                       <PartPage
                         demo={current}
-                        Samples={Samples}
+                        Samples={Samples ?? undefined}
                         view={partView}
                       />
                     ) : name === "tokens" ? (

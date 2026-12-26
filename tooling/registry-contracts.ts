@@ -129,6 +129,43 @@ function holdsScroll({ selector, body }: Rule): boolean {
   ].some(([, , first = "", second = first]) => /contain|none/.test(second));
 }
 
+// Content that waits for the one before it to be gone leaves its place empty in between, and that is seen as a flash.
+// Two times in one part of a transition or an animation are a duration and a delay. A hint that waits for the pointer to
+// rest takes nobody's place and names its delay in plain milliseconds.
+const time = /var\(--(?:duration|fade)-[\w-]+\)|(?<![\w.])\d*\.?\d+m?s\b/;
+
+function partsOf(value: string): readonly string[] {
+  const parts = [""];
+  let depth = 0;
+  for (const char of value) {
+    if (char === "(") depth++;
+    if (char === ")") depth--;
+    if (depth === 0 && /[,\s]/.test(char)) parts.push(char === "," ? "," : "");
+    else parts[parts.length - 1] += char;
+  }
+  return parts;
+}
+
+function waitsForEmptiness({ body }: Rule): boolean {
+  for (const [, property = "", value = ""] of body.matchAll(
+    /(?:^|[\s;])(transition|animation):\s*([^;]+);/g,
+  )) {
+    const list: string[][] = [[]];
+    for (const part of partsOf(value))
+      if (part.startsWith(",")) list.push([part.slice(1)]);
+      else list.at(-1)?.push(part);
+    for (const parts of list) {
+      if (property === "transition" && !parts.includes("opacity")) continue;
+      const times = parts.filter((part) => time.test(part));
+      const delay = times[1];
+      if (delay?.includes("var(--")) return true;
+    }
+  }
+  return /(?:transition|animation)-delay:[^;]*var\(--duration-(?:screen|fade|pop)/.test(
+    body,
+  );
+}
+
 const isCode = (name: string) => /\.tsx?$/.test(name);
 const isTest = (name: string) => /\.test\.tsx?$/.test(name);
 
@@ -158,6 +195,10 @@ export function contractProblems(
         if (hoversAnywhere(rule))
           problems.push(
             `${name}: "${rule.selector}" must stand in @media (hover: hover)`,
+          );
+        if (waitsForEmptiness(rule))
+          problems.push(
+            `${name}: "${rule.selector}" waits until its place is empty; let the old and the new overlap`,
           );
         if (changesInk(rule))
           problems.push(

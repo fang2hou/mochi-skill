@@ -1,7 +1,20 @@
+import { between } from "./crossing";
 import { still } from "./glide";
 import { tokenMs } from "./presence";
 
 const glideId = "ui-exchange-glide";
+const fadeId = "ui-exchange-fade";
+
+interface Fade {
+  readonly from: number;
+  readonly to: number;
+  readonly animation?: Animation;
+}
+
+function shownNow({ from, to, animation }: Fade): number {
+  if (animation === undefined || animation.playState === "finished") return to;
+  return between(from, to, animation.effect?.getComputedTiming().progress ?? 1);
+}
 
 function stopGlide(layer: HTMLElement): void {
   for (const animation of layer.getAnimations())
@@ -15,9 +28,15 @@ function scrolledAround(layer: HTMLElement): readonly [HTMLElement, number][] {
   return found;
 }
 
+interface ShowOptions {
+  readonly glides?: boolean;
+  // It has its place already but is not to be seen yet.
+  readonly unseen?: boolean;
+}
+
 export interface LayerStage {
   // Puts a layer to the front, once it is in the flow and the one before is not.
-  readonly show: (next: HTMLElement, glides?: boolean) => void;
+  readonly show: (next: HTMLElement, options?: ShowOptions) => void;
   readonly stop: () => void;
 }
 
@@ -31,7 +50,50 @@ export function layerStage(): LayerStage {
     if (box) seen = { width: box.inlineSize, height: box.blockSize };
   });
 
-  const show = (next: HTMLElement, glides = true) => {
+  const fades = new Map<HTMLElement, Fade>();
+  const fade = (next: HTMLElement, unseen: boolean) => {
+    const page = next.ownerDocument;
+    const isFirst = fades.size === 0;
+    const easing =
+      getComputedStyle(next).getPropertyValue("--ease-in-out").trim() ||
+      "ease-in-out";
+    const duration = tokenMs(
+      still() ? "--duration-fade-out" : "--duration-screen",
+      page,
+    );
+    const now = page.timeline.currentTime;
+    if (!fades.has(next)) fades.set(next, { from: 0, to: 0 });
+    for (const [layer, last] of fades) {
+      if (!layer.isConnected) {
+        fades.delete(layer);
+        continue;
+      }
+      const to = layer === next && !unseen ? 1 : 0;
+      const from = isFirst ? to : shownNow(last);
+      if (from === to && last.to === to) continue;
+      if (from === to) {
+        fades.set(layer, { from, to });
+        continue;
+      }
+      // The same animation goes on, for whoever waits for its end to take the layer away.
+      const running = last.animation?.playState === "running";
+      const frames = [{ opacity: from }, { opacity: to }];
+      const animation =
+        running && last.animation
+          ? last.animation
+          : layer.animate(frames, { id: fadeId, duration, easing });
+      if (running && animation.effect instanceof KeyframeEffect)
+        animation.effect.setKeyframes(frames);
+      animation.startTime = now;
+      fades.set(layer, { from, to, animation });
+    }
+  };
+
+  const show = (
+    next: HTMLElement,
+    { glides = true, unseen = false }: ShowOptions = {},
+  ) => {
+    fade(next, unseen);
     const old = front;
     if (old === next) return;
     front = next;

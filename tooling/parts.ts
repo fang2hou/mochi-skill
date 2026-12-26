@@ -161,9 +161,22 @@ const id = toast.add({
     use: "A property, a topic or a small fact beside others.",
     not: "a state (`badge`), a filter to press (`toggle`).",
   },
+  "changing-text": {
+    use: "A short text, a figure, a title or a command that changes in its place: the letters both have stay as they are, the others pass each other, and what follows glides along.",
+    not: "a label among a known few that must keep its width (`stable-text`), larger content (`exchange`), text that is being written, a clock that ticks (`elapsed-time`).",
+  },
+  crossing: {
+    use: "The one rule for whatever crosses in a place: the shares of the old and the new add up to a whole at every moment.",
+  },
+  "text-change": {
+    use: "Which letters two texts share, and the way of each letter from the one to the other, from any moment of an earlier change.",
+  },
+  "letter-passage": {
+    use: "Draws the letters of `changing-text` on their way, while the text itself stays whole in the page.",
+  },
   "stable-text": {
-    use: "A text that changes in place among a known few, at the width of the longest.",
-    not: "a free text; a changing number takes the class `ui-tabular`.",
+    use: "A text that changes in place among a known few, at the width of the longest. Its letters pass as in `changing-text`.",
+    not: "a free text or a figure (`changing-text`).",
   },
   avatar: {
     use: "A person, as a picture, a short name or initials; several in an `AvatarGroup`.",
@@ -308,7 +321,7 @@ const id = toast.add({
   "time-range-picker": { use: "A start and an end within a day." },
   exchange: {
     use: "Content that is exchanged in one place: it fades over, the room glides to the new height, and what takes time shows its `skeleton`, neither too early nor too briefly.",
-    not: "panels under tabs (`tabs`; they have it), a label among a known few (`stable-text`), text that is being written.",
+    not: "panels under tabs (`tabs`; they have it), a word, a figure or a command (`changing-text`), a label among a known few (`stable-text`), text that is being written.",
   },
   presence: {
     use: "Fading and moving out of an element the parts do not cover.",

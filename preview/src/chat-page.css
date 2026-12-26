@@ -22,6 +22,10 @@
     padding-inline: var(--space-8) var(--space-4);
   }
 
+  .pv-talk__thread {
+    flex: 1;
+  }
+
   .pv-talk__title {
     min-width: 0;
     margin: 0;

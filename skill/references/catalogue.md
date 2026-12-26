@@ -57,7 +57,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `skeleton`: Loading: one bar in the place of one word, picture or button on its way, at its final size. Not for: a whole text, list, table, card or chart (`skeleton-shape`), a press being worked on (`feedback`).
 - `skeleton-shape`: Loading: the shape of a text, rows of a list, a table, a card or a chart, as high as the real one, in a `SkeletonGroup` that is announced once. `Exchange` brings it and takes it away. Not for: a single value (`skeleton`), a press being worked on (`feedback`), work without a shape (`spinner`).
 - `spinner`: The turning mark for work without a known end, in the text colour and the sizes of the icons: in a button, a badge, a field, an empty state. Not for: content whose shape is known (`skeleton`), work that can be measured (`progress-bar`), a press on a button (`feedback` brings it).
-- `stable-text`: A text that changes in place among a known few, at the width of the longest. Not for: a free text; a changing number takes the class `ui-tabular`.
+- `stable-text`: A text that changes in place among a known few, at the width of the longest. Its letters pass as in `changing-text`. Not for: a free text or a figure (`changing-text`).
 
 ## Layout
 
@@ -90,7 +90,8 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 ## Motion
 
 - `caret`: The drawn text cursor in an editor of your own.
-- `exchange`: Content that is exchanged in one place: it fades over, the room glides to the new height, and what takes time shows its `skeleton`, neither too early nor too briefly. Not for: panels under tabs (`tabs`; they have it), a label among a known few (`stable-text`), text that is being written.
+- `changing-text`: A short text, a figure, a title or a command that changes in its place: the letters both have stay as they are, the others pass each other, and what follows glides along. Not for: a label among a known few that must keep its width (`stable-text`), larger content (`exchange`), text that is being written, a clock that ticks (`elapsed-time`).
+- `exchange`: Content that is exchanged in one place: it fades over, the room glides to the new height, and what takes time shows its `skeleton`, neither too early nor too briefly. Not for: panels under tabs (`tabs`; they have it), a word, a figure or a command (`changing-text`), a label among a known few (`stable-text`), text that is being written.
 - `following-plate`: The ground that follows the pointer and the one that slides to the current row, in a column of rows of your own. A row takes the ink while the plate is on its way and turns bold once it lies under it; `ui-bold-room` with `data-text` keeps the room of a bold name. Not for: `sidebar`; it has it. A row of segments or tabs (`selection-thumb`).
 - `lazy-code`: A heavy part loaded on hover or in idle time, without a flash.
 - `presence`: Fading and moving out of an element the parts do not cover. Not for: overlays; each brings its motion.
@@ -131,12 +132,14 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `confirm-glow`: One soft light from the edge of a control of your own, once its check is drawn: call `confirmGlow(control, { after })` in the handler of the press. `--glow-color`, `--glow-spread` and `--glow-duration` set it. Not for: `feedback`, `check-box` and `toast`, which do it already; a value that changed by itself, a first render, an error, decoration.
 - `context-use`: The share of a conversation's room that is used, when it runs low, and large amounts as each language writes them.
 - `copy-button`: A button that puts a text into the clipboard and draws a check, as an icon or with its word.
+- `crossing`: The one rule for whatever crosses in a place: the shares of the old and the new add up to a whole at every moment.
 - `error-reports`: Where the errors a `pane` caught are sent.
 - `file-name`: The kind of a file, its size in words, and its name cut so that the extension stays.
 - `file-tree`: Folders and files from a list of paths, and the sum of their changed lines.
 - `glide`: The springs of something that moves along one axis.
 - `ground-arrival`: The way of a ground that slides, frame by frame, when it lies under the chosen item, which turns bold then, and how much of the letters it covers.
 - `is-composing`: Whether a key press belongs to an input method; ask it before Enter or Escape does anything.
+- `letter-passage`: Draws the letters of `changing-text` on their way, while the text itself stays whole in the page.
 - `light-room`: How far the light of `confirm-glow` may shine on each side of a control.
 - `minutes-since`: The whole minutes since a moment, kept up to date.
 - `plate-motion`: The springs of a plate that can be sent elsewhere at any moment, and the row under the pointer.
@@ -145,6 +148,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `run-line`: The one shape of everything an agent does: icon, sentence, time and what lies behind it. `run-steps`, `reasoning`, `tool-call`, `terminal-run` and `sub-agent` are built on it.
 - `run-state`: Whether a run of steps goes on, is done or has failed.
 - `sliding-ground`: One element that slides to a place of any length by its transform, keeps its corners, and goes on from its place and at its speed when it is sent elsewhere.
+- `text-change`: Which letters two texts share, and the way of each letter from the one to the other, from any moment of an earlier change.
 - `time-format`: Clock times, durations and dates in any locale.
 - `use-auto-height`: The height of a text box that follows its content.
 - `use-follow-end`: Keeps the end of growing text in sight in a `scroll-area`, until the user scrolls up.
