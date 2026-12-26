@@ -92,6 +92,7 @@ The registry check enforces the ones it can; the others hold all the same.
   | Row `compact`             | 40     | 6     | 28            | 16   |
   | Attachment `regular`      | 56     | 14    | 28            | 16   |
   | Attachment `compact`      | 40     | 6     | 28            | 16   |
+  | Queued message            | 40     | 6     | 28            | 16   |
   | Composer                  |        | 8     | 32            | 16   |
   | Switch `regular`, thumb   | 24     | 2     | 20            |      |
   | Switch `small`, thumb     | 20     | 2     | 16            |      |
@@ -107,6 +108,7 @@ The registry check enforces the ones it can; the others hold all the same.
 - A box in the page hands a finished scroll on to the page at both ends and may keep only the sideways one; only a layer that covers the page (dialog, drawer, popover, menu, option list, preview card) has `overscroll-behavior: contain`. The registry check reads it.
 - Never the browser scrollbar (`ScrollArea`); its fades exist from the first frame. Dialog backdrops are frosted page colour.
 - Every clickable thing looks like a button. Status labels are filled badges.
+- A voice moves only what stands for it, by transforms, and nothing renders for it: a part takes its `level` as a function that is asked once per frame (`voice-motion`). While nobody speaks there is a quiet breath at most. No part asks for a microphone, records or plays.
 - Emphasis is ink, not hue; gold is a light ground only. The light over words at work (`ShimmerText`) is white: dark letters brighten, light ones rest dimmer and reach white.
 
 **Demos and registry**

@@ -33,6 +33,11 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 | start without knowing what to ask      | `suggestion`                                             | an example as a placeholder         |
 | know a date or a state in the talk     | `marker`                                                 | a `message`, a `badge`              |
 | write to an agent                      | `composer`                                               | `textarea` with a button            |
+| speak instead of typing                | `dictation` in a `composer`                              | a dialog with a record button       |
+| talk with an agent                     | `voice-conversation` in the place of the `chat-thread`   | a glowing ball, a `dialog`          |
+| hear an answer                         | `read-aloud` in the `MessageActions`                     | a player with a time line           |
+| write on while it answers              | `message-queue` above the `composer` with `onQueue`      | a locked field                      |
+| ask the same thing in other words      | `EditableContent` from `message-editor`                  | a second message                    |
 | read what an agent says                | `message`                                                | `card` for each turn                |
 | see what an agent does                 | `run-steps`                                              | `progress-bar`, a spinner alone     |
 | follow what an agent thinks            | `reasoning`                                              | grey text in the answer             |

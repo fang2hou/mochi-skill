@@ -10,9 +10,27 @@
         var(--squircle-offset)
     );
 
+    container-type: inline-size;
     position: relative;
     width: 100%;
     min-width: 0;
+  }
+
+  /* On the smallest phones the ring alone tells it; the figure stands in its card. */
+  @container (max-width: 345px) {
+    .ui-composer__tools .ui-context-meter__share {
+      display: none;
+    }
+
+    .ui-composer__tools .ui-context-meter {
+      padding-inline: 8px;
+    }
+  }
+
+  @container (max-width: 310px) {
+    .ui-composer__row:has(> .ui-composer__stop) .ui-context-meter {
+      display: none;
+    }
   }
 
   .ui-composer__box.ui-textarea {
@@ -24,13 +42,15 @@
     margin-block-end: 0;
   }
 
-  .ui-composer .ui-textarea__input {
+  .ui-composer :is(.ui-textarea__input, .ui-textarea__cover) {
     padding: 10.5px 14.5px 4.5px;
   }
 
+  /* The row and what takes its place for a while fade over in one spot; the row stays, and with it the focus. */
   .ui-composer__box > .ui-textarea__foot {
-    justify-content: space-between;
-    gap: var(--group-gap);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
     border: var(--composer-inset) solid transparent;
     border-block-start-width: 4px;
     padding: 0;
@@ -41,8 +61,25 @@
     --touch-inline: calc(var(--group-gap) / -2 - var(--press-edge, 0px));
   }
 
+  .ui-composer__box > .ui-textarea__foot > * {
+    grid-area: 1 / 1;
+  }
+
+  .ui-composer__row {
+    display: flex;
+    align-items: center;
+    gap: var(--group-gap);
+    min-width: 0;
+    transition: opacity var(--duration-screen) var(--ease-in-out);
+  }
+
+  .ui-composer__row[data-away] {
+    opacity: 0;
+  }
+
   .ui-composer__tools {
     display: flex;
+    flex: 1;
     align-items: center;
     gap: var(--group-gap);
     min-width: 0;
@@ -73,10 +110,26 @@
     place-items: center;
   }
 
-  .ui-composer__send:not([data-working]) > .ui-icon:last-child,
-  .ui-composer__send[data-working] > .ui-icon:first-child {
+  .ui-composer__send:not([data-action="send"], [data-action="queue"])
+    > .ui-composer__arrow,
+  .ui-composer__send:not([data-action="stop"]) > .ui-composer__square,
+  .ui-composer__send:not([data-action="talk"]) > .ui-composer__waves {
     opacity: 0;
     scale: 0.7;
+  }
+
+  .ui-icon-button.ui-composer__stop[data-closing] {
+    opacity: 0;
+  }
+
+  @starting-style {
+    .ui-icon-button.ui-composer__stop {
+      opacity: 0;
+    }
+  }
+
+  .ui-composer__hint {
+    color: var(--color-text-3);
   }
 
   .ui-composer__drop {

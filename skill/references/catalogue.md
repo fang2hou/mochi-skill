@@ -106,14 +106,18 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `chat-thread`: The scrolling conversation with an agent: a question goes to the top and its answer grows below it, the view follows until the reader scrolls up, earlier messages load above without a jump. Not for: a few turns on a page that scrolls anyway (`Conversation` from `message`), a list of records (`list`).
 - `checkpoint`: A point between two turns of a conversation one can return to. Not for: the days of a list (`day-label`).
 - `code-block`: Code with its file name and a copy button (`CodeBlock`), and a command in one line (`CodeCommand`). Not for: a key or a shortcut (`kbd`), code one can edit.
-- `composer`: The box in which one writes to an agent: grows, takes tools and files, also pasted or dropped, sends with Enter, and its send button becomes stop while the agent works. Not for: a comment or a field in a form (`textarea`).
+- `composer`: The box in which one writes to an agent: grows, takes tools and files, also pasted or dropped, sends with Enter, and its send button becomes stop while the agent works. With `onQueue` one writes on meanwhile (`message-queue`), `voice` and `row` take `dictation`, and `onTalk` starts a `voice-conversation` from the empty box. Not for: a comment or a field in a form (`textarea`).
 - `context-meter`: How much of the room of a conversation is used: a small ring for the row of a `composer`, with the parts on hover or press. Not for: any other share of a limit (`meter`).
+- `dictation`: Speaking instead of typing: a microphone beside send (`DictationButton`, for `voice` of a `composer`), and the row that takes the place of the tools while it listens (`Dictation`, for `row`), with the voice, the time, cancel and accept, and what is wrong when nothing comes. Words that are not certain yet go into `uncertain`. Not for: talking with the agent (`voice-conversation`), recording sound; it asks for no microphone and recognises nothing.
 - `file-changes`: The files an agent changed, folder by folder, with the lines added and removed. Not for: the files of a folder (`list`), files that go with a message (`attachment`).
 - `marker`: One line in a conversation that nobody has said: a state, an event, a date, where something new begins. Not for: the steps of an agent (`run-steps`), a failure with a way on (`error-bar`), a line between groups of a page (`separator`).
 - `message`: One turn of a conversation with an agent: the user's in a bubble at the end side, the agent's as plain text over the full width, with files above and actions below; `writing` while the answer is on its way. Not for: a chat between people with many names (`list`), a Markdown renderer or a client for a model; pass what yours makes as children.
+- `message-editor`: Changing a message of one's own where it stands (`EditableContent` in the place of `MessageContent`), and the way back to what it was before (`MessageVersions`). `MessageEditor` is the field alone. Not for: a title or a name (`inline-field`).
+- `message-queue`: What was written while the agent still answers, above the `composer` with `onQueue`: edit, remove, or send at once. Not for: the steps of a task (`plan`).
 - `model-picker`: Which model answers and how long it thinks, two quiet menus side by side for the row of a `composer`. Not for: a choice in a form (`select-menu`).
 - `plan`: What an agent intends to do and how far it is, visible while the work goes on; also a queue or a list of tasks. Not for: what it did, told in the conversation (`run-steps`).
 - `questionnaire`: The agent asks back: one question at a time, a choice, several or free words, and all answers once more before they are sent. Every choice ends with a row for the user's own words, and a message sent from the `composer` below answers as well (`closed`). Not for: a yes or no to an action (`approval`), a form the user opened (`field`).
+- `read-aloud`: The last of the `MessageActions`: read an answer aloud, pause, go on and stop. The voice belongs to the app. Not for: talking with the agent (`voice-conversation`), a player for sound.
 - `reasoning`: What an agent thinks: open while the words come, one line afterwards. Not for: the answer itself (`message`), work in steps (`run-steps`).
 - `run-steps`: What an agent does and did, step by step; one line once it is finished. Not for: steps the user goes through, a share that can be measured (`progress-bar`).
 - `source`: Where a statement comes from: the small number in the sentence with its card (`SourceMark`), and the list under the answer (`SourceList`). Not for: an ordinary link in a text (`preview-card`).
@@ -121,6 +125,9 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `suggestion`: Short prompts that one press sends, at the start of a conversation or after an answer. Not for: filters (`toggle-group`), commands (`menu`), a choice the agent waits for (`approval`).
 - `terminal-run`: A command an agent runs, with its output as it comes in (`TerminalRun`); inside a step of `run-steps`, `TerminalOutput`. Not for: a command the user is to copy (`code-block`).
 - `tool-call`: One use of a tool from input to result or error (`ToolCall`); inside a step of `run-steps`, `ToolCallDetail`. Not for: several in a row (`run-steps`), a command (`terminal-run`).
+- `voice-conversation`: Talking with an agent instead of writing, in the place of the thread: a mochi that listens, thinks and speaks, subtitles, mute, interrupt and end. What was said belongs in the thread as ordinary messages. Not for: one message by voice (`dictation`), a call between people.
+- `voice-face`: The mochi of a `voice-conversation` alone, at any size: its look says whether the agent listens, thinks or speaks. Not for: an avatar in a list (`avatar`), a sign of work in a line (`spinner`).
+- `voice-level`: A voice as a row of lines, still while nobody speaks; a plain bar under reduced motion. Not for: a share of something (`meter`), the picture of a recording.
 
 ## Helpers
 
@@ -148,8 +155,12 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `run-line`: The one shape of everything an agent does: icon, sentence, time and what lies behind it. `run-steps`, `reasoning`, `tool-call`, `terminal-run` and `sub-agent` are built on it.
 - `run-state`: Whether a run of steps goes on, is done or has failed.
 - `sliding-ground`: One element that slides to a place of any length by its transform, keeps its corners, and goes on from its place and at its speed when it is sent elsewhere.
+- `spoken-text`: Text that comes with a voice: settled words in full ink, uncertain ones or those still to be said quieter.
 - `text-change`: Which letters two texts share, and the way of each letter from the one to the other, from any moment of an earlier change.
 - `time-format`: Clock times, durations and dates in any locale.
 - `use-auto-height`: The height of a text box that follows its content.
 - `use-follow-end`: Keeps the end of growing text in sight in a `scroll-area`, until the user scrolls up.
 - `use-now`: The current time, for everything that counts.
+- `use-stream-level`: How loud a `MediaStream` is, as the `level` of `dictation`, `voice-level` and `voice-conversation`. It asks for no microphone; the app passes the stream.
+- `use-takeover`: For a mode that takes the place of what one was doing: it has the focus, Escape leaves it, and the focus goes back.
+- `voice-motion`: How a voice moves things: the level as a number or a function asked once per frame, its rise and fall, and the spring of the dough.
