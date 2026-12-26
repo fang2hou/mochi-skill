@@ -4095,7 +4095,7 @@
       "name": "voice-face",
       "type": "registry:ui",
       "title": "Voice face",
-      "description": "The mochi of a voice-conversation alone, at any size, drawn flat in two colours: white it listens or thinks, golden and with a gloss it speaks.",
+      "description": "The mochi of a voice-conversation alone, at any size, drawn flat in two colours: white it listens or thinks, in the highlight of the theme and with a gloss it speaks, honey in ink and gold.",
       "categories": ["agents"],
       "dependencies": [],
       "registryDependencies": [

@@ -57,59 +57,101 @@
   }
 
   /* One dough in two colours, drawn flat: an even body, and a shade that stays close to the edge and is widest at the
-     foot. Light and shade lie at the same places in both, so only their colours change. The shade is a deeper amber
-     and no ink, as light goes through dough. */
+     foot. Light and shade lie at the same places in both, so only their colours change. The shade is a deeper tone of
+     the body and no ink, as light goes through dough. White, it has the warmth of the paper and nothing of the
+     highlight. */
   .ui-voice-face {
     /* The dough hurries through the pale tones between its two colours, on either way. */
     --dough-change: var(--duration-screen) cubic-bezier(0.75, 0, 0.5, 0.9);
     --dough: var(--color-knob);
+    /* In a and b, for a browser may forget the hue of so pale a colour. */
     --dough-shade: light-dark(
-      oklch(from var(--color-accent-fill) 0.892 0.034 calc(h - 5)),
-      oklch(from var(--color-accent-fill) 0.875 0.048 calc(h - 2))
+      oklab(
+        from var(--color-sunken) 0.892 calc(a * 3.1 + b * 0.41) calc(b * 3.02)
+      ),
+      oklab(
+        from var(--color-knob) 0.875 calc(a * 2.17 + b * 0.17) calc(b * 2.14)
+      )
     );
     --dough-shade-high: light-dark(
-      oklch(from var(--color-accent-fill) 0.925 0.026 calc(h - 4)),
-      oklch(from var(--color-accent-fill) 0.89 0.044 calc(h - 1))
+      oklab(
+        from var(--color-sunken) 0.925 calc(a * 2.38 + b * 0.27) calc(b * 2.38)
+      ),
+      oklab(
+        from var(--color-knob) 0.89 calc(a * 1.98 + b * 0.14) calc(b * 1.95)
+      )
     );
     --dough-cast: light-dark(
-      oklch(from var(--color-accent-fill) 0.58 0.07 calc(h - 22) / 0.185),
+      oklab(
+        from var(--color-sunken) 0.58 calc(a * 5.88 + b * 2.68) calc(b * 5.88) /
+          0.185
+      ),
       color-mix(in oklab, var(--color-desk) 60%, transparent)
+    );
+    /* Eyes and mouth stay deep where the main colour is a bright one. */
+    --face-ink: oklab(
+      from var(--color-ink) min(l, 0.34) calc(a * 0.09 / max(0.09, hypot(a, b)))
+        calc(b * 0.09 / max(0.09, hypot(a, b)))
     );
   }
 
+  /* The highlight of the theme as a dough, worked out inside `oklch(from …)`, where l, c and h are those of the colour
+     it comes from. Yellow alone is light and full at once, and its shade turns to amber; every other hue lies deeper
+     and keeps to itself. A pale highlight gets some body, a lemon one goes towards honey, a loud one is held back, and a
+     grey is as warm as sesame. */
   .ui-voice-face[data-state="speaking"] {
+    --honey: clamp(0, cos((h - 86) * 1deg) * 6 - 4.9, 1) *
+      clamp(0, (c - 0.01) * 60, 1);
+    --body: max(
+      0.014,
+      min(
+        (c - 0.022) * (5 + 2.8 * var(--honey)) + 0.014,
+        0.085 + 0.035 * var(--honey)
+      )
+    );
+    --most: 0.11 + 0.04 * var(--honey);
+    --hue: 75 + (h - 75) * clamp(0, (c - 0.024) * 10000, 1) - 0.7 *
+      max(0, h - 88) * var(--honey);
+    --deeper: 1.15 - 0.15 * var(--honey);
+
     --dough-change: var(--duration-screen) cubic-bezier(0.5, 0.1, 0.25, 1);
     --dough: light-dark(
       oklch(
-        from var(--color-accent-fill) calc(l + 0.014) calc(c + 0.038)
-          calc(h + 0.5)
+        from var(--color-accent-fill) calc(l - 0.045 + 0.059 * var(--honey))
+          min(max(c * 1.347, var(--body)), var(--most))
+          calc(var(--hue) + 0.5 * var(--honey))
       ),
       oklch(
-        from var(--color-accent-fill) calc(l + 0.032) calc(c + 0.025)
-          calc(h + 1.5)
+        from var(--color-accent-fill) calc(l - 0.02 + 0.052 * var(--honey))
+          min(max(c * 1.2, var(--body)), var(--most))
+          calc(var(--hue) + 1.5 * var(--honey))
       )
     );
     --dough-shade: light-dark(
       oklch(
-        from var(--color-accent-fill) calc(l - 0.077) calc(c + 0.038)
-          calc(h - 9.5)
+        from var(--dough) calc(l - 0.091) calc(c * (var(--deeper)))
+          calc(h - 10 * var(--honey))
       ),
       oklch(
-        from var(--color-accent-fill) calc(l - 0.055) calc(c + 0.03)
-          calc(h - 8.5)
+        from var(--dough) calc(l - 0.087) calc(c * (var(--deeper) + 0.033))
+          calc(h - 10 * var(--honey))
       )
     );
     --dough-shade-high: light-dark(
       oklch(
-        from var(--color-accent-fill) calc(l - 0.045) calc(c + 0.037)
-          calc(h - 6)
+        from var(--dough) calc(l - 0.059) calc(c * (var(--deeper) - 0.007))
+          calc(h - 6.5 * var(--honey))
       ),
       oklch(
-        from var(--color-accent-fill) calc(l - 0.025) calc(c + 0.03) calc(h - 5)
+        from var(--dough) calc(l - 0.057) calc(c * (var(--deeper) + 0.033))
+          calc(h - 6.5 * var(--honey))
       )
     );
     --dough-cast: light-dark(
-      oklch(from var(--color-accent-fill) 0.72 0.13 calc(h - 12) / 0.34),
+      oklch(
+        from var(--dough) calc(l - 0.164) calc(c * 0.881)
+          calc(h - 12.5 * var(--honey)) / 0.34
+      ),
       color-mix(in oklab, var(--color-desk) 60%, transparent)
     );
   }
@@ -187,7 +229,7 @@
   }
 
   .ui-voice-face__features {
-    fill: var(--color-ink);
+    fill: var(--face-ink);
   }
 
   .ui-voice-face__mouth {

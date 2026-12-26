@@ -127,8 +127,8 @@ export interface VoiceFaceProps extends Omit<
 }
 
 // The mochi as the face of an agent one talks with. White and upright it listens, and opens its eyes for the voice it
-// hears; looking up, with a thought over its shoulder, it thinks; golden and with a mouth it speaks. Until it is
-// connected, and while it is muted, it rests with its eyes closed.
+// hears; looking up, with a thought over its shoulder, it thinks; in the highlight of the theme and with a mouth it
+// speaks. Until it is connected, and while it is muted, it rests with its eyes closed.
 export function VoiceFace({
   state,
   level = 0,
