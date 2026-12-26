@@ -128,7 +128,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `terminal-run`: A command an agent runs, with its output as it comes in (`TerminalRun`); inside a step of `run-steps`, `TerminalOutput`. Not for: a command the user is to copy (`code-block`).
 - `tool-call`: One use of a tool from input to result or error (`ToolCall`); inside a step of `run-steps`, `ToolCallDetail`. Not for: several in a row (`run-steps`), a command (`terminal-run`).
 - `voice-conversation`: Talking with an agent instead of writing, in the place of the thread: a mochi that listens, thinks and speaks, subtitles, mute, interrupt and end. What was said belongs in the thread as ordinary messages. Not for: one message by voice (`dictation`), a call between people.
-- `voice-face`: The mochi of a `voice-conversation` alone, at any size: its look says whether the agent listens, thinks or speaks. Not for: an avatar in a list (`avatar`), a sign of work in a line (`spinner`).
+- `voice-face`: The mochi of a `voice-conversation` alone, at any size, drawn flat in two colours: white it listens or thinks, golden and with a gloss it speaks. Not for: an avatar in a list (`avatar`), a sign of work in a line (`spinner`).
 - `voice-level`: A voice as a row of lines, still while nobody speaks; a plain bar under reduced motion. Not for: a share of something (`meter`), the picture of a recording.
 
 ## Helpers

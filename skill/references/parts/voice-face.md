@@ -1,6 +1,6 @@
 # voice-face
 
-The mochi of a `voice-conversation` alone, at any size: its look says whether the agent listens, thinks or speaks.
+The mochi of a `voice-conversation` alone, at any size, drawn flat in two colours: white it listens or thinks, golden and with a gloss it speaks.
 
 Not for: an avatar in a list (`avatar`), a sign of work in a line (`spinner`).
 
