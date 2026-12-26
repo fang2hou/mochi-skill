@@ -42,8 +42,49 @@
     margin-inline: var(--space-1) auto;
   }
 
+  /* What is said lies over what is written, in the same place; the note below holds for both. */
+  .pv-talk__stage {
+    display: grid;
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+    height: 100%;
+  }
+
+  .pv-talk__written,
+  .pv-talk__spoken {
+    grid-area: 1 / 1;
+  }
+
+  .pv-talk__written {
+    transition: opacity var(--duration-screen) var(--ease-in-out);
+  }
+
+  .pv-talk__written[data-away] {
+    opacity: 0;
+  }
+
+  .pv-talk__written > .ui-chat-thread__foot {
+    padding-block-end: var(--space-5);
+  }
+
+  .pv-talk__spoken {
+    position: relative;
+    display: flex;
+    transition: opacity var(--duration-screen) var(--ease-in-out);
+  }
+
+  .pv-talk__spoken[data-closing] {
+    opacity: 0;
+  }
+
+  @starting-style {
+    .pv-talk__spoken {
+      opacity: 0;
+    }
+  }
+
   .pv-talk__note {
-    margin: calc(var(--space-2) * -1) 0 calc(var(--space-3) * -1);
+    flex: none;
+    margin: 0 16px var(--space-5);
     color: var(--color-text-3);
     font-size: var(--text-xs);
     line-height: 18px;

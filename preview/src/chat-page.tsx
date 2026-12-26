@@ -15,6 +15,7 @@ import {
   type RefObject,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -30,6 +31,7 @@ import { Checkpoint } from "../../registry/ui/checkpoint";
 import { Composer } from "../../registry/ui/composer";
 import { ContextMeter } from "../../registry/ui/context-meter";
 import { DayLabel } from "../../registry/ui/day-label";
+import { Dictation, DictationButton } from "../../registry/ui/dictation";
 import { ChangingText } from "../../registry/ui/changing-text";
 import { Exchange } from "../../registry/ui/exchange";
 import { Icon } from "../../registry/ui/icon";
@@ -41,7 +43,12 @@ import {
   MenuTrigger,
 } from "../../registry/ui/menu";
 import { presenceProps, usePresence } from "../../registry/ui/presence";
-import { Message, MessageContent } from "../../registry/ui/message";
+import { Message } from "../../registry/ui/message";
+import {
+  EditableContent,
+  MessageVersions,
+} from "../../registry/ui/message-editor";
+import { MessageQueue } from "../../registry/ui/message-queue";
 import { ModelPicker } from "../../registry/ui/model-picker";
 import {
   Sidebar,
@@ -56,13 +63,16 @@ import { Spinner } from "../../registry/ui/spinner";
 import { Suggestion, SuggestionList } from "../../registry/ui/suggestion";
 import { formatDate } from "../../registry/ui/time-format";
 import { ToastProvider, useToast } from "../../registry/ui/toast";
+import type { Reading } from "../../registry/ui/read-aloud";
 import { useUiLocale } from "../../registry/ui/ui-text";
+import { VoiceConversation } from "../../registry/ui/voice-conversation";
 import { type Chat, type ChatAgent, newId, useChatAgent } from "./chat-agent";
 import { ChatAnswer } from "./chat-answer";
 import type { SentFile } from "./chat-script";
 import { type ChatTexts, chatTexts, type SuggestionIcon } from "./chat-texts";
 import { type AgentTurn, isRunning, isWaiting, type Turn } from "./chat-turns";
-import { useTexts } from "./language";
+import { useDictation, useReading, useTalk } from "./chat-voice";
+import { useLanguage, useTexts } from "./language";
 import "./chat-page.css";
 
 const starterIcons: Readonly<Record<SuggestionIcon, LucideIcon>> = {
@@ -280,27 +290,56 @@ interface WriterProps {
   readonly field: RefObject<HTMLTextAreaElement | null>;
   readonly onSend: (text: string, files: readonly SentFile[]) => void;
   readonly onStop: () => void;
+  readonly onQueue: (text: string, files: readonly SentFile[]) => void;
+  readonly onTalk: () => void;
 }
 
-function Writer({ chat, field, onSend, onStop }: WriterProps) {
+function Writer({ chat, field, onSend, onStop, onQueue, onTalk }: WriterProps) {
   const t = useTexts(chatTexts);
+  const language = useLanguage();
+  const dictation = useDictation();
+  const { shown } = dictation;
   const [text, setText] = useState("");
   const [model, setModel] = useState("standard");
   const picker = useRef<HTMLInputElement>(null);
   const { uploads, isUploading, add, remove, clear } = useUploads();
+  const handOver = (to: WriterProps["onSend"]) => (words: string) => {
+    to(
+      words,
+      uploads.map(({ name, bytes }) => ({ name, bytes })),
+    );
+    setText("");
+    clear();
+  };
+  const before =
+    text === "" || language !== "en" || /\s$/.test(text) ? text : `${text} `;
   return (
     <Composer
       ref={field}
-      value={text}
+      value={shown === undefined ? text : before + shown.text}
       onValueChange={setText}
-      onSend={(words) => {
-        onSend(
-          words,
-          uploads.map(({ name, bytes }) => ({ name, bytes })),
-        );
-        setText("");
-        clear();
-      }}
+      onSend={handOver(onSend)}
+      onQueue={handOver(onQueue)}
+      onTalk={uploads.length === 0 ? onTalk : undefined}
+      uncertain={shown?.rest}
+      voice={<DictationButton onClick={dictation.start} />}
+      row={
+        shown !== undefined && (
+          <Dictation
+            phase={shown.phase}
+            since={shown.since}
+            level={dictation.level}
+            onCancel={dictation.stop}
+            onRetry={dictation.start}
+            onAccept={() => {
+              setText(before + dictation.accepted());
+              dictation.stop();
+              if (window.matchMedia("(hover: hover)").matches)
+                requestAnimationFrame(() => field.current?.focus());
+            }}
+          />
+        )
+      }
       working={isRunning(chat?.turns.at(-1))}
       onStop={onStop}
       sendable={!isUploading && (text.trim() !== "" || uploads.length > 0)}
@@ -380,6 +419,9 @@ interface TurnItemProps {
   readonly isLast: boolean;
   readonly agent: ChatAgent;
   readonly onRetried: () => void;
+  readonly thread: ThreadRef;
+  readonly reading: Reading;
+  readonly onReading: (turn: AgentTurn, reading: Reading) => void;
 }
 
 const TurnItem = memo(function TurnItem({
@@ -388,6 +430,9 @@ const TurnItem = memo(function TurnItem({
   isLast,
   agent,
   onRetried,
+  thread,
+  reading,
+  onReading,
 }: TurnItemProps) {
   const t = useTexts(chatTexts);
   const toast = useToast();
@@ -405,7 +450,10 @@ const TurnItem = memo(function TurnItem({
     });
   };
   return (
-    <ChatThreadItem message={turn.id} startsTurn={turn.from === "user"}>
+    <ChatThreadItem
+      message={(turn.from === "user" ? turn.asked : undefined) ?? turn.id}
+      startsTurn={turn.from === "user" && turn.restored !== true}
+    >
       {turn.from === "user" ? (
         <Message from="user">
           {turn.files.length > 0 && (
@@ -415,7 +463,22 @@ const TurnItem = memo(function TurnItem({
               ))}
             </AttachmentList>
           )}
-          {turn.text !== "" && <MessageContent>{turn.text}</MessageContent>}
+          {turn.text !== "" && (
+            <EditableContent
+              text={turn.text}
+              onSend={(text) => agent.reword(chat, turn.id, text)}
+            />
+          )}
+          {turn.versions !== undefined && (
+            <MessageVersions
+              current={turn.versions.at + 1}
+              count={turn.versions.all.length}
+              onCurrentChange={(current) => {
+                thread.current?.stay();
+                agent.showVersion(chat, turn.id, current - 1);
+              }}
+            />
+          )}
         </Message>
       ) : turn.from === "agent" ? (
         <ChatAnswer
@@ -424,6 +487,8 @@ const TurnItem = memo(function TurnItem({
           isLast={isLast}
           agent={agent}
           onRetried={onRetried}
+          reading={reading}
+          onReading={onReading}
         />
       ) : turn.from === "date" ? (
         <Marker line>
@@ -463,58 +528,123 @@ function Talk({ current, chat, agent, asked, thread }: TalkProps) {
   useEffect(() => {
     if (asked > 0 && isNew.current) focusField();
   }, [asked, focusField]);
+  const { read, onReading, stop: stopReading } = useReading();
+  const talk = useTalk(current, agent);
+  const isTalking = talk.shown !== undefined;
   const send = (text: string, files?: readonly SentFile[]) =>
     agent.send(current, text, files);
   const sendSuggestion = (prompt: string) => {
     send(prompt);
     focusField();
   };
+  const queue = chat?.queue ?? [];
+  // The buttons of the last message in the queue go with it.
+  const leaveQueue =
+    (act: (id: string, message: string) => void) => (message: string) => {
+      act(current, message);
+      if (queue.length <= 1) focusField();
+    };
   return (
-    <ChatThread
-      actionsRef={thread}
-      writing={isRunning(last)}
-      onLoadEarlier={
-        chat !== undefined && chat.earlierDays > 0
-          ? () => agent.loadEarlier(chat.id)
-          : undefined
-      }
-      loadingEarlier={chat?.loading}
-      foot={
-        <>
-          <Writer
-            chat={chat}
-            field={field}
-            onSend={send}
-            onStop={() => agent.stop(current)}
-          />
-          <p className="pv-talk__note">{t.exampleNote}</p>
-        </>
-      }
-    >
-      {chat === undefined ? (
-        <Start onSend={sendSuggestion} />
-      ) : (
-        chat.turns.map((turn) => (
-          <TurnItem
-            key={turn.id}
-            chat={chat.id}
-            turn={turn}
-            isLast={turn === last}
-            agent={agent}
-            onRetried={focusField}
-          />
-        ))
-      )}
-      {next !== undefined && last !== undefined && (
-        <ChatThreadItem key={`${last.id}-next`} message={`${last.id}-next`}>
-          <SuggestionList className="pv-talk-next" onSend={sendSuggestion}>
-            {next.map((prompt) => (
-              <Suggestion key={prompt}>{prompt}</Suggestion>
-            ))}
-          </SuggestionList>
-        </ChatThreadItem>
-      )}
-    </ChatThread>
+    <div className="pv-talk__stage">
+      <ChatThread
+        className="pv-talk__written"
+        data-away={isTalking || undefined}
+        inert={isTalking}
+        actionsRef={thread}
+        writing={isRunning(last)}
+        onLoadEarlier={
+          chat !== undefined && chat.earlierDays > 0
+            ? () => agent.loadEarlier(chat.id)
+            : undefined
+        }
+        loadingEarlier={chat?.loading}
+        foot={
+          <div className="pv-talk__foot">
+            <MessageQueue
+              messages={queue}
+              onEdit={(message, text) =>
+                agent.changeQueued(current, message, text)
+              }
+              onRemove={leaveQueue(agent.removeQueued)}
+              onSendNow={leaveQueue(agent.sendQueued)}
+            />
+            <Writer
+              chat={chat}
+              field={field}
+              onSend={send}
+              onStop={() => agent.stop(current)}
+              onQueue={(text, files) => agent.queue(current, text, files)}
+              onTalk={() => {
+                stopReading();
+                talk.start();
+              }}
+            />
+          </div>
+        }
+      >
+        {chat === undefined ? (
+          <Start onSend={sendSuggestion} />
+        ) : (
+          chat.turns.map((turn) => (
+            <TurnItem
+              key={turn.id}
+              chat={chat.id}
+              turn={turn}
+              isLast={turn === last}
+              agent={agent}
+              onRetried={focusField}
+              thread={thread}
+              reading={read?.id === turn.id ? read.state : "stopped"}
+              onReading={onReading}
+            />
+          ))
+        )}
+        {next !== undefined && last !== undefined && (
+          <ChatThreadItem key={`${last.id}-next`} message={`${last.id}-next`}>
+            <SuggestionList className="pv-talk-next" onSend={sendSuggestion}>
+              {next.map((prompt) => (
+                <Suggestion key={prompt}>{prompt}</Suggestion>
+              ))}
+            </SuggestionList>
+          </ChatThreadItem>
+        )}
+      </ChatThread>
+      <TalkStage talk={talk} />
+      <p className="pv-talk__note">{t.exampleNote}</p>
+    </div>
+  );
+}
+
+function TalkStage({ talk }: { readonly talk: ReturnType<typeof useTalk> }) {
+  const { shown, play, end } = talk;
+  const { mounted, closing } = usePresence(
+    shown !== undefined,
+    "--duration-screen",
+  );
+  // It keeps its last look while it fades.
+  const last = useRef<{
+    readonly shown: NonNullable<typeof shown>;
+    readonly play: NonNullable<typeof play>;
+  }>(undefined);
+  useLayoutEffect(() => {
+    if (shown !== undefined && play !== undefined)
+      last.current = { shown, play };
+  });
+  const now =
+    shown !== undefined && play !== undefined ? { shown, play } : last.current;
+  if (!mounted || now === undefined) return null;
+  return (
+    <div className="pv-talk__spoken" {...presenceProps(closing)}>
+      <VoiceConversation
+        state={now.shown.state}
+        caption={now.shown.caption}
+        muted={now.shown.muted}
+        level={now.play.level}
+        onMutedChange={(muted) => now.play.mute(muted)}
+        onInterrupt={() => now.play.interrupt()}
+        onEnd={end}
+      />
+    </div>
   );
 }
 

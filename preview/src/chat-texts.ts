@@ -9,6 +9,8 @@ export interface SavedTurn {
   readonly answer: Script;
   // A point to come back to, after the answer.
   readonly checkpoint?: string;
+  // The words of the question before the user changed them, and what the answer was then.
+  readonly before?: { readonly question: string; readonly answer: Script };
 }
 
 export interface SavedChat {
@@ -91,7 +93,7 @@ export const chatTexts = defineTexts<ChatTexts>({
     attach: "ファイルを添付",
     example: "デモ",
     exampleNote:
-      "画面の見本です。返答はあらかじめ用意したもので、入力した内容は送信されません。",
+      "画面の見本です。返答も聞き取りもあらかじめ用意したもので、録音や送信はしていません。",
     models: [
       ["standard", "標準", "ふだんの仕事に向いています"],
       ["fast", "高速", "短い質問にすぐ答えます"],
@@ -453,6 +455,12 @@ export const chatTexts = defineTexts<ChatTexts>({
         turns: [
           {
             question: "出張の宿泊費に上限はありますか？",
+            before: {
+              question: "出張の費用について教えてください。",
+              answer: {
+                text: "交通費と宿泊費は実費を支給します。日当は1日2,000円です。詳しく知りたい項目があれば教えてください。",
+              },
+            },
             answer: {
               text: "1泊につき**12,000円**が上限です。超える場合は、出発の前に上司の承認を受けてください。[1]",
               sources: [
@@ -505,7 +513,7 @@ export const chatTexts = defineTexts<ChatTexts>({
     attach: "添加文件",
     example: "演示",
     exampleNote:
-      "这是界面演示。回复都是事先准备好的，你输入的内容不会发送到任何地方。",
+      "这是界面演示。回复和语音识别都是事先准备好的，不会录音，也不会发送任何内容。",
     models: [
       ["standard", "标准", "适合日常工作"],
       ["fast", "快速", "简短的问题马上回答"],
@@ -843,6 +851,12 @@ export const chatTexts = defineTexts<ChatTexts>({
         turns: [
           {
             question: "出差住宿有金额上限吗？",
+            before: {
+              question: "请说一下出差的费用标准。",
+              answer: {
+                text: "交通费和住宿费按实际金额报销，另有每天 100 元的补贴。想进一步了解哪一项，可以告诉我。",
+              },
+            },
             answer: {
               text: "每晚最多报销**500 元**。如果会超出，请在出发前请上级批准。[1]",
               sources: [
@@ -894,7 +908,7 @@ export const chatTexts = defineTexts<ChatTexts>({
     attach: "Attach a file",
     example: "Demo",
     exampleNote:
-      "This is a sample screen. The replies are written in advance, and nothing you type is sent anywhere.",
+      "This is a sample screen. Replies and speech are prepared, and nothing is recorded or sent.",
     models: [
       ["standard", "Standard", "For everyday work"],
       ["fast", "Fast", "Quick answers to short questions"],
@@ -1270,6 +1284,12 @@ export const chatTexts = defineTexts<ChatTexts>({
         turns: [
           {
             question: "Is there a limit for hotels when I travel?",
+            before: {
+              question: "What are the rules for travel costs?",
+              answer: {
+                text: "Travel and hotels are paid back at cost, and there’s an allowance of £20 a day. Tell me which part you’d like to know more about.",
+              },
+            },
             answer: {
               text: "Yes, **£110 a night**. If it will cost more, ask your manager to approve it before you leave.[1]",
               sources: [

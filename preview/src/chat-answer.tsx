@@ -15,6 +15,7 @@ import {
   MessageRetry,
   type Rating,
 } from "../../registry/ui/message";
+import { type Reading, ReadAloud } from "../../registry/ui/read-aloud";
 import { Questionnaire } from "../../registry/ui/questionnaire";
 import {
   type Answers,
@@ -188,6 +189,8 @@ export interface ChatAnswerProps {
   readonly agent: ChatAgent;
   // The button that was pressed is gone afterwards; the focus goes on to the box to write in.
   readonly onRetried: () => void;
+  readonly reading: Reading;
+  readonly onReading: (turn: AgentTurn, reading: Reading) => void;
 }
 
 export const ChatAnswer = memo(function ChatAnswer({
@@ -196,6 +199,8 @@ export const ChatAnswer = memo(function ChatAnswer({
   isLast,
   agent,
   onRetried,
+  reading,
+  onReading,
 }: ChatAnswerProps) {
   const t = useTexts(chatTexts);
   const [rating, setRating] = useState<Rating>();
@@ -276,6 +281,10 @@ export const ChatAnswer = memo(function ChatAnswer({
             <MessageCopy />
             {isLast && !isSettled && <MessageRetry onClick={retry} />}
             <MessageRating value={rating} onValueChange={setRating} />
+            <ReadAloud
+              state={reading}
+              onStateChange={(next) => onReading(turn, next)}
+            />
           </MessageActions>
         )
       )}
