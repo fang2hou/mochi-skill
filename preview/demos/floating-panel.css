@@ -26,5 +26,7 @@
 
 .pv-floating-tools {
   display: flex;
+  --group-gap: var(--control-gap);
+
   gap: var(--group-gap);
 }

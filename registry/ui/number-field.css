@@ -13,9 +13,9 @@
 
   .ui-number-field__steps {
     display: flex;
-    gap: var(--control-gap);
+    gap: var(--holder-inset);
     height: 100%;
-    margin-inline-start: var(--space-2);
+    margin-inline-start: calc(var(--space-4) - var(--holder-inset));
   }
 
   .ui-number-field__step {

@@ -182,12 +182,12 @@
   }
 
   .ui-attachment__actions {
-    --group-gap: var(--control-gap);
+    --group-gap: var(--holder-inset);
 
     position: relative;
     display: flex;
     flex: none;
-    gap: var(--control-gap);
+    gap: var(--group-gap);
   }
 
   .ui-attachment--compact > .ui-attachment__actions {

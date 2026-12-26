@@ -44,6 +44,9 @@
   }
 
   .ui-floating-bar[data-framed] {
+    --group-gap: var(--space-2);
+
+    gap: var(--group-gap);
     padding: var(--space-2);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-button-group);
@@ -55,8 +58,12 @@
     white-space: nowrap;
   }
 
+  .ui-floating-bar[data-framed] > .ui-press {
+    --touch-inline: calc(var(--group-gap) / -2 - var(--press-edge, 0px));
+  }
+
   .ui-floating-bar__text {
-    padding-inline: var(--space-6) var(--space-4);
+    padding-inline: var(--space-6);
     color: var(--color-text);
     font-weight: 700;
     font-variant-numeric: tabular-nums;

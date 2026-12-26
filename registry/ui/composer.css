@@ -17,6 +17,7 @@
 
   .ui-composer__box.ui-textarea {
     --holder-radius: var(--composer-radius);
+    --group-gap: var(--composer-inset);
   }
 
   .ui-composer__box > .ui-textarea__scroll {
@@ -29,6 +30,7 @@
 
   .ui-composer__box > .ui-textarea__foot {
     justify-content: space-between;
+    gap: var(--group-gap);
     border: var(--composer-inset) solid transparent;
     border-block-start-width: 4px;
     padding: 0;
@@ -36,6 +38,7 @@
 
   .ui-composer__box > .ui-textarea__foot .ui-press {
     --touch-block: -4px calc(var(--composer-inset) * -1);
+    --touch-inline: calc(var(--group-gap) / -2 - var(--press-edge, 0px));
   }
 
   .ui-composer__tools {

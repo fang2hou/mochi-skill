@@ -15,6 +15,7 @@
     grid-auto-flow: column;
     flex: none;
     grid-auto-rows: 100%;
+    gap: var(--control-gap);
     width: fit-content;
     max-width: 100%;
     height: var(--segment-track);
@@ -44,7 +45,7 @@
 
   .ui-segmented__item {
     --touch-block: min(var(--control-inset) * -1, (100% - 44px) / 2);
-    --touch-inline: 0px;
+    --touch-inline: calc(var(--control-gap) / -2);
 
     position: relative;
     display: inline-flex;
@@ -72,11 +73,13 @@
   }
 
   .ui-selection-thumb + .ui-segmented__item {
-    --touch-inline: calc(var(--control-inset) * -1) 0px;
+    --touch-inline: calc(var(--control-inset) * -1)
+      calc(var(--control-gap) / -2);
   }
 
-  .ui-segmented__item:last-child {
-    --touch-inline: 0px calc(var(--control-inset) * -1);
+  :nth-last-child(1 of .ui-segmented__item) {
+    --touch-inline: calc(var(--control-gap) / -2)
+      calc(var(--control-inset) * -1);
   }
 
   .ui-segmented--fill .ui-segmented__item {
