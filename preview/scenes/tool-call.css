@@ -11,10 +11,6 @@
   font-weight: 700;
 }
 
-.pv-scene--tool-call .ui-tool-call__detail {
-  background: light-dark(var(--color-surface), var(--color-popover));
-}
-
 .pv-weather {
   display: flex;
   align-items: baseline;
@@ -39,7 +35,7 @@
   }
 
   .pv-scene--tool-call .ui-run-line__detail > .ui-collapsible__content {
-    padding-inline: 6px;
+    padding-inline-end: 0;
   }
 
   .pv-scene--tool-call .ui-run-line__chevron,

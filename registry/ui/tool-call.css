@@ -7,17 +7,24 @@
   }
 
   .ui-tool-call__detail {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
     max-width: 640px;
-    padding: var(--space-6) var(--space-7);
-    border-radius: var(--surface-radius-control);
-    corner-shape: squircle;
-    background: var(--color-subtle);
     color: var(--color-text);
     font-size: var(--text-sm);
     line-height: 20px;
+  }
+
+  /* Under the middle of the icon of its line, where the steps of a run have theirs. */
+  .ui-tool-call__detail::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: -17px;
+    border-inline-start: var(--detail-line) solid var(--color-border-strong);
+    pointer-events: none;
   }
 
   .ui-tool-call__part {
