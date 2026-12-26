@@ -75,8 +75,13 @@ function isThere(route: string): boolean {
   );
 }
 
-// So high a window that every tile is near enough to load.
-const wholePage = { width: 1280, height: 20_000 };
+// Row after row, as a reader does it: all tiles at once are too much for Safari's engine.
+async function passTiles() {
+  for (const tile of document.querySelectorAll(".pv-tile")) {
+    tile.scrollIntoView({ block: "center", behavior: "instant" });
+    await new Promise((done) => setTimeout(done, 20));
+  }
+}
 
 const areTilesThere = () => {
   const tiles = [...document.querySelectorAll(".pv-tile")];
@@ -89,14 +94,6 @@ const areTilesThere = () => {
     )
   );
 };
-
-async function lookForLeaks(page: Page, report: (problem: string) => void) {
-  const size = page.viewportSize();
-  await page.setViewportSize(wholePage);
-  await page.waitForFunction(areTilesThere, undefined, { timeout: patienceMs });
-  for (const leak of await page.evaluate(leaksOfTiles)) report(leak);
-  if (size !== null) await page.setViewportSize(size);
-}
 
 const start = performance.now();
 // Where each tab stands, until it is through.
@@ -146,7 +143,6 @@ async function visit(language: (typeof languages)[number], tab: number) {
         report(lines);
       for (const name of await page.evaluate(markedNames)) report(name);
       for (const pair of await page.evaluate(unparallelCorners)) report(pair);
-      if (route === "") await lookForLeaks(page, report);
     } catch {
       report("The page does not appear");
     }
@@ -155,11 +151,32 @@ async function visit(language: (typeof languages)[number], tab: number) {
   standing.delete(`${language} ${tab}`);
 }
 
+// Alone and once, for so many tiles take Safari's engine a while, and what leaks is the same in every language.
+async function lookForLeaks() {
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  standing.set("tiles", "the tiles of the opening page");
+  try {
+    await page.goto(`${site.address}#/`);
+    await page.waitForSelector(".pv-tile", { timeout: patienceMs });
+    await page.evaluate(passTiles);
+    await page.waitForFunction(areTilesThere, undefined, {
+      timeout: patienceMs,
+    });
+    for (const leak of await page.evaluate(leaksOfTiles))
+      problems.add(`#/: ${leak}`);
+  } catch {
+    problems.add("#/: The tiles do not load");
+  }
+  await page.close();
+  standing.delete("tiles");
+}
+
 await Promise.all(
   languages.flatMap((language) =>
     Array.from({ length: tabsPerLanguage }, (_, tab) => visit(language, tab)),
   ),
 );
+await lookForLeaks();
 await browser.close();
 await site.stop();
 
