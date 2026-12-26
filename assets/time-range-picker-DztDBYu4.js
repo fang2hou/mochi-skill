@@ -1,0 +1,1 @@
+import{t as e}from"./time-range-picker-BdCIl-5p.js";import{jc as t,n,t as r}from"./index-Cam3-4Um.js";var i=t(),a=(e,t)=>new Date(2026,4,7,e,t).getTime();function o(){let t=n(1100);return(0,i.jsx)(r,{name:`time-range-picker`,beat:t,children:(0,i.jsx)(e,{className:`pv-slot`,range:{start:a(14,0),end:a(15,t===1?15:0)},onChange:()=>void 0})})}export{o as default};

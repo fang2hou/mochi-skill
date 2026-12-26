@@ -1,0 +1,1 @@
+import{el as e,tl as t}from"./index-Cvn0cXzT.js";var n=t(e(),1),r=n.createContext(void 0);function i(){return n.useContext(r)}export{i as n,r as t};

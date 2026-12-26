@@ -1,0 +1,1 @@
+.pv-chat-thread-frame{border:1px solid var(--color-border);border-radius:var(--surface-radius-section);corner-shape:squircle;flex-direction:column;width:100%;max-width:680px;height:520px;display:flex;overflow:clip}.pv-chat-thread-tools{gap:var(--group-gap);flex-wrap:wrap;display:flex}

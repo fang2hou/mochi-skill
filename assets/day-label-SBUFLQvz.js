@@ -1,0 +1,1 @@
+import{Dc as e,F as t,n,t as r}from"./index-CkEk56iY.js";var i=e(),a=[1,2,3,4,5,6];function o(){let e=n(1100),o=e===1?4:3;return(0,i.jsx)(r,{name:`day-label`,beat:e,ground:`desk`,children:a.map(e=>(0,i.jsx)(t,{at:new Date(2026,3,e).getTime(),"data-away":Math.min(Math.abs(e-o),3),style:{"--away":e-o}},e))})}export{o as default};

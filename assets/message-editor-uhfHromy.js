@@ -1,0 +1,187 @@
+import{Ht as e,Kc as t,Vt as n,Wt as r,dc as i,dr as a,li as o,qc as s,si as c,ur as l}from"./index-CpuXsXB2.js";import{r as u,t as d}from"./message-editor-CmMdtg8J.js";var f=s(t(),1),p=i(),m={title:{ja:`メッセージの編集`,zh:`编辑消息`,en:`Message editor`},group:`agents`,order:26},h=c({ja:{basic:`その場で直す`,basicNote:`鉛筆を押すと直せます。Enterで送り、Escapeで取りやめます。`,versions:`版を行き来する`,scene:`直して送り直す`,sceneNote:`前の版と、そのときの回答にも戻れます。`,first:`出張の費用を教えてください。`,firstAnswer:`交通費と宿泊費は、実費を支給します。`,second:`出張の宿泊費に上限はありますか？`,secondAnswer:`はい。1泊につき12,000円までです。`,other:`書き直した内容への回答が、ここに表示されます。`},zh:{basic:`原处修改`,basicNote:`点铅笔即可修改，按 Enter 发送，按 Escape 取消。`,versions:`切换版本`,scene:`修改后重新发送`,sceneNote:`可以回到之前的版本和当时的回答。`,first:`请说一下出差的费用。`,firstAnswer:`交通费和住宿费按实际金额报销。`,second:`出差住宿有金额上限吗？`,secondAnswer:`有，每晚最多 500 元。`,other:`对修改后内容的回答会显示在这里。`},en:{basic:`Edit in place`,basicNote:`Press the pencil; Enter sends, Escape leaves it as it was.`,versions:`Between versions`,scene:`Change it and send it again`,sceneNote:`Earlier versions stay within reach, with the answers they had.`,first:`Are travel costs paid back?`,firstAnswer:`Yes, travel and hotels, at cost.`,second:`Is there a limit for hotels?`,secondAnswer:`Yes, £110 a night.`,other:`The answer to what you have changed appears here.`}});function g(){let t=o(h),[r,i]=(0,f.useState)(t.first);return(0,p.jsx)(n,{style:{width:640},children:(0,p.jsx)(e,{from:`user`,children:(0,p.jsx)(d,{text:r,onSend:i})})})}function _(){let[e,t]=(0,f.useState)(2);return(0,p.jsx)(u,{current:e,count:3,onCurrentChange:t})}function v(){let t=o(h),[i,a]=(0,f.useState)([{question:t.first,answer:t.firstAnswer},{question:t.second,answer:t.secondAnswer}]),[s,c]=(0,f.useState)(2),l=i[s-1];return(0,p.jsxs)(n,{style:{width:640},children:[(0,p.jsxs)(e,{from:`user`,children:[(0,p.jsx)(d,{text:l?.question??``,onSend:e=>{a([...i,{question:e,answer:t.other}]),c(i.length+1)}}),(0,p.jsx)(u,{current:s,count:i.length,onCurrentChange:c})]}),(0,p.jsx)(e,{from:`agent`,children:(0,p.jsx)(r,{children:l?.answer})})]})}function y(){let e=o(h);return(0,p.jsxs)(a,{children:[(0,p.jsx)(l,{id:`basic`,code:{ja:`import { useState } from "react";
+import { Conversation, Message } from "./ui/message";
+import { EditableContent } from "./ui/message-editor";
+
+export function Basic() {
+  const [text, setText] = useState("出張の費用を教えてください。");
+  return (
+    <Conversation style={{ width: 640 }}>
+      <Message from="user">
+        <EditableContent text={text} onSend={setText} />
+      </Message>
+    </Conversation>
+  );
+}`,zh:`import { useState } from "react";
+import { Conversation, Message } from "./ui/message";
+import { EditableContent } from "./ui/message-editor";
+
+export function Basic() {
+  const [text, setText] = useState("请说一下出差的费用。");
+  return (
+    <Conversation style={{ width: 640 }}>
+      <Message from="user">
+        <EditableContent text={text} onSend={setText} />
+      </Message>
+    </Conversation>
+  );
+}`,en:`import { useState } from "react";
+import { Conversation, Message } from "./ui/message";
+import { EditableContent } from "./ui/message-editor";
+
+export function Basic() {
+  const [text, setText] = useState("Are travel costs paid back?");
+  return (
+    <Conversation style={{ width: 640 }}>
+      <Message from="user">
+        <EditableContent text={text} onSend={setText} />
+      </Message>
+    </Conversation>
+  );
+}`},needs:[],title:e.basic,note:e.basicNote,of:g}),(0,p.jsx)(l,{id:`versions`,code:{ja:`import { useState } from "react";
+import { MessageVersions } from "./ui/message-editor";
+
+export function Versions() {
+  const [current, setCurrent] = useState(2);
+  return (
+    <MessageVersions current={current} count={3} onCurrentChange={setCurrent} />
+  );
+}`,zh:`import { useState } from "react";
+import { MessageVersions } from "./ui/message-editor";
+
+export function Versions() {
+  const [current, setCurrent] = useState(2);
+  return (
+    <MessageVersions current={current} count={3} onCurrentChange={setCurrent} />
+  );
+}`,en:`import { useState } from "react";
+import { MessageVersions } from "./ui/message-editor";
+
+export function Versions() {
+  const [current, setCurrent] = useState(2);
+  return (
+    <MessageVersions current={current} count={3} onCurrentChange={setCurrent} />
+  );
+}`},needs:[],title:e.versions,of:_}),(0,p.jsx)(l,{id:`send-again`,code:{ja:`import { useState } from "react";
+import { Conversation, Message, MessageContent } from "./ui/message";
+import { EditableContent, MessageVersions } from "./ui/message-editor";
+
+export function SendAgain() {
+  const [versions, setVersions] = useState([
+    {
+      question: "出張の費用を教えてください。",
+      answer: "交通費と宿泊費は、実費を支給します。",
+    },
+    {
+      question: "出張の宿泊費に上限はありますか？",
+      answer: "はい。1泊につき12,000円までです。",
+    },
+  ]);
+  const [current, setCurrent] = useState(2);
+  const shown = versions[current - 1];
+  return (
+    <Conversation style={{ width: 640 }}>
+      <Message from="user">
+        <EditableContent
+          text={shown?.question ?? ""}
+          onSend={(question) => {
+            setVersions([
+              ...versions,
+              {
+                question,
+                answer: "書き直した内容への回答が、ここに表示されます。",
+              },
+            ]);
+            setCurrent(versions.length + 1);
+          }}
+        />
+        <MessageVersions
+          current={current}
+          count={versions.length}
+          onCurrentChange={setCurrent}
+        />
+      </Message>
+      <Message from="agent">
+        <MessageContent>{shown?.answer}</MessageContent>
+      </Message>
+    </Conversation>
+  );
+}`,zh:`import { useState } from "react";
+import { Conversation, Message, MessageContent } from "./ui/message";
+import { EditableContent, MessageVersions } from "./ui/message-editor";
+
+export function SendAgain() {
+  const [versions, setVersions] = useState([
+    {
+      question: "请说一下出差的费用。",
+      answer: "交通费和住宿费按实际金额报销。",
+    },
+    { question: "出差住宿有金额上限吗？", answer: "有，每晚最多 500 元。" },
+  ]);
+  const [current, setCurrent] = useState(2);
+  const shown = versions[current - 1];
+  return (
+    <Conversation style={{ width: 640 }}>
+      <Message from="user">
+        <EditableContent
+          text={shown?.question ?? ""}
+          onSend={(question) => {
+            setVersions([
+              ...versions,
+              { question, answer: "对修改后内容的回答会显示在这里。" },
+            ]);
+            setCurrent(versions.length + 1);
+          }}
+        />
+        <MessageVersions
+          current={current}
+          count={versions.length}
+          onCurrentChange={setCurrent}
+        />
+      </Message>
+      <Message from="agent">
+        <MessageContent>{shown?.answer}</MessageContent>
+      </Message>
+    </Conversation>
+  );
+}`,en:`import { useState } from "react";
+import { Conversation, Message, MessageContent } from "./ui/message";
+import { EditableContent, MessageVersions } from "./ui/message-editor";
+
+export function SendAgain() {
+  const [versions, setVersions] = useState([
+    {
+      question: "Are travel costs paid back?",
+      answer: "Yes, travel and hotels, at cost.",
+    },
+    { question: "Is there a limit for hotels?", answer: "Yes, £110 a night." },
+  ]);
+  const [current, setCurrent] = useState(2);
+  const shown = versions[current - 1];
+  return (
+    <Conversation style={{ width: 640 }}>
+      <Message from="user">
+        <EditableContent
+          text={shown?.question ?? ""}
+          onSend={(question) => {
+            setVersions([
+              ...versions,
+              {
+                question,
+                answer: "The answer to what you have changed appears here.",
+              },
+            ]);
+            setCurrent(versions.length + 1);
+          }}
+        />
+        <MessageVersions
+          current={current}
+          count={versions.length}
+          onCurrentChange={setCurrent}
+        />
+      </Message>
+      <Message from="agent">
+        <MessageContent>{shown?.answer}</MessageContent>
+      </Message>
+    </Conversation>
+  );
+}`},needs:[],title:e.scene,note:e.sceneNote,of:v})]})}export{y as default,m as meta};

@@ -1,0 +1,1 @@
+import{Lr as e,Mc as t,ai as n,si as r,t as i}from"./index-BUsSEMs5.js";var a=t(),o=n({ja:{work:`翻訳中`},zh:{work:`翻译中`},en:{work:`Translating`}});function s(){let t=r(o);return(0,a.jsx)(i,{name:`shimmer-text`,ground:`sunken`,children:(0,a.jsx)(e,{children:t.work})})}export{s as default};

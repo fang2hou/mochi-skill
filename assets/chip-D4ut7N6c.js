@@ -1,0 +1,1 @@
+import{_c as e,gc as t,vc as n}from"./index-vj0hQeqi.js";var r=t();function i({tone:t=`neutral`,leading:i,trailing:a,children:o,...s}){let c={...s,children:(0,r.jsxs)(r.Fragment,{children:[i,(0,r.jsx)(`span`,{className:`ui-tabular`,children:o}),a]})};return n(`span`,e(`ui-chip ui-word`,`ui-chip--${t}`),c)}export{i as t};

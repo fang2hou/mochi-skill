@@ -1,0 +1,1 @@
+import{t as e}from"./voice-face-srGpR4pU.js";import{jc as t,t as n}from"./index-Cam3-4Um.js";var r=t();function i(){return(0,r.jsx)(n,{name:`voice-face`,ground:`desk`,children:(0,r.jsx)(e,{state:`speaking`})})}export{i as default};

@@ -1,0 +1,1 @@
+.pv-steady{border-inline:1px dashed var(--color-border-hover);align-items:center;height:100%;display:grid}.pv-steady>.ui-button{border-radius:calc(19px * var(--squircle-extent));height:68px;padding:0 28px;font-size:26px}@container pv-scene (width<220px){.pv-steady>.ui-button{border-radius:calc(14px * var(--squircle-extent));height:48px;padding:0 14px;font-size:15px}}

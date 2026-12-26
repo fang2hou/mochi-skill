@@ -1,0 +1,1 @@
+import{Mc as e,Nc as t,Pc as n}from"./index-CmrkbCtI.js";var r=e();function i({tone:e=`neutral`,leading:i,trailing:a,children:o,...s}){let c={...s,children:(0,r.jsxs)(r.Fragment,{children:[i,(0,r.jsx)(`span`,{className:`ui-tabular`,children:o}),a]})};return n(`span`,t(`ui-chip ui-word`,`ui-chip--${e}`),c)}export{i as t};

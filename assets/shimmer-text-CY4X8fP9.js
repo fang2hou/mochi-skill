@@ -1,0 +1,1 @@
+import{Lr as e,ai as t,jc as n,si as r,t as i}from"./index-Cam3-4Um.js";var a=n(),o=t({ja:{work:`翻訳中`},zh:{work:`翻译中`},en:{work:`Translating`}});function s(){let t=r(o);return(0,a.jsx)(i,{name:`shimmer-text`,ground:`sunken`,children:(0,a.jsx)(e,{children:t.work})})}export{s as default};

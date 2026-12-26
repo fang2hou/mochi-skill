@@ -1,0 +1,1 @@
+import{t as e}from"./voice-face-yMdnd36Y.js";import{Oc as t,t as n}from"./index-CP-9kgOF.js";var r=t();function i(){return(0,r.jsx)(n,{name:`voice-face`,ground:`desk`,children:(0,r.jsx)(e,{state:`speaking`})})}export{i as default};

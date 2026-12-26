@@ -1,0 +1,1 @@
+@layer theme,base;@layer components{.ui-caret{z-index:1;background:var(--color-accent);pointer-events:none;border-radius:1px;width:2px;animation:1.1s step-end infinite ui-caret-blink;position:absolute;top:0;left:0}.ui-caret[hidden]{display:none}@keyframes ui-caret-blink{50%{opacity:0}}}@layer utilities;

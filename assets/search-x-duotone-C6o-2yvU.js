@@ -1,0 +1,1 @@
+import{t as e}from"./createIcon-ihndSaY4.js";var t=e(`SearchXDuotone`,`search-x-duotone`,[[`path`,{d:`M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16`},`tint`],[`path`,{d:`m13.5 8.5-5 5m0-5 5 5M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16`},`stroke`],[`path`,{d:`m21 21.003-4.3-4.3`},`stroke`]]);export{t};

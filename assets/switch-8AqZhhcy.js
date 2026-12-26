@@ -1,0 +1,1 @@
+import{Dc as e,Z as t,n,t as r}from"./index-Bm6jfikJ.js";var i=e();function a(){let e=n(160,1200);return(0,i.jsx)(r,{name:`switch`,beat:e,ground:`sunken`,children:(0,i.jsx)(t,{checked:e===2,"data-held":e===1?``:void 0})})}export{a as default};

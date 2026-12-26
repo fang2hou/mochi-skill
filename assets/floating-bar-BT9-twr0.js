@@ -1,0 +1,1 @@
+import{Mc as e,jc as t}from"./index-Cam3-4Um.js";var n=t();function r({open:t=!0,framed:r=!1,className:i,...a}){return(0,n.jsx)(`div`,{className:e(`ui-floating-bar`,r&&`ui-holder`,i),"data-open":t||void 0,"data-framed":r||void 0,inert:!t,...a})}function i({className:t,...r}){return(0,n.jsx)(`span`,{className:e(`ui-floating-bar__text ui-chrome`,t),...r})}export{i as n,r as t};

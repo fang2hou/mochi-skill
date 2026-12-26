@@ -1,0 +1,1 @@
+import{Gc as e,Kc as t,Mc as n,n as r,t as i}from"./index-CmrkbCtI.js";var a=n();function o(){let n=r(1300);return(0,a.jsx)(i,{name:`agent-icons`,beat:n,ground:`gold`,children:(0,a.jsxs)(`div`,{className:`pv-two-of-them`,children:[(0,a.jsx)(e,{size:148,strokeWidth:1.5}),(0,a.jsx)(t,{size:76,strokeWidth:1.9})]})})}export{o as default};

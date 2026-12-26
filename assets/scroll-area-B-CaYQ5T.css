@@ -1,0 +1,1 @@
+.pv-scroll-pair{gap:var(--space-8);grid-template-columns:repeat(auto-fit,minmax(300px,1fr));display:grid}.pv-scroll-card{height:240px}.pv-scroll-table{width:min(100%,720px);height:380px}.pv-scroll-text{padding-block:var(--space-4);margin:0;line-height:24px}

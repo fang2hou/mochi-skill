@@ -1,0 +1,1 @@
+import{Kc as e,Nc as t,n,qc as r,t as i}from"./index-D_pk6Zef.js";var a=t();function o(){let t=n(1300);return(0,a.jsx)(i,{name:`agent-icons`,beat:t,ground:`gold`,children:(0,a.jsxs)(`div`,{className:`pv-two-of-them`,children:[(0,a.jsx)(e,{size:148,strokeWidth:1.5}),(0,a.jsx)(r,{size:76,strokeWidth:1.9})]})})}export{o as default};

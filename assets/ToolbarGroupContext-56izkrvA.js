@@ -1,0 +1,1 @@
+import{Mc as e,Nc as t}from"./index-a251xKnj.js";var n=t(e(),1),r=n.createContext(void 0);function i(){return n.useContext(r)}export{i as n,r as t};

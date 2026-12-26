@@ -1,0 +1,1 @@
+import{Gc as e,Wc as t,jc as n,n as r,t as i}from"./index-Cam3-4Um.js";var a=n();function o(){let n=r(1300);return(0,a.jsx)(i,{name:`agent-icons`,beat:n,ground:`gold`,children:(0,a.jsxs)(`div`,{className:`pv-two-of-them`,children:[(0,a.jsx)(t,{size:148,strokeWidth:1.5}),(0,a.jsx)(e,{size:76,strokeWidth:1.9})]})})}export{o as default};

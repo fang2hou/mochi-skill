@@ -1,0 +1,787 @@
+import{$t as e,B as t,Ci as n,Jt as r,Kc as i,Ni as a,Ns as o,Rc as s,Rn as c,V as l,Zt as u,aa as d,b as f,bs as p,dc as m,di as h,dr as g,fr as _,li as v,ln as y,qc as b,si as x,uc as S,ur as C,z as w,zn as T}from"./index-BVB8We_P.js";import{t as E}from"./pin-C3dqj-Zr.js";import{t as D}from"./toggle-yvyrAEyR.js";var O=b(i(),1),k=m(),A={title:{ja:`サーフェス`,zh:`表面`,en:`Surface`},group:`layout`,order:1},j=x({ja:{basic:`基本`,basicNote:`面の色と角の丸みをそろえて、中身を載せます。`,scroll:`中でスクロール`,body:`会場は駅から歩いて5分の市民会館です。開始は13時、終了は16時を予定しています。持ち物はエプロンと手ぬぐいです。雨の場合も予定どおり行います。参加できなくなったときは、前日までに幹事へ知らせてください。`,tones:`色調`,tonesNote:`中のスクロール領域の端も、同じ色に溶け込みます。`,outline:`枠線`,radius:`角の丸み`,side:`一部だけ明るさを変える`,sideNote:`クラスを付けた要素の中だけが切り替わり、そこから開くメニューも同じ明るさになります。`,party:`年末の餅つき`,joined:`参加`,people:[`鈴木 健`,`田中 葵`,`高橋 蓮`],you:`あなた`,answer:`参加の返事`,yes:`行く`,maybe:`未定`,no:`行けない`,note:`幹事への伝言`,bring:`エプロンを持っていく`,remind:`前日に知らせる`,rice:`食べる個数`,pin:`固定`,send:`返事を送る`,more:`その他`,calendar:`予定表に追加`,copy:`招待リンクをコピー`,leave:`招待を断る`},zh:{basic:`基本用法`,basicNote:`用统一的底色和圆角承载内容。`,scroll:`内部滚动`,body:`场地是离车站步行 5 分钟的市民中心。预计 13 点开始，16 点结束。请自带围裙和毛巾。下雨也照常举行。如果临时不能参加，请在前一天告诉组织者。`,tones:`色调`,tonesNote:`里面的滚动区域，边缘也会淡入同一个颜色。`,outline:`描边`,radius:`圆角`,side:`只切换一部分的明暗`,sideNote:`只有带类名的元素内部会切换，从中打开的菜单也保持同样的明暗。`,party:`年终捣年糕`,joined:`参加`,people:[`林 晓雯`,`陈 志远`,`周 子涵`],you:`你`,answer:`是否参加`,yes:`参加`,maybe:`待定`,no:`不参加`,note:`给组织者留言`,bring:`自带围裙`,remind:`提前一天提醒`,rice:`想吃几个`,pin:`置顶`,send:`提交回复`,more:`更多`,calendar:`加入日历`,copy:`复制邀请链接`,leave:`谢绝邀请`},en:{basic:`Basic`,basicNote:`A ground with the colour and corners of the library, for anything to lie on.`,scroll:`Scrolling inside`,body:`We meet at the community hall, five minutes on foot from the station. We start at one and finish at four. Bring an apron and a towel. It goes ahead in the rain. If you cannot come after all, tell the host the day before.`,tones:`Tones`,tonesNote:`A scroll area inside fades into the same colour.`,outline:`Outline`,radius:`Corners`,side:`Switch one part only`,sideNote:`Only the element with the class changes, and a menu opened from it keeps the same side.`,party:`Year-end mochi making`,joined:`Going`,people:[`Emma Clark`,`Noah Reed`,`Mia Stone`],you:`You`,answer:`Your answer`,yes:`Going`,maybe:`Maybe`,no:`Can’t go`,note:`A note to the host`,bring:`Bring an apron`,remind:`Remind me the day before`,rice:`How many to eat`,pin:`Pin`,send:`Send reply`,more:`More`,calendar:`Add to calendar`,copy:`Copy the invitation link`,leave:`Decline the invitation`}});function M(){let e=v(j);return(0,k.jsx)(h,{outlined:!0,style:{padding:`var(--space-12)`,width:360},children:e.party})}var N={display:`grid`,placeItems:`center`,width:180,height:72,fontSize:`var(--text-sm)`,fontWeight:700};function P(){return(0,k.jsxs)(_,{by:`tone`,wide:!0,children:[(0,k.jsx)(h,{tone:`surface`,radius:`control`,style:N,children:`surface`}),(0,k.jsx)(h,{tone:`subtle`,radius:`control`,style:N,children:`subtle`}),(0,k.jsx)(h,{tone:`sunken`,radius:`control`,style:N,children:`sunken`}),(0,k.jsx)(h,{tone:`accent`,radius:`control`,style:N,children:`accent`}),(0,k.jsx)(h,{tone:`ai`,radius:`control`,style:N,children:`ai`}),(0,k.jsx)(h,{tone:`success`,radius:`control`,style:N,children:`success`}),(0,k.jsx)(h,{tone:`warning`,radius:`control`,style:N,children:`warning`}),(0,k.jsx)(h,{tone:`danger`,radius:`control`,style:N,children:`danger`})]})}function F(){return(0,k.jsxs)(_,{by:`tone`,wide:!0,children:[(0,k.jsx)(h,{tone:`surface`,radius:`control`,outlined:!0,style:N,children:`surface`}),(0,k.jsx)(h,{tone:`subtle`,radius:`control`,outlined:!0,style:N,children:`subtle`}),(0,k.jsx)(h,{tone:`sunken`,radius:`control`,outlined:!0,style:N,children:`sunken`}),(0,k.jsx)(h,{tone:`accent`,radius:`control`,outlined:!0,style:N,children:`accent`}),(0,k.jsx)(h,{tone:`ai`,radius:`control`,outlined:!0,style:N,children:`ai`}),(0,k.jsx)(h,{tone:`success`,radius:`control`,outlined:!0,style:N,children:`success`}),(0,k.jsx)(h,{tone:`warning`,radius:`control`,outlined:!0,style:N,children:`warning`}),(0,k.jsx)(h,{tone:`danger`,radius:`control`,outlined:!0,style:N,children:`danger`})]})}function I(){return(0,k.jsxs)(_,{by:`radius`,wide:!0,children:[(0,k.jsx)(h,{radius:`control`,outlined:!0,style:{...N,height:120},children:`control`}),(0,k.jsx)(h,{radius:`section`,outlined:!0,style:{...N,height:120},children:`section`}),(0,k.jsx)(h,{radius:`card`,outlined:!0,style:{...N,height:120},children:`card`}),(0,k.jsx)(h,{radius:`dialog`,outlined:!0,style:{...N,height:120},children:`dialog`}),(0,k.jsx)(h,{radius:`sheet`,outlined:!0,style:{...N,height:120},children:`sheet`})]})}function L(){let e=v(j);return(0,k.jsx)(h,{tone:`sunken`,radius:`card`,style:{width:360},children:(0,k.jsx)(a,{style:{height:120},children:(0,k.jsx)(`p`,{style:{margin:0,padding:`var(--space-8)`,lineHeight:`24px`},children:e.body})})})}function R(){let i=v(j),[a,m]=(0,O.useState)(`yes`),h={display:`flex`,flexWrap:`wrap`,alignItems:`center`,gap:`var(--space-4)`};return(0,k.jsxs)(k.Fragment,{children:[(0,k.jsxs)(`div`,{style:h,children:[(0,k.jsx)(`h4`,{style:{margin:0,color:`var(--color-text-strong)`,fontSize:`var(--text-xl)`,lineHeight:`24px`},children:i.party}),(0,k.jsx)(S,{tone:`accent`,children:i.joined})]}),(0,k.jsxs)(t,{children:[(0,k.jsx)(w,{name:i.people[0],size:`small`}),(0,k.jsx)(w,{name:i.people[1],size:`small`}),(0,k.jsx)(w,{name:i.people[2],size:`small`}),(0,k.jsx)(w,{name:i.you,size:`small`,tone:`accent`,children:i.you})]}),(0,k.jsx)(d,{label:i.answer,fill:!0,options:[{value:`yes`,label:i.yes},{value:`maybe`,label:i.maybe},{value:`no`,label:i.no}],value:a,onValueChange:m}),(0,k.jsx)(n,{"aria-label":i.note,placeholder:i.note}),(0,k.jsx)(f,{label:i.rice,defaultValue:6,max:10}),(0,k.jsx)(c,{control:(0,k.jsx)(T,{defaultChecked:!0}),children:i.bring}),(0,k.jsx)(c,{control:(0,k.jsx)(l,{defaultChecked:!0}),controlAtEnd:!0,children:i.remind}),(0,k.jsxs)(`div`,{style:h,children:[(0,k.jsx)(D,{tone:`outline`,defaultPressed:!0,leading:(0,k.jsx)(p,{icon:E,size:16}),children:i.pin}),(0,k.jsxs)(r,{children:[(0,k.jsx)(y,{render:(0,k.jsx)(o,{tone:`secondary`,trailing:(0,k.jsx)(p,{icon:s,size:16}),children:i.more})}),(0,k.jsxs)(u,{children:[(0,k.jsx)(e,{children:i.calendar}),(0,k.jsx)(e,{children:i.copy}),(0,k.jsx)(e,{tone:`danger`,children:i.leave})]})]}),(0,k.jsx)(o,{tone:`primary`,children:i.send})]})]})}function z(){let e={padding:`var(--space-10)`,borderRadius:`var(--surface-radius-dialog)`,background:`var(--color-desk)`},t={display:`flex`,flexDirection:`column`,gap:`var(--space-8)`,padding:`var(--space-12)`};return(0,k.jsxs)(`div`,{style:{display:`grid`,gridTemplateColumns:`repeat(auto-fit, minmax(min(100%, 320px), 1fr))`,gap:`var(--space-8)`,width:`100%`},children:[(0,k.jsx)(`div`,{className:`light`,style:e,children:(0,k.jsx)(h,{tone:`surface`,style:t,children:(0,k.jsx)(R,{})})}),(0,k.jsx)(`div`,{className:`dark`,style:e,children:(0,k.jsx)(h,{tone:`accent`,style:t,children:(0,k.jsx)(R,{})})})]})}function B(){let e=v(j);return(0,k.jsxs)(g,{children:[(0,k.jsx)(C,{id:`basic`,code:{ja:`import { Surface } from "./ui/surface";
+
+export function Basic() {
+  return (
+    <Surface outlined style={{ padding: "var(--space-12)", width: 360 }}>
+      年末の餅つき
+    </Surface>
+  );
+}`,zh:`import { Surface } from "./ui/surface";
+
+export function Basic() {
+  return (
+    <Surface outlined style={{ padding: "var(--space-12)", width: 360 }}>
+      年终捣年糕
+    </Surface>
+  );
+}`,en:`import { Surface } from "./ui/surface";
+
+export function Basic() {
+  return (
+    <Surface outlined style={{ padding: "var(--space-12)", width: 360 }}>
+      Year-end mochi making
+    </Surface>
+  );
+}`},needs:[],title:e.basic,note:e.basicNote,of:M}),(0,k.jsx)(C,{id:`tones`,code:{ja:`import { Surface } from "./ui/surface";
+
+const tile = {
+  display: "grid",
+  placeItems: "center",
+  width: 180,
+  height: 72,
+  fontSize: "var(--text-sm)",
+  fontWeight: 700,
+} as const;
+
+export function Tones() {
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}>
+      <Surface tone="surface" radius="control" style={tile}>
+        surface
+      </Surface>
+      <Surface tone="subtle" radius="control" style={tile}>
+        subtle
+      </Surface>
+      <Surface tone="sunken" radius="control" style={tile}>
+        sunken
+      </Surface>
+      <Surface tone="accent" radius="control" style={tile}>
+        accent
+      </Surface>
+      <Surface tone="ai" radius="control" style={tile}>
+        ai
+      </Surface>
+      <Surface tone="success" radius="control" style={tile}>
+        success
+      </Surface>
+      <Surface tone="warning" radius="control" style={tile}>
+        warning
+      </Surface>
+      <Surface tone="danger" radius="control" style={tile}>
+        danger
+      </Surface>
+    </div>
+  );
+}`,zh:`import { Surface } from "./ui/surface";
+
+const tile = {
+  display: "grid",
+  placeItems: "center",
+  width: 180,
+  height: 72,
+  fontSize: "var(--text-sm)",
+  fontWeight: 700,
+} as const;
+
+export function Tones() {
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}>
+      <Surface tone="surface" radius="control" style={tile}>
+        surface
+      </Surface>
+      <Surface tone="subtle" radius="control" style={tile}>
+        subtle
+      </Surface>
+      <Surface tone="sunken" radius="control" style={tile}>
+        sunken
+      </Surface>
+      <Surface tone="accent" radius="control" style={tile}>
+        accent
+      </Surface>
+      <Surface tone="ai" radius="control" style={tile}>
+        ai
+      </Surface>
+      <Surface tone="success" radius="control" style={tile}>
+        success
+      </Surface>
+      <Surface tone="warning" radius="control" style={tile}>
+        warning
+      </Surface>
+      <Surface tone="danger" radius="control" style={tile}>
+        danger
+      </Surface>
+    </div>
+  );
+}`,en:`import { Surface } from "./ui/surface";
+
+const tile = {
+  display: "grid",
+  placeItems: "center",
+  width: 180,
+  height: 72,
+  fontSize: "var(--text-sm)",
+  fontWeight: 700,
+} as const;
+
+export function Tones() {
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}>
+      <Surface tone="surface" radius="control" style={tile}>
+        surface
+      </Surface>
+      <Surface tone="subtle" radius="control" style={tile}>
+        subtle
+      </Surface>
+      <Surface tone="sunken" radius="control" style={tile}>
+        sunken
+      </Surface>
+      <Surface tone="accent" radius="control" style={tile}>
+        accent
+      </Surface>
+      <Surface tone="ai" radius="control" style={tile}>
+        ai
+      </Surface>
+      <Surface tone="success" radius="control" style={tile}>
+        success
+      </Surface>
+      <Surface tone="warning" radius="control" style={tile}>
+        warning
+      </Surface>
+      <Surface tone="danger" radius="control" style={tile}>
+        danger
+      </Surface>
+    </div>
+  );
+}`},needs:[],title:e.tones,of:P}),(0,k.jsx)(C,{id:`outlined`,code:{ja:`import { Surface } from "./ui/surface";
+
+const tile = {
+  display: "grid",
+  placeItems: "center",
+  width: 180,
+  height: 72,
+  fontSize: "var(--text-sm)",
+  fontWeight: 700,
+} as const;
+
+export function Outlined() {
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}>
+      <Surface tone="surface" radius="control" outlined style={tile}>
+        surface
+      </Surface>
+      <Surface tone="subtle" radius="control" outlined style={tile}>
+        subtle
+      </Surface>
+      <Surface tone="sunken" radius="control" outlined style={tile}>
+        sunken
+      </Surface>
+      <Surface tone="accent" radius="control" outlined style={tile}>
+        accent
+      </Surface>
+      <Surface tone="ai" radius="control" outlined style={tile}>
+        ai
+      </Surface>
+      <Surface tone="success" radius="control" outlined style={tile}>
+        success
+      </Surface>
+      <Surface tone="warning" radius="control" outlined style={tile}>
+        warning
+      </Surface>
+      <Surface tone="danger" radius="control" outlined style={tile}>
+        danger
+      </Surface>
+    </div>
+  );
+}`,zh:`import { Surface } from "./ui/surface";
+
+const tile = {
+  display: "grid",
+  placeItems: "center",
+  width: 180,
+  height: 72,
+  fontSize: "var(--text-sm)",
+  fontWeight: 700,
+} as const;
+
+export function Outlined() {
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}>
+      <Surface tone="surface" radius="control" outlined style={tile}>
+        surface
+      </Surface>
+      <Surface tone="subtle" radius="control" outlined style={tile}>
+        subtle
+      </Surface>
+      <Surface tone="sunken" radius="control" outlined style={tile}>
+        sunken
+      </Surface>
+      <Surface tone="accent" radius="control" outlined style={tile}>
+        accent
+      </Surface>
+      <Surface tone="ai" radius="control" outlined style={tile}>
+        ai
+      </Surface>
+      <Surface tone="success" radius="control" outlined style={tile}>
+        success
+      </Surface>
+      <Surface tone="warning" radius="control" outlined style={tile}>
+        warning
+      </Surface>
+      <Surface tone="danger" radius="control" outlined style={tile}>
+        danger
+      </Surface>
+    </div>
+  );
+}`,en:`import { Surface } from "./ui/surface";
+
+const tile = {
+  display: "grid",
+  placeItems: "center",
+  width: 180,
+  height: 72,
+  fontSize: "var(--text-sm)",
+  fontWeight: 700,
+} as const;
+
+export function Outlined() {
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}>
+      <Surface tone="surface" radius="control" outlined style={tile}>
+        surface
+      </Surface>
+      <Surface tone="subtle" radius="control" outlined style={tile}>
+        subtle
+      </Surface>
+      <Surface tone="sunken" radius="control" outlined style={tile}>
+        sunken
+      </Surface>
+      <Surface tone="accent" radius="control" outlined style={tile}>
+        accent
+      </Surface>
+      <Surface tone="ai" radius="control" outlined style={tile}>
+        ai
+      </Surface>
+      <Surface tone="success" radius="control" outlined style={tile}>
+        success
+      </Surface>
+      <Surface tone="warning" radius="control" outlined style={tile}>
+        warning
+      </Surface>
+      <Surface tone="danger" radius="control" outlined style={tile}>
+        danger
+      </Surface>
+    </div>
+  );
+}`},needs:[],title:e.outline,of:F}),(0,k.jsx)(C,{id:`corners`,code:{ja:`import { Surface } from "./ui/surface";
+
+const tile = {
+  display: "grid",
+  placeItems: "center",
+  width: 180,
+  height: 72,
+  fontSize: "var(--text-sm)",
+  fontWeight: 700,
+} as const;
+
+export function Corners() {
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}>
+      <Surface radius="control" outlined style={{ ...tile, height: 120 }}>
+        control
+      </Surface>
+      <Surface radius="section" outlined style={{ ...tile, height: 120 }}>
+        section
+      </Surface>
+      <Surface radius="card" outlined style={{ ...tile, height: 120 }}>
+        card
+      </Surface>
+      <Surface radius="dialog" outlined style={{ ...tile, height: 120 }}>
+        dialog
+      </Surface>
+      <Surface radius="sheet" outlined style={{ ...tile, height: 120 }}>
+        sheet
+      </Surface>
+    </div>
+  );
+}`,zh:`import { Surface } from "./ui/surface";
+
+const tile = {
+  display: "grid",
+  placeItems: "center",
+  width: 180,
+  height: 72,
+  fontSize: "var(--text-sm)",
+  fontWeight: 700,
+} as const;
+
+export function Corners() {
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}>
+      <Surface radius="control" outlined style={{ ...tile, height: 120 }}>
+        control
+      </Surface>
+      <Surface radius="section" outlined style={{ ...tile, height: 120 }}>
+        section
+      </Surface>
+      <Surface radius="card" outlined style={{ ...tile, height: 120 }}>
+        card
+      </Surface>
+      <Surface radius="dialog" outlined style={{ ...tile, height: 120 }}>
+        dialog
+      </Surface>
+      <Surface radius="sheet" outlined style={{ ...tile, height: 120 }}>
+        sheet
+      </Surface>
+    </div>
+  );
+}`,en:`import { Surface } from "./ui/surface";
+
+const tile = {
+  display: "grid",
+  placeItems: "center",
+  width: 180,
+  height: 72,
+  fontSize: "var(--text-sm)",
+  fontWeight: 700,
+} as const;
+
+export function Corners() {
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}>
+      <Surface radius="control" outlined style={{ ...tile, height: 120 }}>
+        control
+      </Surface>
+      <Surface radius="section" outlined style={{ ...tile, height: 120 }}>
+        section
+      </Surface>
+      <Surface radius="card" outlined style={{ ...tile, height: 120 }}>
+        card
+      </Surface>
+      <Surface radius="dialog" outlined style={{ ...tile, height: 120 }}>
+        dialog
+      </Surface>
+      <Surface radius="sheet" outlined style={{ ...tile, height: 120 }}>
+        sheet
+      </Surface>
+    </div>
+  );
+}`},needs:[],title:e.radius,of:I}),(0,k.jsx)(C,{id:`scrolling`,code:{ja:`import { ScrollArea } from "./ui/scroll-area";
+import { Surface } from "./ui/surface";
+
+export function Scrolling() {
+  return (
+    <Surface tone="sunken" radius="card" style={{ width: 360 }}>
+      <ScrollArea style={{ height: 120 }}>
+        <p style={{ margin: 0, padding: "var(--space-8)", lineHeight: "24px" }}>
+          会場は駅から歩いて5分の市民会館です。開始は13時、終了は16時を予定しています。持ち物はエプロンと手ぬぐいです。雨の場合も予定どおり行います。参加できなくなったときは、前日までに幹事へ知らせてください。
+        </p>
+      </ScrollArea>
+    </Surface>
+  );
+}`,zh:`import { ScrollArea } from "./ui/scroll-area";
+import { Surface } from "./ui/surface";
+
+export function Scrolling() {
+  return (
+    <Surface tone="sunken" radius="card" style={{ width: 360 }}>
+      <ScrollArea style={{ height: 120 }}>
+        <p style={{ margin: 0, padding: "var(--space-8)", lineHeight: "24px" }}>
+          场地是离车站步行 5 分钟的市民中心。预计 13 点开始，16
+          点结束。请自带围裙和毛巾。下雨也照常举行。如果临时不能参加，请在前一天告诉组织者。
+        </p>
+      </ScrollArea>
+    </Surface>
+  );
+}`,en:`import { ScrollArea } from "./ui/scroll-area";
+import { Surface } from "./ui/surface";
+
+export function Scrolling() {
+  return (
+    <Surface tone="sunken" radius="card" style={{ width: 360 }}>
+      <ScrollArea style={{ height: 120 }}>
+        <p style={{ margin: 0, padding: "var(--space-8)", lineHeight: "24px" }}>
+          We meet at the community hall, five minutes on foot from the station.
+          We start at one and finish at four. Bring an apron and a towel. It
+          goes ahead in the rain. If you cannot come after all, tell the host
+          the day before.
+        </p>
+      </ScrollArea>
+    </Surface>
+  );
+}`},needs:[`scroll-area`],title:e.scroll,note:e.tonesNote,of:L}),(0,k.jsx)(C,{id:`two-sides`,code:{ja:`import { ChevronDown, Pin } from "lucide-react";
+import { useState } from "react";
+import { Avatar, AvatarGroup } from "./ui/avatar";
+import { Badge } from "./ui/badge";
+import { Button } from "./ui/button";
+import { CheckBox } from "./ui/check-box";
+import { Choice } from "./ui/choice";
+import { Icon } from "./ui/icon";
+import { Input } from "./ui/input";
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "./ui/menu";
+import { SegmentedControl } from "./ui/segmented-control";
+import { Slider } from "./ui/slider";
+import { Surface } from "./ui/surface";
+import { Switch } from "./ui/switch";
+import { Toggle } from "./ui/toggle";
+
+function Invitation() {
+  const [answer, setAnswer] = useState("yes");
+  const row = {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: "var(--space-4)",
+  } as const;
+  return (
+    <>
+      <div style={row}>
+        <h4
+          style={{
+            margin: 0,
+            color: "var(--color-text-strong)",
+            fontSize: "var(--text-xl)",
+            lineHeight: "24px",
+          }}
+        >
+          年末の餅つき
+        </h4>
+        <Badge tone="accent">参加</Badge>
+      </div>
+      <AvatarGroup>
+        <Avatar name="鈴木 健" size="small" />
+        <Avatar name="田中 葵" size="small" />
+        <Avatar name="高橋 蓮" size="small" />
+        <Avatar name="あなた" size="small" tone="accent">
+          あなた
+        </Avatar>
+      </AvatarGroup>
+      <SegmentedControl
+        label="参加の返事"
+        fill
+        options={[
+          { value: "yes", label: "行く" },
+          { value: "maybe", label: "未定" },
+          { value: "no", label: "行けない" },
+        ]}
+        value={answer}
+        onValueChange={setAnswer}
+      />
+      <Input aria-label="幹事への伝言" placeholder="幹事への伝言" />
+      <Slider label="食べる個数" defaultValue={6} max={10} />
+      <Choice control={<CheckBox defaultChecked />}>
+        エプロンを持っていく
+      </Choice>
+      <Choice control={<Switch defaultChecked />} controlAtEnd>
+        前日に知らせる
+      </Choice>
+      <div style={row}>
+        <Toggle
+          tone="outline"
+          defaultPressed
+          leading={<Icon icon={Pin} size={16} />}
+        >
+          固定
+        </Toggle>
+        <Menu>
+          <MenuTrigger
+            render={
+              <Button
+                tone="secondary"
+                trailing={<Icon icon={ChevronDown} size={16} />}
+              >
+                その他
+              </Button>
+            }
+          />
+          <MenuContent>
+            <MenuItem>予定表に追加</MenuItem>
+            <MenuItem>招待リンクをコピー</MenuItem>
+            <MenuItem tone="danger">招待を断る</MenuItem>
+          </MenuContent>
+        </Menu>
+        <Button tone="primary">返事を送る</Button>
+      </div>
+    </>
+  );
+}
+
+export function TwoSides() {
+  const side = {
+    padding: "var(--space-10)",
+    borderRadius: "var(--surface-radius-dialog)",
+    background: "var(--color-desk)",
+  } as const;
+  const card = {
+    display: "flex",
+    flexDirection: "column",
+    gap: "var(--space-8)",
+    padding: "var(--space-12)",
+  } as const;
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
+        gap: "var(--space-8)",
+        width: "100%",
+      }}
+    >
+      <div className="light" style={side}>
+        <Surface tone="surface" style={card}>
+          <Invitation />
+        </Surface>
+      </div>
+      <div className="dark" style={side}>
+        <Surface tone="accent" style={card}>
+          <Invitation />
+        </Surface>
+      </div>
+    </div>
+  );
+}`,zh:`import { ChevronDown, Pin } from "lucide-react";
+import { useState } from "react";
+import { Avatar, AvatarGroup } from "./ui/avatar";
+import { Badge } from "./ui/badge";
+import { Button } from "./ui/button";
+import { CheckBox } from "./ui/check-box";
+import { Choice } from "./ui/choice";
+import { Icon } from "./ui/icon";
+import { Input } from "./ui/input";
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "./ui/menu";
+import { SegmentedControl } from "./ui/segmented-control";
+import { Slider } from "./ui/slider";
+import { Surface } from "./ui/surface";
+import { Switch } from "./ui/switch";
+import { Toggle } from "./ui/toggle";
+
+function Invitation() {
+  const [answer, setAnswer] = useState("yes");
+  const row = {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: "var(--space-4)",
+  } as const;
+  return (
+    <>
+      <div style={row}>
+        <h4
+          style={{
+            margin: 0,
+            color: "var(--color-text-strong)",
+            fontSize: "var(--text-xl)",
+            lineHeight: "24px",
+          }}
+        >
+          年终捣年糕
+        </h4>
+        <Badge tone="accent">参加</Badge>
+      </div>
+      <AvatarGroup>
+        <Avatar name="林 晓雯" size="small" />
+        <Avatar name="陈 志远" size="small" />
+        <Avatar name="周 子涵" size="small" />
+        <Avatar name="你" size="small" tone="accent">
+          你
+        </Avatar>
+      </AvatarGroup>
+      <SegmentedControl
+        label="是否参加"
+        fill
+        options={[
+          { value: "yes", label: "参加" },
+          { value: "maybe", label: "待定" },
+          { value: "no", label: "不参加" },
+        ]}
+        value={answer}
+        onValueChange={setAnswer}
+      />
+      <Input aria-label="给组织者留言" placeholder="给组织者留言" />
+      <Slider label="想吃几个" defaultValue={6} max={10} />
+      <Choice control={<CheckBox defaultChecked />}>自带围裙</Choice>
+      <Choice control={<Switch defaultChecked />} controlAtEnd>
+        提前一天提醒
+      </Choice>
+      <div style={row}>
+        <Toggle
+          tone="outline"
+          defaultPressed
+          leading={<Icon icon={Pin} size={16} />}
+        >
+          置顶
+        </Toggle>
+        <Menu>
+          <MenuTrigger
+            render={
+              <Button
+                tone="secondary"
+                trailing={<Icon icon={ChevronDown} size={16} />}
+              >
+                更多
+              </Button>
+            }
+          />
+          <MenuContent>
+            <MenuItem>加入日历</MenuItem>
+            <MenuItem>复制邀请链接</MenuItem>
+            <MenuItem tone="danger">谢绝邀请</MenuItem>
+          </MenuContent>
+        </Menu>
+        <Button tone="primary">提交回复</Button>
+      </div>
+    </>
+  );
+}
+
+export function TwoSides() {
+  const side = {
+    padding: "var(--space-10)",
+    borderRadius: "var(--surface-radius-dialog)",
+    background: "var(--color-desk)",
+  } as const;
+  const card = {
+    display: "flex",
+    flexDirection: "column",
+    gap: "var(--space-8)",
+    padding: "var(--space-12)",
+  } as const;
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
+        gap: "var(--space-8)",
+        width: "100%",
+      }}
+    >
+      <div className="light" style={side}>
+        <Surface tone="surface" style={card}>
+          <Invitation />
+        </Surface>
+      </div>
+      <div className="dark" style={side}>
+        <Surface tone="accent" style={card}>
+          <Invitation />
+        </Surface>
+      </div>
+    </div>
+  );
+}`,en:`import { ChevronDown, Pin } from "lucide-react";
+import { useState } from "react";
+import { Avatar, AvatarGroup } from "./ui/avatar";
+import { Badge } from "./ui/badge";
+import { Button } from "./ui/button";
+import { CheckBox } from "./ui/check-box";
+import { Choice } from "./ui/choice";
+import { Icon } from "./ui/icon";
+import { Input } from "./ui/input";
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "./ui/menu";
+import { SegmentedControl } from "./ui/segmented-control";
+import { Slider } from "./ui/slider";
+import { Surface } from "./ui/surface";
+import { Switch } from "./ui/switch";
+import { Toggle } from "./ui/toggle";
+
+function Invitation() {
+  const [answer, setAnswer] = useState("yes");
+  const row = {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: "var(--space-4)",
+  } as const;
+  return (
+    <>
+      <div style={row}>
+        <h4
+          style={{
+            margin: 0,
+            color: "var(--color-text-strong)",
+            fontSize: "var(--text-xl)",
+            lineHeight: "24px",
+          }}
+        >
+          Year-end mochi making
+        </h4>
+        <Badge tone="accent">Going</Badge>
+      </div>
+      <AvatarGroup>
+        <Avatar name="Emma Clark" size="small" />
+        <Avatar name="Noah Reed" size="small" />
+        <Avatar name="Mia Stone" size="small" />
+        <Avatar name="You" size="small" tone="accent">
+          You
+        </Avatar>
+      </AvatarGroup>
+      <SegmentedControl
+        label="Your answer"
+        fill
+        options={[
+          { value: "yes", label: "Going" },
+          { value: "maybe", label: "Maybe" },
+          { value: "no", label: "Can’t go" },
+        ]}
+        value={answer}
+        onValueChange={setAnswer}
+      />
+      <Input aria-label="A note to the host" placeholder="A note to the host" />
+      <Slider label="How many to eat" defaultValue={6} max={10} />
+      <Choice control={<CheckBox defaultChecked />}>Bring an apron</Choice>
+      <Choice control={<Switch defaultChecked />} controlAtEnd>
+        Remind me the day before
+      </Choice>
+      <div style={row}>
+        <Toggle
+          tone="outline"
+          defaultPressed
+          leading={<Icon icon={Pin} size={16} />}
+        >
+          Pin
+        </Toggle>
+        <Menu>
+          <MenuTrigger
+            render={
+              <Button
+                tone="secondary"
+                trailing={<Icon icon={ChevronDown} size={16} />}
+              >
+                More
+              </Button>
+            }
+          />
+          <MenuContent>
+            <MenuItem>Add to calendar</MenuItem>
+            <MenuItem>Copy the invitation link</MenuItem>
+            <MenuItem tone="danger">Decline the invitation</MenuItem>
+          </MenuContent>
+        </Menu>
+        <Button tone="primary">Send reply</Button>
+      </div>
+    </>
+  );
+}
+
+export function TwoSides() {
+  const side = {
+    padding: "var(--space-10)",
+    borderRadius: "var(--surface-radius-dialog)",
+    background: "var(--color-desk)",
+  } as const;
+  const card = {
+    display: "flex",
+    flexDirection: "column",
+    gap: "var(--space-8)",
+    padding: "var(--space-12)",
+  } as const;
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
+        gap: "var(--space-8)",
+        width: "100%",
+      }}
+    >
+      <div className="light" style={side}>
+        <Surface tone="surface" style={card}>
+          <Invitation />
+        </Surface>
+      </div>
+      <div className="dark" style={side}>
+        <Surface tone="accent" style={card}>
+          <Invitation />
+        </Surface>
+      </div>
+    </div>
+  );
+}`},needs:[`avatar`,`badge`,`button`,`check-box`,`choice`,`icon`,`input`,`menu`,`segmented-control`,`slider`,`switch`,`toggle`],title:e.side,note:e.sideNote,of:z})]})}export{B as default,A as meta};

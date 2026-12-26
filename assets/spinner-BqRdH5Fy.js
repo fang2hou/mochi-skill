@@ -1,0 +1,1 @@
+import{Dc as e,Fr as t,t as n}from"./index-CkEk56iY.js";var r=e();function i(){return(0,r.jsx)(n,{name:`spinner`,ground:`sunken`,children:(0,r.jsx)(t,{})})}export{i as default};

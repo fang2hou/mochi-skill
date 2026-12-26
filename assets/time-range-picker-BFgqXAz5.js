@@ -1,0 +1,1 @@
+import{t as e}from"./time-range-picker-D6xRxIEo.js";import{Nc as t,n,t as r}from"./index-B076_Xk3.js";var i=t(),a=(e,t)=>new Date(2026,4,7,e,t).getTime();function o(){let t=n(1100);return(0,i.jsx)(r,{name:`time-range-picker`,beat:t,children:(0,i.jsx)(e,{className:`pv-slot`,range:{start:a(14,0),end:a(15,t===1?15:0)},onChange:()=>void 0})})}export{o as default};

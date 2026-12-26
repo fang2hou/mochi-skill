@@ -1,0 +1,1 @@
+.pv-day-label-list{flex-direction:column;width:520px;margin:0;padding:0;list-style:none;display:flex}.pv-day-label-list>li{grid-template-columns:108px 108px minmax(0,1fr);align-items:center;height:45px;display:grid}.pv-day-label-list>li+li{border-top:1px solid var(--color-border)}.pv-day-label-time{color:var(--color-text-2);font-size:var(--text-sm)}

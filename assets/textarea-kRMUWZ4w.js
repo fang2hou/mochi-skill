@@ -1,0 +1,254 @@
+import{Lc as e,Rc as t,Ts as n,ei as r,gr as i,ni as a,o,rc as s,s as c}from"./index-B-A9dfol.js";var l=t(e(),1),u=s(),d={title:{ja:`複数行テキスト`,zh:`多行输入`,en:`Textarea`},group:`inputs`,order:2},f=r({ja:{memo:`先方は来月の導入を希望している。
+見積もりは2案で提出し、保守の範囲を分けて書く。
+次回は開発チームも同席する。`,grows:`内容に合わせて伸びる`,growsNote:`上限の行数まで伸び、そこから先は中でスクロールします。`,empty:`空`,fromOne:`1行から`,over:`上限を超えた文`,note:`メモ`,notePlaceholder:`気づいたことを書き留める`,short:`ひとこと`,oneLine:`一行から始まり、書いた分だけ伸びます。`,minutes:`議事メモ`,states:`状態`,invalid:`エラー`,reason:`理由`,undecided:`未定`,readOnly:`読み取り専用`,lastNotes:`前回のメモ`,disabled:`無効`,locked:`会議が終わると書き込めます。`,scene:`コメントを残す`,sceneNote:`⌘ と Enter で送信します。`,comment:`コメント`,write:`コメントを書く`,send:`送信`,none:`まだコメントはありません`,left:e=>`残り${e}字`},zh:{memo:`对方希望下个月上线。
+报价给两个方案，维护范围单独写清楚。
+下次开发团队也一起参加。`,grows:`随内容增高`,growsNote:`先长到上限行数，再在里面滚动。`,empty:`空`,fromOne:`从一行起`,over:`超出上限`,note:`备忘`,notePlaceholder:`随手记下想到的事`,short:`一句话`,oneLine:`从一行开始，写多少就长多少。`,minutes:`会议记录`,states:`状态`,invalid:`出错`,reason:`理由`,undecided:`待定`,readOnly:`只读`,lastNotes:`上次的记录`,disabled:`禁用`,locked:`会议结束后可以填写。`,scene:`留言`,sceneNote:`按 ⌘ 与 Enter 发送。`,comment:`评论`,write:`写评论`,send:`发送`,none:`还没有评论`,left:e=>`还可以输入 ${e} 字`},en:{memo:`They would like to go live next month.
+Send two quotes and list maintenance separately.
+The developers join us next time.`,grows:`Grows with the text`,growsNote:`It grows to the last row allowed, then scrolls inside.`,empty:`Empty`,fromOne:`From one row`,over:`Past the limit`,note:`Notes`,notePlaceholder:`Write down what you notice`,short:`Short message`,oneLine:`Starts at one row and grows as you write.`,minutes:`Meeting notes`,states:`States`,invalid:`Invalid`,reason:`Reason`,undecided:`Not decided`,readOnly:`Read-only`,lastNotes:`Notes from last time`,disabled:`Disabled`,locked:`You can write here once the meeting is over.`,scene:`Leaving a comment`,sceneNote:`⌘ and Enter send it.`,comment:`Comment`,write:`Write a comment`,send:`Send`,none:`No comments yet`,left:e=>`${e} left`}}),p=200;function m(){let e=a(f),[t,r]=(0,l.useState)(``),[s,d]=(0,l.useState)(),m=()=>{t.trim()!==``&&(d(t.trim()),r(``))};return(0,u.jsxs)(u.Fragment,{children:[(0,u.jsxs)(c,{title:e.grows,props:[`minRows`,`maxRows`],note:e.growsNote,code:{ja:`import { Textarea } from "./ui/textarea";
+
+<Textarea
+  aria-label="メモ"
+  placeholder="気づいたことを書き留める"
+/>
+
+<Textarea
+  aria-label="ひとこと"
+  minRows={1}
+  maxRows={5}
+  defaultValue="一行から始まり、書いた分だけ伸びます。"
+/>
+
+<Textarea
+  aria-label="議事メモ"
+  maxRows={5}
+  defaultValue={["先方は来月の導入を希望している。\\n見積もりは2案で提出し、保守の範囲を分けて書く。\\n次回は開発チームも同席する。", "先方は来月の導入を希望している。\\n見積もりは2案で提出し、保守の範囲を分けて書く。\\n次回は開発チームも同席する。", "先方は来月の導入を希望している。\\n見積もりは2案で提出し、保守の範囲を分けて書く。\\n次回は開発チームも同席する。"].join("\\n")}
+/>`,zh:`import { Textarea } from "./ui/textarea";
+
+<Textarea
+  aria-label="备忘"
+  placeholder="随手记下想到的事"
+/>
+
+<Textarea
+  aria-label="一句话"
+  minRows={1}
+  maxRows={5}
+  defaultValue="从一行开始，写多少就长多少。"
+/>
+
+<Textarea
+  aria-label="会议记录"
+  maxRows={5}
+  defaultValue={["对方希望下个月上线。\\n报价给两个方案，维护范围单独写清楚。\\n下次开发团队也一起参加。", "对方希望下个月上线。\\n报价给两个方案，维护范围单独写清楚。\\n下次开发团队也一起参加。", "对方希望下个月上线。\\n报价给两个方案，维护范围单独写清楚。\\n下次开发团队也一起参加。"].join("\\n")}
+/>`,en:`import { Textarea } from "./ui/textarea";
+
+<Textarea
+  aria-label="Notes"
+  placeholder="Write down what you notice"
+/>
+
+<Textarea
+  aria-label="Short message"
+  minRows={1}
+  maxRows={5}
+  defaultValue="Starts at one row and grows as you write."
+/>
+
+<Textarea
+  aria-label="Meeting notes"
+  maxRows={5}
+  defaultValue={["They would like to go live next month.\\nSend two quotes and list maintenance separately.\\nThe developers join us next time.", "They would like to go live next month.\\nSend two quotes and list maintenance separately.\\nThe developers join us next time.", "They would like to go live next month.\\nSend two quotes and list maintenance separately.\\nThe developers join us next time."].join("\\n")}
+/>`},children:[(0,u.jsx)(o,{label:e.empty,children:(0,u.jsx)(i,{className:`pv-textarea`,"aria-label":e.note,placeholder:e.notePlaceholder})}),(0,u.jsx)(o,{label:e.fromOne,children:(0,u.jsx)(i,{className:`pv-textarea`,"aria-label":e.short,minRows:1,maxRows:5,defaultValue:e.oneLine})}),(0,u.jsx)(o,{label:e.over,children:(0,u.jsx)(i,{className:`pv-textarea`,"aria-label":e.minutes,maxRows:5,defaultValue:[e.memo,e.memo,e.memo].join(`
+`)})})]}),(0,u.jsxs)(c,{title:e.states,code:{ja:`import { Textarea } from "./ui/textarea";
+
+<Textarea
+  aria-label="理由"
+  aria-invalid
+  minRows={2}
+  defaultValue="未定"
+/>
+
+<Textarea
+  aria-label="前回のメモ"
+  readOnly
+  minRows={2}
+  defaultValue={"先方は来月の導入を希望している。\\n見積もりは2案で提出し、保守の範囲を分けて書く。\\n次回は開発チームも同席する。"}
+/>
+
+<Textarea
+  aria-label="メモ"
+  disabled
+  minRows={2}
+  defaultValue="会議が終わると書き込めます。"
+/>`,zh:`import { Textarea } from "./ui/textarea";
+
+<Textarea
+  aria-label="理由"
+  aria-invalid
+  minRows={2}
+  defaultValue="待定"
+/>
+
+<Textarea
+  aria-label="上次的记录"
+  readOnly
+  minRows={2}
+  defaultValue={"对方希望下个月上线。\\n报价给两个方案，维护范围单独写清楚。\\n下次开发团队也一起参加。"}
+/>
+
+<Textarea
+  aria-label="备忘"
+  disabled
+  minRows={2}
+  defaultValue="会议结束后可以填写。"
+/>`,en:`import { Textarea } from "./ui/textarea";
+
+<Textarea
+  aria-label="Reason"
+  aria-invalid
+  minRows={2}
+  defaultValue="Not decided"
+/>
+
+<Textarea
+  aria-label="Notes from last time"
+  readOnly
+  minRows={2}
+  defaultValue={"They would like to go live next month.\\nSend two quotes and list maintenance separately.\\nThe developers join us next time."}
+/>
+
+<Textarea
+  aria-label="Notes"
+  disabled
+  minRows={2}
+  defaultValue="You can write here once the meeting is over."
+/>`},children:[(0,u.jsx)(o,{label:e.invalid,children:(0,u.jsx)(i,{className:`pv-textarea`,"aria-label":e.reason,"aria-invalid":!0,minRows:2,defaultValue:e.undecided})}),(0,u.jsx)(o,{label:e.readOnly,children:(0,u.jsx)(i,{className:`pv-textarea`,"aria-label":e.lastNotes,readOnly:!0,minRows:2,defaultValue:e.memo})}),(0,u.jsx)(o,{label:e.disabled,children:(0,u.jsx)(i,{className:`pv-textarea`,"aria-label":e.note,disabled:!0,minRows:2,defaultValue:e.locked})})]}),(0,u.jsx)(c,{title:e.scene,note:e.sceneNote,code:{ja:`import { useState } from "react";
+import { Button } from "./ui/button";
+import { Textarea } from "./ui/textarea";
+
+const limit = 200;
+
+const [text, setText] = useState("");
+const [sent, setSent] = useState<string>();
+const send = () => {
+  if (text.trim() === "") return;
+  setSent(text.trim());
+  setText("");
+};
+
+<div>
+  <Textarea
+    aria-label="コメント"
+    placeholder="コメントを書く"
+    minRows={2}
+    maxRows={8}
+    maxLength={limit}
+    value={text}
+    onValueChange={setText}
+    onSubmit={send}
+    foot={
+      <>
+        <span className="ui-tabular">
+          {(count) => \`\\u6B8B\\u308A\${count}\\u5B57\`(limit - text.length)}
+        </span>
+        <Button
+          tone="primary"
+          size="small"
+          disabled={text.trim() === ""}
+          onClick={send}
+        >
+          送信
+        </Button>
+      </>
+    }
+  />
+  <p aria-live="polite">
+    {sent === undefined ? "まだコメントはありません" : sent}
+  </p>
+</div>`,zh:`import { useState } from "react";
+import { Button } from "./ui/button";
+import { Textarea } from "./ui/textarea";
+
+const limit = 200;
+
+const [text, setText] = useState("");
+const [sent, setSent] = useState<string>();
+const send = () => {
+  if (text.trim() === "") return;
+  setSent(text.trim());
+  setText("");
+};
+
+<div>
+  <Textarea
+    aria-label="评论"
+    placeholder="写评论"
+    minRows={2}
+    maxRows={8}
+    maxLength={limit}
+    value={text}
+    onValueChange={setText}
+    onSubmit={send}
+    foot={
+      <>
+        <span className="ui-tabular">
+          {(count) => \`\\u8FD8\\u53EF\\u4EE5\\u8F93\\u5165 \${count} \\u5B57\`(limit - text.length)}
+        </span>
+        <Button
+          tone="primary"
+          size="small"
+          disabled={text.trim() === ""}
+          onClick={send}
+        >
+          发送
+        </Button>
+      </>
+    }
+  />
+  <p aria-live="polite">
+    {sent === undefined ? "还没有评论" : sent}
+  </p>
+</div>`,en:`import { useState } from "react";
+import { Button } from "./ui/button";
+import { Textarea } from "./ui/textarea";
+
+const limit = 200;
+
+const [text, setText] = useState("");
+const [sent, setSent] = useState<string>();
+const send = () => {
+  if (text.trim() === "") return;
+  setSent(text.trim());
+  setText("");
+};
+
+<div>
+  <Textarea
+    aria-label="Comment"
+    placeholder="Write a comment"
+    minRows={2}
+    maxRows={8}
+    maxLength={limit}
+    value={text}
+    onValueChange={setText}
+    onSubmit={send}
+    foot={
+      <>
+        <span className="ui-tabular">
+          {(count) => \`\${count} left\`(limit - text.length)}
+        </span>
+        <Button
+          tone="primary"
+          size="small"
+          disabled={text.trim() === ""}
+          onClick={send}
+        >
+          Send
+        </Button>
+      </>
+    }
+  />
+  <p aria-live="polite">
+    {sent === undefined ? "No comments yet" : sent}
+  </p>
+</div>`},children:(0,u.jsxs)(`div`,{className:`pv-textarea-scene`,children:[(0,u.jsx)(i,{"aria-label":e.comment,placeholder:e.write,minRows:2,maxRows:8,maxLength:p,value:t,onValueChange:r,onSubmit:m,foot:(0,u.jsxs)(u.Fragment,{children:[(0,u.jsx)(`span`,{className:`ui-tabular`,children:e.left(p-t.length)}),(0,u.jsx)(n,{tone:`primary`,size:`small`,disabled:t.trim()===``,onClick:m,children:e.send})]})}),(0,u.jsx)(`p`,{className:`pv-textarea-scene__sent`,"aria-live":`polite`,children:s===void 0?e.none:s})]})})]})}export{m as default,d as meta};

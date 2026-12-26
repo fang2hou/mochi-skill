@@ -1,0 +1,1 @@
+import{n as e}from"./kbd-B-JX45Da.js";import{hc as t,n,t as r}from"./index-Cvn0cXzT.js";var i=t();function a(){let t=n(260,260,500);return(0,i.jsx)(r,{name:`kbd`,beat:t,children:(0,i.jsx)(e,{keys:[`mod`,`K`]})})}export{a as default};

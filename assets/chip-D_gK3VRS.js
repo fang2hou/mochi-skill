@@ -1,0 +1,1 @@
+import{Mc as e,Nc as t,jc as n}from"./index-Cam3-4Um.js";var r=n();function i({tone:n=`neutral`,leading:i,trailing:a,children:o,...s}){let c={...s,children:(0,r.jsxs)(r.Fragment,{children:[i,(0,r.jsx)(`span`,{className:`ui-tabular`,children:o}),a]})};return t(`span`,e(`ui-chip ui-word`,`ui-chip--${n}`),c)}export{i as t};

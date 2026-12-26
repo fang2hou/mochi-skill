@@ -1,0 +1,1 @@
+import{jc as e}from"./index-Cam3-4Um.js";var t=e();function n({text:e}){return(0,t.jsxs)(`span`,{className:`ui-field-box__control pv-typed`,children:[e,(0,t.jsx)(`i`,{className:`pv-typed__caret`})]})}export{n as t};

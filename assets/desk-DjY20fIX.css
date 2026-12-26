@@ -1,0 +1,1 @@
+.pv-desk{align-items:flex-start;gap:var(--space-8);padding:var(--space-10);border-radius:var(--surface-radius-section);corner-shape:squircle;background:var(--color-desk);flex-direction:column;display:flex}.pv-desk>:is(.pv-card-pair,.pv-scroll-pair,.pv-empty-state){width:100%}

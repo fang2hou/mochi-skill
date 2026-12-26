@@ -1,0 +1,1 @@
+import{t as e}from"./voice-face-B-KnXQ-c.js";import{Oc as t,t as n}from"./index-cJFtIsY0.js";var r=t();function i(){return(0,r.jsx)(n,{name:`voice-face`,ground:`desk`,children:(0,r.jsx)(e,{state:`speaking`})})}export{i as default};

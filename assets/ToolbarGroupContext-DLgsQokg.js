@@ -1,0 +1,1 @@
+import{Lc as e,Rc as t}from"./index-B8a_ndTq.js";var n=t(e(),1),r=n.createContext(void 0);function i(){return n.useContext(r)}export{i as n,r as t};

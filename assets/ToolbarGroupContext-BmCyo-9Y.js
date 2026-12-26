@@ -1,0 +1,1 @@
+import{vl as e,yl as t}from"./index-Cam3-4Um.js";var n=t(e(),1),r=n.createContext(void 0);function i(){return n.useContext(r)}export{i as n,r as t};

@@ -1,0 +1,291 @@
+import{ar as e,fi as t,g as n,gc as r,h as i,nl as a,or as o,sr as s,tl as c,ui as l}from"./index-C6A6cMvc.js";var u=a(c(),1),d=r(),f={title:{ja:`チェックボックス`,zh:`复选框`,en:`Checkbox`},group:`inputs`,order:10},p=l({ja:{basic:`基本`,checked:`選択済み`,mixed:`一部を選択`,withDescription:`説明を添える`,disabledText:`無効な項目`,statesNote:`チェックは線を描くように現れ、外すと薄れて消えます。`,invalid:`エラー`,disabled:`無効`,choose:`選択する`,all:`すべて選択`,agree:`同意する`,withText:`文字と一緒に`,withTextNote:`文字をクリックしても切り替わります。`,before:`会議の前に知らせる`,beforeNote:`開始の10分前に、メールとアプリの両方へ届きます`,others:`参加者にも知らせる`,keep:`録音を保存する`,scene:`書き出す内容`,sceneNote:`先頭の行がすべてをまとめて表します。`,contents:`書き出す内容`,points:`要点`,page1:`1ページ`,decisions:`決定事項と宿題`,page2:`2ページ`,transcript:`文字起こし`,page24:`24ページ`},zh:{basic:`基本用法`,checked:`已选中`,mixed:`部分选中`,withDescription:`带说明`,disabledText:`禁用的选项`,statesNote:`勾是一笔画出来的，取消时淡出。`,invalid:`出错`,disabled:`禁用`,choose:`选择`,all:`全选`,agree:`同意`,withText:`带文字`,withTextNote:`点文字也有效。`,before:`会议开始前提醒我`,beforeNote:`开始前 10 分钟，通过邮件和应用提醒`,others:`也提醒参会者`,keep:`保存录音`,scene:`导出内容`,sceneNote:`第一行代表全部。`,contents:`导出的内容`,points:`要点`,page1:`1 页`,decisions:`决定与待办`,page2:`2 页`,transcript:`逐字记录`,page24:`24 页`},en:{basic:`Basic`,checked:`Checked`,mixed:`Indeterminate`,withDescription:`With a description`,disabledText:`A disabled choice`,statesNote:`The check is drawn, and fades when you clear it.`,invalid:`Invalid`,disabled:`Disabled`,choose:`Select`,all:`Select all`,agree:`Agree`,withText:`With text`,withTextNote:`The text works as well as the box.`,before:`Remind me before the meeting`,beforeNote:`Ten minutes ahead, by email and in the app`,others:`Remind everyone invited`,keep:`Keep the recording`,scene:`What to export`,sceneNote:`The first row stands for all of them.`,contents:`What to export`,points:`Key points`,page1:`1 page`,decisions:`Decisions and follow-ups`,page2:`2 pages`,transcript:`Transcript`,page24:`24 pages`}});function m(){let e=t(p);return(0,d.jsx)(o,{label:e.choose})}function h(){let e=t(p);return(0,d.jsx)(o,{label:e.choose,defaultChecked:!0})}function g(){let e=t(p);return(0,d.jsx)(o,{label:e.all,indeterminate:!0})}function _(){let e=t(p);return(0,d.jsx)(o,{label:e.agree,"data-invalid":``})}function v(){let e=t(p);return(0,d.jsxs)(`div`,{style:{display:`flex`,gap:`var(--space-8)`},children:[(0,d.jsx)(o,{label:e.choose,disabled:!0}),(0,d.jsx)(o,{label:e.choose,disabled:!0,defaultChecked:!0}),(0,d.jsx)(o,{label:e.all,disabled:!0,indeterminate:!0})]})}function y(){let n=t(p);return(0,d.jsx)(e,{control:(0,d.jsx)(o,{defaultChecked:!0}),children:n.before})}function b(){let n=t(p);return(0,d.jsx)(e,{control:(0,d.jsx)(o,{}),description:n.beforeNote,children:n.others})}function x(){let n=t(p);return(0,d.jsx)(e,{control:(0,d.jsx)(o,{disabled:!0}),children:n.keep})}function S(){let n=t(p),[r,i]=(0,u.useState)([`summary`]);return(0,d.jsxs)(s,{"aria-label":n.contents,value:r,onValueChange:i,allValues:[`summary`,`decisions`,`transcript`],style:{width:320},children:[(0,d.jsx)(e,{control:(0,d.jsx)(o,{parent:!0}),children:(0,d.jsx)(`strong`,{children:n.all})}),(0,d.jsxs)(`div`,{style:{display:`flex`,flexDirection:`column`,gap:`var(--space-4)`,paddingInlineStart:`var(--space-12)`},children:[(0,d.jsx)(e,{control:(0,d.jsx)(o,{name:`summary`,value:`summary`}),description:n.page1,children:n.points}),(0,d.jsx)(e,{control:(0,d.jsx)(o,{name:`decisions`,value:`decisions`}),description:n.page2,children:n.decisions}),(0,d.jsx)(e,{control:(0,d.jsx)(o,{name:`transcript`,value:`transcript`}),description:n.page24,children:n.transcript})]})]})}function C(){let e=t(p);return(0,d.jsxs)(n,{children:[(0,d.jsx)(i,{id:`basic`,code:{ja:`import { CheckBox } from "./ui/check-box";
+
+export function Basic() {
+  return <CheckBox label="選択する" />;
+}`,zh:`import { CheckBox } from "./ui/check-box";
+
+export function Basic() {
+  return <CheckBox label="选择" />;
+}`,en:`import { CheckBox } from "./ui/check-box";
+
+export function Basic() {
+  return <CheckBox label="Select" />;
+}`},needs:{parts:[],packages:[]},title:e.basic,note:e.statesNote,of:m}),(0,d.jsx)(i,{id:`checked`,code:{ja:`import { CheckBox } from "./ui/check-box";
+
+export function Checked() {
+  return <CheckBox label="選択する" defaultChecked />;
+}`,zh:`import { CheckBox } from "./ui/check-box";
+
+export function Checked() {
+  return <CheckBox label="选择" defaultChecked />;
+}`,en:`import { CheckBox } from "./ui/check-box";
+
+export function Checked() {
+  return <CheckBox label="Select" defaultChecked />;
+}`},needs:{parts:[],packages:[]},title:e.checked,of:h}),(0,d.jsx)(i,{id:`indeterminate`,code:{ja:`import { CheckBox } from "./ui/check-box";
+
+export function Indeterminate() {
+  return <CheckBox label="すべて選択" indeterminate />;
+}`,zh:`import { CheckBox } from "./ui/check-box";
+
+export function Indeterminate() {
+  return <CheckBox label="全选" indeterminate />;
+}`,en:`import { CheckBox } from "./ui/check-box";
+
+export function Indeterminate() {
+  return <CheckBox label="Select all" indeterminate />;
+}`},needs:{parts:[],packages:[]},title:e.mixed,of:g}),(0,d.jsx)(i,{id:`invalid`,code:{ja:`import { CheckBox } from "./ui/check-box";
+
+export function Invalid() {
+  return <CheckBox label="同意する" data-invalid="" />;
+}`,zh:`import { CheckBox } from "./ui/check-box";
+
+export function Invalid() {
+  return <CheckBox label="同意" data-invalid="" />;
+}`,en:`import { CheckBox } from "./ui/check-box";
+
+export function Invalid() {
+  return <CheckBox label="Agree" data-invalid="" />;
+}`},needs:{parts:[],packages:[]},title:e.invalid,of:_}),(0,d.jsx)(i,{id:`disabled`,code:{ja:`import { CheckBox } from "./ui/check-box";
+
+export function Disabled() {
+  return (
+    <div style={{ display: "flex", gap: "var(--space-8)" }}>
+      <CheckBox label="選択する" disabled />
+      <CheckBox label="選択する" disabled defaultChecked />
+      <CheckBox label="すべて選択" disabled indeterminate />
+    </div>
+  );
+}`,zh:`import { CheckBox } from "./ui/check-box";
+
+export function Disabled() {
+  return (
+    <div style={{ display: "flex", gap: "var(--space-8)" }}>
+      <CheckBox label="选择" disabled />
+      <CheckBox label="选择" disabled defaultChecked />
+      <CheckBox label="全选" disabled indeterminate />
+    </div>
+  );
+}`,en:`import { CheckBox } from "./ui/check-box";
+
+export function Disabled() {
+  return (
+    <div style={{ display: "flex", gap: "var(--space-8)" }}>
+      <CheckBox label="Select" disabled />
+      <CheckBox label="Select" disabled defaultChecked />
+      <CheckBox label="Select all" disabled indeterminate />
+    </div>
+  );
+}`},needs:{parts:[],packages:[]},title:e.disabled,of:v}),(0,d.jsx)(i,{id:`with-text`,code:{ja:`import { CheckBox } from "./ui/check-box";
+import { Choice } from "./ui/choice";
+
+export function WithText() {
+  return (
+    <Choice control={<CheckBox defaultChecked />}>会議の前に知らせる</Choice>
+  );
+}`,zh:`import { CheckBox } from "./ui/check-box";
+import { Choice } from "./ui/choice";
+
+export function WithText() {
+  return (
+    <Choice control={<CheckBox defaultChecked />}>会议开始前提醒我</Choice>
+  );
+}`,en:`import { CheckBox } from "./ui/check-box";
+import { Choice } from "./ui/choice";
+
+export function WithText() {
+  return (
+    <Choice control={<CheckBox defaultChecked />}>
+      Remind me before the meeting
+    </Choice>
+  );
+}`},needs:{parts:[`choice`],packages:[]},title:e.withText,note:e.withTextNote,of:y}),(0,d.jsx)(i,{id:`with-description`,code:{ja:`import { CheckBox } from "./ui/check-box";
+import { Choice } from "./ui/choice";
+
+export function WithDescription() {
+  return (
+    <Choice
+      control={<CheckBox />}
+      description="開始の10分前に、メールとアプリの両方へ届きます"
+    >
+      参加者にも知らせる
+    </Choice>
+  );
+}`,zh:`import { CheckBox } from "./ui/check-box";
+import { Choice } from "./ui/choice";
+
+export function WithDescription() {
+  return (
+    <Choice
+      control={<CheckBox />}
+      description="开始前 10 分钟，通过邮件和应用提醒"
+    >
+      也提醒参会者
+    </Choice>
+  );
+}`,en:`import { CheckBox } from "./ui/check-box";
+import { Choice } from "./ui/choice";
+
+export function WithDescription() {
+  return (
+    <Choice
+      control={<CheckBox />}
+      description="Ten minutes ahead, by email and in the app"
+    >
+      Remind everyone invited
+    </Choice>
+  );
+}`},needs:{parts:[`choice`],packages:[]},title:e.withDescription,of:b}),(0,d.jsx)(i,{id:`disabled-with-text`,code:{ja:`import { CheckBox } from "./ui/check-box";
+import { Choice } from "./ui/choice";
+
+export function DisabledWithText() {
+  return <Choice control={<CheckBox disabled />}>録音を保存する</Choice>;
+}`,zh:`import { CheckBox } from "./ui/check-box";
+import { Choice } from "./ui/choice";
+
+export function DisabledWithText() {
+  return <Choice control={<CheckBox disabled />}>保存录音</Choice>;
+}`,en:`import { CheckBox } from "./ui/check-box";
+import { Choice } from "./ui/choice";
+
+export function DisabledWithText() {
+  return <Choice control={<CheckBox disabled />}>Keep the recording</Choice>;
+}`},needs:{parts:[`choice`],packages:[]},title:e.disabledText,of:x}),(0,d.jsx)(i,{id:`export-contents`,code:{ja:`import { useState } from "react";
+import { CheckBox, CheckBoxGroup } from "./ui/check-box";
+import { Choice } from "./ui/choice";
+
+export function ExportContents() {
+  const [chosen, setChosen] = useState<string[]>(["summary"]);
+  return (
+    <CheckBoxGroup
+      aria-label="書き出す内容"
+      value={chosen}
+      onValueChange={setChosen}
+      allValues={["summary", "decisions", "transcript"]}
+      style={{ width: 320 }}
+    >
+      <Choice control={<CheckBox parent />}>
+        <strong>すべて選択</strong>
+      </Choice>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--space-4)",
+          paddingInlineStart: "var(--space-12)",
+        }}
+      >
+        <Choice
+          control={<CheckBox name="summary" value="summary" />}
+          description="1ページ"
+        >
+          要点
+        </Choice>
+        <Choice
+          control={<CheckBox name="decisions" value="decisions" />}
+          description="2ページ"
+        >
+          決定事項と宿題
+        </Choice>
+        <Choice
+          control={<CheckBox name="transcript" value="transcript" />}
+          description="24ページ"
+        >
+          文字起こし
+        </Choice>
+      </div>
+    </CheckBoxGroup>
+  );
+}`,zh:`import { useState } from "react";
+import { CheckBox, CheckBoxGroup } from "./ui/check-box";
+import { Choice } from "./ui/choice";
+
+export function ExportContents() {
+  const [chosen, setChosen] = useState<string[]>(["summary"]);
+  return (
+    <CheckBoxGroup
+      aria-label="导出的内容"
+      value={chosen}
+      onValueChange={setChosen}
+      allValues={["summary", "decisions", "transcript"]}
+      style={{ width: 320 }}
+    >
+      <Choice control={<CheckBox parent />}>
+        <strong>全选</strong>
+      </Choice>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--space-4)",
+          paddingInlineStart: "var(--space-12)",
+        }}
+      >
+        <Choice
+          control={<CheckBox name="summary" value="summary" />}
+          description="1 页"
+        >
+          要点
+        </Choice>
+        <Choice
+          control={<CheckBox name="decisions" value="decisions" />}
+          description="2 页"
+        >
+          决定与待办
+        </Choice>
+        <Choice
+          control={<CheckBox name="transcript" value="transcript" />}
+          description="24 页"
+        >
+          逐字记录
+        </Choice>
+      </div>
+    </CheckBoxGroup>
+  );
+}`,en:`import { useState } from "react";
+import { CheckBox, CheckBoxGroup } from "./ui/check-box";
+import { Choice } from "./ui/choice";
+
+export function ExportContents() {
+  const [chosen, setChosen] = useState<string[]>(["summary"]);
+  return (
+    <CheckBoxGroup
+      aria-label="What to export"
+      value={chosen}
+      onValueChange={setChosen}
+      allValues={["summary", "decisions", "transcript"]}
+      style={{ width: 320 }}
+    >
+      <Choice control={<CheckBox parent />}>
+        <strong>Select all</strong>
+      </Choice>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--space-4)",
+          paddingInlineStart: "var(--space-12)",
+        }}
+      >
+        <Choice
+          control={<CheckBox name="summary" value="summary" />}
+          description="1 page"
+        >
+          Key points
+        </Choice>
+        <Choice
+          control={<CheckBox name="decisions" value="decisions" />}
+          description="2 pages"
+        >
+          Decisions and follow-ups
+        </Choice>
+        <Choice
+          control={<CheckBox name="transcript" value="transcript" />}
+          description="24 pages"
+        >
+          Transcript
+        </Choice>
+      </div>
+    </CheckBoxGroup>
+  );
+}`},needs:{parts:[`choice`],packages:[]},title:e.scene,note:e.sceneNote,of:S})]})}export{C as default,f as meta};

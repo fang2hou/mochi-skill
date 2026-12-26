@@ -1,0 +1,1 @@
+import{Oc as e,kc as t}from"./index-CP-9kgOF.js";var n=e();function r({open:e=!0,framed:r=!1,className:i,...a}){return(0,n.jsx)(`div`,{className:t(`ui-floating-bar`,r&&`ui-holder`,i),"data-open":e||void 0,"data-framed":r||void 0,inert:!e,...a})}function i({className:e,...r}){return(0,n.jsx)(`span`,{className:t(`ui-floating-bar__text ui-chrome`,e),...r})}export{i as n,r as t};

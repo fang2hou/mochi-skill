@@ -1,0 +1,1 @@
+import{Hc as e,Uc as t}from"./index-6cQKwXtY.js";var n=t(e(),1),r=n.createContext(void 0);function i(){return n.useContext(r)}export{i as n,r as t};

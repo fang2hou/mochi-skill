@@ -1,0 +1,1 @@
+import{Nc as e,n as t,t as n}from"./index-D_pk6Zef.js";var r=e();function i(){let e=t(1300);return(0,r.jsx)(n,{name:`steady-corners`,beat:e,ground:`desk`,children:(0,r.jsx)(`div`,{className:`pv-growing`,children:(0,r.jsx)(`i`,{})})})}export{i as default};

@@ -1,0 +1,1 @@
+import{Dc as e,Ji as t,n,t as r}from"./index-CkEk56iY.js";var i=e();function a(){let e=n(260,260,500);return(0,i.jsx)(r,{name:`kbd`,beat:e,children:(0,i.jsx)(t,{keys:[`mod`,`K`]})})}export{a as default};

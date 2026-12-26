@@ -1,0 +1,166 @@
+import{Tt as e,ei as t,ni as n,rc as r,s as i,wt as a}from"./index-tch2V-rW.js";var o=r(),s={title:{ja:`出典`,zh:`引用来源`,en:`Source`},group:`agents`,order:6},c=t({ja:{scene:`文中の番号と一覧`,sceneNote:`番号にポインターを重ねるかフォーカスすると、根拠になった箇所が現れます。`,first:`育児休業は、子が1歳になる前日まで取得できます`,second:`。保育所に入れないなどの事情があれば、2歳まで延長できます`,third:`。申請は休業を始める1か月前までに、人事システムの「休暇・休業」から行ってください`,end:`。`,sources:[{title:`育児・介護休業規程 第4条`,place:`社内規程集`,excerpt:`従業員は、子が1歳に達する日の前日まで、育児休業を取得することができる。`,href:`#source`},{title:`育児休業の延長について`,place:`人事部のよくある質問`,excerpt:`保育所の入所を希望しているのに入れない場合は、最長で2歳になるまで延長できます。`,href:`#source`},{title:`休業を申請するときの流れ`,place:`人事システムの使い方`,excerpt:`開始予定日の1か月前までに申請してください。`}]},zh:{scene:`句中的编号与列表`,sceneNote:`悬停或用键盘聚焦编号，就能看到依据的原文。`,first:`入职满一年的员工，每年有 5 天年假`,second:`；累计工作满十年的，有 10 天`,third:`。当年没有休完的，可以顺延到次年 3 月底，需要在 12 月 25 日前提交申请`,end:`。`,sources:[{title:`员工休假管理办法 第六条`,place:`公司制度库`,excerpt:`员工累计工作已满 1 年不满 10 年的，年休假 5 天。`,href:`#source`},{title:`年假天数怎么算`,place:`人力资源部常见问题`,excerpt:`工龄按累计工作年限计算，换过单位的，之前的年限也算在内。`,href:`#source`},{title:`关于 2026 年年假顺延的通知`,place:`内部公告`,excerpt:`未休完的年假可顺延至次年 3 月 31 日，逾期作废。`}]},en:{scene:`Numbers in the text, and the list`,sceneNote:`Hover over a number, or move the focus to it, to see the words the statement rests on.`,first:`You can carry up to five days of leave over into next year`,second:`. They have to be taken by the end of March`,third:`. Ask your manager before 19 December, so that the days show up in your January balance`,end:`.`,sources:[{title:`Leave policy, section 4`,place:`Staff handbook`,excerpt:`Employees may carry over a maximum of five days of unused annual leave.`,href:`#source`},{title:`When does carried-over leave expire?`,place:`HR questions and answers`,excerpt:`Days carried over lapse if they are not taken by 31 March.`,href:`#source`},{title:`Closing the leave year 2026`,place:`Company news`,excerpt:`Requests approved by 19 December appear in January.`}]}});function l(){let t=n(c),[r,s,l]=t.sources;return(0,o.jsx)(i,{title:t.scene,props:[`SourceMark`,`SourceList`],note:t.sceneNote,code:{ja:`import { type Source, SourceList, SourceMark } from "./ui/source";
+
+  const [policy, answers, notice] = [
+  {
+    title: "育児・介護休業規程 第4条",
+    place: "社内規程集",
+    excerpt: "従業員は、子が1歳に達する日の前日まで、育児休業を取得することができる。",
+    href: "#source",
+  },
+  {
+    title: "育児休業の延長について",
+    place: "人事部のよくある質問",
+    excerpt: "保育所の入所を希望しているのに入れない場合は、最長で2歳になるまで延長できます。",
+    href: "#source",
+  },
+  {
+    title: "休業を申請するときの流れ",
+    place: "人事システムの使い方",
+    excerpt: "開始予定日の1か月前までに申請してください。",
+  },
+] as readonly [
+    Source,
+    Source,
+    Source,
+  ];
+
+      <div>
+        <p>
+          育児休業は、子が1歳になる前日まで取得できます
+          <SourceMark number={1} source={policy} />
+          。保育所に入れないなどの事情があれば、2歳まで延長できます
+          <SourceMark number={2} source={answers} />
+          。申請は休業を始める1か月前までに、人事システムの「休暇・休業」から行ってください
+          <SourceMark number={3} source={notice} />
+          。
+        </p>
+        <SourceList sources={[
+  {
+    title: "育児・介護休業規程 第4条",
+    place: "社内規程集",
+    excerpt: "従業員は、子が1歳に達する日の前日まで、育児休業を取得することができる。",
+    href: "#source",
+  },
+  {
+    title: "育児休業の延長について",
+    place: "人事部のよくある質問",
+    excerpt: "保育所の入所を希望しているのに入れない場合は、最長で2歳になるまで延長できます。",
+    href: "#source",
+  },
+  {
+    title: "休業を申請するときの流れ",
+    place: "人事システムの使い方",
+    excerpt: "開始予定日の1か月前までに申請してください。",
+  },
+]} />
+      </div>`,zh:`import { type Source, SourceList, SourceMark } from "./ui/source";
+
+  const [policy, answers, notice] = [
+  {
+    title: "员工休假管理办法 第六条",
+    place: "公司制度库",
+    excerpt: "员工累计工作已满 1 年不满 10 年的，年休假 5 天。",
+    href: "#source",
+  },
+  {
+    title: "年假天数怎么算",
+    place: "人力资源部常见问题",
+    excerpt: "工龄按累计工作年限计算，换过单位的，之前的年限也算在内。",
+    href: "#source",
+  },
+  {
+    title: "关于 2026 年年假顺延的通知",
+    place: "内部公告",
+    excerpt: "未休完的年假可顺延至次年 3 月 31 日，逾期作废。",
+  },
+] as readonly [
+    Source,
+    Source,
+    Source,
+  ];
+
+      <div>
+        <p>
+          入职满一年的员工，每年有 5 天年假
+          <SourceMark number={1} source={policy} />
+          ；累计工作满十年的，有 10 天
+          <SourceMark number={2} source={answers} />
+          。当年没有休完的，可以顺延到次年 3 月底，需要在 12 月 25 日前提交申请
+          <SourceMark number={3} source={notice} />
+          。
+        </p>
+        <SourceList sources={[
+  {
+    title: "员工休假管理办法 第六条",
+    place: "公司制度库",
+    excerpt: "员工累计工作已满 1 年不满 10 年的，年休假 5 天。",
+    href: "#source",
+  },
+  {
+    title: "年假天数怎么算",
+    place: "人力资源部常见问题",
+    excerpt: "工龄按累计工作年限计算，换过单位的，之前的年限也算在内。",
+    href: "#source",
+  },
+  {
+    title: "关于 2026 年年假顺延的通知",
+    place: "内部公告",
+    excerpt: "未休完的年假可顺延至次年 3 月 31 日，逾期作废。",
+  },
+]} />
+      </div>`,en:`import { type Source, SourceList, SourceMark } from "./ui/source";
+
+  const [policy, answers, notice] = [
+  {
+    title: "Leave policy, section 4",
+    place: "Staff handbook",
+    excerpt: "Employees may carry over a maximum of five days of unused annual leave.",
+    href: "#source",
+  },
+  {
+    title: "When does carried-over leave expire?",
+    place: "HR questions and answers",
+    excerpt: "Days carried over lapse if they are not taken by 31 March.",
+    href: "#source",
+  },
+  {
+    title: "Closing the leave year 2026",
+    place: "Company news",
+    excerpt: "Requests approved by 19 December appear in January.",
+  },
+] as readonly [
+    Source,
+    Source,
+    Source,
+  ];
+
+      <div>
+        <p>
+          You can carry up to five days of leave over into next year
+          <SourceMark number={1} source={policy} />
+          . They have to be taken by the end of March
+          <SourceMark number={2} source={answers} />
+          . Ask your manager before 19 December, so that the days show up in your January balance
+          <SourceMark number={3} source={notice} />
+          .
+        </p>
+        <SourceList sources={[
+  {
+    title: "Leave policy, section 4",
+    place: "Staff handbook",
+    excerpt: "Employees may carry over a maximum of five days of unused annual leave.",
+    href: "#source",
+  },
+  {
+    title: "When does carried-over leave expire?",
+    place: "HR questions and answers",
+    excerpt: "Days carried over lapse if they are not taken by 31 March.",
+    href: "#source",
+  },
+  {
+    title: "Closing the leave year 2026",
+    place: "Company news",
+    excerpt: "Requests approved by 19 December appear in January.",
+  },
+]} />
+      </div>`},children:(0,o.jsxs)(`div`,{className:`pv-source-answer`,children:[(0,o.jsxs)(`p`,{children:[t.first,(0,o.jsx)(e,{number:1,source:r}),t.second,(0,o.jsx)(e,{number:2,source:s}),t.third,(0,o.jsx)(e,{number:3,source:l}),t.end]}),(0,o.jsx)(a,{sources:t.sources})]})})}export{l as default,s as meta};

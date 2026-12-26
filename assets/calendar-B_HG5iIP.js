@@ -1,0 +1,1 @@
+import{t as e}from"./calendar-C9ev2T-c.js";import{Mc as t,V as n,n as r,q as i,t as a}from"./index-MJPeswYt.js";var o=t();function s(){let t=r(1100),s=i(),c=s.day===9||s.day===10?12:9;return(0,o.jsx)(a,{name:`calendar`,beat:t,children:(0,o.jsx)(e,{className:`pv-month`,value:n({...s,day:t===1?c+1:c}),onChange:()=>void 0})})}export{s as default};

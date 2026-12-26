@@ -1,0 +1,1 @@
+.pv-slot.ui-time-range{zoom:1.3;height:130px;position:absolute}.pv-slot .ui-time-column__slot{transition:background-color .24s var(--ease), color .24s var(--ease)}.pv-slot .ui-scroll-area__track{display:none}@container pv-scene (height<160px){.pv-slot.ui-time-range{zoom:.94}}

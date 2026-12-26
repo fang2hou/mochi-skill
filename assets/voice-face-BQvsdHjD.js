@@ -1,0 +1,1 @@
+import{Er as e,Nc as t,t as n}from"./index-B076_Xk3.js";var r=t();function i(){return(0,r.jsx)(n,{name:`voice-face`,ground:`desk`,children:(0,r.jsx)(e,{state:`speaking`})})}export{i as default};

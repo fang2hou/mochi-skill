@@ -1,0 +1,1 @@
+import{Dc as e,Ir as t,ii as n,oi as r,t as i}from"./index-CkEk56iY.js";var a=e(),o=n({ja:{work:`翻訳中`},zh:{work:`翻译中`},en:{work:`Translating`}});function s(){let e=r(o);return(0,a.jsx)(i,{name:`shimmer-text`,ground:`sunken`,children:(0,a.jsx)(t,{children:e.work})})}export{s as default};

@@ -1,0 +1,1 @@
+.pv-inline{width:420px;display:flex}.pv-inline--title{font-size:var(--text-2xl);font-weight:700;line-height:28px}.pv-inline--item{line-height:24px}.pv-inline__text{font:inherit;text-align:start;word-break:auto-phrase;overflow-wrap:anywhere;cursor:text;background:0 0;border:0;flex:1;margin:0;padding:0}@media (hover:hover){.pv-inline__text:hover{color:var(--color-accent)}}

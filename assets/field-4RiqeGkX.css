@@ -1,0 +1,1 @@
+.pv-field-pair{gap:var(--space-10);grid-template-columns:repeat(2,minmax(0,1fr));display:grid}.pv-field-switch,.pv-field-submit{align-self:flex-start}.pv-field-form{gap:var(--space-10);flex-direction:column;width:480px;display:flex}

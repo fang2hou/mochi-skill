@@ -1,0 +1,1 @@
+import{Kc as e,qc as t}from"./index-B9ZI2_P0.js";var n=t(e(),1),r=n.createContext(void 0);function i(){return n.useContext(r)}export{i as n,r as t};

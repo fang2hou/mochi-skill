@@ -1,0 +1,1 @@
+import{Nc as e,Rr as t,ci as n,oi as r,t as i}from"./index-B076_Xk3.js";var a=e(),o=r({ja:{work:`翻訳中`},zh:{work:`翻译中`},en:{work:`Translating`}});function s(){let e=n(o);return(0,a.jsx)(i,{name:`shimmer-text`,ground:`sunken`,children:(0,a.jsx)(t,{children:e.work})})}export{s as default};

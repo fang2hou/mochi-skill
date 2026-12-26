@@ -1,0 +1,1 @@
+import{Pn as e,ic as t,rc as n}from"./index-D3EcfAKz.js";var r=n();function i({className:n,children:i,...a}){let o=i!=null;return(0,r.jsx)(e,{"aria-label":typeof i==`string`?i:void 0,...a,className:t(`ui-separator`,n),"data-labelled":o||void 0,children:o&&(0,r.jsx)(`span`,{className:`ui-separator__label`,children:i})})}export{i as t};

@@ -1,0 +1,1 @@
+import{F as e,Oc as t,n,t as r}from"./index-CP-9kgOF.js";var i=t(),a=[1,2,3,4,5,6];function o(){let t=n(1100),o=t===1?4:3;return(0,i.jsx)(r,{name:`day-label`,beat:t,ground:`desk`,children:a.map(t=>(0,i.jsx)(e,{at:new Date(2026,3,t).getTime(),"data-away":Math.min(Math.abs(t-o),3),style:{"--away":t-o}},t))})}export{o as default};

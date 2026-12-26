@@ -1,0 +1,1 @@
+.pv-heard{flex-direction:column;align-items:center;gap:18px;display:flex}.pv-heard>p{color:var(--color-text-strong);white-space:pre;margin:0;font-size:19px;line-height:28px}.pv-heard span{transition:opacity .32s var(--ease)}.pv-scene--voice-conversation[data-beat="1"] .pv-heard p>span{opacity:0}@container pv-scene (width<220px){.pv-heard{zoom:.72}}

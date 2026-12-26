@@ -1,0 +1,1 @@
+import{Qc as e,Zc as t}from"./index-Bz7w2ZOD.js";var n=e(t(),1),r=n.createContext(void 0);function i(){return n.useContext(r)}export{i as n,r as t};

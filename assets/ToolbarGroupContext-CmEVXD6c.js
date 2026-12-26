@@ -1,0 +1,1 @@
+import{ml as e,pl as t}from"./index-Bm6jfikJ.js";var n=e(t(),1),r=n.createContext(void 0);function i(){return n.useContext(r)}export{i as n,r as t};

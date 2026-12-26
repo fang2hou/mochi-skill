@@ -1,0 +1,1 @@
+import{Cl as e,Sl as t}from"./index-B076_Xk3.js";var n=e(t(),1),r=n.createContext(void 0);function i(){return n.useContext(r)}export{i as n,r as t};
