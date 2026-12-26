@@ -120,7 +120,7 @@ export const frameTexts = defineTexts({
 
 export const openingTexts = defineTexts({
   ja: {
-    line: "もっちり心地いい、React コンポーネント。",
+    line: "React コンポーネント",
     ground:
       "土台は Base UI。キーボード操作も読み上げも、はじめから整っています。",
     start: "使いはじめる",
@@ -135,7 +135,7 @@ export const openingTexts = defineTexts({
       "この指定で端末の設定に従います。dark か light のクラスを付けた要素は、中の部品ごとその明るさに固定されます。",
   },
   zh: {
-    line: "手感软糯的 React 组件。",
+    line: "React 组件库",
     ground: "以 Base UI 为底，键盘操作和屏幕朗读都已就绪。",
     start: "开始使用",
     folder: "指定存放位置",
@@ -149,7 +149,7 @@ export const openingTexts = defineTexts({
       "加上这段样式，外观就会跟随系统。给任意元素加上 dark 或 light 类，它和里面的组件就固定为深色或浅色。",
   },
   en: {
-    line: "React components with a soft touch.",
+    line: "React components",
     ground: "Built on Base UI, so keyboards and screen readers just work.",
     start: "Get started",
     folder: "Choose the folder",

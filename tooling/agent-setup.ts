@@ -23,37 +23,40 @@ export const componentsJson = `{
 export const themeImports = `import "./ui/tokens.css";
 import "./ui/base.css";`;
 
-export const agentIds = ["claude", "codex", "cursor"] as const;
+export const agentIds = ["claude", "codex", "other"] as const;
 
 export type AgentId = (typeof agentIds)[number];
 
 interface AgentCommands {
-  readonly name: string;
   readonly skill: string;
+  // A command, or the configuration to write where there is none.
   readonly mcp: string;
 }
 
 const serverCommand = "npx shadcn@latest mcp";
+
+export const mcpJson = `{
+  "mcpServers": {
+    "shadcn": {
+      "command": "npx",
+      "args": ["shadcn@latest", "mcp"]
+    }
+  }
+}`;
 
 const skillFor = (agent: string) => `${skillCommand} --agent ${agent} --yes`;
 
 // Only agents whose own documentation says the same as the command does.
 export const agents: Readonly<Record<AgentId, AgentCommands>> = {
   claude: {
-    name: "Claude Code",
     skill: skillFor("claude-code"),
     mcp: `claude mcp add --scope project shadcn -- ${serverCommand}`,
   },
   codex: {
-    name: "Codex",
     skill: skillFor("codex"),
     mcp: `codex mcp add shadcn -- ${serverCommand}`,
   },
-  cursor: {
-    name: "Cursor",
-    skill: skillFor("cursor"),
-    mcp: "bunx shadcn@latest mcp init --client cursor",
-  },
+  other: { skill: skillCommand, mcp: mcpJson },
 };
 
 export const createCommand =

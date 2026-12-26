@@ -8,7 +8,7 @@ import {
 import { brand, installCommand } from "../../tooling/brand";
 import type { Texts } from "./language";
 
-const { claude, codex, cursor } = agents;
+const { claude, codex, other } = agents;
 const repositoryAddress = `https://github.com/${brand.repository}`;
 const skillAgents =
   "https://github.com/vercel-labs/skills/blob/main/docs/agents.md";
@@ -48,19 +48,19 @@ ${block(themeImports, "ts")}
 
 4. スキル
 mochi のスキルがすでに入っている場合、このコマンドは中身を置き換えます。その場合は実行前に私に確認してください。あなた自身に当てはまるものを実行します。
-- ${claude.name}: ${claude.skill}
-- ${codex.name}: ${codex.skill}
-- ${cursor.name}: ${cursor.skill}
-- その他: 同じコマンドの --agent を ${skillAgents} にある名前に変えてください。
+- Claude Code: ${claude.skill}
+- Codex: ${codex.skill}
+- その他: ${other.skill} --agent <名前> --yes
+  <名前> は ${skillAgents} で調べてください。
 
 5. MCP
 shadcn の MCP サーバーが、mochi の部品一覧を GitHub から直接読みます。components.json への追記は不要です。shadcn という名前のサーバーがすでにあれば、そのまま使ってください。
-- ${claude.name}: ${claude.mcp}
-- ${codex.name}: ${codex.mcp}
+- Claude Code: ${claude.mcp}
+- Codex: ${codex.mcp}
   プロジェクトの外にある ~/.codex/config.toml に書き込むため、先に私に確認してください。
-- ${cursor.name}: ${cursor.mcp}
-  開発用の依存パッケージに shadcn も加わります。
-- その他: そのエージェントの公式ドキュメントに従い、shadcn という名前の stdio サーバーを追加してください。コマンドは npx、引数は shadcn@latest と mcp です。
+- その他: mcpServers を読むエージェントなら、その設定ファイルに次の内容を加えてください。ほかのサーバーの設定は残します。
+${block(other.mcp, "json")}
+  OpenCode のように形式が異なる場合は、公式ドキュメントに従って同じサーバーを追加してください。
 
 6. 動作確認
 - ${listCommand} で部品の一覧が表示される。
@@ -100,19 +100,19 @@ ${block(themeImports, "ts")}
 
 4. 安装 Skill
 如果项目里已经有 mochi 的 Skill，这条命令会直接替换它，请先问我。按你自己是哪个智能体，选一条执行：
-- ${claude.name}：${claude.skill}
-- ${codex.name}：${codex.skill}
-- ${cursor.name}：${cursor.skill}
-- 其他智能体：命令不变，把 --agent 换成 ${skillAgents} 里对应的名称。
+- Claude Code：${claude.skill}
+- Codex：${codex.skill}
+- 其他智能体：${other.skill} --agent <名称> --yes
+  <名称> 请在 ${skillAgents} 里查找。
 
 5. 接入 MCP
 shadcn 的 MCP 服务器会直接从 GitHub 读取 mochi 的组件清单，不需要在 components.json 里登记。如果已经有名为 shadcn 的服务器，保留原样即可。
-- ${claude.name}：${claude.mcp}
-- ${codex.name}：${codex.mcp}
+- Claude Code：${claude.mcp}
+- Codex：${codex.mcp}
   它会写入项目之外的 ~/.codex/config.toml，执行前先问我。
-- ${cursor.name}：${cursor.mcp}
-  它还会把 shadcn 加进开发依赖。
-- 其他智能体：按它的官方文档添加一个名为 shadcn 的 stdio 服务器，命令是 npx，参数是 shadcn@latest 和 mcp。
+- 其他智能体：如果它读取 mcpServers，把下面的内容加进它的配置文件，保留已有的其他服务器。
+${block(other.mcp, "json")}
+  如果像 OpenCode 那样格式不同，就按官方文档添加同一个服务器。
 
 6. 检查结果
 - 运行 ${listCommand}，能列出组件。
@@ -152,19 +152,19 @@ Set lang on <html> to the language of the product.
 
 4. Install the skill
 If the project already has the mochi skill, this command replaces it, so ask me first. Run the one for the agent you are:
-- ${claude.name}: ${claude.skill}
-- ${codex.name}: ${codex.skill}
-- ${cursor.name}: ${cursor.skill}
-- Any other agent: the same command, with its name from ${skillAgents} after --agent.
+- Claude Code: ${claude.skill}
+- Codex: ${codex.skill}
+- Any other agent: ${other.skill} --agent <name> --yes
+  Look up <name> in ${skillAgents}.
 
 5. Connect MCP
 The shadcn MCP server reads the parts of mochi straight from GitHub; components.json needs no entry for it. If there is already a server named shadcn, keep it.
-- ${claude.name}: ${claude.mcp}
-- ${codex.name}: ${codex.mcp}
+- Claude Code: ${claude.mcp}
+- Codex: ${codex.mcp}
   This writes to ~/.codex/config.toml, outside the project, so ask me first.
-- ${cursor.name}: ${cursor.mcp}
-  This also adds shadcn to the dev dependencies.
-- Any other agent: follow its official documentation to add a stdio server named shadcn, with the command npx and the arguments shadcn@latest and mcp.
+- Any other agent: if it reads mcpServers, add this to its configuration file and keep the servers that are already there.
+${block(other.mcp, "json")}
+  If its form differs, as that of OpenCode does, follow its official documentation to add the same server.
 
 6. Check the result
 - ${listCommand} lists the parts.
