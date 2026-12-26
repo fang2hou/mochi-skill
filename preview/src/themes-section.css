@@ -72,12 +72,6 @@
   background: var(--color-desk);
 }
 
-.pv-ai-choice {
-  display: flex;
-  align-items: center;
-  gap: var(--space-6);
-}
-
 .pv-use {
   display: flex;
   flex-direction: column;
@@ -113,11 +107,5 @@
 
   .pv-strip :is(.pv-themes, .pv-maker__sides) > div {
     width: 292px;
-  }
-
-  .pv-ai-choice {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: var(--space-4);
   }
 }

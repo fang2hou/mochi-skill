@@ -84,6 +84,7 @@ const families = [
   ["danger", /^--color-danger/],
   ["warning", /^--color-warning/],
   ["success", /^--color-success/],
+  ["info", /^--color-info/],
   ["ai", /^--color-ai/],
   ["code", /^--color-code/],
   ["lines", /^--color-(border|check|scrollbar)/],
@@ -97,7 +98,7 @@ const families = [
 const linePattern =
   /^--color-(border|check|scrollbar|knob|switch|skeleton)|-line$|-border$/;
 const inkPattern =
-  /^--color-(text|code|(accent|danger|warning|success|ai)(-strong|-pressed)?$)/;
+  /^--color-(text|code|(accent|danger|warning|success|info|ai)(-strong|-pressed)?$)/;
 const semanticPattern = /^--color-(accent|danger|warning|success|ai)/;
 
 // Grounds with letters of their own.
@@ -106,6 +107,8 @@ const lettersOn: Readonly<Record<string, string>> = {
   "--color-accent": "--color-on-solid",
   "--color-danger-solid": "--color-on-danger-solid",
   "--color-accent-tint": "--color-on-accent-tint",
+  "--color-info-tint": "--color-info",
+  "--color-info-fill": "--color-on-info-fill",
   "--color-accent-chip": "--color-on-accent-fill",
   "--color-accent-fill": "--color-on-accent-fill",
   "--color-hit": "--color-on-hit",

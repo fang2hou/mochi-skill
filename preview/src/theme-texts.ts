@@ -85,12 +85,10 @@ export const themeTexts = defineTexts({
     byNight: "ダークで使う色",
     use: "プロジェクトで使う",
     usePreset: "このテーマを入れて、tokens.cssのあとに読み込みます。",
+    useNothing: "はじめからこの配色です。追加するものはありません。",
     useOwn: "theme.cssとして保存し、tokens.cssのあとに読み込みます。",
     states: "状態の見分け",
     statesNote: "色だけでなく、濃さ、形、アイコンでも区別します。",
-    aiShown: "AIの表し方",
-    aiHue: "専用の色",
-    aiMark: "色を足さない",
   },
   zh: {
     themes: "主题",
@@ -111,12 +109,10 @@ export const themeTexts = defineTexts({
     byNight: "深色下的实际颜色",
     use: "用到项目里",
     usePreset: "装好这套主题，在 tokens.css 之后引入。",
+    useNothing: "默认就是这套配色，不用另外安装主题。",
     useOwn: "存为 theme.css，在 tokens.css 之后引入。",
     states: "状态怎么区分",
     statesNote: "不只靠颜色，也靠深浅、形状和图标。",
-    aiShown: "AI 的标识方式",
-    aiHue: "专用颜色",
-    aiMark: "不另加颜色",
   },
   en: {
     themes: "Themes",
@@ -138,12 +134,11 @@ export const themeTexts = defineTexts({
     byNight: "As used in the dark",
     use: "Use it in a project",
     usePreset: "Add the theme and import it after tokens.css.",
+    useNothing:
+      "These are the colours it comes with; there is no theme to add.",
     useOwn: "Save it as theme.css and import it after tokens.css.",
     states: "Telling states apart",
     statesNote: "By depth, shape and icon, not by colour alone.",
-    aiShown: "How AI is shown",
-    aiHue: "A colour of its own",
-    aiMark: "No extra colour",
   },
 });
 

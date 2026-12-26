@@ -84,29 +84,3 @@
   flex-wrap: wrap;
   gap: var(--group-gap);
 }
-
-/* The other proposal for AI, on this page alone: no colour of its own, but the dots of a printed picture under what a
-   machine has made. */
-[data-ai="mark"],
-[data-ai="mark"] [class*="ui-theme-"] {
-  --pv-dots: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--color-accent) 26%, transparent) 0.7px,
-      transparent 1.1px
-    )
-    0 0 / 5px 5px;
-  --color-ai: var(--color-text-strong);
-  --color-ai-tint: var(--color-subtle);
-  --color-ai-selected: var(--color-fill);
-  --color-ai-line: var(--color-border-strong);
-}
-
-[data-ai="mark"]
-  :is(.ui-surface-area[data-tone="ai"], .ui-badge--ai, .ui-button--ai) {
-  background: var(--pv-dots), var(--color-ai-tint);
-}
-
-[data-ai="mark"] .ui-button--ai {
-  --press-line: var(--color-border-strong);
-  color: var(--color-text-strong);
-}

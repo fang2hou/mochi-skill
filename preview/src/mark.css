@@ -24,10 +24,28 @@
     var(--color-accent-fill),
     var(--color-knob) 20%
   );
+  --pv-route: var(--color-accent-fill);
+  --pv-water: var(--color-ai-selected);
+}
+
+/* A route on a map in sky blue would be a river, and in grey a street. */
+.ui-theme-technology,
+.ui-theme-sesame,
+.ui-theme-own {
+  --pv-route: color-mix(
+    in oklab,
+    var(--color-accent) 64%,
+    var(--color-accent-fill)
+  );
 }
 
 /* Soda, clear and cool. */
 .ui-theme-technology {
+  --pv-water: color-mix(
+    in oklab,
+    var(--color-accent-line) 60%,
+    var(--color-accent-tint)
+  );
   --pv-mochi: light-dark(#fbfdff, #e6eef8);
   --pv-mochi-shade: light-dark(#e6eff9, #c8d5e6);
 }

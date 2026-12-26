@@ -1,9 +1,8 @@
-import { useId, useLayoutEffect, useRef, useState } from "react";
+import { useId, useLayoutEffect, useRef } from "react";
 import { Button } from "../../registry/ui/button";
 import { Exchange } from "../../registry/ui/exchange";
 import { Radio, RadioGroup } from "../../registry/ui/radio-group";
 import { ScrollArea } from "../../registry/ui/scroll-area";
-import { SegmentedControl } from "../../registry/ui/segmented-control";
 import { Slider } from "../../registry/ui/slider";
 import { colour, hexOf, themeClass } from "../../skill/scripts/theme-colours";
 import { installCommand } from "../../tooling/brand";
@@ -28,8 +27,6 @@ import { pairingNames, pairings } from "./theme-pairings";
 import { ThemePiece, ThemeStates } from "./theme-piece";
 import { pairingWords, themeTexts, themeWords } from "./theme-texts";
 import "./themes-section.css";
-
-type AiProposal = "hue" | "mark";
 
 function Samples() {
   const words = useTexts(themeWords);
@@ -169,6 +166,7 @@ function Use() {
   const name = useTheme();
   const decisions = useDecisions();
   const isOwn = name === ownName;
+  const asTheyCome = name === "ink";
   return (
     <Exchange value={isOwn ? "own" : "preset"}>
       {isOwn ? (
@@ -178,13 +176,20 @@ function Use() {
         </div>
       ) : (
         <div className="pv-use">
-          <p>{t.usePreset}</p>
+          <p>{asTheyCome ? t.useNothing : t.usePreset}</p>
           <CopyCommandWithChoice
             block
-            command={installCommand(manager, themeItem(name))}
+            command={installCommand(
+              manager,
+              asTheyCome ? "theme" : themeItem(name),
+            )}
           />
           <CodeBlock
-            code={`import "./ui/tokens.css";\nimport "./ui/${themeItem(name)}.css";\nimport "./ui/base.css";`}
+            code={[
+              `import "./ui/tokens.css";`,
+              ...(asTheyCome ? [] : [`import "./ui/${themeItem(name)}.css";`]),
+              `import "./ui/base.css";`,
+            ].join("\n")}
           />
         </div>
       )}
@@ -196,9 +201,8 @@ const themeItem = (name: string) => `theme-${name}`;
 
 export function ThemesSection() {
   const t = useTexts(themeTexts);
-  const [ai, setAi] = useState<AiProposal>("hue");
   return (
-    <div className="pv-themes-page" data-ai={ai}>
+    <div className="pv-themes-page">
       <DemoSection title={t.themes} note={t.themesNote}>
         <Samples />
       </DemoSection>
@@ -206,18 +210,6 @@ export function ThemesSection() {
         <Maker />
       </DemoSection>
       <DemoSection title={t.states} note={t.statesNote}>
-        <div className="pv-ai-choice">
-          <span className="ui-label">{t.aiShown}</span>
-          <SegmentedControl
-            label={t.aiShown}
-            options={[
-              { value: "hue", label: t.aiHue },
-              { value: "mark", label: t.aiMark },
-            ]}
-            value={ai}
-            onValueChange={setAi}
-          />
-        </div>
         <ThemeStates />
       </DemoSection>
       <DemoSection title={t.use}>
