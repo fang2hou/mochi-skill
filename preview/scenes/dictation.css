@@ -1,0 +1,89 @@
+.pv-spoken {
+  position: absolute;
+  inset-block-start: 20px;
+  inset-inline: 24px;
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 38px;
+}
+
+.pv-spoken > span {
+  display: inline-block;
+  white-space: pre;
+  color: var(--color-text-3);
+  opacity: 0;
+  transition:
+    opacity 240ms var(--ease),
+    color 320ms var(--ease);
+}
+
+.pv-spoken > [data-heard] {
+  opacity: 1;
+}
+
+.pv-spoken > [data-sure] {
+  color: inherit;
+}
+
+.pv-listening {
+  --surface-color: var(--color-surface);
+  position: absolute;
+  inset-block-end: 20px;
+  inset-inline: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: calc(
+    min(var(--radius-button), 16px) + 8px * var(--squircle-offset)
+  );
+  corner-shape: squircle;
+  background: var(--surface-color);
+  color: var(--color-text-2);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.pv-listening > .ui-voice-level {
+  flex: 1;
+}
+
+.pv-listening .ui-voice-level__lines > line {
+  animation: pv-listening 900ms var(--ease-in-out) infinite alternate;
+}
+
+@keyframes pv-listening {
+  from {
+    transform: scaleY(0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-listening .ui-voice-level__lines {
+    visibility: visible;
+  }
+
+  .pv-listening .ui-voice-level__lines > line {
+    animation: none;
+  }
+}
+
+@container pv-scene (width < 220px) {
+  .pv-spoken {
+    inset-block-start: 14px;
+    inset-inline: 14px;
+    font-size: 15px;
+    line-height: 24px;
+  }
+
+  .pv-listening {
+    inset-block-end: 12px;
+    inset-inline: 12px;
+  }
+
+  .pv-listening > :first-child {
+    display: none;
+  }
+}

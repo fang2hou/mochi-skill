@@ -1,0 +1,64 @@
+.pv-stated {
+  position: absolute;
+  inset-block-start: 18px;
+  inset-inline: 22px;
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: 19px;
+  line-height: 28px;
+  white-space: nowrap;
+}
+
+.pv-stated > .ui-source-mark {
+  zoom: 1.25;
+  transition:
+    background-color 240ms var(--ease),
+    color 240ms var(--ease);
+}
+
+.pv-origin.ui-preview-card {
+  position: absolute;
+  inset-block-start: 58px;
+  inset-inline: 56px 20px;
+  gap: 10px;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  padding: 16px;
+  overflow: hidden;
+  transition:
+    opacity 240ms var(--ease),
+    translate 420ms var(--ease-out);
+}
+
+.pv-scene--source[data-beat="1"] .pv-origin {
+  opacity: 0;
+  translate: 0 -10px;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-stated {
+    inset-block-start: 10px;
+    inset-inline: 10px;
+    font-size: 13px;
+    line-height: 24px;
+  }
+
+  .pv-stated > .ui-source-mark {
+    zoom: 1;
+  }
+
+  .pv-origin.ui-preview-card {
+    inset-block-start: 40px;
+    inset-inline: 22px 10px;
+    padding: 12px;
+  }
+
+  .pv-origin .ui-preview-card__title {
+    font-size: 15px;
+  }
+
+  .pv-origin .ui-preview-card__text {
+    display: none;
+  }
+}

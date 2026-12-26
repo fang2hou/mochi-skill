@@ -1,0 +1,79 @@
+/* It opens upwards, unlike the lists that hang down from their fields. */
+.pv-levels.ui-menu {
+  position: absolute;
+  inset-block-end: 50px;
+  inset-inline: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+}
+
+.pv-levels__one {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 14px;
+  border-radius: calc(12px * var(--squircle-extent));
+  corner-shape: squircle;
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 34px;
+  white-space: nowrap;
+  transition:
+    background-color 320ms var(--ease),
+    color 320ms var(--ease),
+    box-shadow 320ms var(--ease),
+    scale 420ms var(--spring-gentle);
+}
+
+/* The chosen one stands a little higher than the others, over the edge of the list. */
+.pv-levels__one[data-chosen] {
+  background: var(--color-accent-chip);
+  color: var(--color-on-accent-fill);
+  box-shadow: var(--shadow-floating);
+  scale: 1.05;
+}
+
+.pv-levels__one > .ui-model-picker__note {
+  line-height: inherit;
+}
+
+.pv-levels__one[data-chosen] > .ui-model-picker__note {
+  color: inherit;
+}
+
+.pv-scene--model-picker > .ui-model-picker__half {
+  position: absolute;
+  inset-block-end: 12px;
+  inset-inline-start: 22px;
+  background: var(--color-fill);
+  color: var(--color-text-strong);
+}
+
+@container pv-scene (width < 220px) {
+  .pv-levels.ui-menu {
+    inset-block-end: 46px;
+    inset-inline: 14px;
+  }
+
+  .pv-levels__one {
+    padding-inline: 10px;
+    font-size: 14px;
+    line-height: 23px;
+  }
+
+  .pv-levels__one .ui-model-picker__note {
+    display: none;
+  }
+
+  .pv-scene--model-picker > .ui-model-picker__half {
+    inset-block-end: 8px;
+    inset-inline-start: 14px;
+  }
+}

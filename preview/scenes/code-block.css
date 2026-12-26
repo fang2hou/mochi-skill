@@ -1,0 +1,53 @@
+.pv-tea.ui-code-block {
+  --surface-color: var(--color-surface);
+  position: absolute;
+  inset-block-start: 22px;
+  inset-inline-start: 24px;
+  width: 340px;
+  font-size: 15px;
+  line-height: 26px;
+}
+
+.pv-tea .ui-code-block__head {
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.pv-tea .ui-code-block__code {
+  padding: 8px 0;
+}
+
+.pv-tea code > span {
+  display: block;
+  padding-inline: 16px;
+}
+
+.pv-tea i {
+  font-style: normal;
+}
+
+.pv-tea [data-marked] {
+  background: var(--color-accent-tint);
+  color: var(--color-on-accent-tint);
+}
+
+.pv-tea [data-held] {
+  --press-shade: var(--button-pressed);
+}
+
+@container pv-scene (width < 220px) {
+  .pv-tea.ui-code-block {
+    inset-block-start: 14px;
+    inset-inline-start: 14px;
+    font-size: 13px;
+    line-height: 22px;
+  }
+
+  .pv-tea .ui-code-block__head {
+    height: 34px;
+  }
+
+  .pv-tea .ui-code-block__code {
+    padding-block: 4px;
+  }
+}

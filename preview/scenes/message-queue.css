@@ -1,0 +1,49 @@
+/* The next one is whole; those behind it stand further back. */
+.pv-errands.ui-message-queue {
+  align-self: start;
+  width: calc(100% - 40px);
+  margin-block-start: 22px;
+  zoom: 1.1;
+}
+
+.pv-errands > .ui-message-queue__item {
+  transition:
+    height 420ms var(--ease-in-out),
+    padding 420ms var(--ease-in-out),
+    opacity 240ms var(--ease),
+    translate 420ms var(--ease-in-out);
+}
+
+.pv-errands > .ui-message-queue__item:not(:first-child, [data-leaving] + *) {
+  padding-inline: 12px;
+}
+
+.pv-errands > .ui-message-queue__item:nth-child(3):not(:last-child),
+.pv-errands > .ui-message-queue__item:nth-child(3) {
+  padding-inline: 24px;
+}
+
+.pv-errands > [data-leaving] {
+  translate: 0 -24px;
+}
+
+.pv-errands .ui-message-queue__row {
+  background: light-dark(var(--color-surface), var(--color-popover));
+}
+
+.pv-errands .ui-message-queue__actions > :not(:last-child) {
+  display: none;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-errands.ui-message-queue {
+    width: calc(100% - 20px);
+    margin-block-start: 10px;
+    zoom: 0.84;
+  }
+
+  .pv-errands .ui-message-queue__icon,
+  .pv-errands .ui-message-queue__actions {
+    display: none;
+  }
+}

@@ -1,0 +1,28 @@
+.pv-heard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.pv-heard > p {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: 19px;
+  line-height: 28px;
+  white-space: pre;
+}
+
+.pv-heard span {
+  transition: opacity 320ms var(--ease);
+}
+
+.pv-scene--voice-conversation[data-beat="1"] .pv-heard p > span {
+  opacity: 0;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-heard {
+    zoom: 0.72;
+  }
+}

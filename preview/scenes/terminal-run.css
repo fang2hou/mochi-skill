@@ -1,0 +1,51 @@
+/* It runs out over the foot of the tile, as a terminal does. */
+.pv-terminal.ui-terminal {
+  position: absolute;
+  inset: 22px 24px -30px;
+  font-size: 17px;
+  line-height: 28px;
+}
+
+.pv-terminal > .ui-terminal__command {
+  height: 48px;
+  padding-inline-start: 18px;
+}
+
+.pv-terminal > .ui-terminal__output {
+  padding: 10px 18px;
+}
+
+.pv-terminal [data-line] {
+  display: block;
+  opacity: 0;
+}
+
+.pv-terminal [data-shown] {
+  opacity: 1;
+  transition: opacity 160ms var(--ease);
+}
+
+.pv-terminal strong {
+  color: var(--color-success);
+}
+
+@container pv-scene (width < 220px) {
+  .pv-terminal.ui-terminal {
+    inset: 12px 12px -30px;
+    font-size: 13px;
+    line-height: 22px;
+  }
+
+  .pv-terminal > .ui-terminal__command {
+    height: 38px;
+    padding-inline-start: 12px;
+  }
+
+  .pv-terminal > .ui-terminal__output {
+    padding: 8px 12px;
+  }
+
+  .pv-terminal .ui-button {
+    display: none;
+  }
+}
