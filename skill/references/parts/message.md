@@ -8,7 +8,7 @@ Not for: a chat between people with many names (`list`), a Markdown renderer or 
 npx shadcn@latest add fang2hou/mochi/message
 ```
 
-Files: `message.tsx`, `message.css`. Comes with: `announcement`, `button`, `copy-button`, `feedback`, `icon`, `part`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `message.tsx`, `message.css`. Comes with: `announcement`, `button`, `copy-button`, `feedback`, `icon`, `part`, `state-icon`, `thumb-icons`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

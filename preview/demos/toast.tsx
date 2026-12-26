@@ -1,4 +1,4 @@
-import { RotateCcw } from "lucide-react";
+import { RotateCw } from "lucide-react";
 import { useState } from "react";
 import { Button } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
@@ -341,7 +341,7 @@ function WhileTrue() {
             <Button
               tone="ghost"
               size="compact"
-              leading={<Icon icon={RotateCcw} />}
+              leading={<Icon icon={RotateCw} />}
               onClick={() => setFailed(false)}
             >
               {t.retry}

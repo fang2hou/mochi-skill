@@ -1,3 +1,4 @@
+import { PinFilled } from "lucide-extended-react";
 import { ChevronDown, Pin } from "lucide-react";
 import { useState } from "react";
 import { Avatar, AvatarGroup } from "../../registry/ui/avatar";
@@ -299,6 +300,7 @@ function Invitation() {
           tone="outline"
           defaultPressed
           leading={<Icon icon={Pin} size={16} />}
+          pressedIcon={<Icon icon={PinFilled} size={16} />}
         >
           {t.pin}
         </Toggle>

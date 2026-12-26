@@ -1,4 +1,4 @@
-import { CreditCard, Shield, Users } from "lucide-react";
+import { CreditCard, Shield, UsersRound } from "lucide-react";
 import {
   Accordion,
   AccordionItem,
@@ -168,7 +168,7 @@ function Settings() {
       <Accordion variant="lines">
         <AccordionItem value="members">
           <AccordionTrigger
-            leading={<Icon icon={Users} />}
+            leading={<Icon icon={UsersRound} />}
             trailing={<Badge>{t.twelve}</Badge>}
           >
             {t.members}

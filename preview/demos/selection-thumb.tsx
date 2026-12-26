@@ -1,9 +1,4 @@
-import {
-  BookOpen,
-  CalendarDays,
-  type LucideIcon,
-  Settings,
-} from "lucide-react";
+import { BookOpen, Calendar, type LucideIcon, Settings } from "lucide-react";
 import { useState } from "react";
 import { Button } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
@@ -127,7 +122,7 @@ function OwnRow() {
     <nav style={track} aria-label={t.switch}>
       <SelectionThumb />
       <Item
-        icon={CalendarDays}
+        icon={Calendar}
         name={t.meetings}
         selected={place === "meetings"}
         onSelect={() => setPlace("meetings")}
@@ -160,7 +155,7 @@ function Screen({
     <nav style={track} aria-label={t.switch}>
       <SelectionThumb group="pages" />
       <Item
-        icon={CalendarDays}
+        icon={Calendar}
         name={t.meetings}
         selected={place === "meetings"}
         onSelect={() => onPlace("meetings")}
@@ -197,7 +192,7 @@ function NothingChosen() {
       <nav style={track} aria-label={t.switch}>
         <SelectionThumb />
         <Item
-          icon={CalendarDays}
+          icon={Calendar}
           name={t.meetings}
           selected={place === "meetings"}
           onSelect={() => setPlace("meetings")}

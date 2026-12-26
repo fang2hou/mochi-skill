@@ -3,7 +3,7 @@ import {
   Check,
   CircleStop,
   FileText,
-  RotateCcw,
+  RotateCw,
   UserRound,
 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -134,7 +134,7 @@ function WithAction() {
         <Button
           tone="quiet"
           size="tiny"
-          leading={<Icon icon={RotateCcw} size={14} />}
+          leading={<Icon icon={RotateCw} size={14} />}
         >
           {t.again}
         </Button>
@@ -184,7 +184,7 @@ function InAConversation() {
             <Button
               tone="quiet"
               size="tiny"
-              leading={<Icon icon={RotateCcw} size={14} />}
+              leading={<Icon icon={RotateCw} size={14} />}
               onClick={() => {
                 setChecking(true);
                 setRound(round + 1);

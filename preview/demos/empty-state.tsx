@@ -1,4 +1,5 @@
-import { FileText, Plus, SearchX } from "lucide-react";
+import { SearchXDuotone } from "lucide-extended-react";
+import { FileText, Plus } from "lucide-react";
 import { Button } from "../../registry/ui/button";
 import { Card, CardHeader, CardTitle } from "../../registry/ui/card";
 import { EmptyState } from "../../registry/ui/empty-state";
@@ -98,7 +99,7 @@ function IconAndTitle() {
       <CardHeader>
         <CardTitle>{t.results}</CardTitle>
       </CardHeader>
-      <EmptyState icon={SearchX} title={t.noMatch} />
+      <EmptyState icon={SearchXDuotone} title={t.noMatch} />
     </Card>
   );
 }

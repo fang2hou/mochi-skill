@@ -5,7 +5,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { promisify } from "node:util";
 import type { Plugin } from "vite";
 import type { RegistryItem } from "../tooling/registry-items";
-import { missingParts } from "./missing-parts";
+import { missingPackages, missingParts } from "./missing-parts";
 import {
   declared,
   dedent,
@@ -299,7 +299,7 @@ export async function examplesOf(
   }));
 }
 
-// Gives every Example its name in the address, its code in each language and the parts it needs besides those of the page.
+// Gives every Example its name in the address, its code in each language and the parts and npm packages it needs besides those of the page.
 export async function withExampleCode(
   file: string,
   source: string,
@@ -308,7 +308,11 @@ export async function withExampleCode(
   let result = source;
   const examples = await examplesOf(file, source);
   for (const { id, at, code } of examples.toSorted((a, b) => b.at - a.at)) {
-    const needs = missingParts(code.en, basename(file, ".tsx"), items);
+    const page = basename(file, ".tsx");
+    const needs = {
+      parts: missingParts(code.en, page, items),
+      packages: missingPackages(code.en, page, items),
+    };
     result = `${result.slice(0, at)} id="${id}" code={${JSON.stringify(code)}} needs={${JSON.stringify(needs)}}${result.slice(at)}`;
   }
   return result;

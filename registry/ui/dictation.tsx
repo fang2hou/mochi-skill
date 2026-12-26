@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Mic, RotateCcw, X } from "lucide-react";
+import { Check, Mic, RotateCw, X } from "lucide-react";
 import { type ComponentProps, useEffect, useRef } from "react";
 import { useAnnouncement } from "./announcement";
 import { Button, IconButton } from "./button";
@@ -242,7 +242,7 @@ export function Dictation({
             <Button
               tone="quiet"
               size="small"
-              leading={<Icon icon={RotateCcw} size={14} />}
+              leading={<Icon icon={RotateCw} size={14} />}
               onClick={onRetry}
             >
               {text.retry}

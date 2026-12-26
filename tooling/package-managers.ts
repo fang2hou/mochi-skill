@@ -8,3 +8,14 @@ export const runners: Readonly<Record<PackageManager, string>> = {
   pnpm: "pnpm dlx",
   bun: "bunx",
 };
+
+const adding: Readonly<Record<PackageManager, string>> = {
+  npm: "npm install",
+  pnpm: "pnpm add",
+  bun: "bun add",
+};
+
+export const packageCommand = (
+  manager: PackageManager,
+  ...packages: readonly string[]
+) => [adding[manager], ...packages].join(" ");

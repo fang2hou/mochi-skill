@@ -2,12 +2,12 @@ import {
   ArrowLeft,
   CalendarSearch,
   ListChecks,
-  ListTree,
+  TableOfContents,
   type LucideIcon,
-  MailQuestion,
+  Reply,
   Paperclip,
   SquarePen,
-  TrainFront,
+  Luggage,
 } from "lucide-react";
 import {
   memo,
@@ -77,8 +77,8 @@ import "./chat-page.css";
 
 const starterIcons: Readonly<Record<SuggestionIcon, LucideIcon>> = {
   minutes: ListChecks,
-  trip: TrainFront,
-  mails: MailQuestion,
+  trip: Luggage,
+  mails: Reply,
   rooms: CalendarSearch,
 };
 
@@ -182,7 +182,7 @@ function QuestionMenu({ turns, thread }: QuestionMenuProps) {
         <MenuTrigger
           render={
             <IconButton label={t.questions} tone="plain" tooltipAlign="end">
-              <Icon icon={ListTree} size={20} />
+              <Icon icon={TableOfContents} size={20} />
             </IconButton>
           }
         />

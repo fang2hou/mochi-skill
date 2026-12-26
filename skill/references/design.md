@@ -33,7 +33,7 @@ Text of different sizes in one line stands on one baseline: a figure and its uni
 
 ## Icons and gaps
 
-**5. An icon goes through `Icon`**, 14 or 16 beside text, 20 in a title, 12 only in a control of 20 px. It is never put on a tinted tile, and an emoji is not an icon. One place differs: the mark at the head of a `preview-card`, where an `Avatar` around the icon stands in for a picture.
+**5. An icon goes through `Icon`**, 14 or 16 beside text, 20 in a title, 12 only in a control of 20 px. It is never put on a tinted tile, and an emoji is not an icon. One place differs: the mark at the head of a `preview-card`, where an `Avatar` around the icon stands in for a picture. Outline (`lucide-react`) is the rule. Filled (`lucide-extended-react`) says that something is on, as `pressedIcon` of a `Toggle`; duotone, from the same package, is for a large, quiet place such as an empty state, from 20 px up and best in the light. An agent and what AI wrote have the signs in `agent-icons`, never stars, a brain or a robot.
 
 - Right: `<Icon icon={Bell} />`
 - Wrong: `<span className="icon-tile"><Bell /></span>`

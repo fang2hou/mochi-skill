@@ -1,5 +1,6 @@
-import { Bot, Copy } from "lucide-react";
+import { Copy } from "lucide-react";
 import { useState } from "react";
+import { AgentFilledIcon } from "../../registry/ui/agent-icons";
 import {
   agentCommands,
   type AgentId,
@@ -41,7 +42,11 @@ import { PackageManagerControl, usePackageManager } from "./package-manager";
 import { frameTexts } from "./texts";
 import "./agent-setup.css";
 
-const marks = { claude: ClaudeMark, codex: CodexMark, other: Bot } as const;
+const marks = {
+  claude: ClaudeMark,
+  codex: CodexMark,
+  other: AgentFilledIcon,
+} as const;
 
 function CopyPromptButton({
   tone,

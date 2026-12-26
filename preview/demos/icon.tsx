@@ -1,4 +1,23 @@
-import { ChevronDown, Mic, Search, Settings, X } from "lucide-react";
+import {
+  BellFilled,
+  BookmarkFilled,
+  FolderOpenDuotone,
+  InboxDuotone,
+  PinFilled,
+  SearchXDuotone,
+  StarFilled,
+} from "lucide-extended-react";
+import {
+  Bell,
+  Bookmark,
+  ChevronDown,
+  Mic,
+  Pin,
+  Search,
+  Settings,
+  Star,
+  X,
+} from "lucide-react";
 import { Button, IconButton } from "../../registry/ui/button";
 import { Icon, PauseGlyph, StopGlyph } from "../../registry/ui/icon";
 import {
@@ -19,6 +38,15 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
+    basicNote: "ふだんは線のアイコンを使い、lucide-react から選びます。",
+    filled: "塗り",
+    filledNote:
+      "塗りはオンになっているものの印で、lucide-extended-react から選びます。",
+    duotone: "2トーン",
+    duotoneNote:
+      "空の画面のような広く静かな場所に20px以上で使い、ライトの画面でいちばん映えます。同じく lucide-extended-react から選びます。",
+    off: "オフ",
+    on: "オン",
     sizes: "サイズ",
     sizesNote:
       "線の太さは大きさに合わせて変わり、どの大きさでも同じ濃さに見えます。",
@@ -37,6 +65,14 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
+    basicNote: "平时用线条图标，取自 lucide-react。",
+    filled: "实心",
+    filledNote: "实心表示已经开启，取自 lucide-extended-react。",
+    duotone: "双色",
+    duotoneNote:
+      "用在空状态这类宽敞安静的地方，至少 20px，浅色界面下最好看，同样取自 lucide-extended-react。",
+    off: "关闭",
+    on: "开启",
     sizes: "尺寸",
     sizesNote: "线宽随尺寸变化，各种尺寸看起来一样浓。",
     optical: "视觉大小",
@@ -54,6 +90,15 @@ const texts = defineTexts({
   },
   en: {
     basic: "Basic",
+    basicNote: "Outline is the rule, and lucide-react has it.",
+    filled: "Filled",
+    filledNote:
+      "Filled says that something is on; these come from lucide-extended-react.",
+    duotone: "Duotone",
+    duotoneNote:
+      "For large, quiet places such as an empty state, from 20 px up and best in the light; also from lucide-extended-react.",
+    off: "Off",
+    on: "On",
     sizes: "Sizes",
     sizesNote:
       "The stroke changes with the size, so every size looks equally dark.",
@@ -86,6 +131,43 @@ function Sizes() {
       <Icon icon={Settings} size={20} />
       <Icon icon={Settings} size={24} />
     </Variants>
+  );
+}
+
+function Filled() {
+  const t = useTexts(texts);
+  const row = {
+    display: "flex",
+    alignItems: "center",
+    gap: "var(--space-6)",
+  } as const;
+  return (
+    <div style={{ display: "grid", gap: "var(--space-6)" }}>
+      <div style={row}>
+        <span>{t.off}</span>
+        <Icon icon={Pin} size={20} />
+        <Icon icon={Star} size={20} />
+        <Icon icon={Bookmark} size={20} />
+        <Icon icon={Bell} size={20} />
+      </div>
+      <div style={row}>
+        <span>{t.on}</span>
+        <Icon icon={PinFilled} size={20} />
+        <Icon icon={StarFilled} size={20} />
+        <Icon icon={BookmarkFilled} size={20} />
+        <Icon icon={BellFilled} size={20} />
+      </div>
+    </div>
+  );
+}
+
+function Duotone() {
+  return (
+    <div style={{ display: "flex", gap: "var(--space-8)" }}>
+      <Icon icon={InboxDuotone} size={24} />
+      <Icon icon={FolderOpenDuotone} size={24} />
+      <Icon icon={SearchXDuotone} size={24} />
+    </div>
   );
 }
 
@@ -157,7 +239,9 @@ export default function IconDemo() {
   const t = useTexts(texts);
   return (
     <Examples>
-      <Example title={t.basic} of={Basic} />
+      <Example title={t.basic} note={t.basicNote} of={Basic} />
+      <Example title={t.filled} note={t.filledNote} of={Filled} />
+      <Example title={t.duotone} note={t.duotoneNote} of={Duotone} />
       <Example title={t.sizes} note={t.sizesNote} of={Sizes} />
       <Example title={t.optical} note={t.opticalNote} of={OpticalSize} />
       <Example title={t.own} note={t.ownNote} of={OwnShapes} />

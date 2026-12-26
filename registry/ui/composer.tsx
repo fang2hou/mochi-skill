@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUp, AudioLines } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import {
   type ClipboardEvent,
   type DragEvent,
@@ -11,6 +11,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { VoiceIcon } from "./agent-icons";
 import { IconButton } from "./button";
 import { sendsMessage } from "./composer-keys";
 import { Icon, StopGlyph } from "./icon";
@@ -314,7 +315,7 @@ export function Composer({
                 <Icon icon={ArrowUp} className="ui-composer__arrow" />
                 <StopGlyph size={16} className="ui-composer__square" />
                 {onTalk !== undefined && (
-                  <Icon icon={AudioLines} className="ui-composer__waves" />
+                  <Icon icon={VoiceIcon} className="ui-composer__waves" />
                 )}
               </IconButton>
             </span>

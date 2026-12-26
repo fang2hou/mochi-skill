@@ -8,7 +8,7 @@ Not for: news (`toast`), a failure with a way on (`error-bar`).
 npx shadcn@latest add fang2hou/mochi/notice
 ```
 
-Files: `notice.tsx`, `notice.css`. Comes with: `icon`, `part`, `surface`. npm: `lucide-react@^1.91.0`.
+Files: `notice.tsx`, `notice.css`. Comes with: `agent-icons`, `icon`, `part`, `surface`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

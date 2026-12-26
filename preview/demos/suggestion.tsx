@@ -1,10 +1,4 @@
-import {
-  CalendarDays,
-  Check,
-  ListChecks,
-  MailQuestion,
-  Wallet,
-} from "lucide-react";
+import { Luggage, Check, ListChecks, Reply, Wallet } from "lucide-react";
 import { useState } from "react";
 import { Button } from "../../registry/ui/button";
 import { Marker } from "../../registry/ui/marker";
@@ -148,8 +142,8 @@ function ToStart() {
       {first === undefined ? (
         <SuggestionList layout="grid" onSend={setFirst}>
           <Suggestion icon={ListChecks}>{t.minutes}</Suggestion>
-          <Suggestion icon={CalendarDays}>{t.trip}</Suggestion>
-          <Suggestion icon={MailQuestion}>{t.mails}</Suggestion>
+          <Suggestion icon={Luggage}>{t.trip}</Suggestion>
+          <Suggestion icon={Reply}>{t.mails}</Suggestion>
           <Suggestion icon={Wallet}>{t.expenses}</Suggestion>
         </SuggestionList>
       ) : (

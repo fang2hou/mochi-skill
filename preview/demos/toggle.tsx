@@ -1,4 +1,10 @@
-import { Bell, Bold, Eye, Pin, Star } from "lucide-react";
+import {
+  BellFilled,
+  BookmarkFilled,
+  PinFilled,
+  StarFilled,
+} from "lucide-extended-react";
+import { Bell, Bold, Bookmark, Pin, Star } from "lucide-react";
 import { useState } from "react";
 import { Icon } from "../../registry/ui/icon";
 import { Toggle } from "../../registry/ui/toggle";
@@ -34,6 +40,10 @@ const texts = defineTexts({
     disabled: "無効",
     sizes: "サイズ",
     star: "お気に入り",
+    filled: "オンで塗りになるアイコン",
+    filledNote: "オンのあいだに見せる塗りのアイコンを pressedIcon に渡します。",
+    bookmark: "ブックマーク",
+    notify: "通知",
     mine: "自分の担当",
     bold: "太字",
     scene: "更新を受け取る",
@@ -55,6 +65,10 @@ const texts = defineTexts({
     disabled: "禁用",
     sizes: "尺寸",
     star: "收藏",
+    filled: "开启后变为实心",
+    filledNote: "把开启时显示的实心图标传给 pressedIcon。",
+    bookmark: "书签",
+    notify: "通知",
     mine: "我负责的",
     bold: "粗体",
     scene: "关注更新",
@@ -76,6 +90,10 @@ const texts = defineTexts({
     disabled: "Disabled",
     sizes: "Sizes",
     star: "Favourite",
+    filled: "Filled when on",
+    filledNote: "The filled icon to show while it is on goes into pressedIcon.",
+    bookmark: "Bookmark",
+    notify: "Notifications",
     mine: "Mine",
     bold: "Bold",
     scene: "Following updates",
@@ -125,13 +143,25 @@ function IconOnly() {
   const t = useTexts(texts);
   return (
     <Variants by="tone">
-      <Toggle tone="outline" label={t.pin}>
+      <Toggle
+        tone="outline"
+        label={t.pin}
+        pressedIcon={<Icon icon={PinFilled} />}
+      >
         <Icon icon={Pin} />
       </Toggle>
-      <Toggle tone="quiet" label={t.pin}>
+      <Toggle
+        tone="quiet"
+        label={t.pin}
+        pressedIcon={<Icon icon={PinFilled} />}
+      >
         <Icon icon={Pin} />
       </Toggle>
-      <Toggle tone="plain" label={t.pin}>
+      <Toggle
+        tone="plain"
+        label={t.pin}
+        pressedIcon={<Icon icon={PinFilled} />}
+      >
         <Icon icon={Pin} />
       </Toggle>
     </Variants>
@@ -142,16 +172,59 @@ function PressedIcons() {
   const t = useTexts(texts);
   return (
     <Variants by="tone">
-      <Toggle tone="outline" label={t.pin} defaultPressed>
+      <Toggle
+        tone="outline"
+        label={t.pin}
+        pressedIcon={<Icon icon={PinFilled} />}
+        defaultPressed
+      >
         <Icon icon={Pin} />
       </Toggle>
-      <Toggle tone="quiet" label={t.pin} defaultPressed>
+      <Toggle
+        tone="quiet"
+        label={t.pin}
+        pressedIcon={<Icon icon={PinFilled} />}
+        defaultPressed
+      >
         <Icon icon={Pin} />
       </Toggle>
-      <Toggle tone="plain" label={t.pin} defaultPressed>
+      <Toggle
+        tone="plain"
+        label={t.pin}
+        pressedIcon={<Icon icon={PinFilled} />}
+        defaultPressed
+      >
         <Icon icon={Pin} />
       </Toggle>
     </Variants>
+  );
+}
+
+function FilledWhenOn() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--group-gap)" }}>
+      <Toggle
+        label={t.pin}
+        pressedIcon={<Icon icon={PinFilled} />}
+        defaultPressed
+      >
+        <Icon icon={Pin} />
+      </Toggle>
+      <Toggle
+        label={t.star}
+        pressedIcon={<Icon icon={StarFilled} />}
+        defaultPressed
+      >
+        <Icon icon={Star} />
+      </Toggle>
+      <Toggle label={t.bookmark} pressedIcon={<Icon icon={BookmarkFilled} />}>
+        <Icon icon={Bookmark} />
+      </Toggle>
+      <Toggle label={t.notify} pressedIcon={<Icon icon={BellFilled} />}>
+        <Icon icon={Bell} />
+      </Toggle>
+    </div>
   );
 }
 
@@ -171,16 +244,32 @@ function Sizes() {
   const t = useTexts(texts);
   return (
     <Variants by="size">
-      <Toggle size="regular" leading={<Icon icon={Star} />}>
+      <Toggle
+        size="regular"
+        leading={<Icon icon={Star} />}
+        pressedIcon={<Icon icon={StarFilled} />}
+      >
         {t.star}
       </Toggle>
-      <Toggle size="small" leading={<Icon icon={Star} />}>
+      <Toggle
+        size="small"
+        leading={<Icon icon={Star} />}
+        pressedIcon={<Icon icon={StarFilled} />}
+      >
         {t.star}
       </Toggle>
-      <Toggle size="compact" leading={<Icon icon={Star} />}>
+      <Toggle
+        size="compact"
+        leading={<Icon icon={Star} />}
+        pressedIcon={<Icon icon={StarFilled} />}
+      >
         {t.star}
       </Toggle>
-      <Toggle size="tiny" leading={<Icon icon={Star} size={14} />}>
+      <Toggle
+        size="tiny"
+        leading={<Icon icon={Star} size={14} />}
+        pressedIcon={<Icon icon={StarFilled} size={14} />}
+      >
         {t.star}
       </Toggle>
     </Variants>
@@ -234,7 +323,8 @@ function Following() {
     <Toggle
       pressed={followed}
       onPressedChange={setFollowed}
-      leading={<Icon icon={followed ? Bell : Eye} />}
+      leading={<Icon icon={Bell} />}
+      pressedIcon={<Icon icon={BellFilled} />}
     >
       {t.follow}
     </Toggle>
@@ -251,6 +341,7 @@ export default function ToggleDemo() {
       <Example title={t.pressedTones} of={PressedTones} />
       <Example title={t.iconOnly} note={t.iconNote} of={IconOnly} />
       <Example title={t.pressedIcons} of={PressedIcons} />
+      <Example title={t.filled} note={t.filledNote} of={FilledWhenOn} />
       <Example title={t.disabled} of={Disabled} />
       <Example title={t.sizes} of={Sizes} />
       <Example title={t.counted} of={WithCount} />

@@ -1,4 +1,4 @@
-import { Plus, User } from "lucide-react";
+import { Plus } from "lucide-react";
 import { useState } from "react";
 import { Button } from "../../registry/ui/button";
 import {
@@ -265,7 +265,6 @@ function Owner() {
           <ComboboxItem
             key={person.value}
             value={person}
-            icon={User}
             description={person.team}
           >
             {person.label}
@@ -307,7 +306,6 @@ function Guests() {
             <ComboboxItem
               key={person.value}
               value={person}
-              icon={User}
               description={person.team}
             >
               {person.label}

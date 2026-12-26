@@ -1,7 +1,7 @@
-import { Check, Play, Square } from "lucide-react";
+import { Check, Play } from "lucide-react";
 import { type CSSProperties, useEffect, useState } from "react";
 import { Button } from "../../registry/ui/button";
-import { Icon } from "../../registry/ui/icon";
+import { Icon, StopGlyph } from "../../registry/ui/icon";
 import { ShimmerText } from "../../registry/ui/shimmer-text";
 import { Spinner } from "../../registry/ui/spinner";
 import { StableText } from "../../registry/ui/stable-text";
@@ -288,7 +288,9 @@ function Ending() {
       <Button
         tone="ghost"
         size="small"
-        leading={<Icon icon={working ? Square : Play} size={14} />}
+        leading={
+          working ? <StopGlyph size={14} /> : <Icon icon={Play} size={14} />
+        }
         onClick={() => setWorking(!working)}
       >
         <StableText

@@ -8,7 +8,7 @@ Not for: the agent's own steps (`run-steps`).
 npx shadcn@latest add fang2hou/mochi/sub-agent
 ```
 
-Files: `sub-agent.tsx`, `sub-agent.css`. Comes with: `part`, `run-line`, `run-state`, `run-steps`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `sub-agent.tsx`, `sub-agent.css`. Comes with: `agent-icons`, `part`, `run-line`, `run-state`, `run-steps`, `ui-text`.
 
 ## Components
 
