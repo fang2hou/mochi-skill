@@ -7,7 +7,11 @@ import {
   isRunning,
   isWaiting,
   newAnswer,
+  oldAnswer,
+  reworded,
   stoppedAt,
+  type Turn,
+  versionShown,
 } from "./chat-turns";
 
 const script: Script = {
@@ -61,4 +65,30 @@ test("a request waits until it is decided", () => {
   );
   expect(isWaiting(turn)).toBe(true);
   expect(isWaiting({ ...turn, decision: "refused" })).toBe(false);
+});
+
+test("a question asked in other words keeps what followed on the old ones", () => {
+  const ask = (id: string, text: string): Turn => ({
+    id,
+    from: "user",
+    text,
+    files: [],
+  });
+  const old = oldAnswer("2", { text: "Old" });
+  const later = [ask("3", "And then?"), oldAnswer("4", { text: "Later" })];
+  const turns = [ask("1", "First?"), old, ...later];
+  const fresh = oldAnswer("5", { text: "New" });
+
+  const changed = reworded(turns, "1", "Second?", "again");
+  expect(changed).toMatchObject([
+    { id: "1", text: "Second?", asked: "again", versions: { at: 1 } },
+  ]);
+  const back = versionShown([...changed, fresh], "1", 0);
+  expect(back.map(({ id }) => id)).toEqual(["1", "2", "3", "4"]);
+  expect(back[0]).toMatchObject({ text: "First?", asked: "again" });
+  expect(back[2]).toMatchObject({ restored: true });
+  const forth = versionShown(back, "1", 1);
+  expect(forth.slice(1)).toEqual([fresh]);
+  expect(versionShown(forth, "1", 7)).toBe(forth);
+  expect(reworded(turns, "2", "No question", "again")).toBe(turns);
 });

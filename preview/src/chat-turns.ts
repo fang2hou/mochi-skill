@@ -9,6 +9,21 @@ export interface UserTurn {
   readonly from: "user";
   readonly text: string;
   readonly files: readonly SentFile[];
+  // Its name in the thread. Asked anew it gets another one, so the thread takes it for a new question.
+  readonly asked?: string;
+  // It came back with an earlier version of a message above it, so nobody has just asked it.
+  readonly restored?: boolean;
+  readonly versions?: Versions;
+}
+
+// A message the user has changed, with what followed on each version.
+export interface Versions {
+  readonly at: number;
+  // What the one at `at` says may be old: it is noted when the user leaves it.
+  readonly all: readonly {
+    readonly text: string;
+    readonly after: readonly Turn[];
+  }[];
 }
 
 export interface AgentTurn {
@@ -146,3 +161,54 @@ export const answerOf = (turn: AgentTurn): string =>
   turn.phase === "thinking" || turn.phase === "working"
     ? ""
     : begunText(turn.script.text, turn.shown);
+
+interface Asked {
+  readonly turn: UserTurn;
+  readonly at: number;
+  readonly versions: Versions;
+}
+
+// The question with its versions as they are now.
+function askedAt(turns: readonly Turn[], id: string): Asked | undefined {
+  const at = turns.findIndex((turn) => turn.id === id);
+  const turn = turns[at];
+  if (turn?.from !== "user") return undefined;
+  const now = { text: turn.text, after: turns.slice(at + 1) };
+  const { at: shown, all } = turn.versions ?? { at: 0, all: [now] };
+  return { turn, at, versions: { at: shown, all: all.with(shown, now) } };
+}
+
+// The question in other words. The answer to them is still to come; what followed on the old ones is kept.
+export function reworded(
+  turns: readonly Turn[],
+  id: string,
+  text: string,
+  asked: string,
+): readonly Turn[] {
+  const found = askedAt(turns, id);
+  if (found === undefined) return turns;
+  const { turn, at, versions } = found;
+  const all = [...versions.all, { text, after: [] }];
+  return [
+    ...turns.slice(0, at),
+    { ...turn, text, asked, versions: { at: all.length - 1, all } },
+  ];
+}
+
+export function versionShown(
+  turns: readonly Turn[],
+  id: string,
+  shown: number,
+): readonly Turn[] {
+  const found = askedAt(turns, id);
+  const version = found?.versions.all[shown];
+  if (found === undefined || version === undefined) return turns;
+  const { turn, at, versions } = found;
+  return [
+    ...turns.slice(0, at),
+    { ...turn, text: version.text, versions: { ...versions, at: shown } },
+    ...version.after.map((each) =>
+      each.from === "user" ? { ...each, restored: true } : each,
+    ),
+  ];
+}

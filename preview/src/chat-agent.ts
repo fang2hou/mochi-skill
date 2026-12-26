@@ -2,7 +2,12 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { still } from "../../registry/ui/glide";
 import type { Answers } from "../../registry/ui/questionnaire-state";
 import type { Script, SentFile } from "./chat-script";
-import { type ChatTexts, chatTexts, type SavedChat } from "./chat-texts";
+import {
+  type ChatTexts,
+  chatTexts,
+  type SavedChat,
+  type SavedTurn,
+} from "./chat-texts";
 import {
   afterwards,
   type AgentTurn,
@@ -10,8 +15,11 @@ import {
   isWaiting,
   newAnswer,
   oldAnswer,
+  reworded,
   stoppedAt,
   type Turn,
+  type Versions,
+  versionShown,
   waitOf,
 } from "./chat-turns";
 import { type Language, useLanguage } from "./language";
@@ -24,12 +32,22 @@ export interface Chat {
   // Working days that are not loaded yet.
   readonly earlierDays: number;
   readonly loading: boolean;
+  // Written while an answer was on its way, to be sent after it.
+  readonly queue: readonly Queued[];
+}
+
+export interface Queued {
+  readonly id: string;
+  readonly text: string;
+  readonly files: readonly SentFile[];
 }
 
 const dailyId = "daily";
 const dailyDays = 120;
 const daysAtOnce = 10;
 const loadingMs = 900;
+// Long enough to see that the answer is over.
+const beforeNextMs = 600;
 
 // The samples speak of this week, a Thursday before the holidays.
 const today = new Date(2026, 11, 24, 8, 30);
@@ -72,6 +90,13 @@ function dailyTurns(t: ChatTexts, from: number, to: number): readonly Turn[] {
   });
 }
 
+function versionsOf(id: string, turn: SavedTurn): Versions | undefined {
+  if (turn.before === undefined) return undefined;
+  const { question, answer } = turn.before;
+  const old = { text: question, after: [oldAnswer(`${id}-old`, answer)] };
+  return { at: 1, all: [old, { text: turn.question, after: [] }] };
+}
+
 const savedTurns = (chat: SavedChat): readonly Turn[] =>
   chat.turns.flatMap((turn, index): readonly Turn[] => {
     const id = `${chat.id}-${index}`;
@@ -81,6 +106,7 @@ const savedTurns = (chat: SavedChat): readonly Turn[] =>
         from: "user",
         text: turn.question,
         files: turn.files ?? [],
+        versions: versionsOf(id, turn),
       },
       oldAnswer(`${id}-answer`, turn.answer),
       ...(turn.checkpoint === undefined
@@ -103,6 +129,7 @@ function savedChats(t: ChatTexts): readonly Chat[] {
     turns: savedTurns(chat),
     earlierDays: 0,
     loading: false,
+    queue: [],
   }));
   const daily: Chat = {
     id: dailyId,
@@ -111,6 +138,7 @@ function savedChats(t: ChatTexts): readonly Chat[] {
     turns: dailyTurns(t, dailyDays - daysAtOnce, dailyDays),
     earlierDays: dailyDays - daysAtOnce,
     loading: false,
+    queue: [],
   };
   return first === undefined ? [daily] : [first, daily, ...others];
 }
@@ -127,6 +155,21 @@ export interface ChatAgent {
     files?: readonly SentFile[],
   ) => void;
   readonly stop: (id: string) => void;
+  // After the answer that is on its way. It waits longer where that one asks something, or was stopped.
+  readonly queue: (
+    id: string,
+    text: string,
+    files?: readonly SentFile[],
+  ) => void;
+  readonly changeQueued: (id: string, message: string, text: string) => void;
+  readonly removeQueued: (id: string, message: string) => void;
+  readonly sendQueued: (id: string, message: string) => void;
+  // A question of the user's in other words.
+  readonly reword: (id: string, turn: string, text: string) => void;
+  readonly showVersion: (id: string, turn: string, version: number) => void;
+  // What was said aloud: the question as soon as it is over, and the answer as far as it was heard.
+  readonly hear: (id: string, text: string) => void;
+  readonly said: (id: string, text: string) => void;
   // The last answer once more.
   readonly retry: (id: string) => void;
   readonly decide: (
@@ -170,7 +213,8 @@ function createChatAgent(t: ChatTexts, letters: number): ChatAgent {
       changeLast(id, (turn) =>
         afterwards(turn, still() ? Infinity : letters, Date.now()),
       );
-      run(id);
+      if (isRunning(lastOf(id))) run(id);
+      else sendNext(id);
     };
     timers.set(id, window.setTimeout(next, waitOf(last)));
   };
@@ -182,41 +226,118 @@ function createChatAgent(t: ChatTexts, letters: number): ChatAgent {
     run(id);
   };
 
+  const begin = (id: string, title: string) => {
+    if (chats.some((chat) => chat.id === id)) return;
+    chats = [
+      {
+        id,
+        title,
+        when: "today",
+        turns: [],
+        earlierDays: 0,
+        loading: false,
+        queue: [],
+      },
+      ...chats,
+    ];
+  };
+  // Whoever says something else has not agreed to what was asked, and a question is answered by it.
+  const ask = (
+    id: string,
+    text: string,
+    files: readonly SentFile[],
+  ): boolean => {
+    begin(id, text === "" ? (files[0]?.name ?? "") : text);
+    const answers = isWaiting(lastOf(id));
+    if (answers)
+      changeLast(id, (turn) =>
+        turn.script.approval === undefined
+          ? { ...turn, answers: {} }
+          : { ...turn, decision: "refused", decidedAt: Date.now() },
+      );
+    const question: Turn = { id: newId(), from: "user", text, files };
+    change(id, (chat) => ({ ...chat, turns: [...chat.turns, question] }));
+    return answers;
+  };
+  const scriptFor = (
+    text: string,
+    files: readonly SentFile[],
+    answers = false,
+  ): Script =>
+    t.scripts[text] ??
+    (files.length > 0 ? t.withFiles : answers ? t.heeded : t.unknown);
+  const send = (id: string, text: string, files: readonly SentFile[]) =>
+    answerWith(id, scriptFor(text, files, ask(id, text, files)));
+  const removeQueued = (id: string, message: string) =>
+    change(id, (chat) => ({
+      ...chat,
+      queue: chat.queue.filter((each) => each.id !== message),
+    }));
+  const queued = (id: string, message?: string) =>
+    chats
+      .find((chat) => chat.id === id)
+      ?.queue.find((each) => message === undefined || each.id === message);
+  const sendQueued = (id: string, message?: string) => {
+    const next = queued(id, message);
+    if (next === undefined) return;
+    if (isRunning(lastOf(id)))
+      changeLast(id, (turn) => stoppedAt(turn, Date.now()));
+    removeQueued(id, next.id);
+    send(id, next.text, next.files);
+  };
+  function sendNext(id: string) {
+    if (isWaiting(lastOf(id)) || queued(id) === undefined) return;
+    timers.set(
+      id,
+      window.setTimeout(() => sendQueued(id), beforeNextMs),
+    );
+  }
+
   return {
     chats: () => chats,
     subscribe: (listener) => {
       listeners.add(listener);
       return () => listeners.delete(listener);
     },
-    send: (id, text, files = []) => {
-      const question: Turn = { id: newId(), from: "user", text, files };
-      if (!chats.some((chat) => chat.id === id))
-        chats = [
-          {
-            id,
-            title: text === "" ? (files[0]?.name ?? "") : text,
-            when: "today",
-            turns: [],
-            earlierDays: 0,
-            loading: false,
-          },
-          ...chats,
-        ];
-      // Whoever writes something else has not agreed to what was asked, and a question is answered by it.
-      const answers = isWaiting(lastOf(id));
-      if (answers)
-        changeLast(id, (turn) =>
-          turn.script.approval === undefined
-            ? { ...turn, answers: {} }
-            : { ...turn, decision: "refused", decidedAt: Date.now() },
-        );
-      change(id, (chat) => ({ ...chat, turns: [...chat.turns, question] }));
-      answerWith(
-        id,
-        t.scripts[text] ??
-          (files.length > 0 ? t.withFiles : answers ? t.heeded : t.unknown),
-      );
+    send: (id, text, files = []) => send(id, text, files),
+    queue: (id, text, files = []) =>
+      change(id, (chat) => ({
+        ...chat,
+        queue: [...chat.queue, { id: newId(), text, files }],
+      })),
+    changeQueued: (id, message, text) =>
+      change(id, (chat) => ({
+        ...chat,
+        queue: chat.queue.map((each) =>
+          each.id === message ? { ...each, text } : each,
+        ),
+      })),
+    removeQueued,
+    sendQueued,
+    reword: (id, turn, text) => {
+      const asked = chats
+        .find((chat) => chat.id === id)
+        ?.turns.find((each) => each.id === turn);
+      if (asked?.from !== "user") return;
+      change(id, (chat) => ({
+        ...chat,
+        turns: reworded(chat.turns, turn, text, newId()),
+      }));
+      answerWith(id, scriptFor(text, asked.files));
     },
+    showVersion: (id, turn, version) => {
+      change(id, (chat) => ({
+        ...chat,
+        turns: versionShown(chat.turns, turn, version),
+      }));
+      run(id);
+    },
+    hear: (id, text) => void ask(id, text, []),
+    said: (id, text) =>
+      change(id, (chat) => ({
+        ...chat,
+        turns: [...chat.turns, oldAnswer(newId(), { text })],
+      })),
     stop: (id) => {
       if (!isRunning(lastOf(id))) return;
       changeLast(id, (turn) => stoppedAt(turn, Date.now()));
