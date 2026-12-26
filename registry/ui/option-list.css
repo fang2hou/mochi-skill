@@ -130,7 +130,6 @@
 
   .ui-option__label {
     min-width: 0;
-    text-wrap: pretty;
     overflow-wrap: anywhere;
   }
 

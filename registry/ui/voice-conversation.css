@@ -50,13 +50,13 @@
     font-size: var(--text-2xl);
     line-height: 28px;
     text-align: center;
-    text-wrap: balance;
+    text-wrap-style: var(--title-wrap);
   }
 
   .ui-voice-conversation__words[data-from="user"] {
     color: var(--color-text-2);
     text-align: start;
-    text-wrap: wrap;
+    text-wrap-style: auto;
   }
 
   .ui-voice-conversation__controls {

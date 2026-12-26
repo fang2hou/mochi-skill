@@ -1,8 +1,8 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-  .ui-message-editor .ui-textarea__input {
-    padding: 8.5px 12.5px 4.5px;
+  .ui-message-editor.ui-textarea {
+    --textarea-padding: 8.5px 12.5px 4.5px;
   }
 
   .ui-message-editor > .ui-textarea__scroll {

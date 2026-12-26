@@ -84,6 +84,7 @@ export function Approval({
         always: "今後も許可",
         refuse: "許可しない",
         instead: "代わりにどうしてほしいですか？（任意）",
+        hint: "別の指示があれば入力（任意）",
         allowed: "許可しました",
         alwaysAllowed: "今後も許可します",
         refused: "許可しませんでした",
@@ -94,6 +95,7 @@ export function Approval({
         always: "始终允许",
         refuse: "不允许",
         instead: "希望改成怎么做？（可不填）",
+        hint: "可写下其他要求（选填）",
         allowed: "已允许",
         alwaysAllowed: "已允许，今后不再询问",
         refused: "未允许",
@@ -104,6 +106,7 @@ export function Approval({
         always: "一律允許",
         refuse: "不允許",
         instead: "希望改成怎麼做？（可不填）",
+        hint: "可寫下其他要求（選填）",
         allowed: "已允許",
         alwaysAllowed: "已允許，今後不再詢問",
         refused: "未允許",
@@ -114,6 +117,7 @@ export function Approval({
         always: "항상 허용",
         refuse: "허용 안 함",
         instead: "대신 어떻게 할까요? (선택)",
+        hint: "다른 지시가 있으면 입력 (선택)",
         allowed: "허용했습니다",
         alwaysAllowed: "앞으로도 허용합니다",
         refused: "허용하지 않았습니다",
@@ -124,6 +128,7 @@ export function Approval({
         always: "Always allow",
         refuse: "Don’t allow",
         instead: "What should happen instead? (optional)",
+        hint: "What to do instead (optional)",
         allowed: "Allowed",
         alwaysAllowed: "Allowed from now on",
         refused: "Not allowed",
@@ -134,6 +139,7 @@ export function Approval({
       always: alwaysLabel,
       refuse: refuseLabel,
       instead: insteadLabel,
+      hint: insteadPlaceholder ?? insteadLabel,
       allowed: allowedText,
       alwaysAllowed: alwaysText,
       refused: refusedText,
@@ -212,7 +218,7 @@ export function Approval({
               {said === undefined ? (
                 <Textarea
                   aria-label={text.instead}
-                  placeholder={insteadPlaceholder ?? text.instead}
+                  placeholder={text.hint}
                   enterKeyHint="send"
                   minRows={1}
                   maxRows={5}

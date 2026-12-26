@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { chromium, type Page, webkit } from "playwright-core";
 import { serveSite } from "./built-site";
 import { offCentre } from "./ink-centre";
+import { leaksOfTiles } from "./leaks";
 import { markedNames } from "./marked-names";
 import { unparallelCorners } from "./parallel-corners";
 
@@ -74,6 +75,26 @@ function isThere(route: string): boolean {
   );
 }
 
+// Row after row, as a reader does it: all tiles at once are too much for Safari's engine.
+async function passTiles() {
+  for (const tile of document.querySelectorAll(".pv-tile")) {
+    tile.scrollIntoView({ block: "center", behavior: "instant" });
+    await new Promise((done) => setTimeout(done, 20));
+  }
+}
+
+const areTilesThere = () => {
+  const tiles = [...document.querySelectorAll(".pv-tile")];
+  return (
+    tiles.length > 0 &&
+    tiles.every(
+      (tile) =>
+        tile.querySelector(".pv-tile__samples") !== null &&
+        tile.querySelector("[data-exchanging]") === null,
+    )
+  );
+};
+
 const start = performance.now();
 // Where each tab stands, until it is through.
 const standing = new Map<string, string>();
@@ -130,11 +151,32 @@ async function visit(language: (typeof languages)[number], tab: number) {
   standing.delete(`${language} ${tab}`);
 }
 
+// Alone and once, for so many tiles take Safari's engine a while, and what leaks is the same in every language.
+async function lookForLeaks() {
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  standing.set("tiles", "the tiles of the opening page");
+  try {
+    await page.goto(`${site.address}#/`);
+    await page.waitForSelector(".pv-tile", { timeout: patienceMs });
+    await page.evaluate(passTiles);
+    await page.waitForFunction(areTilesThere, undefined, {
+      timeout: patienceMs,
+    });
+    for (const leak of await page.evaluate(leaksOfTiles))
+      problems.add(`#/: ${leak}`);
+  } catch {
+    problems.add("#/: The tiles do not load");
+  }
+  await page.close();
+  standing.delete("tiles");
+}
+
 await Promise.all(
   languages.flatMap((language) =>
     Array.from({ length: tabsPerLanguage }, (_, tab) => visit(language, tab)),
   ),
 );
+await lookForLeaks();
 await browser.close();
 await site.stop();
 

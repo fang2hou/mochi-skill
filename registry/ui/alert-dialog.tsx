@@ -23,6 +23,7 @@ import {
   type PortalContainer,
   TriggerHost,
   usePopupFocus,
+  useKeptClosed,
   usePortalContainer,
   useTriggerRef,
 } from "./portal-host";
@@ -71,6 +72,7 @@ export function AlertDialog({
           onOpenChange?.(open, details);
         }}
         {...rest}
+        {...useKeptClosed()}
       />
     </TriggerHost>
   );

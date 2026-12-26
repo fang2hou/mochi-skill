@@ -19,6 +19,7 @@ import "../../registry/ui/base.css";
 
 const sizes: readonly FieldSize[] = ["large", "regular", "small", "compact"];
 const nothing = () => undefined;
+const long = "Whatever should be done in another way ".repeat(4).trim();
 
 function Fields() {
   return (
@@ -29,6 +30,18 @@ function Fields() {
       <SearchField label="Search" size="small" />
       <NumberField size="compact" />
       <Textarea />
+      <Textarea
+        className="long-placeholder"
+        style={{ width: 300 }}
+        minRows={1}
+        placeholder={long}
+      />
+      <Textarea
+        className="long-text"
+        style={{ width: 300 }}
+        minRows={1}
+        defaultValue={long}
+      />
       <InlineField initial="Name" focusOnMount={false} />
       <Combobox items={[]}>
         <ComboboxInput size="small" />

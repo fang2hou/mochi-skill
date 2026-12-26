@@ -4,6 +4,7 @@
   .ui-textarea {
     --surface-color: var(--color-field);
     --textarea-line: 22px;
+    --textarea-padding: 7.5px 10.5px;
     --scroll-fade-top: 20px;
     --scroll-fade-bottom: 20px;
 
@@ -47,17 +48,23 @@
     scroll-padding-block: 24px;
   }
 
+  .ui-textarea__scroll > .ui-scroll-area__viewport {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .ui-textarea__scroll:not([data-scrollable]) {
     --scroll-track-inset: -14px;
   }
 
   .ui-textarea__input {
     display: block;
+    grid-area: 1 / 1;
     field-sizing: content;
     width: 100%;
     min-height: calc(var(--textarea-min-rows) * var(--textarea-line) + 15px);
     margin: 0;
-    padding: 7.5px 10.5px;
+    padding: var(--textarea-padding);
     border: 0;
     overflow: hidden;
     background: none;
@@ -68,7 +75,34 @@
     outline: none;
   }
 
-  .ui-textarea__input:has(+ .ui-textarea__cover) {
+  /* The same words in the same box, unseen: they give the field its height where the browser does not. That is the
+     placeholder everywhere, for Safari forgets the padding when it counts its lines, and the text in a browser without
+     `field-sizing`. */
+  .ui-textarea__measure {
+    display: none;
+    grid-area: 1 / 1;
+    min-width: 0;
+    padding: var(--textarea-padding);
+    line-height: var(--textarea-line);
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .ui-textarea__input:placeholder-shown
+    ~ .ui-textarea__measure[data-of="placeholder"] {
+    display: block;
+  }
+
+  @supports not (field-sizing: content) {
+    .ui-textarea__input:not(:placeholder-shown)
+      ~ .ui-textarea__measure[data-of="text"] {
+      display: block;
+    }
+  }
+
+  .ui-textarea__input:has(~ .ui-textarea__cover) {
     visibility: hidden;
   }
 
@@ -80,10 +114,9 @@
     position: absolute;
     inset-block-start: 0;
     inset-inline: 0;
-    padding: 7.5px 10.5px;
+    padding: var(--textarea-padding);
     color: var(--color-text);
     line-height: var(--textarea-line);
-    text-wrap: wrap;
     white-space: pre-wrap;
   }
 

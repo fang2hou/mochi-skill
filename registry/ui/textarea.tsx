@@ -1,11 +1,12 @@
 "use client";
 
 import { Field as BaseField } from "@base-ui/react/field";
-import type {
-  ComponentProps,
-  CSSProperties,
-  KeyboardEvent,
-  ReactNode,
+import {
+  type ComponentProps,
+  type CSSProperties,
+  type KeyboardEvent,
+  type ReactNode,
+  useState,
 } from "react";
 import { FieldBox } from "./field-box";
 import { isComposing } from "./is-composing";
@@ -50,8 +51,10 @@ export function Textarea({
   onValueChange,
   value,
   defaultValue,
+  placeholder,
   ...rest
 }: TextareaProps) {
+  const [written, setWritten] = useState(defaultValue ?? "");
   const submitOnEnter = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     onKeyDown?.(event);
     if (
@@ -81,16 +84,35 @@ export function Textarea({
         <BaseField.Control
           value={value}
           defaultValue={defaultValue}
-          onValueChange={onValueChange}
+          onValueChange={(next) => {
+            setWritten(next);
+            onValueChange?.(next);
+          }}
           render={
             <textarea
               rows={minRows}
+              placeholder={placeholder}
               className={classes("ui-textarea__input", inputClassName)}
               onKeyDown={submitOnEnter}
               {...rest}
             />
           }
         />
+        <div
+          aria-hidden
+          className="ui-textarea__measure ui-typed"
+          data-of="placeholder"
+        >
+          {placeholder}
+        </div>
+        <div
+          aria-hidden
+          className="ui-textarea__measure ui-typed"
+          data-of="text"
+        >
+          {/* A last line without a letter counts too. */}
+          {`${value ?? written}\u200b`}
+        </div>
         {cover !== undefined && cover !== false && (
           <div className="ui-textarea__cover ui-typed">{cover}</div>
         )}

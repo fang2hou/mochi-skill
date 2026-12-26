@@ -53,6 +53,7 @@
     font-size: var(--text-lg);
     line-height: 24px;
     font-weight: 700;
+    text-wrap-style: var(--title-wrap);
     outline: none;
   }
 
@@ -83,6 +84,7 @@
     border-radius: 0;
     background: none;
     font-weight: 500;
+    --textarea-padding: 0;
     --scroll-fade-color: var(--color-surface);
   }
 
@@ -102,7 +104,6 @@
 
   .ui-questionnaire__words .ui-textarea__input {
     min-height: var(--textarea-line);
-    padding: 0;
   }
 
   .ui-questionnaire__own:has([data-checked]) .ui-textarea__input::placeholder {

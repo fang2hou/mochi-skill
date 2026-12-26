@@ -37,7 +37,7 @@
     color: var(--color-text-2);
     font-size: var(--text-sm);
     line-height: 20px;
-    text-wrap: balance;
+    text-wrap-style: var(--title-wrap);
   }
 
   .ui-empty-state__actions {

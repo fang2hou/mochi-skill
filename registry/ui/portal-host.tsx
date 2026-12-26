@@ -19,7 +19,8 @@ import { watchPresses } from "./press";
 export type PortalContainer = HTMLElement | ShadowRoot;
 
 interface Host {
-  readonly container: PortalContainer | undefined;
+  // Null where nothing opens.
+  readonly container: PortalContainer | null | undefined;
   readonly track: (element: Element | null) => void;
   readonly trigger?: RefObject<Element | null>;
 }
@@ -55,6 +56,19 @@ export function PortalHost({ container, children }: PortalHostProps) {
     if (page !== undefined && page !== document) watchPresses(page);
   }, [container]);
   return <HostContext value={host}>{children}</HostContext>;
+}
+
+const closedHost: Host = { container: null, track: ignore };
+
+// Around a tree that only shows how something looks, such as a small picture of a page: no overlay inside opens,
+// whatever its `open` says, so nothing leaves the picture, takes the focus or holds the scrolling.
+export function NothingOpens({ children }: { readonly children: ReactNode }) {
+  return <HostContext value={closedHost}>{children}</HostContext>;
+}
+
+// For the root of what covers the page: it holds the scrolling as soon as it is open, even without a popup.
+export function useKeptClosed(): { readonly open?: false } {
+  return use(HostContext).container === null ? { open: false } : {};
 }
 
 // Around one overlay: its portal follows the document its trigger is in.
@@ -148,10 +162,10 @@ export function usePopupFocus<Target extends HTMLElement>(
   return [hold, popup];
 }
 
-// Undefined leaves the choice to Base UI: the portal of the overlay around it, or the body.
+// Undefined leaves the choice to Base UI: the portal of the overlay around it, or the body. With null it draws nothing.
 export function usePortalContainer(
   explicit?: PortalContainer | null,
-): PortalContainer | undefined {
+): PortalContainer | null | undefined {
   const { container } = use(HostContext);
-  return explicit ?? container;
+  return container === null ? null : (explicit ?? container);
 }

@@ -10,6 +10,7 @@ import {
   type PortalContainer,
   TriggerHost,
   usePopupFocus,
+  useKeptClosed,
   usePortalContainer,
   useTriggerRef,
 } from "./portal-host";
@@ -49,7 +50,11 @@ export type DrawerProps = Readonly<
 
 export function Drawer({ side = "right", children, ...rest }: DrawerProps) {
   return (
-    <BaseDrawer.Root swipeDirection={swipeBySide[side]} {...rest}>
+    <BaseDrawer.Root
+      swipeDirection={swipeBySide[side]}
+      {...rest}
+      {...useKeptClosed()}
+    >
       <TriggerHost>
         <SideContext value={side}>{children}</SideContext>
       </TriggerHost>
