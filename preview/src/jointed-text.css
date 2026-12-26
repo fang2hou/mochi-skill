@@ -1,3 +1,10 @@
 .pv-jointed {
+  display: block;
   word-break: keep-all;
+  text-wrap-style: balance;
+}
+
+/* Goes to the next line as a whole, and breaks inside only where a line is too short for it. */
+.pv-jointed__clause:not(:only-child) {
+  display: inline-block;
 }

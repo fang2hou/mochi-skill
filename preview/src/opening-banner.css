@@ -115,7 +115,6 @@
   font-size: var(--text-4xl);
   font-weight: 700;
   line-height: 34px;
-  text-wrap-style: var(--title-wrap);
 }
 
 .pv-banner__start {
@@ -125,7 +124,6 @@
   width: var(--command-width);
   max-width: 100%;
   color: var(--color-text-strong);
-  text-wrap-style: var(--title-wrap);
 }
 
 /* Too narrow for the mochi beside the words: it lies between them, with its whole foot on the powder. */
