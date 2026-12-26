@@ -5,7 +5,7 @@ Which model answers and how long it thinks, two quiet menus side by side for the
 Not for: a choice in a form (`select-menu`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/model-picker
+npx shadcn@latest add fang2hou/mochi/model-picker
 ```
 
 Files: `model-picker.tsx`, `model-picker.css`. Comes with: `icon`, `menu`, `part`, `press`, `stable-text`, `ui-text`. npm: `lucide-react@^1.91.0`.

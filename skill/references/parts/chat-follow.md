@@ -3,7 +3,7 @@
 Where the view of a `chat-thread` belongs, worked out from its sizes.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/chat-follow
+npx shadcn@latest add fang2hou/mochi/chat-follow
 ```
 
 Files: `chat-follow.ts`.

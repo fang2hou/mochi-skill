@@ -3,7 +3,7 @@
 The height of a text box that follows its content.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/use-auto-height
+npx shadcn@latest add fang2hou/mochi/use-auto-height
 ```
 
 Files: `use-auto-height.ts`.

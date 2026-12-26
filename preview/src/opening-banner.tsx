@@ -6,9 +6,10 @@ import {
   mochiWidth,
   pathOf,
 } from "../../registry/ui/soft-shape";
-import { CopyCommand } from "./copy-command";
+import { CopyCommandWithChoice } from "./copy-command";
 import { useTexts } from "./language";
 import { Wordmark } from "./mark";
+import { usePackageManager } from "./package-manager";
 import { paintMochi, type Painting } from "./mochi-painter";
 import { useIsDark } from "./side";
 import { openingTexts } from "./texts";
@@ -18,6 +19,7 @@ const outline = pathOf(mochiCurve(), 40);
 
 export function OpeningBanner() {
   const t = useTexts(openingTexts);
+  const manager = usePackageManager();
   const atNight = useIsDark();
   const ground = useRef<HTMLDivElement>(null);
   const mochi = useRef<HTMLDivElement>(null);
@@ -58,7 +60,7 @@ export function OpeningBanner() {
         </div>
         <div className="pv-banner__start">
           <p>{t.ground}</p>
-          <CopyCommand command={installCommand("all")} />
+          <CopyCommandWithChoice command={installCommand(manager, "all")} />
         </div>
       </div>
     </header>

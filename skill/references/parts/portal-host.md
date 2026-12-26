@@ -5,7 +5,7 @@ Overlays in another window or frame, such as Picture-in-Picture.
 Not for: an ordinary page; nothing is needed there.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/portal-host
+npx shadcn@latest add fang2hou/mochi/portal-host
 ```
 
 Files: `portal-host.tsx`. Comes with: `press`.

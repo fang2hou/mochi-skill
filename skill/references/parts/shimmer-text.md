@@ -5,7 +5,7 @@ A few words that say what is being worked on, with a soft white light passing ov
 Not for: words that are to be noticed (`badge`, `notice`), text one reads at length.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/shimmer-text
+npx shadcn@latest add fang2hou/mochi/shimmer-text
 ```
 
 Files: `shimmer-text.tsx`, `shimmer-text.css`. Comes with: `part`.

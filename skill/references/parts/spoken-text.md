@@ -3,7 +3,7 @@
 Text that comes with a voice: settled words in full ink, uncertain ones or those still to be said quieter.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/spoken-text
+npx shadcn@latest add fang2hou/mochi/spoken-text
 ```
 
 Files: `spoken-text.tsx`, `spoken-text.css`. Comes with: `part`.

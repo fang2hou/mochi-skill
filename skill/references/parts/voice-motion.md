@@ -3,7 +3,7 @@
 How a voice moves things: the level as a number or a function asked once per frame, its rise and fall, and the spring of the dough.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/voice-motion
+npx shadcn@latest add fang2hou/mochi/voice-motion
 ```
 
 Files: `voice-motion.ts`.

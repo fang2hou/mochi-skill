@@ -5,7 +5,7 @@ Loading: one bar in the place of one word, picture or button on its way, at its 
 Not for: a whole text, list, table, card or chart (`skeleton-shape`), a press being worked on (`feedback`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/skeleton
+npx shadcn@latest add fang2hou/mochi/skeleton
 ```
 
 Files: `skeleton.tsx`, `skeleton.css`. Comes with: `part`.

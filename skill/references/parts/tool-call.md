@@ -5,7 +5,7 @@ One use of a tool from input to result or error (`ToolCall`); inside a step of `
 Not for: several in a row (`run-steps`), a command (`terminal-run`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/tool-call
+npx shadcn@latest add fang2hou/mochi/tool-call
 ```
 
 Files: `tool-call.tsx`, `tool-call.css`. Comes with: `facts`, `part`, `run-line`, `run-state`, `shimmer-text`, `ui-text`. npm: `lucide-react@^1.91.0`.

@@ -7,6 +7,7 @@ import { Icon } from "../../registry/ui/icon";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
 import { StableText } from "../../registry/ui/stable-text";
 import { CopyCommand } from "./copy-command";
+import { usePackageManager } from "./package-manager";
 import { useTexts } from "./language";
 import { Piece } from "./wall";
 import { wallTexts } from "./wall-texts";
@@ -71,6 +72,7 @@ export function EventPiece() {
 
 export function SkillPiece() {
   const t = useTexts(wallTexts);
+  const manager = usePackageManager();
   return (
     <Piece name="skill" label={t.skill} tone="ink">
       <p className="pv-skill__request">{t.request}</p>
@@ -82,7 +84,7 @@ export function SkillPiece() {
           </li>
         ))}
       </ol>
-      <CopyCommand command={skillCommand} />
+      <CopyCommand command={skillCommand(manager)} />
     </Piece>
   );
 }

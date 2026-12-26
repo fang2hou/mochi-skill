@@ -5,7 +5,7 @@ Text that is read first and edited in its own place: a title, a name.
 Not for: a form (`input` in a `field`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/inline-field
+npx shadcn@latest add fang2hou/mochi/inline-field
 ```
 
 Files: `inline-field.tsx`, `inline-field.css`. Comes with: `is-composing`, `part`.

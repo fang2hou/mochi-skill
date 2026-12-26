@@ -44,7 +44,16 @@
   line-height: 24px;
 }
 
-.pv-agents__choice p,
+.pv-agents__controls {
+  display: flex;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.pv-agents__controls > :first-child {
+  flex: 0 1 auto;
+}
+
 .pv-way__step p {
   color: var(--color-text-2);
   font-size: var(--text-sm);
@@ -132,6 +141,17 @@
 
   .pv-way {
     grid-template-rows: none;
+  }
+}
+
+@container (width < 640px) {
+  .pv-agents__controls {
+    flex: 1 0 100%;
+    flex-direction: column;
+  }
+
+  .pv-agents__controls > * {
+    width: 100%;
   }
 }
 

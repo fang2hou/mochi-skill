@@ -3,7 +3,7 @@
 Closed curves without a corner, as the `d` of a path: the outline of the mochi and what lies at one distance around it, and ovals whose halves move on their own.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/soft-shape
+npx shadcn@latest add fang2hou/mochi/soft-shape
 ```
 
 Files: `soft-shape.ts`.

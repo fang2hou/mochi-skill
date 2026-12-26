@@ -5,7 +5,7 @@ News of something that happened elsewhere or can be undone.
 Not for: the success of the button just pressed (`feedback`), an error in a form (`field`), a lasting state (`notice`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/toast
+npx shadcn@latest add fang2hou/mochi/toast
 ```
 
 Files: `toast.tsx`, `toast.css`. Comes with: `button`, `confirm-glow`, `icon`, `part`, `portal-host`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

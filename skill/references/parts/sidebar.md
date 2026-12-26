@@ -5,7 +5,7 @@ The pages of an app or a site beside the content, in groups, with search; a draw
 Not for: views of one page (`tabs`), records that open (`list`), commands (`menu`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/sidebar
+npx shadcn@latest add fang2hou/mochi/sidebar
 ```
 
 Files: `sidebar.tsx`, `sidebar.css`. Comes with: `button`, `drawer`, `following-plate`, `glide`, `icon`, `option-list`, `part`, `press`, `scroll-area`, `search-field`, `ui-text`. npm: `lucide-react@^1.91.0`.

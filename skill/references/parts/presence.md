@@ -5,7 +5,7 @@ Fading and moving out of an element the parts do not cover.
 Not for: overlays; each brings its motion.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/presence
+npx shadcn@latest add fang2hou/mochi/presence
 ```
 
 Files: `presence.ts`, `presence.css`.

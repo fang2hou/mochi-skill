@@ -5,7 +5,7 @@ Talking with an agent instead of writing, in the place of the thread: a mochi th
 Not for: one message by voice (`dictation`), a call between people.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/voice-conversation
+npx shadcn@latest add fang2hou/mochi/voice-conversation
 ```
 
 Files: `voice-conversation.tsx`, `voice-conversation.css`. Comes with: `announcement`, `button`, `exchange`, `glide`, `icon`, `part`, `presence`, `spoken-text`, `toggle`, `ui-text`, `use-takeover`, `voice-face`, `voice-level`, `voice-motion`. npm: `lucide-react@^1.91.0`.

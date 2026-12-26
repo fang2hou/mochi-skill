@@ -5,7 +5,7 @@ Changing a message of one's own where it stands (`EditableContent` in the place 
 Not for: a title or a name (`inline-field`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/message-editor
+npx shadcn@latest add fang2hou/mochi/message-editor
 ```
 
 Files: `message-editor.tsx`, `message-editor.css`. Comes with: `announcement`, `button`, `composer-keys`, `exchange`, `icon`, `is-composing`, `message`, `part`, `textarea`, `ui-text`. npm: `lucide-react@^1.91.0`.

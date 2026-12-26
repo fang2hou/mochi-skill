@@ -3,7 +3,7 @@
 The way of the grounds of a list, known before it begins: the soft one of the current row, the one under the pointer that it covers, and the row at a height.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/soft-ground
+npx shadcn@latest add fang2hou/mochi/soft-ground
 ```
 
 Files: `soft-ground.ts`.

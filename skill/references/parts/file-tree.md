@@ -3,7 +3,7 @@
 Folders and files from a list of paths, and the sum of their changed lines.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/file-tree
+npx shadcn@latest add fang2hou/mochi/file-tree
 ```
 
 Files: `file-tree.ts`.

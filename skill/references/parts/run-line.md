@@ -3,7 +3,7 @@
 The one shape of everything an agent does: icon, sentence, time and what lies behind it. `run-steps`, `reasoning`, `tool-call`, `terminal-run` and `sub-agent` are built on it.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/run-line
+npx shadcn@latest add fang2hou/mochi/run-line
 ```
 
 Files: `run-line.tsx`, `run-line.css`. Comes with: `announcement`, `collapsible`, `feedback`, `icon`, `part`, `press`, `run-state`, `spinner`, `stable-text`, `time-format`, `ui-text`, `use-now`. npm: `lucide-react@^1.91.0`.

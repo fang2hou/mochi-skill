@@ -5,7 +5,7 @@ A lasting word about the page or the section it stands in.
 Not for: news (`toast`), a failure with a way on (`error-bar`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/notice
+npx shadcn@latest add fang2hou/mochi/notice
 ```
 
 Files: `notice.tsx`, `notice.css`. Comes with: `icon`, `part`, `surface`. npm: `lucide-react@^1.91.0`.

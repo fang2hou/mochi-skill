@@ -5,7 +5,7 @@ Another agent that was given a part of the work: its task, its own steps and its
 Not for: the agent's own steps (`run-steps`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/sub-agent
+npx shadcn@latest add fang2hou/mochi/sub-agent
 ```
 
 Files: `sub-agent.tsx`, `sub-agent.css`. Comes with: `part`, `run-line`, `run-state`, `run-steps`, `ui-text`. npm: `lucide-react@^1.91.0`.

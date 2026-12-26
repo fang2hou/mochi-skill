@@ -3,7 +3,7 @@
 Where the errors a `pane` caught are sent.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/error-reports
+npx shadcn@latest add fang2hou/mochi/error-reports
 ```
 
 Files: `error-reports.ts`.

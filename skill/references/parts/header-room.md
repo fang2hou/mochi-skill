@@ -3,7 +3,7 @@
 Finds the place of the navigation in a `page-header`, from the widths of what stands there.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/header-room
+npx shadcn@latest add fang2hou/mochi/header-room
 ```
 
 Files: `header-room.ts`.

@@ -5,7 +5,7 @@ Every Lucide icon, at one of five sizes with a stroke that fits.
 Not for: an icon on a tinted tile; the one exception is the mark of a `preview-card`.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/icon
+npx shadcn@latest add fang2hou/mochi/icon
 ```
 
 Files: `icon.tsx`, `icon.css`. npm: `lucide-react@^1.91.0`.

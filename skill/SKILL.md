@@ -18,7 +18,7 @@ mochi gives a project the source of its parts, not a package: the files land in 
 | Write any CSS or markup beside the parts       | [design](references/design.md)                                  |
 | Judge a diff or a page                         | [review](references/review.md)                                  |
 
-The props, the command and a sample of each part are in `references/parts/<name>.md`. Read the page of a part before you use it; do not guess its props.
+The props, the command and a sample of each part are in `references/parts/<name>.md`. The commands are written with `npx`; use the package manager of the project, as its lock file says (`references/take.md`). Read the page of a part before you use it; do not guess its props.
 
 ## The way of working
 

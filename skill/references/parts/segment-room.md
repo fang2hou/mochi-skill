@@ -3,7 +3,7 @@
 Finds the places of the names in a row of `tabs` or a `segmented-control` that has little room, and keeps the chosen one in view.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/segment-room
+npx shadcn@latest add fang2hou/mochi/segment-room
 ```
 
 Files: `segment-room.ts`. Comes with: `glide`.

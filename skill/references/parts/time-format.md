@@ -3,7 +3,7 @@
 Clock times, durations and dates in any locale.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/time-format
+npx shadcn@latest add fang2hou/mochi/time-format
 ```
 
 Files: `time-format.ts`. Comes with: `locale`.

@@ -5,7 +5,7 @@ A task that has to be finished or left before going on, in five sizes from a sho
 Not for: a question of yes or no (`alert-dialog`), a detail beside its trigger (`popover`), a detail with the page still in mind (`drawer`), what needs an address of its own (a page).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/dialog
+npx shadcn@latest add fang2hou/mochi/dialog
 ```
 
 Files: `dialog.tsx`, `dialog.css`. Comes with: `button`, `icon`, `part`, `portal-host`, `scroll-area`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

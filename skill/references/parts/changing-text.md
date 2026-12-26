@@ -5,7 +5,7 @@ A short text, a figure, a title or a command that changes in its place: the lett
 Not for: a label among a known few that must keep its width (`stable-text`), larger content (`exchange`), text that is being written, a clock that ticks (`elapsed-time`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/changing-text
+npx shadcn@latest add fang2hou/mochi/changing-text
 ```
 
 Files: `changing-text.tsx`, `changing-text.css`. Comes with: `letter-passage`, `part`.

@@ -5,7 +5,7 @@ The name or the shortcut of a control, on hover and focus.
 Not for: anything the user must read, a link or a button (`popover`); `IconButton` has its tooltip already.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/tooltip
+npx shadcn@latest add fang2hou/mochi/tooltip
 ```
 
 Files: `tooltip.tsx`, `tooltip.css`. Comes with: `floating-placement`, `part`, `portal-host`. npm: `@base-ui/react@^1.10.0`.

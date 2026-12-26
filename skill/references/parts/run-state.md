@@ -3,7 +3,7 @@
 Whether a run of steps goes on, is done or has failed.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/run-state
+npx shadcn@latest add fang2hou/mochi/run-state
 ```
 
 Files: `run-state.ts`. Comes with: `locale`.

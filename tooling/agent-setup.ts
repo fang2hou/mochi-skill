@@ -1,4 +1,9 @@
 import { brand, skillCommand } from "./brand";
+import {
+  type PackageManager,
+  runners,
+  serverRunners,
+} from "./package-managers";
 
 export const componentsJson = `{
   "$schema": "https://ui.shadcn.com/schema.json",
@@ -33,33 +38,42 @@ interface AgentCommands {
   readonly mcp: string;
 }
 
-const serverCommand = "npx shadcn@latest mcp";
+const serverCommand = (manager: PackageManager) =>
+  `${serverRunners[manager]} shadcn@latest mcp`;
 
-export const mcpJson = `{
+const mcpJson = (manager: PackageManager) => {
+  const [command, ...args] = serverCommand(manager).split(" ");
+  return `{
   "mcpServers": {
     "shadcn": {
-      "command": "npx",
-      "args": ["shadcn@latest", "mcp"]
+      "command": "${command}",
+      "args": [${args.map((arg) => `"${arg}"`).join(", ")}]
     }
   }
 }`;
-
-const skillFor = (agent: string) => `${skillCommand} --agent ${agent} --yes`;
-
-// Only agents whose own documentation says the same as the command does.
-export const agents: Readonly<Record<AgentId, AgentCommands>> = {
-  claude: {
-    skill: skillFor("claude-code"),
-    mcp: `claude mcp add --scope project shadcn -- ${serverCommand}`,
-  },
-  codex: {
-    skill: skillFor("codex"),
-    mcp: `codex mcp add shadcn -- ${serverCommand}`,
-  },
-  other: { skill: skillCommand, mcp: mcpJson },
 };
 
-export const createCommand =
-  "bunx create-vite@latest . --template react-ts --no-interactive";
+// Only agents whose own documentation says the same as the command does.
+export function agentCommands(
+  manager: PackageManager,
+): Readonly<Record<AgentId, AgentCommands>> {
+  const skill = skillCommand(manager);
+  const server = serverCommand(manager);
+  return {
+    claude: {
+      skill: `${skill} --agent claude-code --yes`,
+      mcp: `claude mcp add --scope project shadcn -- ${server}`,
+    },
+    codex: {
+      skill: `${skill} --agent codex --yes`,
+      mcp: `codex mcp add shadcn -- ${server}`,
+    },
+    other: { skill, mcp: mcpJson(manager) },
+  };
+}
 
-export const listCommand = `bunx shadcn@latest list ${brand.repository}`;
+export const createCommand = (manager: PackageManager) =>
+  `${runners[manager]} create-vite@latest . --template react-ts --no-interactive`;
+
+export const listCommand = (manager: PackageManager) =>
+  `${runners[manager]} shadcn@latest list ${brand.repository}`;

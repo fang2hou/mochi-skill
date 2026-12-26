@@ -1,6 +1,10 @@
 import { Bot, Copy } from "lucide-react";
 import { useState } from "react";
-import { type AgentId, agentIds, agents } from "../../tooling/agent-setup";
+import {
+  agentCommands,
+  type AgentId,
+  agentIds,
+} from "../../tooling/agent-setup";
 import { Button } from "../../registry/ui/button";
 import {
   Card,
@@ -32,7 +36,8 @@ import { ClaudeMark, CodexMark } from "./agent-marks";
 import { agentPrompt } from "./agent-prompt";
 import { agentSetupTexts } from "./agent-setup-texts";
 import { CopyCommand } from "./copy-command";
-import { useTexts } from "./language";
+import { useLanguage, useTexts } from "./language";
+import { PackageManagerControl, usePackageManager } from "./package-manager";
 import { frameTexts } from "./texts";
 import "./agent-setup.css";
 
@@ -43,7 +48,7 @@ function CopyPromptButton({
   children,
 }: Pick<FeedbackButtonProps, "tone" | "children">) {
   const frame = useTexts(frameTexts);
-  const prompt = useTexts(agentPrompt);
+  const prompt = agentPrompt(useLanguage(), usePackageManager());
   const { state, run } = useFeedback();
   return (
     <FeedbackButton
@@ -62,7 +67,8 @@ function CopyPromptButton({
 function PromptDialog() {
   const t = useTexts(agentSetupTexts);
   const frame = useTexts(frameTexts);
-  const pieces = useTexts(agentPrompt).split(/^```\w*\n?/m);
+  const prompt = agentPrompt(useLanguage(), usePackageManager());
+  const pieces = prompt.split(/^```\w*\n?/m);
   return (
     <Dialog>
       <DialogTrigger render={<Button tone="secondary" />}>
@@ -129,6 +135,7 @@ export function AgentSetup() {
   const t = useTexts(agentSetupTexts);
   const names = { claude: "Claude Code", codex: "Codex", other: t.other };
   const [agent, setAgent] = useState<AgentId>("claude");
+  const commands = agentCommands(usePackageManager())[agent];
   return (
     <section className="pv-opening__section pv-agents">
       <div className="pv-agents__lead">
@@ -140,27 +147,27 @@ export function AgentSetup() {
         </div>
       </div>
       <div className="pv-agents__choice">
-        <div>
-          <h3 className="ui-chrome">{t.byHand}</h3>
-          <p>{t.byHandNote}</p>
+        <h3 className="ui-chrome">{t.byHand}</h3>
+        <div className="pv-agents__controls">
+          <SegmentedControl
+            label={t.agent}
+            options={agentIds.map((id) => ({
+              value: id,
+              label: names[id],
+              icon: marks[id],
+            }))}
+            value={agent}
+            onValueChange={setAgent}
+          />
+          <PackageManagerControl />
         </div>
-        <SegmentedControl
-          label={t.agent}
-          options={agentIds.map((id) => ({
-            value: id,
-            label: names[id],
-            icon: marks[id],
-          }))}
-          value={agent}
-          onValueChange={setAgent}
-        />
       </div>
       <div className="pv-agents__ways">
         <Way
           title={t.skill}
           text={t.skillText}
           label={t.command}
-          command={agents[agent].skill}
+          command={commands.skill}
           note={t.skillNote(agent)}
           request={t.skillRequest}
         />
@@ -168,7 +175,7 @@ export function AgentSetup() {
           title="MCP"
           text={t.mcpText}
           label={agent === "other" ? t.configuration : t.command}
-          command={agents[agent].mcp}
+          command={commands.mcp}
           note={t.mcpNote(agent)}
           request={t.mcpRequest}
         />

@@ -3,7 +3,7 @@
 A border around a part of a screen: an error in it leaves the rest working.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/pane
+npx shadcn@latest add fang2hou/mochi/pane
 ```
 
 Files: `pane.tsx`. Comes with: `button`, `card`, `error-bar`, `error-reports`, `page`, `toast`, `ui-text`.

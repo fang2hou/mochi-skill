@@ -5,7 +5,7 @@ One or several of about 5 to 20 known options, composed by hand.
 Not for: 2 to 4 short options (`segmented-control`), options one has to search (`combobox`), commands (`menu`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/select
+npx shadcn@latest add fang2hou/mochi/select
 ```
 
 Files: `select.tsx`. Comes with: `field-box`, `icon`, `option-list`, `part`, `portal-host`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

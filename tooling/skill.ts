@@ -24,7 +24,7 @@ export function skillPages(input: {
   const { parts, problems } = buildCatalogue({
     ...input,
     notes: partNotes,
-    command: installCommand,
+    command: (...parts) => installCommand("npm", ...parts),
   });
   return {
     pages: new Map([
