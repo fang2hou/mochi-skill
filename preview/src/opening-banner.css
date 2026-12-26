@@ -128,7 +128,7 @@
 }
 
 .pv-banner__title .pv-flavours {
-  margin-top: 20px;
+  margin-top: 25px;
 }
 
 .pv-banner__start {
@@ -196,7 +196,7 @@
   }
 
   .pv-banner__mochi {
-    margin-block: calc(225px - var(--height)) 18px;
+    margin-block: calc(241px - var(--height)) 18px;
   }
 
   .pv-banner__start {
