@@ -127,6 +127,8 @@
         "fang2hou/mochi/skeleton-shape",
         "fang2hou/mochi/slider",
         "fang2hou/mochi/sliding-ground",
+        "fang2hou/mochi/soft-ground",
+        "fang2hou/mochi/soft-plates",
         "fang2hou/mochi/soft-shape",
         "fang2hou/mochi/source",
         "fang2hou/mochi/spinner",
@@ -1473,14 +1475,12 @@
       "name": "following-plate",
       "type": "registry:ui",
       "title": "Following plate",
-      "description": "The ground that follows the pointer and the one that slides to the current row, in a column of rows of your own. A row takes the ink while the plate is on its way and turns bold once it lies under it; ui-bold-room with data-text keeps the room of a bold name.",
+      "description": "The ground that follows the pointer and the soft one that goes to the current row, in a column of rows of your own. Put it first in the column, which is positioned and has 4 px free at its sides. A row takes the ink as far as the ground lies under it and turns bold once it has arrived; --plate-row-ink is the ink of the other rows, and ui-bold-room with data-text keeps the room of a bold name.",
       "categories": ["motion"],
       "dependencies": ["motion@^14.14.0"],
       "registryDependencies": [
-        "fang2hou/mochi/ground-arrival",
-        "fang2hou/mochi/plate-motion",
-        "fang2hou/mochi/press",
-        "fang2hou/mochi/sliding-ground",
+        "fang2hou/mochi/soft-ground",
+        "fang2hou/mochi/soft-plates",
         "fang2hou/mochi/theme"
       ],
       "files": [
@@ -2234,7 +2234,7 @@
       "name": "plate-motion",
       "type": "registry:ui",
       "title": "plate-motion",
-      "description": "The springs of a plate that can be sent elsewhere at any moment, and the row under the pointer.",
+      "description": "The springs of a ground that slides along a row and can be sent elsewhere at any moment.",
       "dependencies": ["motion@^14.14.0"],
       "registryDependencies": [
         "fang2hou/mochi/ground-arrival",
@@ -2955,7 +2955,7 @@
       "name": "sliding-ground",
       "type": "registry:ui",
       "title": "sliding-ground",
-      "description": "One element that slides to a place of any length by its transform, keeps its corners, and goes on from its place and at its speed when it is sent elsewhere.",
+      "description": "One element that slides along a row to a place of any length by its transform, keeps its corners, and goes on from its place and at its speed when it is sent elsewhere.",
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/glide",
@@ -2968,6 +2968,41 @@
           "path": "registry/ui/sliding-ground.ts",
           "type": "registry:ui",
           "target": "@ui/sliding-ground.ts"
+        }
+      ]
+    },
+    {
+      "name": "soft-ground",
+      "type": "registry:ui",
+      "title": "soft-ground",
+      "description": "The way of the grounds of a list, known before it begins: the soft one of the current row, the one under the pointer that it covers, and the row at a height.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/soft-ground.ts",
+          "type": "registry:ui",
+          "target": "@ui/soft-ground.ts"
+        }
+      ]
+    },
+    {
+      "name": "soft-plates",
+      "type": "registry:ui",
+      "title": "soft-plates",
+      "description": "The plates of a list, moved by the browser alone along the way that soft-ground works out.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/ground-arrival",
+        "fang2hou/mochi/soft-ground",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/soft-plates.ts",
+          "type": "registry:ui",
+          "target": "@ui/soft-plates.ts"
         }
       ]
     },

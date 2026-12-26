@@ -30,8 +30,16 @@
     margin-top: calc(var(--space-2) * -1);
   }
 
-  .ui-sidebar__content {
-    padding: var(--space-2) 0 var(--space-8) var(--sidebar-start);
+  /* A plate that runs into itself is up to 4 px wider than the rows at each side. The view reaches that far into the room
+     of the scroll bar, so that it is not cut and the rows stay where they are. */
+  .ui-sidebar__scroll > .ui-sidebar__content.ui-scroll-area__viewport {
+    --plate-room: 4px;
+
+    margin-inline-end: calc(
+      var(--scroll-track-inset, 2px) + 14px - var(--plate-room)
+    );
+    padding-block: var(--space-2) var(--space-8);
+    padding-inline: var(--sidebar-start) var(--plate-room);
   }
 
   .ui-sidebar__list {
@@ -71,7 +79,6 @@
     border-radius: var(--sidebar-radius);
     corner-shape: squircle;
     background: none;
-    color: var(--color-text);
     font: inherit;
     font-size: var(--text-md);
     line-height: var(--sidebar-row);
@@ -129,11 +136,14 @@
   .ui-sidebar__trailing {
     flex: 1 1 0;
     min-width: 3ch;
-    color: var(--plate-quiet-ink, var(--color-text-muted));
+    color: color-mix(
+      in srgb,
+      var(--plate-current-ink, var(--color-on-accent-tint)) var(--plate-cover),
+      var(--color-text-muted)
+    );
     font-size: var(--text-2xs);
     font-weight: 400;
     text-align: end;
-    transition: color var(--plate-fade, 0s);
   }
 
   .ui-sidebar__none {
@@ -152,7 +162,7 @@
   }
 
   @media (hover: none) {
-    .ui-sidebar__item:active:not([aria-current]) {
+    .ui-sidebar__item:active:not([aria-current], .ui-sidebar__list *) {
       background: var(--color-control-hover);
     }
   }

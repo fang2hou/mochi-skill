@@ -8,21 +8,6 @@ export interface Span {
   readonly bottom: number;
 }
 
-// Rows closer than this belong together, and the gap between them to the nearer one.
-const closeGap = 8;
-
-// The row at a height, or none on a heading and outside the list. The rows are in order.
-export function rowAt(rows: readonly Span[], y: number): number | undefined {
-  const after = rows.findIndex(({ bottom }) => y < bottom);
-  const next = rows[after];
-  if (next === undefined) return undefined;
-  if (y >= next.top) return after;
-  const previous = rows[after - 1];
-  if (previous === undefined || next.top - previous.bottom > closeGap)
-    return undefined;
-  return y - previous.bottom < next.top - y ? after - 1 : after;
-}
-
 export interface Feel {
   // How long a move seems to take, in seconds, whatever its length.
   readonly duration: number;
@@ -32,16 +17,8 @@ export interface Feel {
   readonly trail: number;
 }
 
-export const selectionFeel: Feel = {
-  duration: 0.38,
-  bounce: 0.28,
-  trail: 0.064,
-};
-
 // In a row of tabs or segments.
 export const thumbFeel: Feel = { duration: 0.32, bounce: 0.12, trail: 0.045 };
-
-export const hoverFeel: Feel = { duration: 0.2, bounce: 0.3, trail: 0.03 };
 
 // A bounce is a share of the way, so a long way would throw the plate over its neighbours.
 const mostOvershoot = 4;

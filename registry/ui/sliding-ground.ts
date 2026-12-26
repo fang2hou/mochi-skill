@@ -1,13 +1,6 @@
 import { still } from "./glide";
-import {
-  arrivalMs,
-  type Course,
-  courseFrames,
-  type Stretch,
-} from "./ground-arrival";
+import { type Course, courseFrames, type Stretch } from "./ground-arrival";
 import { type Feel, PlateMotion } from "./plate-motion";
-
-export type Axis = "X" | "Y";
 
 // The box has the length of the place it goes to. On its way it is stretched about that place, which is also the middle
 // of a press.
@@ -59,68 +52,37 @@ export class GroundRide {
 // What changes along with the ground, for as long as it is on its way.
 export type Company = (course: Course) => readonly Animation[];
 
-// The browser alone moves a ground beside the thread of the page, so a busy page does not hold it up. But a colour only
-// changes on that thread: where letters are readable on one side of the edge alone, the ground must move there too, or
-// it would run ahead of their ink.
-export type Mover = "browser" | "page";
-
-// One element, there from the first paint to the last, that only ever moves by its transform. Its sheet makes that of
-// `--ground-shift` and `--ground-stretch`.
+// One element, there from the first paint to the last, that only ever moves along a row by its transform. Its sheet makes
+// that of `--ground-shift` and `--ground-stretch`, so the page moves it, on the thread that also changes the colours:
+// where letters are readable on one side of its edge alone, a ground that the browser moves beside the page would run
+// ahead of their ink.
 export class SlidingGround {
   readonly #element: HTMLElement;
-  readonly #axis: Axis;
   readonly #ride: GroundRide;
-  readonly #mover: Mover;
 
-  constructor(
-    element: HTMLElement,
-    axis: Axis,
-    ride: GroundRide,
-    mover: Mover,
-  ) {
+  constructor(element: HTMLElement, ride: GroundRide) {
     this.#element = element;
-    this.#axis = axis;
     this.#ride = ride;
-    this.#mover = mover;
   }
 
-  #animate(course: Course, to: Stretch): readonly [Animation, ...Animation[]] {
-    const options = { duration: course.ms };
-    const shapes = courseFrames(course).map((at) => {
-      const { shift, stretch } = groundShape(at, to);
-      return { shift: `${shift.toFixed(3)}px`, stretch: stretch.toFixed(5) };
-    });
-    if (this.#mover === "page")
-      return [
-        this.#element.animate(
-          shapes.map(({ shift, stretch }) => ({
-            "--ground-shift": shift,
-            "--ground-stretch": stretch,
-          })),
-          options,
-        ),
-      ];
-    const axis = this.#axis;
-    return [
-      this.#element.animate(
-        shapes.map(({ shift, stretch }) => ({
-          transform: `translate${axis}(${shift}) scale${axis}(${stretch})`,
-        })),
-        options,
-      ),
-      this.#element.animate(
-        shapes.map(({ stretch }) => ({ "--ground-stretch": stretch })),
-        options,
-      ),
-    ];
+  #animate(course: Course, to: Stretch): Animation {
+    return this.#element.animate(
+      courseFrames(course).map((at) => {
+        const { shift, stretch } = groundShape(at, to);
+        return {
+          "--ground-shift": `${shift.toFixed(3)}px`,
+          "--ground-stretch": stretch.toFixed(5),
+        };
+      }),
+      { duration: course.ms },
+    );
   }
 
   #rest(to: Stretch) {
     const { style } = this.#element;
     const { shift, middle } = groundShape(to, to);
-    const across = this.#axis === "X";
-    style[across ? "width" : "height"] = `${to.end - to.start}px`;
-    style.transformOrigin = across ? `${middle}px 50%` : `50% ${middle}px`;
+    style.width = `${to.end - to.start}px`;
+    style.transformOrigin = `${middle}px 50%`;
     style.setProperty("--ground-shift", `${shift}px`);
   }
 
@@ -140,9 +102,8 @@ export class SlidingGround {
       return;
     }
     const course = motion.course();
-    const own = this.#animate(course, to);
-    const [clock] = own;
-    const animations = [...own, ...company(course)];
+    const clock = this.#animate(course, to);
+    const animations = [clock, ...company(course)];
     // A slide that takes over from another one must not wait for the next frame.
     const now = this.#element.ownerDocument.timeline.currentTime;
     if (goesOn && now !== null)
@@ -155,20 +116,4 @@ export class SlidingGround {
       },
     };
   }
-}
-
-// The chosen item is bold from the start; until the ground lies under it, it keeps the weight of the others.
-export function plainUntilArrival(
-  item: HTMLElement,
-  other: HTMLElement | undefined,
-  place: Stretch,
-  course: Course,
-): readonly Animation[] {
-  if (other === undefined) return [];
-  const { fontWeight } = getComputedStyle(other);
-  return [
-    item.animate([{ fontWeight }, { fontWeight }], {
-      duration: arrivalMs(course, place),
-    }),
-  ];
 }

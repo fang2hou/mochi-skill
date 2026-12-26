@@ -359,17 +359,23 @@ const id = toast.add({
     not: "`tabs` and `segmented-control`; they have it.",
   },
   "following-plate": {
-    use: "The ground that follows the pointer and the one that slides to the current row, in a column of rows of your own. A row takes the ink while the plate is on its way and turns bold once it lies under it; `ui-bold-room` with `data-text` keeps the room of a bold name.",
+    use: "The ground that follows the pointer and the soft one that goes to the current row, in a column of rows of your own. Put it first in the column, which is positioned and has 4 px free at its sides. A row takes the ink as far as the ground lies under it and turns bold once it has arrived; `--plate-row-ink` is the ink of the other rows, and `ui-bold-room` with `data-text` keeps the room of a bold name.",
     not: "`sidebar`; it has it. A row of segments or tabs (`selection-thumb`).",
   },
   "ground-arrival": {
     use: "The way of a ground that slides, frame by frame, when it lies under the chosen item, which turns bold then, and how much of the letters it covers.",
   },
   "sliding-ground": {
-    use: "One element that slides to a place of any length by its transform, keeps its corners, and goes on from its place and at its speed when it is sent elsewhere.",
+    use: "One element that slides along a row to a place of any length by its transform, keeps its corners, and goes on from its place and at its speed when it is sent elsewhere.",
   },
   "plate-motion": {
-    use: "The springs of a plate that can be sent elsewhere at any moment, and the row under the pointer.",
+    use: "The springs of a ground that slides along a row and can be sent elsewhere at any moment.",
+  },
+  "soft-ground": {
+    use: "The way of the grounds of a list, known before it begins: the soft one of the current row, the one under the pointer that it covers, and the row at a height.",
+  },
+  "soft-plates": {
+    use: "The plates of a list, moved by the browser alone along the way that `soft-ground` works out.",
   },
   choice: {
     use: "The label, the description and the card around a check box, radio or switch.",

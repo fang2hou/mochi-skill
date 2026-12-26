@@ -64,7 +64,6 @@ const row = {
   outlineOffset: -2,
   borderRadius: "var(--radius-button)",
   background: "none",
-  color: "var(--color-text)",
   textAlign: "start",
   cursor: "pointer",
 } as const;
