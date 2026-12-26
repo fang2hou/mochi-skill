@@ -25,6 +25,7 @@ import { DemoCompare } from "./compare";
 import { Code } from "./demo";
 import { demos } from "virtual:preview-index";
 import { useLanguage, useTexts, type Texts } from "./language";
+import { usePackageManager } from "./package-manager";
 import { useRoute } from "./route";
 import { frameTexts } from "./texts";
 import "./example.css";
@@ -137,6 +138,7 @@ function ExampleCode({ code, fileName }: CodeProps) {
 // The parts the install command of the page does not bring.
 function Needs({ parts }: { readonly parts: readonly string[] }) {
   const t = useTexts(frameTexts);
+  const manager = usePackageManager();
   return (
     <div className="pv-example__needs">
       <span className="ui-chrome">{t.alsoNeeds}</span>
@@ -153,7 +155,10 @@ function Needs({ parts }: { readonly parts: readonly string[] }) {
           </li>
         ))}
       </ul>
-      <CopyButton text={installCommand(...parts)} label={t.copyInstall} />
+      <CopyButton
+        text={installCommand(manager, ...parts)}
+        label={t.copyInstall}
+      />
     </div>
   );
 }

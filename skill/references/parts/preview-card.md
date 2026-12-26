@@ -5,7 +5,7 @@ A look at what lies behind a link, on hover: a mark that tells the kind, the tit
 Not for: anything one has to press or cannot find elsewhere (`popover`); a `badge` for the kind, which the mark tells.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/preview-card
+npx shadcn@latest add fang2hou/mochi/preview-card
 ```
 
 Files: `preview-card.tsx`, `preview-card.css`. Comes with: `facts`, `floating-placement`, `part`, `portal-host`, `presence`. npm: `@base-ui/react@^1.10.0`.

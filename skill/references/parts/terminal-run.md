@@ -5,7 +5,7 @@ A command an agent runs, with its output as it comes in (`TerminalRun`); inside 
 Not for: a command the user is to copy (`code-block`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/terminal-run
+npx shadcn@latest add fang2hou/mochi/terminal-run
 ```
 
 Files: `terminal-run.tsx`, `terminal-run.css`. Comes with: `code-block`, `part`, `run-line`, `run-state`, `scroll-area`, `ui-text`, `use-follow-end`. npm: `lucide-react@^1.91.0`.

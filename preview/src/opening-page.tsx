@@ -9,6 +9,7 @@ import { pressClass } from "../../registry/ui/press";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { AgentSetup } from "./agent-setup";
 import { CodeBlock } from "./code-block";
+import { CopyCommandWithChoice } from "./copy-command";
 import { DemoBoundary } from "./demo-boundary";
 import { demos, groupNames, groups, type Demo } from "./demos";
 import { ExamplesAlone } from "./example";
@@ -16,12 +17,11 @@ import { useLanguage, useTexts } from "./language";
 import { nothingToLoad } from "./loading";
 import { OpeningBanner } from "./opening-banner";
 import { OpeningWall } from "./opening-wall";
+import { usePackageManager } from "./package-manager";
 import { TileSkeleton } from "./page-skeletons";
 import { fullRows } from "./row-sums";
 import { openingTexts } from "./texts";
 import "./opening-page.css";
-
-const commands = [installCommand("all"), installCommand("dialog")].join("\n");
 
 const sides = `:root {
   color-scheme: light dark;
@@ -29,6 +29,10 @@ const sides = `:root {
 
 function Start() {
   const t = useTexts(openingTexts);
+  const manager = usePackageManager();
+  const commands = ["all", "dialog"]
+    .map((part) => installCommand(manager, part))
+    .join("\n");
   return (
     <ol className="pv-start">
       <li>
@@ -43,7 +47,7 @@ function Start() {
           <h3>{t.add}</h3>
           <p>{t.addNote}</p>
         </div>
-        <CodeBlock code={commands} />
+        <CopyCommandWithChoice command={commands} block />
       </li>
       <li>
         <div>

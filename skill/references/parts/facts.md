@@ -5,7 +5,7 @@ Facts or figures side by side in one line, told apart by space and weight (`Fact
 Not for: a state (`badge`), columns that line up from row to row (`list`, `table`), the figures a page is about (`stat-tile`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/facts
+npx shadcn@latest add fang2hou/mochi/facts
 ```
 
 Files: `facts.tsx`, `facts.css`. Comes with: `part`.

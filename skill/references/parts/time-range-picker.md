@@ -3,7 +3,7 @@
 A start and an end within a day.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/time-range-picker
+npx shadcn@latest add fang2hou/mochi/time-range-picker
 ```
 
 Files: `time-range-picker.tsx`, `time-range-picker.css`. Comes with: `locale`, `part`, `scroll-area`, `time-format`, `time-slots`, `ui-text`.

@@ -5,7 +5,7 @@ A detail or a list from the edge, with the page still in mind; the sheet from be
 Not for: a question (`alert-dialog`), a short task (`dialog`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/drawer
+npx shadcn@latest add fang2hou/mochi/drawer
 ```
 
 Files: `drawer.tsx`, `drawer.css`. Comes with: `button`, `icon`, `part`, `portal-host`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

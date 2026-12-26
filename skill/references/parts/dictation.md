@@ -5,7 +5,7 @@ Speaking instead of typing: a microphone beside send (`DictationButton`, for `vo
 Not for: talking with the agent (`voice-conversation`), recording sound; it asks for no microphone and recognises nothing.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/dictation
+npx shadcn@latest add fang2hou/mochi/dictation
 ```
 
 Files: `dictation.tsx`, `dictation.css`. Comes with: `announcement`, `button`, `changing-text`, `elapsed-time`, `exchange`, `icon`, `part`, `ui-text`, `use-takeover`, `voice-level`, `voice-motion`. npm: `lucide-react@^1.91.0`.

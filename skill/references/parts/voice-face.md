@@ -5,7 +5,7 @@ The mochi of a `voice-conversation` alone, at any size: its look says whether th
 Not for: an avatar in a list (`avatar`), a sign of work in a line (`spinner`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/voice-face
+npx shadcn@latest add fang2hou/mochi/voice-face
 ```
 
 Files: `voice-face.tsx`, `voice-face.css`. Comes with: `glide`, `part`, `soft-shape`, `voice-look`, `voice-motion`.

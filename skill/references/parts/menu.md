@@ -5,7 +5,7 @@ Commands on one thing, behind a button.
 Not for: a value in a form (`select`), one or two commands there is room for (`button`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/menu
+npx shadcn@latest add fang2hou/mochi/menu
 ```
 
 Files: `menu.tsx`, `menu.css`. Comes with: `floating-placement`, `icon`, `part`, `portal-host`, `presence`, `press`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

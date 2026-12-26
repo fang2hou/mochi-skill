@@ -5,7 +5,7 @@ The last of the `MessageActions`: read an answer aloud, pause, go on and stop. T
 Not for: talking with the agent (`voice-conversation`), a player for sound.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/read-aloud
+npx shadcn@latest add fang2hou/mochi/read-aloud
 ```
 
 Files: `read-aloud.tsx`, `read-aloud.css`. Comes with: `announcement`, `button`, `icon`, `part`, `presence`, `ui-text`. npm: `lucide-react@^1.91.0`.

@@ -3,7 +3,7 @@
 A key or a shortcut in a text or at the end of a row.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/kbd
+npx shadcn@latest add fang2hou/mochi/kbd
 ```
 
 Files: `kbd.tsx`, `kbd.css`. Comes with: `part`.

@@ -5,7 +5,7 @@ A property, a topic or a small fact beside others.
 Not for: a state (`badge`), a filter to press (`toggle`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/chip
+npx shadcn@latest add fang2hou/mochi/chip
 ```
 
 Files: `chip.tsx`, `chip.css`. Comes with: `part`.

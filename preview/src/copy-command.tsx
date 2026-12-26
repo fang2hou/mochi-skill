@@ -6,6 +6,7 @@ import { Icon } from "../../registry/ui/icon";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { Tooltip } from "../../registry/ui/tooltip";
 import { useTexts } from "./language";
+import { PackageManagerControl } from "./package-manager";
 import { frameTexts } from "./texts";
 
 interface CopyButtonProps {
@@ -41,19 +42,54 @@ interface CopyCommandProps {
   readonly command: string;
 }
 
+function CommandText({ command }: CopyCommandProps) {
+  return (
+    <Exchange value={formOf(command)} className="pv-command__body">
+      <ScrollArea horizontal className="pv-command__scroll">
+        <ChangingText
+          render={<code />}
+          className="pv-command__text"
+          text={command}
+        />
+      </ScrollArea>
+    </Exchange>
+  );
+}
+
 export function CopyCommand({ command }: CopyCommandProps) {
   return (
     <div className="pv-command">
-      <Exchange value={formOf(command)} className="pv-command__body">
-        <ScrollArea horizontal className="pv-command__scroll">
-          <ChangingText
-            render={<code />}
-            className="pv-command__text"
-            text={command}
-          />
-        </ScrollArea>
-      </Exchange>
+      <CommandText command={command} />
       <CopyButton text={command} iconOnly />
+    </div>
+  );
+}
+
+interface CopyCommandWithChoiceProps extends CopyCommandProps {
+  // It stands among blocks of code and has their copy button.
+  readonly block?: boolean;
+}
+
+// With the package manager to choose above the command. The choice holds for the whole site.
+export function CopyCommandWithChoice({
+  command,
+  block = false,
+}: CopyCommandWithChoiceProps) {
+  return (
+    <div
+      className={`pv-command pv-command--choice${block ? " pv-command--block" : ""}`}
+    >
+      <div className="pv-command__head">
+        <PackageManagerControl size="compact" />
+        {block ? (
+          <div className="pv-codeblock__copy">
+            <CopyButton text={command} />
+          </div>
+        ) : (
+          <CopyButton text={command} iconOnly />
+        )}
+      </div>
+      <CommandText command={command} />
     </div>
   );
 }

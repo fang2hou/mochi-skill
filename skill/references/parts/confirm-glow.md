@@ -5,7 +5,7 @@ One soft light from the edge of a control of your own, once its check is drawn: 
 Not for: `feedback`, `check-box` and `toast`, which do it already; a value that changed by itself, a first render, an error, decoration.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/confirm-glow
+npx shadcn@latest add fang2hou/mochi/confirm-glow
 ```
 
 Files: `confirm-glow.ts`, `confirm-glow.css`. Comes with: `light-room`.

@@ -233,9 +233,52 @@
   background: var(--ground);
 }
 
-.pv-command > .pv-copy-icon {
+.pv-command .pv-copy-icon {
   flex: none;
   margin-block: calc((var(--height) - 28px) / 2);
+}
+
+/* The names lie on the ground of the box itself: their row has no track, and its inset is that of the box. */
+.pv-command--choice {
+  --inset: calc((var(--height) - 28px) / 2);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0 0 var(--space-3);
+}
+
+.pv-command__head {
+  display: flex;
+  justify-content: space-between;
+  padding-inline-end: var(--inset);
+}
+
+.pv-command__head .ui-segmented {
+  --color-track: transparent;
+  --control-inset: var(--inset);
+  --segment-track: var(--height);
+  --holder-radius: var(--radius-button-group);
+}
+
+/* The names are centred in columns as wide as `pnpm`, which has one `p` more than `npm`. Half of it less at the sides
+   puts the first letter of `npm` over that of the command, whatever the font and its size. */
+.pv-command__head .ui-segmented__item {
+  padding-inline: calc(var(--space-8) - var(--inset) - 0.3em);
+}
+
+/* Among blocks of code its copy button is theirs. */
+.pv-command--block {
+  --height: 40px;
+  position: relative;
+}
+
+/* The fade ends before the round corner, which it would fill. */
+.pv-command--choice > .pv-command__body {
+  margin-inline-end: var(--space-5);
+}
+
+.pv-command--choice .pv-command__text {
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-8);
 }
 
 .pv-command__body {
@@ -622,6 +665,15 @@
   .pv-command {
     --height: 40px;
     padding-inline-end: var(--space-3);
+  }
+
+  .pv-command--choice {
+    padding-inline-end: 0;
+  }
+
+  .pv-command--block {
+    --height: 52px;
+    --inset: 6px;
   }
 
   .pv-install__facts a {

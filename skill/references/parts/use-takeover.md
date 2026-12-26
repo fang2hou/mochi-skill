@@ -3,7 +3,7 @@
 For a mode that takes the place of what one was doing: it has the focus, Escape leaves it, and the focus goes back.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/use-takeover
+npx shadcn@latest add fang2hou/mochi/use-takeover
 ```
 
 Files: `use-takeover.ts`.

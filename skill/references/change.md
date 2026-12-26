@@ -68,9 +68,11 @@ A plain rule needs no `!important`. Do not aim at the inner classes of a part (`
 
 ## Take a later version
 
+The commands use `npx`; take the form of the project's own package manager, as `take.md` lists them.
+
 ```sh
 bun <this skill>/scripts/review.ts --copies src/ui               # which files, and whose changes
-bunx shadcn@latest add fang2hou/mochi/button --diff        # what differs; writes nothing
+npx shadcn@latest add fang2hou/mochi/button --diff        # what differs; writes nothing
 ```
 
 The first tells three cases apart. Commit before any of them.
@@ -78,7 +80,7 @@ The first tells three cases apart. Commit before any of them.
 **"behind, unchanged here"**: take it, then put back the files that were "changed here", because `--overwrite` replaces everything the part brings:
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/button --overwrite --yes
+npx shadcn@latest add fang2hou/mochi/button --overwrite --yes
 git checkout -- src/ui/icon.css      # each file that was changed here
 ```
 
@@ -95,4 +97,4 @@ git merge-file src/ui/$file /tmp/base /tmp/theirs                # marks what it
 
 Resolve what is marked: the project's change is wanted, and so is the new version around it. A part whose change is now in mochi itself takes the new file whole.
 
-Then add the npm packages and files the new version needs (`yes n | bunx shadcn@latest add … --yes`), run the type check, run `review.ts --copies` again, and look at the part in the browser. Update the `.tsx` and the `.css` of a part together.
+Then add the npm packages and files the new version needs (`yes n | npx shadcn@latest add … --yes`), run the type check, run `review.ts --copies` again, and look at the part in the browser. Update the `.tsx` and the `.css` of a part together.

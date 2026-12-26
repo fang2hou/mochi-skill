@@ -5,7 +5,7 @@ Loading: the shape of a text, rows of a list, a table, a card or a chart, as hig
 Not for: a single value (`skeleton`), a press being worked on (`feedback`), work without a shape (`spinner`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/skeleton-shape
+npx shadcn@latest add fang2hou/mochi/skeleton-shape
 ```
 
 Files: `skeleton-shape.tsx`, `skeleton-shape.css`. Comes with: `announcement`, `card`, `list`, `part`, `skeleton`, `table`, `ui-text`.

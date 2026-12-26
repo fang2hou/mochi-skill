@@ -5,7 +5,7 @@ What an agent does and did, step by step; one line once it is finished.
 Not for: steps the user goes through, a share that can be measured (`progress-bar`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/run-steps
+npx shadcn@latest add fang2hou/mochi/run-steps
 ```
 
 Files: `run-steps.tsx`, `run-steps.css`. Comes with: `part`, `run-line`, `run-state`, `time-format`, `ui-text`.

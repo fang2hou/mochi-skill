@@ -5,7 +5,7 @@ Anything a press sets off; `IconButton` where the icon alone is understood, with
 Not for: work the user waits for (`feedback`), an on and off state (`toggle`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/button
+npx shadcn@latest add fang2hou/mochi/button
 ```
 
 Files: `button.tsx`, `button.css`. Comes with: `part`, `press`. npm: `@base-ui/react@^1.10.0`.

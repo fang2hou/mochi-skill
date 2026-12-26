@@ -5,7 +5,7 @@ A text that changes in place among a known few, at the width of the longest. Its
 Not for: a free text or a figure (`changing-text`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/stable-text
+npx shadcn@latest add fang2hou/mochi/stable-text
 ```
 
 Files: `stable-text.tsx`, `stable-text.css`. Comes with: `changing-text`, `part`.

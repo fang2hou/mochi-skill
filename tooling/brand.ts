@@ -1,3 +1,5 @@
+import { type PackageManager, runners } from "./package-managers";
+
 export const brand = {
   name: "mochi",
   repository: "fang2hou/mochi",
@@ -30,10 +32,14 @@ export const mark: readonly Piece[] = [
   },
 ];
 
-export const installCommand = (...items: readonly string[]) =>
+export const installCommand = (
+  manager: PackageManager,
+  ...items: readonly string[]
+) =>
   [
-    "bunx shadcn@latest add",
+    `${runners[manager]} shadcn@latest add`,
     ...items.map((item) => `${brand.repository}/${item}`),
   ].join(" ");
 
-export const skillCommand = `bunx skills add ${brand.repository}`;
+export const skillCommand = (manager: PackageManager) =>
+  `${runners[manager]} skills add ${brand.repository}`;

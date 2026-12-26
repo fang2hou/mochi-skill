@@ -5,7 +5,7 @@ What failed in this place, and the way on.
 Not for: advice or a state (`notice`), an error of one field (`field`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/error-bar
+npx shadcn@latest add fang2hou/mochi/error-bar
 ```
 
 Files: `error-bar.tsx`, `error-bar.css`. Comes with: `badge`, `part`, `ui-text`.

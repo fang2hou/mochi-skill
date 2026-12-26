@@ -5,7 +5,7 @@ A painted area with the right corners, for a frame of your own.
 Not for: ordinary content (`card`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/surface
+npx shadcn@latest add fang2hou/mochi/surface
 ```
 
 Files: `surface.tsx`, `surface.css`. Comes with: `part`.

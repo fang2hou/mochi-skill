@@ -5,7 +5,7 @@ Panels of one subject of which one is shown. A panel never decides the width: in
 Not for: a value (`segmented-control`), the pages of an app (links).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/tabs
+npx shadcn@latest add fang2hou/mochi/tabs
 ```
 
 Files: `tabs.tsx`, `tabs.css`. Comes with: `exchange`, `exchange-layers`, `option-list`, `part`, `segmented`, `selection-thumb`. npm: `@base-ui/react@^1.10.0`.

@@ -5,7 +5,7 @@ One turn of a conversation with an agent: the user's in a bubble at the end side
 Not for: a chat between people with many names (`list`), a Markdown renderer or a client for a model; pass what yours makes as children.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/message
+npx shadcn@latest add fang2hou/mochi/message
 ```
 
 Files: `message.tsx`, `message.css`. Comes with: `announcement`, `button`, `copy-button`, `feedback`, `icon`, `part`, `ui-text`. npm: `lucide-react@^1.91.0`.

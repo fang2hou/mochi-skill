@@ -5,7 +5,7 @@ Content that is exchanged in one place: it fades over, the room glides to the ne
 Not for: panels under tabs (`tabs`; they have it), a word, a figure or a command (`changing-text`), a label among a known few (`stable-text`), text that is being written.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/exchange
+npx shadcn@latest add fang2hou/mochi/exchange
 ```
 
 Files: `exchange.tsx`, `exchange.css`. Comes with: `exchange-layers`, `part`.

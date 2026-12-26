@@ -5,7 +5,7 @@ The language of the texts the parts bring (Japanese, Chinese, Korean, English; a
 Not for: the texts of the app itself.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/ui-text
+npx shadcn@latest add fang2hou/mochi/ui-text
 ```
 
 Files: `ui-text.tsx`. Comes with: `locale`.

@@ -5,7 +5,7 @@ The state of a thing in one word, filled.
 Not for: a property, a topic or a person (`chip`), anything to press (`button`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/badge
+npx shadcn@latest add fang2hou/mochi/badge
 ```
 
 Files: `badge.tsx`, `badge.css`. Comes with: `part`.

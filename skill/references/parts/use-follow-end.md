@@ -3,7 +3,7 @@
 Keeps the end of growing text in sight in a `scroll-area`, until the user scrolls up.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/use-follow-end
+npx shadcn@latest add fang2hou/mochi/use-follow-end
 ```
 
 Files: `use-follow-end.ts`.

@@ -5,7 +5,7 @@ A question before something that cannot be undone; `ConfirmDialog` is the usual 
 Not for: news (`toast`), anything that can be undone (do it, and offer the undo in a `toast`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/alert-dialog
+npx shadcn@latest add fang2hou/mochi/alert-dialog
 ```
 
 Files: `alert-dialog.tsx`. Comes with: `button`, `dialog`, `icon`, `part`, `portal-host`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

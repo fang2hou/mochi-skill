@@ -5,7 +5,7 @@ How much of the room of a conversation is used: a small ring for the row of a `c
 Not for: any other share of a limit (`meter`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/context-meter
+npx shadcn@latest add fang2hou/mochi/context-meter
 ```
 
 Files: `context-meter.tsx`, `context-meter.css`. Comes with: `context-use`, `facts`, `meter`, `part`, `press`, `preview-card`, `ui-text`.

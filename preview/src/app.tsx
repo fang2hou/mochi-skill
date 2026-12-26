@@ -143,7 +143,7 @@ function Navigation() {
               <SidebarItem
                 href="#/chat"
                 icon={MessagesSquare}
-                trailing={<Badge size="row">{t.example}</Badge>}
+                trailing={<Badge>{t.example}</Badge>}
                 current={route === "chat"}
                 {...loadsAhead(chatCode)}
               >

@@ -151,7 +151,7 @@ The registry check enforces the ones it can; the others hold all the same.
 - `mise run check:examples` compiles the code of every example in every language as a new Vite project would, and names the one that does not stand on its own.
 - The preview speaks Japanese, Simplified Chinese and English, frame and samples alike. Each language is written natively, with its own names and dates, without markers that the content is made up.
 - The name, the mark, the install address and the address of the site live in `tooling/brand.ts`, the title and description of the page in `preview/src/head-texts.ts`.
-- The commands per agent live in `tooling/agent-setup.ts`, the prompt to hand over in `preview/src/agent-prompt.ts`. The README repeats both and a test compares them. A command stands there only after it was run, and an agent only when its own documentation agrees.
+- The commands per agent live in `tooling/agent-setup.ts`, the prompt to hand over in `preview/src/agent-prompt.ts`, the form each package manager gives a command in `tooling/package-managers.ts`. The README repeats them for npm and a test compares them. On the site every command is written for the one manager that was chosen (`usePackageManager`); none names a runner itself. A command stands there only after it was run, and an agent only when its own documentation agrees.
 - `registry.json` is worked out from the files: one item per file in `registry/ui`, its npm packages and its other items from the imports, title and group from the demo's `meta`, the description from `tooling/parts.ts`. A component exports nothing extra for it.
 
 ## Adding a component

@@ -3,7 +3,7 @@
 Finds how many columns of a `list` can be read in the room it has. The title stays, and the last columns go first.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/column-room
+npx shadcn@latest add fang2hou/mochi/column-room
 ```
 
 Files: `column-room.ts`.

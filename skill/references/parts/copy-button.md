@@ -3,7 +3,7 @@
 A button that puts a text into the clipboard and draws a check, as an icon or with its word.
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/copy-button
+npx shadcn@latest add fang2hou/mochi/copy-button
 ```
 
 Files: `copy-button.tsx`, `copy-button.css`. Comes with: `feedback`, `icon`, `part`, `tooltip`, `ui-text`. npm: `lucide-react@^1.91.0`.

@@ -48,15 +48,24 @@ The repository is public: no account, token or GitHub CLI is needed. The shadcn 
 
 ## Add parts
 
+The commands of this skill are written with `npx`. Use the package manager of the project, which its lock file names; one the user asks for goes first:
+
+| Lock file                    | In place of `npx`                           |
+| ---------------------------- | ------------------------------------------- |
+| `package-lock.json`, or none | `npx`                                       |
+| `pnpm-lock.yaml`             | `pnpm dlx`                                  |
+| `yarn.lock`                  | `yarn dlx`; Yarn 1 has none, so `npx` there |
+| `bun.lock`, `bun.lockb`      | `bunx`                                      |
+
 ```sh
-bunx shadcn@latest add fang2hou/mochi/dialog fang2hou/mochi/field --yes
-bunx shadcn@latest add fang2hou/mochi/all --yes     # everything
-bunx shadcn@latest list fang2hou/mochi              # what there is
+npx shadcn@latest add fang2hou/mochi/dialog fang2hou/mochi/field --yes
+npx shadcn@latest add fang2hou/mochi/all --yes     # everything
+npx shadcn@latest list fang2hou/mochi              # what there is
 ```
 
 - What a part needs, files and npm packages, comes with it. Name all the parts you need in one command.
 - **Give it time.** The files are read first and written only at the end, and a dozen parts or `all` take much longer than one. Run it in the background, and do not stop it or start a second one while nothing seems to happen.
-- **When a file of the project was changed**, the CLI asks before it overwrites it, even with `--yes`, and an agent without a terminal is stuck with nothing written. Answer no to all: `yes n | bunx shadcn@latest add … --yes`. New files are written, changed ones stay.
+- **When a file of the project was changed**, the CLI asks before it overwrites it, even with `--yes`, and an agent without a terminal is stuck with nothing written. Answer no to all: `yes n | npx shadcn@latest add … --yes`. New files are written, changed ones stay.
 - Never add `--overwrite` to get past that question; it replaces the project's changes in every file the part brings.
 - "Something went wrong" while many files are read: run the command again.
 - `…/dialog#<full commit SHA>` takes a fixed state.

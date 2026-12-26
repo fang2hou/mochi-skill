@@ -5,7 +5,7 @@ The ground that follows the pointer and the soft one that goes to the current ro
 Not for: `sidebar`; it has it. A row of segments or tabs (`selection-thumb`).
 
 ```sh
-bunx shadcn@latest add fang2hou/mochi/following-plate
+npx shadcn@latest add fang2hou/mochi/following-plate
 ```
 
 Files: `following-plate.tsx`, `following-plate.css`. Comes with: `soft-ground`, `soft-plates`. npm: `motion@^14.14.0`.

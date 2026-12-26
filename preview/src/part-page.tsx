@@ -15,13 +15,14 @@ import {
 import { presenceProps, usePresence } from "../../registry/ui/presence";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
-import { CopyCommand } from "./copy-command";
+import { CopyCommandWithChoice } from "./copy-command";
 import { DemoBoundary } from "./demo-boundary";
 import { Code } from "./demo";
 import { demos, type Demo } from "./demos";
 import { useLanguage, useTexts } from "./language";
 import { loadsAhead, nothingToLoad } from "./loading";
 import { pageCode } from "./page-code";
+import { usePackageManager } from "./package-manager";
 import {
   ExamplesSkeleton,
   PropsSkeleton,
@@ -39,6 +40,7 @@ export const propsCode = pageCode(() => import("./props-view"));
 
 function Install({ demo }: { readonly demo: Demo }) {
   const t = useTexts(frameTexts);
+  const manager = usePackageManager();
   const { item } = demo;
   if (item === undefined) return null;
   const others = item.items.filter((each) => each !== "theme");
@@ -53,7 +55,7 @@ function Install({ demo }: { readonly demo: Demo }) {
       </PopoverTrigger>
       <PopoverContent padded align="end" className="pv-install">
         <PopoverTitle>{t.install}</PopoverTitle>
-        <CopyCommand command={installCommand(demo.name)} />
+        <CopyCommandWithChoice command={installCommand(manager, demo.name)} />
         <dl className="pv-install__facts">
           <dt>{t.files}</dt>
           <dd>
